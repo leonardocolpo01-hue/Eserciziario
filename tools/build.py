@@ -441,6 +441,7 @@ def docx_md(path, media_dir):
     return r.stdout
 
 def md_html(md):
+    if not md.strip(): return ''
     r = subprocess.run(['pandoc', '-f', 'markdown', '-t', 'html', '--mathjax', '--wrap=none'], input=md, capture_output=True, text=True)
     return r.stdout
 
@@ -552,7 +553,10 @@ def build_docx(mid, mdir, cfg, out):
         cid = f'L{i}'
         title = re.sub(r'^\d+[A-Z]?[_ .-]+', '', os.path.splitext(os.path.basename(f))[0]).replace('_', ' ').strip()
         sub = os.path.join(out_img, cid); os.makedirs(sub, exist_ok=True)
-        subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=78', '-scale-to', '1400', f, os.path.join(sub, 'p')], check=True)
+        npg = pdf_pages(f) or 1; step = max(1, -(-npg // 4)); procs = []
+        for a0 in range(1, npg + 1, step):   # 4 processi in parallelo
+            procs.append(subprocess.Popen(['pdftoppm', '-jpeg', '-jpegopt', 'quality=78', '-scale-to', '1400', '-f', str(a0), '-l', str(min(npg, a0 + step - 1)), f, os.path.join(sub, 'p')]))
+        for pr in procs: pr.wait()
         pages = sorted(glob.glob(os.path.join(sub, 'p-*.jpg')), key=natkey)
         html = f'<h1>{title}</h1><p class="note">Slide della lezione · {len(pages)} pagine</p>' + ''.join(
             f'<p><img class="pg" loading="lazy" src="{url}{cid}/{os.path.basename(g)}" alt="{title}, pagina {k}"></p>' for k, g in enumerate(pages, 1))
@@ -604,11 +608,27 @@ def main():
         try: cfg = json.load(open(cfgf, encoding='utf-8'))
         except Exception as e: print(f'! {mid}/materia.json non valido: {e}'); continue
         tipo = cfg.get('tipo') or ('pdf' if glob.glob(os.path.join(mdir, '*.pdf')) else 'docx' if glob.glob(os.path.join(mdir, '*', '*.docx')) else 'latex')
-        out = os.path.join(OUT, 'materie', mid, 'data'); shutil.rmtree(out, ignore_errors=True)
+        out = os.path.join(OUT, 'materie', mid, 'data')
+        # impronta dei sorgenti: se non sono cambiati (e nemmeno gli strumenti) la materia non si ricostruisce
+        hh = hashlib.md5()
+        for f in [os.path.join(TOOLS, 'build.py'), os.path.join(TOOLS, 'render.js')] + sorted(
+                q for q in glob.glob(os.path.join(mdir, '**', '*'), recursive=True)
+                if os.path.isfile(q) and os.sep + 'data' + os.sep not in q[len(mdir):]):
+            hh.update(os.path.relpath(f, ROOT).encode()); hh.update(open(f, 'rb').read())
+        stamp, prev = hh.hexdigest(), os.path.join(out, '.impronta')
+        if os.path.isfile(prev) and open(prev).read().strip() == stamp and os.path.isfile(os.path.join(out, 'index.json')):
+            idx = json.load(open(os.path.join(out, 'index.json')))
+            n = sum(len(c['ex']) for c in idx.get('caps', []))
+            print(f'• {mid} ({tipo}): invariata, salto la conversione')
+            subjects.append({'id': mid, 'nome': cfg.get('nome', mid), 'breve': cfg.get('breve', ''), 'tipo': tipo, 'n': n, 'colore': cfg.get('colore', '')})
+            continue
+        shutil.rmtree(out, ignore_errors=True)
         print(f'• {mid} ({tipo})')
         try: n = build_pdf(mid, mdir, cfg, out) if tipo == 'pdf' else build_docx(mid, mdir, cfg, out) if tipo == 'docx' else build_latex(mid, mdir, cfg, out)
         except Exception as e: print(f'  ERRORE: {e}'); n = None
-        if n: subjects.append({'id': mid, 'nome': cfg.get('nome', mid), 'breve': cfg.get('breve', ''), 'tipo': tipo, 'n': n, 'colore': cfg.get('colore', '')})
+        if n:
+            subjects.append({'id': mid, 'nome': cfg.get('nome', mid), 'breve': cfg.get('breve', ''), 'tipo': tipo, 'n': n, 'colore': cfg.get('colore', '')})
+            open(os.path.join(out, '.impronta'), 'w').write(stamp)
     os.makedirs(os.path.join(OUT, 'materie'), exist_ok=True)
     json.dump({'materie': subjects}, open(os.path.join(OUT, 'materie', 'index.json'), 'w'), ensure_ascii=False)
     # service worker con versione legata ai file dell'app
