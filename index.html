@@ -96,6 +96,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #settings .tg::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
 #settings .tg[aria-pressed=true]{background:var(--green)}
 #settings .tg[aria-pressed=true]::after{transform:translateX(20px)}
+#settings .seg4{display:flex;gap:3px;background:var(--soft);border-radius:10px;padding:3px;margin-top:8px}
+#settings .seg4 button{flex:1;height:38px;border-radius:8px;font-weight:600;font-size:14px}
+#settings .seg4 button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003;color:var(--blue2)}
 #settings .corners{width:92px;height:64px;border:2px solid var(--line);border-radius:10px;position:relative;flex:none}
 #settings .corners button{position:absolute;width:30px;height:26px;border-radius:7px;display:grid;place-items:center}
 #settings .corners button i{width:16px;height:10px;border-radius:5px;background:var(--line)}
@@ -379,19 +382,19 @@ async function rget(key) {
 // ---------- inchiostro: codifica compatta ----------
 // tratto: {c, w, t:pennello, sp:pressione simulata, p:[x,y,pr,...], b:bbox, path}  (unità logiche: larghezza foglio = 1000)
 const BR = {   // pennelli costruiti con perfect-freehand (MIT, Steve Ruiz)
-  pen:      {code: 0, k: 1.0, thinning: 0.55, smoothing: 0.5,  streamline: 0.45, a: 1,    name: 'Penna'},
-  hl:       {code: 1, k: 5.5, thinning: 0,    smoothing: 0.6,  streamline: 0.6,  a: 0.38, name: 'Evidenziatore'},
-  marker:   {code: 2, k: 1.9, thinning: 0.08, smoothing: 0.65, streamline: 0.55, a: 1,    name: 'Pennarello'},
-  fountain: {code: 3, k: 1.5, thinning: 0.82, smoothing: 0.55, streamline: 0.5,  a: 1,    name: 'Stilografica', taper: true},
-  pencil:   {code: 4, k: 0.8, thinning: 0.35, smoothing: 0.35, streamline: 0.3,  a: 0.72, name: 'Matita'},
+  pen:      {code: 0, k: 1.0, thinning: 0.55, smoothing: 0.5,  streamline: 0.2,  a: 1,    name: 'Penna'},
+  hl:       {code: 1, k: 5.5, thinning: 0,    smoothing: 0.6,  streamline: 0.35, a: 0.38, name: 'Evidenziatore'},
+  marker:   {code: 2, k: 1.9, thinning: 0.08, smoothing: 0.65, streamline: 0.25, a: 1,    name: 'Pennarello'},
+  fountain: {code: 3, k: 1.5, thinning: 0.82, smoothing: 0.55, streamline: 0.25, a: 1,    name: 'Stilografica', taper: true},
+  pencil:   {code: 4, k: 0.8, thinning: 0.35, smoothing: 0.35, streamline: 0.15, a: 0.72, name: 'Matita'},
 };
 const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k]));
 function encode(strokes) {
   return JSON.stringify(strokes.map(s => {
-    const o = [s.c, s.w, BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0)]; let lx = 0, ly = 0;
+    const o = [s.c, s.w, 100 + BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0)]; let lx = 0, ly = 0;
     if (s.g) o.push(JSON.parse(JSON.stringify(s.g, (k, v) => typeof v === 'number' ? Math.round(v * 10) / 10 : v)));
     for (let i = 0; i < s.p.length; i += 3) {
-      const x = Math.round(s.p[i] * 2), y = Math.round(s.p[i + 1] * 2);
+      const x = Math.round(s.p[i] * 8), y = Math.round(s.p[i + 1] * 8);
       o.push(x - lx, y - ly, Math.round(s.p[i + 2] * 99)); lx = x; ly = y;
     }
     return o;
@@ -400,9 +403,10 @@ function encode(strokes) {
 function decode(str) {
   try {
     return JSON.parse(str).map(o => {
-      const s = {c: o[0], w: o[1], t: BCODE[o[2] % 10] || 'pen', sp: (o[2] % 20) >= 10, sn: o[2] >= 20, p: []}; let x = 0, y = 0, st = 3;
+      const q = o[2] >= 100 ? 8 : 2, cd = o[2] % 100;
+      const s = {c: o[0], w: o[1], t: BCODE[cd % 10] || 'pen', sp: (cd % 20) >= 10, sn: cd >= 20, p: []}; let x = 0, y = 0, st = 3;
       if (o[3] && typeof o[3] === 'object') { s.g = o[3]; st = 4; }
-      for (let i = st; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / 2, y / 2, o[i + 2] / 99); }
+      for (let i = st; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / q, y / q, o[i + 2] / 99); }
       bbox(s); return s;
     });
   } catch (e) { return []; }
@@ -428,10 +432,11 @@ function pathOf(s, last) {
 
 // ---------- foglio ----------
 const sheet = $('#sheet'), cv = $('#cv'), ov = $('#ov');
-const ctx = cv.getContext('2d'), octx = ov.getContext('2d');
+const ctx = cv.getContext('2d'), octx = ov.getContext('2d', {desynchronized: true}) || ov.getContext('2d');
 let strokes = [], undoS = [], redoS = [];
 let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
-let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true);
+let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1);
+const STAB = [1, 0.55, 0.3, 0.16];   // quanto il tratto segue subito il pennino (1 = nessuna stabilizzazione)
 if (!BR[brush] || brush === 'hl') brush = 'pen';
 const SIZES = [2.0, 3.0, 4.4];
 const PAPERS = ['grid', 'lines', 'blank'];
@@ -995,8 +1000,9 @@ sheet.addEventListener('pointerdown', e => {
 });
 function beginStroke(e) {
   const [x, y] = toLogical(e);
+  const pr = e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5;
   drawing = {c: tool === 'hl' ? '#ffd400' : color, w: SIZES[sizeI], t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen',
-             p: [x, y, e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5]};
+             p: [x, y, pr], sx: x, sy: y, spr: pr, rx: x, ry: y, pred: null};
   holdAt = null; clearTimeout(holdT); holdCheck(x, y);
   liveDraw();
 }
@@ -1009,11 +1015,19 @@ sheet.addEventListener('pointermove', e => {
     if (erasing) { eraseAt(x, y); continue; }
     if (!drawing) continue;
     if (drawing.snap) { snappedMove(x, y); continue; }
-    const p = drawing.p, lx = p[p.length - 3], ly = p[p.length - 2];
-    if (Math.hypot(x - lx, y - ly) < 0.5) continue;
-    p.push(x, y, ev.pointerType === 'pen' ? (ev.pressure || 0.5) : 0.5);
+    // stabilizzatore: il punto disegnato insegue il pennino (più è alto, più il tratto è morbido)
+    const a = STAB[stab] || 1, d = drawing;
+    d.rx = x; d.ry = y; d.sx += (x - d.sx) * a; d.sy += (y - d.sy) * a;
+    const rp = ev.pointerType === 'pen' ? (ev.pressure || d.spr) : 0.5; d.spr += (rp - d.spr) * 0.4;   // pressione senza scatti
+    const p = d.p, lx = p[p.length - 3], ly = p[p.length - 2];
+    if (Math.hypot(d.sx - lx, d.sy - ly) < 0.15) continue;
+    p.push(d.sx, d.sy, d.spr);
   }
-  if (drawing && !drawing.snap) { liveDraw(); holdCheck(...toLogical(e)); }
+  if (drawing && !drawing.snap) {
+    drawing.pred = null;
+    if (stab <= 1 && e.getPredictedEvents) { const pe = e.getPredictedEvents(); if (pe.length) drawing.pred = pe.slice(0, 2).map(ev => toLogical(ev)); }
+    liveDraw(); holdCheck(...toLogical(e));
+  }
   if (erasing) eraserCursor(...toLogical(e));
 });
 function endPointer(e) {
@@ -1023,7 +1037,9 @@ function endPointer(e) {
   if (erasing) { erasing = false; clearOv();
     if (erased.length) { pushUndo({t: 'del', list: erased}); changed(); } erased = null; return; }
   if (drawing) {
-    const s = drawing; drawing = null; s.path = null; clearTimeout(holdT); delete s.snap; delete s.anchor;
+    const s = drawing; drawing = null; s.path = null; clearTimeout(holdT);
+    if (!s.snap && (STAB[stab] || 1) < 1) { const n = 4; for (let k = 1; k <= n; k++) s.p.push(s.sx + (s.rx - s.sx) * k / n, s.sy + (s.ry - s.sy) * k / n, s.spr); }
+    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred']) delete s[k];
     bbox(s); strokes.push(s); clearOv();
     setT(ctx); drawStroke(ctx, s);
     $('#empty').style.display = 'none';
@@ -1045,7 +1061,11 @@ let liveRaf = 0;
 function liveDraw() {
   if (liveRaf) return;
   liveRaf = requestAnimationFrame(() => { liveRaf = 0; if (!drawing) return;
-    clearOv(); setT(octx); drawStroke(octx, drawing, true); });
+    clearOv(); setT(octx);
+    if (drawing.pred && !drawing.snap) {   // punti previsti: il tratto arriva prima sotto la punta
+      const p0 = drawing.p, pr = drawing.spr || 0.5; drawing.p = p0.concat(...drawing.pred.map(q => [q[0], q[1], pr]));
+      drawStroke(octx, drawing, true); drawing.p = p0;
+    } else drawStroke(octx, drawing, true); });
 }
 function eraserCursor(x, y) {
   clearOv(); setT(octx);
@@ -1152,6 +1172,8 @@ function settingsUI() {
       <h4>Scrittura</h4>
       <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati.</p></div>${tg('shapes', shapesOn)}</div>
       <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
+      <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto è morbido e dritto, ma insegue la punta con un leggero ritardo.</p></div>
+        <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
       <h4>Zoom</h4>
       <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
       <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
@@ -1167,6 +1189,7 @@ $('#settings').addEventListener('click', e => {
   const sc = $('#settings .sb') ? $('#settings .sb').scrollTop : 0;
   if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
   if (k === 'shapes') { shapesOn = val; ls.set('shapes', val); }
+  if (k === 'stab') { stab = +val; ls.set('stab', stab); }
   if (k === 'finger') { finger = val === true ? 'draw' : val === false ? 'scroll' : val; ls.set('finger', finger); }
   settingsUI(); $('#settings .sb').scrollTop = sc;
 });
