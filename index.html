@@ -90,6 +90,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #selbar button{color:#fff;font-weight:600;font-size:14px;height:40px;padding:0 14px;border-radius:9px}
 #selbar button:active{background:#ffffff22}
 #sbDel{color:#ff8a80!important}
+#selbar span{display:flex;gap:2px;align-items:center}
+#selbar span[hidden]{display:none}
+#selbar button[aria-pressed=true]{background:#fff;color:#141a24}
+#selbar .cdot{width:40px;padding:0;display:grid;place-items:center}
+#selbar .cdot i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:block}
+#selbar button[aria-pressed=true]{background:#1f6feb}
+#selbar .sep2{width:1px;background:#ffffff33;margin:6px 2px}
 #settings .lab{font-weight:700;font-size:13px;color:#5b6576;margin-bottom:4px}
 #settings .seg{display:flex;gap:4px;background:#eef1f6;border-radius:10px;padding:3px}
 #settings .seg button{flex:1;height:38px;border-radius:8px;font-weight:600;font-size:14px}
@@ -224,7 +231,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="zbadge" class="pos-tr"><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
-        <div id="selbar"><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></div>
+        <div id="selbar"><span id="sbMain"><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
@@ -565,12 +572,12 @@ function recognize(p) {
     if (nv === 4 && err > 0.07) {
       const v = poly.slice(0, 4);
       let axis = true; for (let i = 0; i < 4; i++) { const A = v[i], B = v[(i + 1) % 4], an = Math.abs(Math.atan2(B[1] - A[1], B[0] - A[0])) % (Math.PI / 2); if (Math.min(an, Math.PI / 2 - an) > 0.2) axis = false; }
-      return shape(axis ? 'Rettangolo' : 'Quadrilatero', {k: 'poly', c: true, v: axis ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : v.map(q => [q[0], q[1]])});
+      return shape(axis ? 'Rettangolo' : 'Quadrilatero', {k: 'poly', c: true, r: axis, v: axis ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : v.map(q => [q[0], q[1]])});
     }
     if (err < 0.2) {
       let RX = rx, RY = ry, nm = 'Ellisse';
       if (Math.abs(rx - ry) < 0.15 * Math.max(rx, ry)) { RX = RY = (rx + ry) / 2; nm = 'Cerchio'; }
-      return shape(nm, {k: 'ell', cx, cy, rx: RX, ry: RY, a0: Math.atan2(s[1] - cy, s[0] - cx)});
+      return shape(nm, {k: 'ell', cx, cy, rx: RX, ry: RY, circ: nm === 'Cerchio', a0: Math.atan2(s[1] - cy, s[0] - cx)});
     }
   }
   const pl = cleanPoly(rdp(r, 0.07 * diag), diag);
@@ -690,8 +697,11 @@ function single() { return sel && sel.list.length === 1 && sel.list[0].g ? sel.l
 function handles() {
   if (!sel) return [];
   const [a, b, c, d] = sel.box, hs = [], one = single();
-  if (one && (one.g.k === 'line' || one.g.k === 'poly')) one.g.v.forEach((v, i) => hs.push({t: 'vert', i, x: v[0], y: v[1]}));
-  if (!(one && one.g.k === 'line')) {
+  if (sel.mode === 'edit' && one) {
+    if (one.g.k === 'ell') { const g = one.g; hs.push({t: 'axis', d: 'e', x: g.cx + g.rx, y: g.cy}, {t: 'axis', d: 'w', x: g.cx - g.rx, y: g.cy}, {t: 'axis', d: 's', x: g.cx, y: g.cy + g.ry}, {t: 'axis', d: 'n', x: g.cx, y: g.cy - g.ry}); }
+    else one.g.v.forEach((v, i) => hs.push({t: 'vert', i, x: v[0], y: v[1]}));
+  }
+  if (sel.mode === 'resize') {
     const mx = (a + c) / 2, my = (b + d) / 2, wide = c - a > 12, tall = d - b > 12;
     hs.push({t: 'corner', x: a, y: b, ax: c, ay: d}, {t: 'corner', x: c, y: b, ax: a, ay: d}, {t: 'corner', x: c, y: d, ax: a, ay: b}, {t: 'corner', x: a, y: d, ax: c, ay: b});
     if (tall) hs.push({t: 'side', x: mx, y: b, ax: mx, ay: d, ax1: 'y'}, {t: 'side', x: mx, y: d, ax: mx, ay: b, ax1: 'y'});
@@ -712,18 +722,22 @@ function drawSel() {
   octx.lineWidth = 1.5 / scale; octx.strokeStyle = '#1f6feb'; octx.setLineDash([7 / scale, 5 / scale]);
   octx.strokeRect(a - pad, b - pad, c - a + 2 * pad, d - b + 2 * pad); octx.setLineDash([]);
   for (const h of handles()) {
-    const R = 7 / scale; octx.fillStyle = '#fff'; octx.strokeStyle = '#1f6feb'; octx.lineWidth = 2 / scale; octx.beginPath();
-    if (h.t === 'vert') octx.arc(h.x, h.y, R, 0, 7); else octx.rect(h.x - R * 0.8, h.y - R * 0.8, R * 1.6, R * 1.6);
-    octx.fill(); octx.stroke();
+    const R = 7.5 / scale; octx.lineWidth = 2 / scale; octx.strokeStyle = '#1f6feb'; octx.beginPath();
+    if (h.t === 'vert' || h.t === 'axis') { octx.fillStyle = '#1f6feb'; octx.arc(h.x, h.y, R, 0, 7); octx.fill(); octx.strokeStyle = '#fff'; octx.stroke(); }   // punti blu: modifica forma
+    else if (h.t === 'side') { octx.fillStyle = '#fff'; octx.arc(h.x, h.y, R * 0.85, 0, 7); octx.fill(); octx.stroke(); }                                // cerchietti: larghezza/altezza
+    else { octx.fillStyle = '#fff'; octx.rect(h.x - R * 0.85, h.y - R * 0.85, R * 1.7, R * 1.7); octx.fill(); octx.stroke(); }                          // quadratini: in proporzione
   }
   const r = sheet.getBoundingClientRect(), sx = (a - scrollX) * scale, sy = (b - pad - scrollY) * scale;
   bar.classList.add('on');
+  const one = single(), editable = !!one;
+  $('#sbPts').style.display = editable ? '' : 'none';
+  $('#sbSize').setAttribute('aria-pressed', sel.mode === 'resize'); $('#sbPts').setAttribute('aria-pressed', sel.mode === 'edit');
   bar.style.left = Math.max(6, Math.min(viewW - bar.offsetWidth - 6, sx)) + 'px';
   bar.style.top = (sy - 58 < 6 ? Math.min(viewH - 60, (d + pad - scrollY) * scale + 12) : sy - 58) + 'px';
 }
 function clearSel() { sel = null; selDrag = null; lasso = null; drawSel(); }
-function snapshot(s) { return {p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; }
-function restore(s, st) { s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
+function snapshot(s) { return {p: s.p.slice(), c: s.c, g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; }
+function restore(s, st) { if (st.c) s.c = st.c; s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
 function xformStroke(s, st, f, sx, sy) {
   if (st.g) {
     const g = JSON.parse(JSON.stringify(st.g));
@@ -753,10 +767,21 @@ function selMove(x, y) {
     const s = sel.list[0], g = JSON.parse(JSON.stringify(orig[0].g));
     let nx = x, ny = y;
     if (g.k === 'line') { const o = g.v[1 - h.i]; [nx, ny] = snapAngle(o[0], o[1], x, y); }
-    g.v[h.i] = [nx, ny]; s.g = g; s.p = genShape(g); s.path = null; bbox(s);
+    if (g.r && g.v.length === 4) {   // rettangolo: resta un rettangolo, l'angolo opposto sta fermo
+      const o = g.v[(h.i + 2) % 4], X0 = Math.min(o[0], nx), X1 = Math.max(o[0], nx), Y0 = Math.min(o[1], ny), Y1 = Math.max(o[1], ny);
+      g.v = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]];
+      const c = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]]; let bi = 0, bd = 1e9; c.forEach((q, k) => { const d0 = Math.hypot(q[0] - nx, q[1] - ny); if (d0 < bd) { bd = d0; bi = k; } }); h.i = bi;
+    } else g.v[h.i] = [nx, ny];
+    s.g = g; s.p = genShape(g); s.path = null; bbox(s);
+  } else if (h.t === 'axis') {
+    const s = sel.list[0], g = JSON.parse(JSON.stringify(orig[0].g));
+    const rx = Math.max(3, Math.abs(x - g.cx)), ry = Math.max(3, Math.abs(y - g.cy));
+    if (g.circ) { const r = h.d === 'e' || h.d === 'w' ? rx : ry; g.rx = g.ry = r; }
+    else if (h.d === 'e' || h.d === 'w') g.rx = rx; else g.ry = ry;
+    s.g = g; s.p = genShape(g); s.path = null; bbox(s);
   } else {
     let sx = (h.ax1 === 'y') ? 1 : (x - h.ax) / ((h.x - h.ax) || 1), sy = (h.ax1 === 'x') ? 1 : (y - h.ay) / ((h.y - h.ay) || 1);
-    if (h.t === 'corner' && !one) { const k = Math.max(Math.abs(sx), Math.abs(sy)); sx = Math.sign(sx || 1) * k; sy = Math.sign(sy || 1) * k; }
+    if (h.t === 'corner' && (!one || one.g.k === 'line')) { const k = Math.hypot(x - h.ax, y - h.ay) / (Math.hypot(h.x - h.ax, h.y - h.ay) || 1); sx = sy = k; }
     const lim = v => Math.sign(v || 1) * Math.max(0.05, Math.abs(v)); sx = lim(sx); sy = lim(sy);
     sel.list.forEach((s, i) => xformStroke(s, orig[i], (px, py) => [h.ax + (px - h.ax) * sx, h.ay + (py - h.ay) * sy], sx, sy));
   }
@@ -769,7 +794,7 @@ function selUp(x, y) {
     let list = [];
     if (len < 8) { const i = hitStroke(x, y, 10 / scale + 4); if (i >= 0) list = [strokes[i]]; }
     else for (const s of strokes) { let n = 0, inn = 0; for (let i = 0; i < s.p.length; i += 9) { n++; if (inPoly(s.p[i], s.p[i+1], L)) inn++; } if (n && inn / n >= 0.5) list.push(s); }
-    sel = list.length ? {list} : null; if (sel) selBox(); drawSel(); return;
+    sel = list.length ? {list, mode: list.length === 1 && list[0].g ? 'edit' : 'move'} : null; if (sel) { selBox(); $('#sbColors').hidden = true; $('#sbMain').hidden = false; } drawSel(); return;
   }
   if (selDrag) {
     const items = sel.list.map((s, i) => [s, selDrag.orig[i], snapshot(s)]);
@@ -786,7 +811,7 @@ function selDelete() {
 function selDuplicate() {
   if (!sel) return;
   const copies = sel.list.map(s => { const c = {c: s.c, w: s.w, t: s.t, sp: s.sp, sn: s.sn, p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; xformStroke(c, snapshot(c), (x, y) => [x + 24, y + 24], 1, 1); return c; });
-  strokes.push(...copies); pushUndo({t: 'addm', list: copies}); sel = {list: copies}; selBox(); render(); changed();
+  strokes.push(...copies); pushUndo({t: 'addm', list: copies}); sel = {list: copies, mode: 'move'}; selBox(); render(); changed();
 }
 
 // --- input: il pennino (e il mouse) scrive con i Pointer Events, le dita fanno i gesti con i Touch Events ---
@@ -1054,6 +1079,18 @@ $('#tSize').onclick = () => { sizeI = (sizeI + 1) % 3; ls.set('size', sizeI); to
 $('#tHl').onclick = () => { clearSel(); tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
 $('#tEr').onclick = () => { tool = tool === 'eraser' ? 'pen' : 'eraser'; clearSel(); toolUI(); };
 $('#tSel').onclick = () => { tool = tool === 'select' ? 'pen' : 'select'; clearSel(); toolUI(); if (tool === 'select') toast('Disegna un lazo attorno a ciò che vuoi spostare, o tocca un segno'); };
+$('#sbSize').onclick = () => { if (sel) { sel.mode = sel.mode === 'resize' ? (single() ? 'edit' : 'move') : 'resize'; drawSel(); } };
+$('#sbPts').onclick = () => { if (sel) { sel.mode = sel.mode === 'edit' ? 'move' : 'edit'; drawSel(); } };
+{ const cols = ['#1a1a1a', '#1f4fd1', '#d0312d', '#138a52', '#ffd400'];
+  $('#sbColors').innerHTML = cols.map(c => `<button class="cdot" data-c="${c}" aria-label="Colore ${c}"><i style="background:${c}"></i></button>`).join('') + '<button id="sbBack">Indietro</button>';
+  $('#sbCol').onclick = () => { $('#sbMain').hidden = true; $('#sbColors').hidden = false; drawSel(); };
+  $('#sbColors').addEventListener('click', e => {
+    if (e.target.closest('#sbBack')) { $('#sbColors').hidden = true; $('#sbMain').hidden = false; drawSel(); return; }
+    const b = e.target.closest('[data-c]'); if (!b || !sel) return;
+    const items = sel.list.map(st => { const before = snapshot(st); if (st.t !== 'hl') st.c = b.dataset.c; return [st, before, snapshot(st)]; });
+    pushUndo({t: 'xf', items}); render(); changed();
+  });
+}
 $('#sbDel').onclick = selDelete; $('#sbDup').onclick = selDuplicate; $('#sbOk').onclick = clearSel;
 $('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
 $('#tClr').onclick = () => { if (!strokes.length) return; const all = strokes.slice(); strokes = []; pushUndo({t: 'clear', all}); scrollY = 0; render(); changed(); toast('Foglio cancellato', undo); };
