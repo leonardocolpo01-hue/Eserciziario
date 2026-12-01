@@ -76,6 +76,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #brushes.on{display:flex}
 #settings{position:absolute;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);display:none;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #14468c33;z-index:4;width:min(360px,calc(100% - 24px));font-size:14px}
 #settings.on{display:grid;gap:10px}
+#selbar{position:absolute;display:none;gap:2px;background:#141a24;border-radius:12px;padding:4px;z-index:3;box-shadow:0 6px 18px #0004}
+#selbar.on{display:flex}
+#selbar button{color:#fff;font-weight:600;font-size:14px;height:40px;padding:0 14px;border-radius:9px}
+#selbar button:active{background:#ffffff22}
+#sbDel{color:#ff8a80!important}
 #settings .lab{font-weight:700;font-size:13px;color:#5b6576;margin-bottom:4px}
 #settings .seg{display:flex;gap:4px;background:#eef1f6;border-radius:10px;padding:3px}
 #settings .seg button{flex:1;height:38px;border-radius:8px;font-weight:600;font-size:14px}
@@ -209,6 +214,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="sbar"></div>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
+        <div id="selbar"><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
@@ -220,6 +226,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
           <button class="tb" id="tSize" aria-label="Spessore"><span class="sz" id="szDot" style="width:7px;height:7px"></span></button>
           <span class="sep"></span>
           <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
+          <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
           <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
           <span class="sep"></span>
           <button class="tb" id="tUndo" aria-label="Annulla" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button>
@@ -330,6 +337,7 @@ const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k])
 function encode(strokes) {
   return JSON.stringify(strokes.map(s => {
     const o = [s.c, s.w, BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0)]; let lx = 0, ly = 0;
+    if (s.g) o.push(JSON.parse(JSON.stringify(s.g, (k, v) => typeof v === 'number' ? Math.round(v * 10) / 10 : v)));
     for (let i = 0; i < s.p.length; i += 3) {
       const x = Math.round(s.p[i] * 2), y = Math.round(s.p[i + 1] * 2);
       o.push(x - lx, y - ly, Math.round(s.p[i + 2] * 99)); lx = x; ly = y;
@@ -340,8 +348,9 @@ function encode(strokes) {
 function decode(str) {
   try {
     return JSON.parse(str).map(o => {
-      const s = {c: o[0], w: o[1], t: BCODE[o[2] % 10] || 'pen', sp: (o[2] % 20) >= 10, sn: o[2] >= 20, p: []}; let x = 0, y = 0;
-      for (let i = 3; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / 2, y / 2, o[i + 2] / 99); }
+      const s = {c: o[0], w: o[1], t: BCODE[o[2] % 10] || 'pen', sp: (o[2] % 20) >= 10, sn: o[2] >= 20, p: []}; let x = 0, y = 0, st = 3;
+      if (o[3] && typeof o[3] === 'object') { s.g = o[3]; st = 4; }
+      for (let i = st; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / 2, y / 2, o[i + 2] / 99); }
       bbox(s); return s;
     });
   } catch (e) { return []; }
@@ -428,6 +437,7 @@ function render() {
   for (const s of strokes) if (s.b[3] >= top && s.b[1] <= bot) drawStroke(ctx, s);
   $('#empty').style.display = strokes.length ? 'none' : '';
   sbar();
+  if ((sel || lasso) && !drawing) drawSel();
 }
 let sbarT;
 function sbar() {
@@ -480,6 +490,45 @@ function snapAngle(x0, y0, x1, y1) {
 }
 function bezier(p0, p1, p2, p3, n) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t;
   o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; }
+function genShape(g) {
+  if (g.k === 'line') return densify(g.v);
+  if (g.k === 'poly') return densify(g.c ? [...g.v, g.v[0]] : g.v);
+  const v = []; for (let i = 0; i <= 72; i++) { const t = g.a0 + i / 72 * Math.PI * 2; v.push([g.cx + g.rx * Math.cos(t), g.cy + g.ry * Math.sin(t)]); }
+  return densify(v);
+}
+function turning(r) {   // rotazione totale positiva e negativa lungo il tratto
+  let pos = 0, neg = 0;
+  for (let i = 4; i < r.length - 4; i += 2) {
+    const a = Math.atan2(r[i][1] - r[i-4][1], r[i][0] - r[i-4][0]), b = Math.atan2(r[i+4][1] - r[i][1], r[i+4][0] - r[i][0]);
+    let t = b - a; while (t > Math.PI) t -= 2 * Math.PI; while (t < -Math.PI) t += 2 * Math.PI;
+    if (t > 0) pos += t; else neg -= t;
+  }
+  return [pos / 2, neg / 2];
+}
+function turnAt(r, k, d = 5) {
+  const A = r[Math.max(0, k - d)], B = r[k], C = r[Math.min(r.length - 1, k + d)];
+  let t = Math.abs(Math.atan2(C[1] - B[1], C[0] - B[0]) - Math.atan2(B[1] - A[1], B[0] - A[0])); if (t > Math.PI) t = 2 * Math.PI - t; return t;
+}
+function curveFrom(segs, step = 1.5) {   // segmenti di Bézier -> punti fitti
+  const v = []; segs.forEach((s, i) => { const b = s.length === 2 ? [s[0], s[1]] : bezier(s[0], s[1], s[2], s[3], 16); v.push(...(i ? b.slice(1) : b)); });
+  return densify(v, 0.5, step);
+}
+function cleanPoly(v, diag) {   // unisce lati quasi allineati e toglie code minuscole
+  let out = v.map(q => q.slice());
+  let again = true;
+  while (again && out.length > 2) {
+    again = false;
+    for (let i = 1; i < out.length - 1; i++) {
+      const A = out[i-1], B = out[i], C = out[i+1];
+      let t = Math.abs(Math.atan2(C[1] - B[1], C[0] - B[0]) - Math.atan2(B[1] - A[1], B[0] - A[0])); if (t > Math.PI) t = 2 * Math.PI - t;
+      if (t < 0.4) { out.splice(i, 1); again = true; break; }
+    }
+  }
+  const sl = (A, B) => Math.hypot(B[0] - A[0], B[1] - A[1]);
+  if (out.length > 3 && sl(out[0], out[1]) < 0.05 * diag) out.shift();
+  if (out.length > 3 && sl(out[out.length - 2], out[out.length - 1]) < 0.05 * diag) out.pop();
+  return out;
+}
 function recognize(p) {
   const a = ptsOf(p); if (a.length < 6) return null;
   const L = plen(a); if (L < 18) return null;
@@ -488,71 +537,99 @@ function recognize(p) {
   const w = x1 - x0, h = y1 - y0, diag = Math.hypot(w, h) || 1;
   const r = resample(a, 96), s = r[0], e = r[r.length - 1];
   const chord = Math.hypot(e[0] - s[0], e[1] - s[1]);
+  const shape = (name, g) => ({name, g, kind: g.k === 'line' ? 'line' : 'poly', p: genShape(g)});
   // 1) linea retta
   let md = 0; for (const q of r) md = Math.max(md, segDist(q, s, e));
   if (chord > 0.85 * L && md < Math.max(4, 0.06 * chord)) {
     const [ex, ey] = snapAngle(s[0], s[1], e[0], e[1]);
-    return {name: 'Linea retta', kind: 'line', p: densify([[s[0], s[1]], [ex, ey]])};
+    return shape('Linea retta', {k: 'line', v: [[s[0], s[1]], [ex, ey]]});
   }
-  const gap = Math.hypot(e[0] - s[0], e[1] - s[1]);
+  const gap = chord;
   // 2) forme chiuse
   if (gap < Math.max(14, 0.22 * diag) && L > 1.6 * diag) {
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = Math.max(w / 2, 1), ry = Math.max(h / 2, 1);
     let err = 0; for (const q of r) err += Math.abs(Math.hypot((q[0] - cx) / rx, (q[1] - cy) / ry) - 1); err /= r.length;
     const poly = rdp(r, 0.09 * diag); let nv = poly.length - 1;
     if (nv >= 3 && Math.hypot(poly[0][0] - poly[nv][0], poly[0][1] - poly[nv][1]) > 0.2 * diag) nv++;
-    if (nv === 3 && err > 0.07) { const v = poly.slice(0, 3); return {name: 'Triangolo', kind: 'poly', p: densify([...v, v[0]])}; }
+    if (nv === 3 && err > 0.07) return shape('Triangolo', {k: 'poly', c: true, v: poly.slice(0, 3).map(q => [q[0], q[1]])});
     if (nv === 4 && err > 0.07) {
       const v = poly.slice(0, 4);
       let axis = true; for (let i = 0; i < 4; i++) { const A = v[i], B = v[(i + 1) % 4], an = Math.abs(Math.atan2(B[1] - A[1], B[0] - A[0])) % (Math.PI / 2); if (Math.min(an, Math.PI / 2 - an) > 0.2) axis = false; }
-      const q = axis ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : v;
-      return {name: axis ? 'Rettangolo' : 'Quadrilatero', kind: 'poly', p: densify([...q, q[0]])};
+      return shape(axis ? 'Rettangolo' : 'Quadrilatero', {k: 'poly', c: true, v: axis ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : v.map(q => [q[0], q[1]])});
     }
     if (err < 0.2) {
       let RX = rx, RY = ry, nm = 'Ellisse';
       if (Math.abs(rx - ry) < 0.15 * Math.max(rx, ry)) { RX = RY = (rx + ry) / 2; nm = 'Cerchio'; }
-      const v = []; const a0 = Math.atan2(s[1] - cy, s[0] - cx);
-      for (let i = 0; i <= 72; i++) { const t = a0 + i / 72 * Math.PI * 2; v.push([cx + RX * Math.cos(t), cy + RY * Math.sin(t)]); }
-      return {name: nm, kind: 'poly', p: densify(v)};
+      return shape(nm, {k: 'ell', cx, cy, rx: RX, ry: RY, a0: Math.atan2(s[1] - cy, s[0] - cx)});
     }
   }
-  // 3) integrale: tratto alto e stretto, da in alto a destra a in basso a sinistra (o viceversa)
-  const top = s[1] < e[1] ? s : e, bot = s[1] < e[1] ? e : s;
-  if (h > 2.2 * w && gap > 0.6 * h && top[1] < y0 + 0.3 * h && bot[1] > y1 - 0.3 * h && top[0] > bot[0] - 0.1 * w) {
-    const W = Math.max(w, h * 0.32), X = (x0 + x1) / 2 - W / 2, P = (u, v) => [X + u * W, y0 + v * h];
-    const v = [...bezier(P(0.98, 0.09), P(0.9, -0.02), P(0.62, -0.02), P(0.56, 0.16), 14),
-               ...bezier(P(0.56, 0.16), P(0.52, 0.4), P(0.48, 0.6), P(0.44, 0.84), 16).slice(1),
-               ...bezier(P(0.44, 0.84), P(0.38, 1.02), P(0.1, 1.02), P(0.02, 0.91), 14).slice(1)];
-    const out = []; v.forEach((q, i) => { const t = i / (v.length - 1); out.push(q); });
-    const pts = densify(out, 0.5, 1.5);
-    for (let i = 2; i < pts.length; i += 3) { const t = (i / 3) / (pts.length / 3); pts[i] = 0.3 + 0.6 * Math.sin(Math.PI * t); }
-    return {name: 'Integrale', kind: 'curve', p: pts};
+  const pl = cleanPoly(rdp(r, 0.07 * diag), diag);
+  // 3) sommatoria Σ: ← orizzontale, ↘, ↙, → orizzontale
+  {
+    let v = pl.map(q => [q[0], q[1]]); if (v.length >= 2 && v[0][1] > v[v.length - 1][1]) v = v.reverse();
+    if (v.length === 5) {
+      const d = i => [v[i+1][0] - v[i][0], v[i+1][1] - v[i][1]], A = d(0), B = d(1), C = d(2), D = d(3);
+      if (A[0] < 0 && Math.abs(A[1]) < 0.4 * -A[0] && B[0] > 0 && B[1] > 0 && C[0] < 0 && C[1] > 0 && D[0] > 0 && Math.abs(D[1]) < 0.4 * D[0] && h > 0.6 * w)
+        return shape('Sommatoria', {k: 'poly', v: [[x1, y0], [x0, y0], [x0 + 0.52 * w, (y0 + y1) / 2], [x0, y1], [x1, y1]]});
+    }
   }
-  // 4) radice quadrata: giù corto, su lungo, poi orizzontale verso destra
-  const pl = rdp(r, 0.07 * diag);
+  // 4) parentesi quadra [ ]
+  if (pl.length === 4 && h > 1.4 * w) {
+    const [A, B, C, D] = pl, hz = (P, Q) => Math.abs(Q[1] - P[1]) < 0.45 * Math.abs(Q[0] - P[0]) + 3;
+    if (hz(A, B) && hz(C, D) && Math.abs(C[1] - B[1]) > 0.6 * h && Math.abs(C[0] - B[0]) < 0.3 * Math.abs(C[1] - B[1]) && Math.sign(A[0] - B[0]) === Math.sign(D[0] - C[0])) {
+      const xv = (B[0] + C[0]) / 2, arm = (Math.abs(A[0] - B[0]) + Math.abs(D[0] - C[0])) / 2 * Math.sign(A[0] - B[0]);
+      const ta = Math.min(B[1], C[1]), tb = Math.max(B[1], C[1]);
+      return shape(arm > 0 ? 'Parentesi [' : 'Parentesi ]', {k: 'poly', v: [[xv + arm, ta], [xv, ta], [xv, tb], [xv + arm, tb]]});
+    }
+  }
+  const [tp, tn] = turning(r);
+  const top = s[1] < e[1] ? s : e, bot = s[1] < e[1] ? e : s;
+  const tall = h > 1.7 * w && gap > 0.65 * h && top[1] < y0 + 0.25 * h && bot[1] > y1 - 0.25 * h;
+  if (tall) {
+    // punto più lontano dalla corda (pancia della parentesi) e sua posizione
+    let far = 0, fk = 0; r.forEach((q, i) => { const dd = segDist(q, s, e); if (dd > far) { far = dd; fk = i; } });
+    const ends = (s[0] + e[0]) / 2, bellyLeft = r[fk][0] < ends, sameSide = Math.abs(top[0] - bot[0]) < 0.45 * w + 2;
+    // 5) parentesi graffa { }: punta stretta a metà altezza
+    if (sameSide && fk > 25 && fk < 71 && turnAt(r, fk, 4) > 1.0 && far > 0.12 * h) {
+      const W = Math.max(w, 0.2 * h), X0 = bellyLeft ? ends - W : ends, Y = y0;
+      const P = (u, vv) => [bellyLeft ? X0 + u * W : X0 + (1 - u) * W, Y + vv * h];
+      const pts = curveFrom([[P(1, 0), P(0.55, 0), P(0.5, 0.05), P(0.5, 0.18)], [P(0.5, 0.18), P(0.5, 0.36)], [P(0.5, 0.36), P(0.5, 0.46), P(0.32, 0.5), P(0, 0.5)],
+                             [P(0, 0.5), P(0.32, 0.5), P(0.5, 0.54), P(0.5, 0.64)], [P(0.5, 0.64), P(0.5, 0.82)], [P(0.5, 0.82), P(0.5, 0.95), P(0.55, 1), P(1, 1)]]);
+      return {name: bellyLeft ? 'Parentesi {' : 'Parentesi }', kind: 'curve', p: pts};
+    }
+    // 6) parentesi tonda ( ): un solo verso di curvatura
+    if (sameSide && Math.min(tp, tn) < 0.35 && far > 0.08 * h) {
+      const d = Math.max(far, 0.12 * h), xe = ends, cy = (top[1] + bot[1]) / 2, ry = (bot[1] - top[1]) / 2, v = [];
+      for (let i = 0; i <= 48; i++) { const t = -Math.PI / 2 + Math.PI * i / 48; v.push([xe + (bellyLeft ? -1 : 1) * d * Math.cos(t), cy + ry * Math.sin(t)]); }
+      const pts = densify(v, 0.5, 1.5);
+      for (let i = 2; i < pts.length; i += 3) { const t = (i / 3) / (pts.length / 3); pts[i] = 0.35 + 0.5 * Math.sin(Math.PI * t); }
+      return {name: bellyLeft ? 'Parentesi (' : 'Parentesi )', kind: 'curve', p: pts};
+    }
+    // 7) integrale: forma a S, dall'alto a destra al basso a sinistra
+    if (h > 2.2 * w && top[0] - bot[0] > 0.3 * w && tp > 0.5 && tn > 0.5) {
+      const W = Math.max(w, h * 0.32), X = (x0 + x1) / 2 - W / 2, P = (u, vv) => [X + u * W, y0 + vv * h];
+      const pts = curveFrom([[P(0.98, 0.09), P(0.9, -0.02), P(0.62, -0.02), P(0.56, 0.16)], [P(0.56, 0.16), P(0.52, 0.4), P(0.48, 0.6), P(0.44, 0.84)], [P(0.44, 0.84), P(0.38, 1.02), P(0.1, 1.02), P(0.02, 0.91)]]);
+      for (let i = 2; i < pts.length; i += 3) { const t = (i / 3) / (pts.length / 3); pts[i] = 0.3 + 0.6 * Math.sin(Math.PI * t); }
+      return {name: 'Integrale', kind: 'curve', p: pts};
+    }
+  }
+  // 8) radice quadrata
   if (pl.length >= 4 && pl.length <= 6) {
     const n = pl.length, A = pl[n - 4], B = pl[n - 3], C = pl[n - 2], D = pl[n - 1];
     const down = B[1] - A[1] > 0 && B[0] >= A[0] - 0.05 * w, up = C[1] < B[1] - 0.5 * h && C[0] > B[0], bar = D[0] - C[0] > 0.25 * w && Math.abs(D[1] - C[1]) < 0.3 * (D[0] - C[0]);
-    if (down && up && bar) {
-      const v = pl.slice(0, n - 1).map(q => [q[0], q[1]]); v.push([D[0], C[1]]);
-      return {name: 'Radice', kind: 'poly', p: densify(v)};
-    }
+    if (down && up && bar) { const v = pl.slice(0, n - 1).map(q => [q[0], q[1]]); v.push([D[0], C[1]]); return shape('Radice', {k: 'poly', v}); }
   }
-  // 5) spezzata (assi, frecce, grafici a tratti)
-  const sharp = poly => poly.slice(1, -1).every(v => {
-    let k = 0, m = 1e9; r.forEach((q, i) => { const d = Math.hypot(q[0] - v[0], q[1] - v[1]); if (d < m) { m = d; k = i; } });
-    const A = r[Math.max(0, k - 5)], B = r[k], C = r[Math.min(r.length - 1, k + 5)];
-    let t = Math.abs(Math.atan2(C[1] - B[1], C[0] - B[0]) - Math.atan2(B[1] - A[1], B[0] - A[0])); if (t > Math.PI) t = 2 * Math.PI - t;
-    return t > 0.7; });
-  if (pl.length <= 5 && sharp(pl)) {
+  // 9) spezzata con angoli netti
+  const sharp = poly => poly.slice(1, -1).every(v => { let k = 0, m = 1e9; r.forEach((q, i) => { const d = Math.hypot(q[0] - v[0], q[1] - v[1]); if (d < m) { m = d; k = i; } }); return turnAt(r, k) > 0.7; });
+  if (pl.length > 2 && pl.length <= 5 && sharp(pl)) {
     let ok = true; for (const q of r) { let m = 1e9; for (let i = 1; i < pl.length; i++) m = Math.min(m, segDist(q, pl[i-1], pl[i])); if (m > 0.05 * diag + 2) { ok = false; break; } }
-    if (ok && pl.length > 2) return {name: 'Linee spezzate', kind: 'poly', p: densify(pl.map(q => [q[0], q[1]]))};
+    if (ok) return shape('Linee spezzate', {k: 'poly', v: pl.map(q => [q[0], q[1]])});
   }
-  // 6) curva: la rendo morbida
+  // 10) curva morbida
   const n = Math.max(10, Math.min(90, Math.round(L / 9)));
   let sm = resample(a, n);
   for (let it = 0; it < 8; it++) { const o = sm.map(q => q.slice()); for (let i = 1; i < sm.length - 1; i++) { o[i][0] = (sm[i-1][0] + 2 * sm[i][0] + sm[i+1][0]) / 4; o[i][1] = (sm[i-1][1] + 2 * sm[i][1] + sm[i+1][1]) / 4; } sm = o; }
-  const fine = [];  // Catmull-Rom per una curva morbida e fitta
+  const fine = [];
   for (let i = 0; i < sm.length - 1; i++) {
     const p0 = sm[Math.max(0, i - 1)], p1 = sm[i], p2 = sm[i + 1], p3 = sm[Math.min(sm.length - 1, i + 2)];
     for (let k = 0; k < 6; k++) { const t = k / 6, t2 = t * t, t3 = t2 * t;
@@ -560,8 +637,7 @@ function recognize(p) {
       fine.push(f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1]), (p1[2] ?? .5) * (1 - t) + (p2[2] ?? .5) * t); }
   }
   const z = sm[sm.length - 1]; fine.push(z[0], z[1], z[2] ?? .5);
-  const pts = fine;
-  return {name: 'Curva', kind: 'curve', p: pts};
+  return {name: 'Curva', kind: 'curve', p: fine};
 }
 let holdT = 0, holdAt = null;
 function holdCheck(x, y) {
@@ -571,7 +647,7 @@ function holdCheck(x, y) {
   holdT = setTimeout(() => {
     if (!drawing || drawing.snap) return;
     const res = recognize(drawing.p); if (!res) return;
-    drawing.snap = res.kind; drawing.sn = true; drawing.sp = false; drawing.p = res.p;
+    drawing.snap = res.kind; drawing.sn = true; drawing.sp = false; drawing.p = res.p; drawing.g = res.g || null;
     if (res.kind === 'line') drawing.anchor = [res.p[0], res.p[1]];
     liveDraw(); toast(res.name);
   }, 520);
@@ -579,7 +655,128 @@ function holdCheck(x, y) {
 function snappedMove(x, y) {   // dopo il raddrizzamento: la linea segue il pennino, le altre forme restano ferme
   if (drawing.snap !== 'line') return;
   const [ex, ey] = snapAngle(drawing.anchor[0], drawing.anchor[1], x, y);
-  drawing.p = densify([drawing.anchor, [ex, ey]]); liveDraw();
+  drawing.g = {k: 'line', v: [drawing.anchor.slice(), [ex, ey]]}; drawing.p = genShape(drawing.g); liveDraw();
+}
+
+// ---------- selezione con il lazo: sposta, ridimensiona, modifica le forme ----------
+let sel = null, selDrag = null, lasso = null;
+const HR = () => 16 / scale;                 // raggio delle maniglie in unità logiche
+function hitStroke(x, y, r) {
+  for (let i = strokes.length - 1; i >= 0; i--) {
+    const s = strokes[i], b = s.b; if (x < b[0] - r || x > b[2] + r || y < b[1] - r || y > b[3] + r) continue;
+    const p = s.p, n = p.length / 3, rr = r + bw(s) / 2;
+    if (n === 1 && Math.hypot(p[0] - x, p[1] - y) < rr) return i;
+    for (let j = 1; j < n; j++) if (distSeg(x, y, p[j*3-3], p[j*3-2], p[j*3], p[j*3+1]) < rr) return i;
+  }
+  return -1;
+}
+function inPoly(x, y, P) { let c = false; for (let i = 0, j = P.length - 2; i < P.length; j = i, i += 2) { const xi = P[i], yi = P[i+1], xj = P[j], yj = P[j+1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function selBox() {
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (const s of sel.list) for (let i = 0; i < s.p.length; i += 3) { a = Math.min(a, s.p[i]); c = Math.max(c, s.p[i]); b = Math.min(b, s.p[i+1]); d = Math.max(d, s.p[i+1]); }
+  sel.box = [a, b, c, d];
+}
+function single() { return sel && sel.list.length === 1 && sel.list[0].g ? sel.list[0] : null; }
+function handles() {
+  if (!sel) return [];
+  const [a, b, c, d] = sel.box, hs = [], one = single();
+  if (one && (one.g.k === 'line' || one.g.k === 'poly')) one.g.v.forEach((v, i) => hs.push({t: 'vert', i, x: v[0], y: v[1]}));
+  if (!(one && one.g.k === 'line')) {
+    const mx = (a + c) / 2, my = (b + d) / 2, wide = c - a > 12, tall = d - b > 12;
+    hs.push({t: 'corner', x: a, y: b, ax: c, ay: d}, {t: 'corner', x: c, y: b, ax: a, ay: d}, {t: 'corner', x: c, y: d, ax: a, ay: b}, {t: 'corner', x: a, y: d, ax: c, ay: b});
+    if (tall) hs.push({t: 'side', x: mx, y: b, ax: mx, ay: d, ax1: 'y'}, {t: 'side', x: mx, y: d, ax: mx, ay: b, ax1: 'y'});
+    if (wide) hs.push({t: 'side', x: a, y: my, ax: c, ay: my, ax1: 'x'}, {t: 'side', x: c, y: my, ax: a, ay: my, ax1: 'x'});
+  }
+  return hs;
+}
+function drawSel() {
+  clearOv();
+  const bar = $('#selbar');
+  if (lasso) {
+    setT(octx); octx.lineWidth = 1.6 / scale; octx.setLineDash([6 / scale, 5 / scale]); octx.strokeStyle = '#1f6feb';
+    octx.beginPath(); octx.moveTo(lasso[0], lasso[1]); for (let i = 2; i < lasso.length; i += 2) octx.lineTo(lasso[i], lasso[i+1]); octx.stroke(); octx.setLineDash([]);
+  }
+  if (!sel) { bar.classList.remove('on'); return; }
+  setT(octx);
+  const [a, b, c, d] = sel.box, pad = 8 / scale;
+  octx.lineWidth = 1.5 / scale; octx.strokeStyle = '#1f6feb'; octx.setLineDash([7 / scale, 5 / scale]);
+  octx.strokeRect(a - pad, b - pad, c - a + 2 * pad, d - b + 2 * pad); octx.setLineDash([]);
+  for (const h of handles()) {
+    const R = 7 / scale; octx.fillStyle = '#fff'; octx.strokeStyle = '#1f6feb'; octx.lineWidth = 2 / scale; octx.beginPath();
+    if (h.t === 'vert') octx.arc(h.x, h.y, R, 0, 7); else octx.rect(h.x - R * 0.8, h.y - R * 0.8, R * 1.6, R * 1.6);
+    octx.fill(); octx.stroke();
+  }
+  const r = sheet.getBoundingClientRect(), sx = (a - scrollX) * scale, sy = (b - pad - scrollY) * scale;
+  bar.classList.add('on');
+  bar.style.left = Math.max(6, Math.min(viewW - bar.offsetWidth - 6, sx)) + 'px';
+  bar.style.top = (sy - 58 < 6 ? Math.min(viewH - 60, (d + pad - scrollY) * scale + 12) : sy - 58) + 'px';
+}
+function clearSel() { sel = null; selDrag = null; lasso = null; drawSel(); }
+function snapshot(s) { return {p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; }
+function restore(s, st) { s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
+function xformStroke(s, st, f, sx, sy) {
+  if (st.g) {
+    const g = JSON.parse(JSON.stringify(st.g));
+    if (g.k === 'ell') { const [cx, cy] = f(g.cx, g.cy); g.cx = cx; g.cy = cy; g.rx = Math.abs(g.rx * sx); g.ry = Math.abs(g.ry * sy); }
+    else g.v = g.v.map(v => f(v[0], v[1]));
+    s.g = g; s.p = genShape(g);
+  } else { const p = st.p.slice(); for (let i = 0; i < p.length; i += 3) { const [x, y] = f(p[i], p[i+1]); p[i] = x; p[i+1] = y; } s.p = p; }
+  s.path = null; bbox(s);
+}
+function selDown(x, y) {
+  if (sel) {
+    const R = HR();
+    const h = handles().find(h => Math.hypot(h.x - x, h.y - y) < R * 1.4);
+    const [a, b, c, d] = sel.box, pad = 10 / scale;
+    if (h || (x > a - pad && x < c + pad && y > b - pad && y < d + pad)) {
+      selDrag = {h: h || {t: 'move'}, x0: x, y0: y, box: sel.box.slice(), orig: sel.list.map(snapshot)}; return;
+    }
+  }
+  sel = null; lasso = [x, y]; drawSel();
+}
+function selMove(x, y) {
+  if (lasso) { lasso.push(x, y); drawSel(); return; }
+  if (!selDrag) return;
+  const {h, x0, y0, orig, box} = selDrag, one = single();
+  if (h.t === 'move') { const dx = x - x0, dy = y - y0; sel.list.forEach((s, i) => xformStroke(s, orig[i], (px, py) => [px + dx, py + dy], 1, 1)); }
+  else if (h.t === 'vert') {
+    const s = sel.list[0], g = JSON.parse(JSON.stringify(orig[0].g));
+    let nx = x, ny = y;
+    if (g.k === 'line') { const o = g.v[1 - h.i]; [nx, ny] = snapAngle(o[0], o[1], x, y); }
+    g.v[h.i] = [nx, ny]; s.g = g; s.p = genShape(g); s.path = null; bbox(s);
+  } else {
+    let sx = (h.ax1 === 'y') ? 1 : (x - h.ax) / ((h.x - h.ax) || 1), sy = (h.ax1 === 'x') ? 1 : (y - h.ay) / ((h.y - h.ay) || 1);
+    if (h.t === 'corner' && !one) { const k = Math.max(Math.abs(sx), Math.abs(sy)); sx = Math.sign(sx || 1) * k; sy = Math.sign(sy || 1) * k; }
+    const lim = v => Math.sign(v || 1) * Math.max(0.05, Math.abs(v)); sx = lim(sx); sy = lim(sy);
+    sel.list.forEach((s, i) => xformStroke(s, orig[i], (px, py) => [h.ax + (px - h.ax) * sx, h.ay + (py - h.ay) * sy], sx, sy));
+  }
+  selBox(); render();
+}
+function selUp(x, y) {
+  if (lasso) {
+    const L = lasso; lasso = null;
+    let len = 0; for (let i = 2; i < L.length; i += 2) len += Math.hypot(L[i] - L[i-2], L[i+1] - L[i-1]);
+    let list = [];
+    if (len < 8) { const i = hitStroke(x, y, 10 / scale + 4); if (i >= 0) list = [strokes[i]]; }
+    else for (const s of strokes) { let n = 0, inn = 0; for (let i = 0; i < s.p.length; i += 9) { n++; if (inPoly(s.p[i], s.p[i+1], L)) inn++; } if (n && inn / n >= 0.5) list.push(s); }
+    sel = list.length ? {list} : null; if (sel) selBox(); drawSel(); return;
+  }
+  if (selDrag) {
+    const items = sel.list.map((s, i) => [s, selDrag.orig[i], snapshot(s)]);
+    const moved = Math.hypot(x - selDrag.x0, y - selDrag.y0) > 0.5; selDrag = null;
+    if (moved) { pushUndo({t: 'xf', items}); changed(); }
+    drawSel();
+  }
+}
+function selDelete() {
+  if (!sel) return; const list = [];
+  for (let i = strokes.length - 1; i >= 0; i--) if (sel.list.includes(strokes[i])) { list.push([i, strokes[i]]); strokes.splice(i, 1); }
+  pushUndo({t: 'del', list}); clearSel(); clampScroll(); render(); changed();
+}
+function selDuplicate() {
+  if (!sel) return;
+  const copies = sel.list.map(s => { const c = {c: s.c, w: s.w, t: s.t, sp: s.sp, sn: s.sn, p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; xformStroke(c, snapshot(c), (x, y) => [x + 24, y + 24], 1, 1); return c; });
+  strokes.push(...copies); pushUndo({t: 'addm', list: copies}); sel = {list: copies}; selBox(); render(); changed();
 }
 
 // --- input: il pennino (e il mouse) scrive con i Pointer Events, le dita fanno i gesti con i Touch Events ---
@@ -604,7 +801,7 @@ function startGesture() {
 }
 function cancelDrawing() { clearTimeout(holdT); drawing = null; pid = null; drawTouch = false; clearOv(); }
 const isFinger = t => t.touchType !== 'stylus';
-const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings');
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 
@@ -687,7 +884,7 @@ sheet.addEventListener('pointerdown', e => {
     // le dita scrivono solo se attivato, e solo il primo dito
     if (finger !== 'draw' || !e.isPrimary || pid !== null || touches.size) return;
     e.preventDefault(); sheet.setPointerCapture(e.pointerId); stopInertia(); closeBrushes();
-    pid = e.pointerId; drawTouch = true; beginStroke(e); return;
+    pid = e.pointerId; drawTouch = true; if (tool === 'select') { selDown(...toLogical(e)); return; } beginStroke(e); return;
   }
   if (pid !== null && !drawTouch) return;
   if (drawTouch) cancelDrawing();
@@ -696,6 +893,7 @@ sheet.addEventListener('pointerdown', e => {
   touches.clear(); gest = null; tapCand = null;
   stopInertia(); pid = e.pointerId; drawTouch = false;
   if (tool === 'eraser' || (e.buttons & 32)) { erasing = true; erased = []; eraseAt(...toLogical(e)); return; }
+  if (tool === 'select') { selDown(...toLogical(e)); return; }
   beginStroke(e);
 });
 function beginStroke(e) {
@@ -707,6 +905,7 @@ function beginStroke(e) {
 }
 sheet.addEventListener('pointermove', e => {
   if (e.pointerId !== pid) return;
+  if (tool === 'select' && (lasso || selDrag)) { const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) selMove(...toLogical(ev)); return; }
   const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
   for (const ev of (evs.length ? evs : [e])) {
     const [x, y] = toLogical(ev);
@@ -723,6 +922,7 @@ sheet.addEventListener('pointermove', e => {
 function endPointer(e) {
   if (e.pointerId !== pid) return;
   pid = null; drawTouch = false;
+  if (lasso || selDrag) { selUp(...toLogical(e)); return; }
   if (erasing) { erasing = false; clearOv();
     if (erased.length) { pushUndo({t: 'del', list: erased}); changed(); } erased = null; return; }
   if (drawing) {
@@ -779,9 +979,11 @@ function applyOp(op, inverse) {
     if (inverse) { for (let k = op.list.length - 1; k >= 0; k--) strokes.splice(op.list[k][0], 0, op.list[k][1]); }
     else for (const [i, s] of op.list) { const j = strokes.indexOf(s); if (j >= 0) strokes.splice(j, 1); }
   } else if (op.t === 'clear') { strokes = inverse ? op.all.slice() : []; }
+  else if (op.t === 'xf') { for (const [s, before, after] of op.items) restore(s, inverse ? before : after); }
+  else if (op.t === 'addm') { if (inverse) strokes = strokes.filter(s => !op.list.includes(s)); else strokes.push(...op.list); }
 }
-function undo() { const op = undoS.pop(); if (!op) return; applyOp(op, true); redoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
-function redo() { const op = redoS.pop(); if (!op) return; applyOp(op, false); undoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
+function undo() { const op = undoS.pop(); if (!op) return; sel = null; lasso = null; drawSel(); applyOp(op, true); redoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
+function redo() { const op = redoS.pop(); if (!op) return; sel = null; lasso = null; drawSel(); applyOp(op, false); undoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
 
 // --- strumenti ---
 const BRUSH_LIST = ['pen', 'marker', 'fountain', 'pencil'];
@@ -796,7 +998,7 @@ function brushMenu() {
   m.innerHTML = BRUSH_LIST.map(b => `<button role="menuitemradio" aria-checked="${b === brush && tool === 'pen'}" data-b="${b}"><canvas width="180" height="68"></canvas>${BR[b].name}</button>`).join('');
   m.querySelectorAll('button').forEach(btn => {
     const c = btn.querySelector('canvas'), g = c.getContext('2d'); g.scale(2, 2); brushSample(g, btn.dataset.b, 90, 34, 1.6, color);
-    btn.onclick = () => { brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); closeBrushes(); toolUI(); toast(BR[brush].name); };
+    btn.onclick = () => { clearSel(); brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); closeBrushes(); toolUI(); toast(BR[brush].name); };
   });
 }
 function closeBrushes() { $('#brushes').classList.remove('on'); const st = $('#settings'); if (st) st.classList.remove('on'); }
@@ -807,13 +1009,15 @@ function toolUI() {
     g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? '#ffd400' : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, p: pts}, false, true); g.restore(); }
   $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
   document.querySelectorAll('.pen').forEach(b => b.setAttribute('aria-pressed', tool === 'pen' && b.dataset.c === color));
-  $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser');
+  $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser'); $('#tSel').setAttribute('aria-pressed', tool === 'select');
   const d = [5, 8, 12][sizeI]; $('#szDot').style.width = $('#szDot').style.height = d + 'px';
 }
-document.querySelectorAll('.pen').forEach(b => b.onclick = () => { tool = 'pen'; color = b.dataset.c; ls.set('color', color); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); });
+document.querySelectorAll('.pen').forEach(b => b.onclick = () => { clearSel(); tool = 'pen'; color = b.dataset.c; ls.set('color', color); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); });
 $('#tSize').onclick = () => { sizeI = (sizeI + 1) % 3; ls.set('size', sizeI); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); toast('Spessore: ' + ['fine', 'medio', 'grosso'][sizeI]); };
-$('#tHl').onclick = () => { tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
-$('#tEr').onclick = () => { tool = tool === 'eraser' ? 'pen' : 'eraser'; toolUI(); };
+$('#tHl').onclick = () => { clearSel(); tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
+$('#tEr').onclick = () => { tool = tool === 'eraser' ? 'pen' : 'eraser'; clearSel(); toolUI(); };
+$('#tSel').onclick = () => { tool = tool === 'select' ? 'pen' : 'select'; clearSel(); toolUI(); if (tool === 'select') toast('Disegna un lazo attorno a ciò che vuoi spostare, o tocca un segno'); };
+$('#sbDel').onclick = selDelete; $('#sbDup').onclick = selDuplicate; $('#sbOk').onclick = clearSel;
 $('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
 $('#tClr').onclick = () => { if (!strokes.length) return; const all = strokes.slice(); strokes = []; pushUndo({t: 'clear', all}); scrollY = 0; render(); changed(); toast('Foglio cancellato', undo); };
 function applyTheme() {
@@ -845,10 +1049,10 @@ $('#settings').addEventListener('click', e => {
 $('#tSet').onclick = () => { const m = $('#settings'); closeBrushes(); if (m.classList.toggle('on')) settingsUI(); };
 applyTheme();
 let toastT;
-function toast(t, act) {
-  const el = $('#toast'); $('#toastT').textContent = t; $('#toastB').style.display = act ? '' : 'none'; $('#toastB').textContent = /^Zoom/.test(t) ? 'Torna al 100%' : 'Annulla';
+function toast(t, act, label, ms) {
+  const el = $('#toast'); $('#toastT').textContent = t; $('#toastB').style.display = act ? '' : 'none'; $('#toastB').textContent = label || (/^Zoom/.test(t) ? 'Torna al 100%' : 'Annulla');
   $('#toastB').onclick = () => { el.classList.remove('on'); act && act(); };
-  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), act ? 4500 : 1600);
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms || (act ? 4500 : 1600));
 }
 
 // --- salvataggio ---
@@ -871,7 +1075,7 @@ async function save() {
 }
 async function loadInk(id) {
   const tok = ++loadTok;
-  strokes = []; undoS = []; redoS = []; undoBtns(); scrollY = 0; render();
+  sel = null; lasso = null; selDrag = null; strokes = []; undoS = []; redoS = []; undoBtns(); scrollY = 0; render(); drawSel();
   let best = await idb.get('ink:' + id);
   if (tok !== loadTok) return;
   if (best) { strokes = decode(best.v); render(); }
@@ -1152,7 +1356,9 @@ if (!STANDALONE) document.querySelectorAll('.solo').forEach(b => b.style.display
 if (STANDALONE) {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadCtrl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl) toast('È pronta una nuova versione', async () => { await save(); location.reload(); }, 'Ricarica', 60000); });
+    navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
   }
 }
 
