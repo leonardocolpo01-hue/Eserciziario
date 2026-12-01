@@ -76,6 +76,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #brushes.on{display:flex}
 #settings{position:absolute;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);display:none;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #14468c33;z-index:4;width:min(360px,calc(100% - 24px));font-size:14px}
 #settings.on{display:grid;gap:10px}
+#zbadge{position:absolute;z-index:3;display:flex;align-items:center;gap:0;background:#141a2466;color:#fff;border-radius:999px;padding:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.6;transition:opacity .2s;touch-action:none;-webkit-user-select:none;user-select:none}
+#zbadge:hover,#zbadge.drag,#zbadge:active{opacity:1}
+#zbadge button{color:#fff;height:40px;min-width:40px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:14px;padding:0 10px}
+#zbadge #zLock{padding:0;width:40px}
+#zbadge #zLock svg{width:20px;height:20px}
+#zbadge.locked{background:#c8322bcc;opacity:.85}
+#zbadge.pos-tl{top:12px;left:12px}#zbadge.pos-tr{top:12px;right:16px}
+#zbadge.pos-bl{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);left:12px}#zbadge.pos-br{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);right:16px}
+#zbadge.drag{transition:none}
 #selbar{position:absolute;display:none;gap:2px;background:#141a24;border-radius:12px;padding:4px;z-index:3;box-shadow:0 6px 18px #0004}
 #selbar.on{display:flex}
 #selbar button{color:#fff;font-weight:600;font-size:14px;height:40px;padding:0 14px;border-radius:9px}
@@ -214,6 +223,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="sbar"></div>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
+        <div id="zbadge" class="pos-tr"><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
         <div id="selbar"><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
@@ -379,7 +389,7 @@ const sheet = $('#sheet'), cv = $('#cv'), ov = $('#ov');
 const ctx = cv.getContext('2d'), octx = ov.getContext('2d');
 let strokes = [], undoS = [], redoS = [];
 let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
-let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), shapesOn = ls.get('shapes', true);
+let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true);
 if (!BR[brush] || brush === 'hl') brush = 'pen';
 const SIZES = [2.0, 3.0, 4.4];
 const PAPERS = ['grid', 'lines', 'blank'];
@@ -788,7 +798,35 @@ let gest = null, tapCand = null, lastTwoTap = 0, wasPinch = false;
 function toLogical(e) { const r = sheet.getBoundingClientRect(); return [(e.clientX - r.left) / scale + scrollX, (e.clientY - r.top) / scale + scrollY]; }
 function stopInertia() { cancelAnimationFrame(inertia); inertia = 0; }
 function clearOv() { octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, ov.width, ov.height); }
-function setZoom(z) { zoom = Math.max(0.5, Math.min(3, z)); scale = base * zoom; }
+function setZoom(z) { zoom = Math.max(0.5, Math.min(3, z)); scale = base * zoom; zoomUI(); }
+const LOCK_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+const LOCK_O = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 017.6-1.7"/></svg>';
+function zoomUI() {
+  const zb = $('#zbadge'); if (!zb) return;
+  $('#zPct').textContent = Math.round(zoom * 100) + '%';
+  $('#zLock').innerHTML = zoomLock ? LOCK_C : LOCK_O;
+  $('#zLock').setAttribute('aria-label', zoomLock ? 'Zoom bloccato: tocca per sbloccare' : 'Zoom libero: tocca per bloccare');
+  zb.classList.toggle('locked', zoomLock);
+  zb.className = zb.className.replace(/pos-\w+/, 'pos-' + zoomPos);
+}
+function setLock(v) { zoomLock = v; ls.set('zoomLock', v); zoomUI(); toast(v ? 'Zoom bloccato al ' + Math.round(zoom * 100) + '%' : 'Zoom sbloccato'); if ($('#settings').classList.contains('on')) settingsUI(); }
+function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set('zoom', 1); scrollY = r - viewH / scale / 2; clampScroll(); render(); }
+{ // indicatore zoom: tocca il lucchetto per bloccare, la percentuale per tornare al 100%, trascinalo per spostarlo in un angolo
+  const zb = $('#zbadge'); let st = null;
+  zb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); zb.setPointerCapture(e.pointerId);
+    const r = zb.getBoundingClientRect(); st = {x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, btn: e.target.closest('button'), drag: false}; });
+  zb.addEventListener('pointermove', e => { if (!st) return;
+    if (!st.drag && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 10) { st.drag = true; zb.classList.add('drag'); }
+    if (st.drag) { const sr = sheet.getBoundingClientRect(); zb.style.left = (e.clientX - sr.left - st.ox) + 'px'; zb.style.top = (e.clientY - sr.top - st.oy) + 'px'; zb.style.right = zb.style.bottom = 'auto'; } });
+  const up = e => { if (!st) return; const s0 = st; st = null;
+    if (s0.drag) { const sr = sheet.getBoundingClientRect(), r = zb.getBoundingClientRect(), cx = r.left + r.width / 2 - sr.left, cy = r.top + r.height / 2 - sr.top;
+      zoomPos = (cy < sr.height / 2 ? 't' : 'b') + (cx < sr.width / 2 ? 'l' : 'r'); ls.set('zoomPos', zoomPos);
+      zb.classList.remove('drag'); zb.style.left = zb.style.top = zb.style.right = zb.style.bottom = ''; zoomUI(); return; }
+    if (e.type === 'pointercancel' || !s0.btn) return;
+    if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
+  zb.addEventListener('pointerup', up); zb.addEventListener('pointercancel', up);
+  zb.addEventListener('touchstart', e => e.stopPropagation(), {passive: true});
+}
 function startGesture() {
   const t = [...touches.values()];
   if (!t.length) { gest = null; return; }
@@ -801,7 +839,7 @@ function startGesture() {
 }
 function cancelDrawing() { clearTimeout(holdT); drawing = null; pid = null; drawTouch = false; clearOv(); }
 const isFinger = t => t.touchType !== 'stylus';
-const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar');
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 
@@ -866,7 +904,6 @@ function touchEnd(e) {
     return;
   }
   ls.set('zoom', zoom);
-  if (wasPinch && !zoomLock && Math.abs(zoom - 1) > 0.02) toast('Zoom ' + Math.round(zoom * 100) + '%', () => { setZoom(1); ls.set('zoom', 1); clampScroll(); render(); });
   wasPinch = false;
   if (wasPan && Math.abs(wasPan.v) > 0.05 && now - wasPan.t < 80) {
     let v = wasPan.v, last = performance.now();
@@ -1032,6 +1069,8 @@ function settingsUI() {
       <div class="hint" style="margin-top:4px">Sul foglio nero l'inchiostro nero diventa bianco, e gli altri colori si schiariscono.</div></div>
     <div><div class="lab">Righe</div>${seg('paper', [['grid', 'Quadretti'], ['lines', 'Righe'], ['blank', 'Vuoto']], paper)}</div>
     <div><div class="lab">Zoom con due dita</div>${seg('zoomLock', [[false, 'Libero'], [true, 'Bloccato']], zoomLock)}</div>
+    <div><div class="lab">Posizione del lucchetto e dello zoom</div>${seg('zoomPos', [['tl', '↖ Alto sx'], ['tr', 'Alto dx ↗'], ['bl', '↙ Basso sx'], ['br', 'Basso dx ↘']], zoomPos)}
+      <div class="hint" style="margin-top:4px">Puoi anche trascinarlo con il dito nell'angolo che preferisci. Tocca la percentuale per tornare al 100%.</div></div>
     <div><div class="lab">Forme automatiche</div>${seg('shapes', [[true, 'Attive'], [false, 'Spente']], shapesOn)}
       <div class="hint" style="margin-top:4px">Finisci il tratto e <b>tieni fermo il pennino</b> mezzo secondo: linee, cerchi, rettangoli, triangoli, radici, integrali e curve vengono raddrizzati. La linea poi segue il pennino finché non lo alzi.</div></div>
     <div><div class="lab">Un dito</div>${seg('finger', [['scroll', 'Scorre il foglio'], ['draw', 'Scrive']], finger)}</div>`;
@@ -1041,13 +1080,14 @@ $('#settings').addEventListener('click', e => {
   const k = b.dataset.k, v = b.dataset.v, val = v === 'true' ? true : v === 'false' ? false : v;
   if (k === 'theme') { sheetTheme = val; ls.set('theme', val); applyTheme(); }
   if (k === 'paper') { paper = val; ls.set('paper', val); render(); }
-  if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); if (val && Math.abs(zoom - 1) > 0.01) { setZoom(1); ls.set('zoom', 1); clampScroll(); render(); } }
+  if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); zoomUI(); }
+  if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
   if (k === 'shapes') { shapesOn = val; ls.set('shapes', val); }
   if (k === 'finger') { finger = val; ls.set('finger', val); }
   settingsUI();
 });
 $('#tSet').onclick = () => { const m = $('#settings'); closeBrushes(); if (m.classList.toggle('on')) settingsUI(); };
-applyTheme();
+applyTheme(); zoomUI();
 let toastT;
 function toast(t, act, label, ms) {
   const el = $('#toast'); $('#toastT').textContent = t; $('#toastB').style.display = act ? '' : 'none'; $('#toastB').textContent = label || (/^Zoom/.test(t) ? 'Torna al 100%' : 'Annulla');
