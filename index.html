@@ -51,6 +51,25 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #work{position:relative;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 #stmt{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px 10px;position:relative}
 #stmtBody{max-height:30vh;overflow:auto;font-size:17px;padding-right:44px}
+#stmt.mcq #stmtBody{max-height:48vh}
+#stmtBody img{max-height:190px;width:auto;max-width:100%;display:block;margin:6px 0;border:1px solid var(--line);cursor:zoom-in}
+.fighint{font-size:12.5px;color:var(--mute);margin:-2px 0 6px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16.5px;line-height:1.4;background:var(--card);color:var(--ink)}
+.opt .ol{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--blue2)}.opt[aria-pressed=true] .ol{background:var(--blue2);color:#fff}
+.opt.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card))}.opt.good .ol{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}.opt.bad .ol{background:var(--red);color:#fff}
+.opt:disabled{opacity:1}
+.vfrow{display:flex;gap:10px;margin:10px 0 4px}.vfrow .opt{justify-content:center;font-weight:700;margin:0}
+.mcbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.mcfb{font-weight:700;font-size:15px}.mcfb.good{color:var(--green)}.mcfb.bad{color:var(--red)}
+.mcbtn{height:40px;padding:0 16px;border-radius:10px;font-weight:700;background:var(--blue);color:#fff}.mcbtn.sec{background:var(--soft);color:var(--ink)}
+.zv{position:relative;overflow:hidden;touch-action:none;background:#fff;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;height:calc(100% - 50px);min-height:260px}
+.zv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;max-height:none;-webkit-user-drag:none;user-select:none}
+.zvbar{display:flex;gap:6px;align-items:center;margin-bottom:8px}.zvbar span{flex:1;font-size:13px;color:var(--mute)}
+.zvbar button{height:36px;padding:0 12px;border-radius:9px;background:var(--soft);font-weight:700;font-size:14px}
+#pbody.figmode{overflow:hidden;display:flex;flex-direction:column}
+#pbody.figmode .zv{flex:1;height:auto}
 #stmt.closed #stmtBody{max-height:2.9em;overflow:hidden;-webkit-mask:linear-gradient(#000 40%,transparent)}
 #stmtTog{position:absolute;right:8px;top:6px}
 .stmtFoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
@@ -163,7 +182,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .cnt img{max-width:100%;height:auto;border-radius:6px;background:#fff;cursor:zoom-in}
 #lightbox{position:fixed;inset:0;z-index:60;background:#0b1220ee;display:grid;place-items:center;padding:24px;cursor:zoom-out}
 #lightbox[hidden]{display:none}
-#lightbox img{max-width:100%;max-height:calc(100dvh - 80px);background:#fff;border-radius:8px}
+#lightbox .zv{width:min(1400px,100%);height:calc(100dvh - 90px);margin:0;border:0}
+#lightbox .lbx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;background:#fff;color:#141a24;font-size:22px;font-weight:700;z-index:2}
 #lightbox p{color:#fff9;font-size:13px;margin:8px 0 0}
 .cnt figure.tz{margin:10px auto;background:#fff;border-radius:10px;padding:8px;width:fit-content;max-width:100%;overflow-x:auto}
 .cnt figure.tz svg{display:block;max-width:100%;height:auto}
@@ -294,6 +314,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <button class="pt" data-p="th" role="tab">Teoria</button>
         <button class="pt" data-p="sol" role="tab">Soluzione</button>
         <button class="pt" data-p="ai" role="tab">Claude</button>
+        <button class="pt" data-p="fig" role="tab" id="ptFig" hidden>Grafico</button>
         <span class="grow"></span>
         <button class="tb" id="pClose" aria-label="Chiudi il pannello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
@@ -302,7 +323,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
   </div>
 </div>
 <div id="scrim"></div>
-<div id="lightbox" role="dialog" aria-label="Immagine ingrandita" hidden><img alt=""><p>Tocca per chiudere</p></div>
+<div id="lightbox" role="dialog" aria-label="Immagine ingrandita" hidden><button class="lbx" aria-label="Chiudi">✕</button><div class="zv"><img alt=""></div><p>Due dita per ingrandire · doppio tocco: zoom · un dito: sposta</p></div>
 <nav id="drawer" aria-label="Indice degli esercizi">
   <div class="dhead"><button id="dMat" class="matbtn" aria-label="Cambia materia"><span id="dTitle">Quaderno</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button><button class="bb" id="dClose" aria-label="Chiudi l'indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dtools">
@@ -1269,6 +1290,10 @@ async function openEx(id, opts = {}) {
   try {
     const d = await loadCap(c); if (cur !== id) return;
     $('#stmtBody').innerHTML = d.ex[id].t; $('#stmtBody').scrollTop = 0;
+    const nImg = $('#stmtBody').querySelectorAll('img').length; $('#ptFig').hidden = !nImg; figIdx = 0;
+    if (nImg) { const h = document.createElement('p'); h.className = 'fighint'; h.textContent = 'Tocca il grafico per vederlo grande a fianco del foglio'; $('#stmtBody').querySelector('img').after(h); }
+    setupMC(id, d.ex[id]);
+    if (panel === 'fig') { if (nImg) renderPanel(); else openPanel(null); }
   } catch (e) { $('#stmtBody').innerHTML = '<p class="note">Non riesco a caricare il testo. Controlla la connessione e riapri l\'esercizio.</p>'; }
   if (panel === 'th' && thCap !== c) { thCap = c; thAnc = null; }
   if (panel) renderPanel();
@@ -1281,11 +1306,99 @@ function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else prog.s[c
 $('#sOk').onclick = () => setStatus('ok'); $('#sRev').onclick = () => setStatus('rev');
 $('#stmtTog').onclick = () => { const cl = $('#stmt').classList.toggle('closed'); $('#stmtTog').style.transform = cl ? 'rotate(180deg)' : ''; $('#stmtTog').setAttribute('aria-label', cl ? 'Mostra tutto il testo' : 'Riduci il testo'); };
 $('#stmtBody').addEventListener('click', linkClick);
-document.addEventListener('click', e => {   // immagini di testi, soluzioni e teoria: tocca per ingrandire
+// ---------- visore zoomabile per grafici e figure ----------
+function zoomable(box) {
+  const img = box.querySelector('img'); let s = 1, x = 0, y = 0, fit = 1, t0 = null, last = 0;
+  const apply = () => { img.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const clamp = () => { const W = box.clientWidth, H = box.clientHeight, w = img.naturalWidth * s, h = img.naturalHeight * s;
+    x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, x)); y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, y)); };
+  const reset = () => { if (!img.naturalWidth) return; fit = Math.min(box.clientWidth / img.naturalWidth, box.clientHeight / img.naturalHeight); s = fit; x = y = 0; clamp(); apply(); };
+  const zoomAt = (ns, cx, cy) => { ns = Math.max(fit, Math.min(fit * 8, ns)); x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; clamp(); apply(); };
+  img.onload = reset; if (img.complete) setTimeout(reset, 0);
+  new ResizeObserver(reset).observe(box);
+  const pts = e => [...e.touches].map(t => { const r = box.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; });
+  box.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); const p = pts(e);
+    if (p.length === 1) { const now = Date.now(); if (now - last < 300) { s > fit * 1.05 ? reset() : zoomAt(fit * 2.5, p[0][0], p[0][1]); last = 0; } else last = now; }
+    t0 = {p, s, x, y, d: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0}; }, {passive: false});
+  box.addEventListener('touchmove', e => { e.preventDefault(); e.stopPropagation(); if (!t0) return; const p = pts(e);
+    if (p.length > 1 && t0.p.length > 1) { const d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), cx = (p[0][0] + p[1][0]) / 2, cy = (p[0][1] + p[1][1]) / 2;
+      const ns = Math.max(fit, Math.min(fit * 8, t0.s * d / t0.d)), c0x = (t0.p[0][0] + t0.p[1][0]) / 2, c0y = (t0.p[0][1] + t0.p[1][1]) / 2;
+      s = ns; x = cx - (c0x - t0.x) * ns / t0.s; y = cy - (c0y - t0.y) * ns / t0.s; clamp(); apply(); }
+    else if (p.length === 1) { x = t0.x + p[0][0] - t0.p[0][0]; y = t0.y + p[0][1] - t0.p[0][1]; clamp(); apply(); } }, {passive: false});
+  box.addEventListener('touchend', e => { const p = pts(e); t0 = p.length ? {p, s, x, y, d: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0} : null; });
+  box.addEventListener('wheel', e => { e.preventDefault(); const r = box.getBoundingClientRect(); zoomAt(s * Math.exp(-e.deltaY / 300), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+  let md = null;
+  box.addEventListener('mousedown', e => { md = {x: e.clientX - x, y: e.clientY - y}; });
+  window.addEventListener('mousemove', e => { if (!md) return; x = e.clientX - md.x; y = e.clientY - md.y; clamp(); apply(); });
+  window.addEventListener('mouseup', () => { md = null; });
+  box.addEventListener('dblclick', e => { const r = box.getBoundingClientRect(); s > fit * 1.05 ? reset() : zoomAt(fit * 2.5, e.clientX - r.left, e.clientY - r.top); });
+  return {reset, zoomIn: () => zoomAt(s * 1.5, box.clientWidth / 2, box.clientHeight / 2), zoomOut: () => zoomAt(s / 1.5, box.clientWidth / 2, box.clientHeight / 2)};
+}
+const LB = zoomable($('#lightbox .zv'));
+function openLightbox(src, alt) { const lb = $('#lightbox'); const im = lb.querySelector('img'); im.alt = alt || ''; lb.hidden = false; if (im.src !== src) im.src = src; else LB.reset(); }
+$('#lightbox .lbx').onclick = () => { $('#lightbox').hidden = true; };
+$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox' || e.target.tagName === 'P') $('#lightbox').hidden = true; });
+document.addEventListener('click', e => {   // figure: quelle del testo si aprono di lato, le altre a tutto schermo
   const im = e.target.closest('.cnt img'); if (!im) return;
-  const lb = $('#lightbox'); lb.querySelector('img').src = im.currentSrc || im.src; lb.querySelector('img').alt = im.alt || ''; lb.hidden = false;
+  if (im.closest('#stmtBody')) { figIdx = [...$('#stmtBody').querySelectorAll('img')].indexOf(im); if (panel !== 'fig') openPanel('fig'); else renderPanel(); return; }
+  openLightbox(im.currentSrc || im.src, im.alt);
 });
-$('#lightbox').onclick = () => { $('#lightbox').hidden = true; };
+let figIdx = 0;
+function stmtImages() { return [...$('#stmtBody').querySelectorAll('img')].map(i => ({src: i.currentSrc || i.src, alt: i.alt})); }
+function renderFig() {
+  const ims = stmtImages();
+  pbody.classList.add('figmode');
+  if (!ims.length) { pbody.innerHTML = '<p class="note">Questo esercizio non ha grafici.</p>'; return; }
+  const i = Math.min(figIdx, ims.length - 1);
+  pbody.innerHTML = `<div class="zvbar"><span>${ims.length > 1 ? `Figura ${i + 1} di ${ims.length}` : 'Due dita o doppio tocco per ingrandire'}</span>
+    ${ims.length > 1 ? '<button id="zvPrev">‹</button><button id="zvNext">›</button>' : ''}<button id="zvOut">−</button><button id="zvIn">+</button><button id="zvFit">Adatta</button><button id="zvFull">Schermo intero</button></div>
+    <div class="zv"><img alt="${esc(ims[i].alt || '')}"></div>`;
+  const z = zoomable(pbody.querySelector('.zv')); pbody.querySelector('.zv img').src = ims[i].src;
+  $('#zvIn').onclick = z.zoomIn; $('#zvOut').onclick = z.zoomOut; $('#zvFit').onclick = z.reset;
+  $('#zvFull').onclick = () => openLightbox(ims[i].src, ims[i].alt);
+  if ($('#zvPrev')) { $('#zvPrev').onclick = () => { figIdx = (i - 1 + ims.length) % ims.length; renderFig(); }; $('#zvNext').onclick = () => { figIdx = (i + 1) % ims.length; renderFig(); }; }
+}
+
+// ---------- scelta multipla e vero/falso con correzione automatica ----------
+function setupMC(id, e) {
+  const st = $('#stmt'), body = $('#stmtBody'); st.classList.toggle('mcq', !!e.mc);
+  if (!e.mc) return;
+  const mc = e.mc, multi = mc.k === 'mc' && mc.ans.length > 1;
+  prog.a = prog.a || {};
+  let btns = [];
+  if (mc.k === 'mc') {
+    for (const p of [...body.querySelectorAll('p')]) {
+      const f = p.firstElementChild, m = f && f.tagName === 'STRONG' && p.firstChild === f && f.textContent.trim().match(/^([a-h])\)$/);
+      if (!m) continue;
+      const b = document.createElement('button'); b.className = 'opt'; b.dataset.l = m[1]; b.setAttribute('aria-pressed', 'false');
+      f.remove(); b.innerHTML = `<span class="ol">${m[1]}</span><span>${p.innerHTML}</span>`;
+      p.replaceWith(b); btns.push(b);
+    }
+    body.querySelectorAll('blockquote').forEach(q => { q.style.margin = '0'; q.style.padding = '0'; q.style.border = '0'; });
+  } else {
+    const row = document.createElement('div'); row.className = 'vfrow';
+    row.innerHTML = '<button class="opt" data-l="Vero" aria-pressed="false">Vero</button><button class="opt" data-l="Falso" aria-pressed="false">Falso</button>';
+    body.appendChild(row); btns = [...row.children];
+  }
+  if (!btns.length) return;
+  const bar = document.createElement('div'); bar.className = 'mcbar'; body.appendChild(bar);
+  const correct = mc.k === 'mc' ? mc.ans : [mc.ans];
+  const show = chosen => {
+    const ok = chosen.length === correct.length && chosen.every(l => correct.includes(l));
+    for (const b of btns) { b.disabled = true; const l = b.dataset.l;
+      b.classList.toggle('good', correct.includes(l)); b.classList.toggle('bad', chosen.includes(l) && !correct.includes(l)); b.setAttribute('aria-pressed', chosen.includes(l)); }
+    bar.innerHTML = `<span class="mcfb ${ok ? 'good' : 'bad'}">${ok ? 'Giusto!' : 'Sbagliato: la risposta giusta è ' + esc(correct.join(', '))}</span><button class="mcbtn sec" id="mcRetry">Riprova</button>`;
+    $('#mcRetry').onclick = () => { delete prog.a[id]; delete prog.s[id]; saveProg(); statusUI(); renderIndex(); openEx(id); };
+    return ok;
+  };
+  const decide = chosen => { prog.a[id] = chosen; prog.s[id] = show(chosen) ? 'ok' : 'rev'; saveProg(); statusUI(); renderIndex(); };
+  if (prog.a[id]) { show(prog.a[id]); return; }
+  if (multi) {
+    bar.innerHTML = `<span class="note">Più risposte giuste: scegline ${correct.length} e verifica.</span><button class="mcbtn" id="mcCheck" disabled>Verifica</button>`;
+    for (const b of btns) b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $('#mcCheck').disabled = !btns.some(x => x.getAttribute('aria-pressed') === 'true'); };
+    $('#mcCheck').onclick = () => decide(btns.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.l));
+  } else for (const b of btns) b.onclick = () => decide([b.dataset.l]);
+}
 
 // ---------- pannello ----------
 function openPanel(p) {
@@ -1310,6 +1423,7 @@ function showTheory(c, anc) {
   thCap = c; thAnc = anc || null; renderPanel();
 }
 async function renderPanel() {
+  pbody.classList.remove('figmode');
   if (panel === 'th') {
     const c = thCap || capOf(cur);
     pbody.innerHTML = '<p class="note">Carico la teoria…</p>';
@@ -1336,6 +1450,7 @@ async function renderPanel() {
     const b1 = $('#rvBox'); if (b1) b1.onclick = () => { reveal.box = true; renderPanel(); };
     const b2 = $('#rvFull'); if (b2) b2.onclick = () => { reveal.full = true; renderPanel(); };
   } else if (panel === 'ai') renderAi();
+  else if (panel === 'fig') renderFig();
 }
 
 // ---------- Claude ----------
@@ -1595,7 +1710,7 @@ function parseHash() {
 async function syncProgCloud() {
   if (!RDB) return;
   const r = await rget(RPK());
-  if (r && r.s && (!prog.u || (r.u || 0) > prog.u)) { prog = {s: r.s || {}, k: r.k || {}, u: r.u}; ls.set(PK(), prog); idb.set(PK(), prog); statusUI(); renderIndex(); }
+  if (r && r.s && (!prog.u || (r.u || 0) > prog.u)) { prog = {s: r.s || {}, k: r.k || {}, a: r.a || {}, u: r.u}; ls.set(PK(), prog); idb.set(PK(), prog); statusUI(); renderIndex(); }
   else if (prog.u && (!r || (r.u || 0) < prog.u)) rset(RPK(), prog);
 }
 async function openSubject(mid, startId) {

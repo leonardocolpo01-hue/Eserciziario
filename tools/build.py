@@ -574,14 +574,17 @@ def build_docx(mid, mdir, cfg, out):
             smd = '\n\n'.join(sols.get(n, []))
             opts = options_of(qmd); ans = plain(smd)
             letters = re.findall(r'\b([a-h])\b', ans) if opts and len(ans) < 20 else []
+            mc = None
             if letters and all(l in opts for l in letters):
                 smd = f'**Risposta: {", ".join(letters)}**\n\n' + '\n\n'.join(f'**{l})** {opts[l]}' for l in letters)
+                mc = {'k': 'mc', 'ans': letters}
             elif re.fullmatch(r'(Vero|Falso)\.?', ans, re.I):
                 smd = f'**Risposta: {ans}**'
+                mc = {'k': 'vf', 'ans': ans.rstrip('.').capitalize()}
             head = f'<p class="note">{q["topic"]}</p>' if q['topic'] else ''
             data['html'][f'T|{key}'] = head + fix_imgs(md_html(qmd), os.path.join(tmp, cid), out_img, url)
             data['html'][f'S|{key}'] = fix_imgs(md_html(smd), os.path.join(tmp, cid), out_img, url) if smd.strip() else ''
-            exs.append({'id': key, 'lv': q['part'] or 0, 'raw': plain(qmd)[:4000], 'solraw': plain(smd)[:4000], 'box': []})
+            exs.append({'id': key, 'lv': q['part'] or 0, 'raw': plain(qmd)[:4000], 'solraw': plain(smd)[:4000], 'box': [], 'mc': mc})
         title = f'Esame {i}'
         m = re.search(r'Versione\s+(\d+)', md)
         data['caps'].append({'id': cid, 'title': title + (f' (versione {m.group(1)})' if m and m.group(1) != str(i) else ''), 'ex': exs})

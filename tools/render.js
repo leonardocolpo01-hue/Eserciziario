@@ -75,6 +75,7 @@ for (const c of d.caps) {
       s: conv(d.html['S|' + e.id], 'S|' + e.id, c.id),
       box: e.box.map(b => tex('\\displaystyle ' + b, false, 'B|' + e.id)),
       raw: e.raw, solraw: e.solraw,
+      ...(e.mc ? { mc: e.mc } : {}),
     };
   }
   fs.writeFileSync(`${OUT}/${c.id}.json`, JSON.stringify({ th: th.html, toc: th.toc, ex }));
