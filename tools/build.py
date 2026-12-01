@@ -433,6 +433,162 @@ def build_pdf(mid, mdir, cfg, out):
     json.dump({'caps': [{'id': 'P', 'title': 'Esercizi (pagine del PDF)', 'toc': [], 'ex': exs}]}, open(os.path.join(out, 'index.json'), 'w'), ensure_ascii=False)
     return len(exs)
 
+
+# ---------- materie da Word (.docx): esami con domande numerate + dispense ----------
+def docx_md(path, media_dir):
+    os.makedirs(media_dir, exist_ok=True)
+    r = subprocess.run(['pandoc', '-f', 'docx', '-t', 'markdown-smart', '--wrap=none', f'--extract-media={media_dir}', path], capture_output=True, text=True)
+    return r.stdout
+
+def md_html(md):
+    r = subprocess.run(['pandoc', '-f', 'markdown', '-t', 'html', '--mathjax', '--wrap=none'], input=md, capture_output=True, text=True)
+    return r.stdout
+
+def fix_imgs(html, media_dir, out_img, url_base):
+    """copia le immagini estratte nella cartella dei dati e corregge i percorsi"""
+    def rep(m):
+        src = m.group(1)
+        p = src if os.path.isabs(src) else os.path.join(media_dir, src)
+        if not os.path.isfile(p):
+            p2 = os.path.join(media_dir, 'media', os.path.basename(src))
+            p = p2 if os.path.isfile(p2) else p
+        if not os.path.isfile(p): return m.group(0)
+        h = hashlib.md5(open(p, 'rb').read()).hexdigest()[:10]
+        ext = os.path.splitext(p)[1].lower() or '.png'
+        if ext in ('.tif', '.tiff', '.bmp', '.emf', '.wmf'):
+            dst = os.path.join(out_img, h + '.png')
+            if not os.path.exists(dst): subprocess.run(['convert', p, dst], capture_output=True)
+            ext = '.png'
+        elif os.path.getsize(p) > 350000 and ext in ('.png', '.jpg', '.jpeg', '.webp'):
+            ext = '.jpg'; dst = os.path.join(out_img, h + ext)   # immagini pesanti: ridotte per l'iPad
+            if not os.path.exists(dst):
+                r = subprocess.run(['convert', p, '-background', 'white', '-flatten', '-resize', '1600x1600>', '-quality', '82', dst], capture_output=True)
+                if r.returncode: ext = os.path.splitext(p)[1].lower(); dst = os.path.join(out_img, h + ext); shutil.copy(p, dst)
+        else:
+            dst = os.path.join(out_img, h + ext)
+            if not os.path.exists(dst): shutil.copy(p, dst)
+        return f'<img loading="lazy" src="{url_base}{h}{ext}"'
+    html = re.sub(r'<img\s+src="([^"]+)"', rep, html)
+    return re.sub(r'\s(width|height|style)="[^"]*"(?=[^<]*>)', '', html)
+
+QRE = re.compile(r'^\*\*(\d+)\.\*\*\s*')
+def plain(par):
+    return re.sub(r'[*_#>\\]', '', par).strip()
+
+def parse_exam(md):
+    """domande '**N.** ...' raggruppate per parte; soluzioni dopo il paragrafo 'Soluzioni'"""
+    pars = [p for p in re.split(r'\n\s*\n', md) if p.strip()]
+    intro, qs, sols, parts = [], {}, {}, []
+    mode, part, cur, topic = 'intro', 0, None, ''
+    for p in pars:
+        t = plain(p)
+        if re.fullmatch(r'Soluzioni', t, re.I): mode = 'sol'; cur = None; continue
+        m_part = re.match(r'^Parte\s+([A-Z])\b(.*)$', t)
+        if m_part and not QRE.match(p.strip()):
+            if mode == 'sol': continue
+            mode = 'q'; part += 1; cur = None
+            name = re.sub(r'\(\s*\d+\s*domande\s*\)', '', t).replace('—', '·').replace('---', '·').strip(' ·')
+            parts.append(name); continue
+        m = QRE.match(p.strip())
+        if mode == 'q':
+            if m:
+                cur = int(m.group(1)); qs[cur] = {'n': cur, 'part': part, 'topic': topic, 'md': [QRE.sub('', p.strip(), 1)]}
+            elif cur is not None and (p.lstrip().startswith(('>', '!', '*', '|', '-', '$')) or len(t) > 70):
+                qs[cur]['md'].append(p)
+            elif t:   # titoletto di argomento tra una domanda e l'altra
+                topic = t; cur = None
+        elif mode == 'sol':
+            if m: cur = int(m.group(1)); sols[cur] = [QRE.sub('', p.strip(), 1)]
+            elif cur is not None and not re.match(r'^Parte\s+[A-Z]\b', t) and not t.startswith('Di seguito'): sols[cur].append(p)
+        else:
+            intro.append(p)
+    return intro, qs, sols, parts
+
+def options_of(md):
+    opts = {}
+    for m in re.finditer(r'\*\*([a-h])\)\*\*\s*(.+)', md):
+        opts[m.group(1)] = m.group(2).strip()
+    return opts
+
+def build_docx(mid, mdir, cfg, out):
+    def files(*names):
+        for n in names:
+            d = os.path.join(mdir, n)
+            if os.path.isdir(d): return sorted(glob.glob(os.path.join(d, '*.docx')), key=natkey)
+        return []
+    exams = [f for f in files('esami', 'esercizi', 'Exams') if not os.path.basename(f).startswith('~$')]
+    theory = [f for f in files('teoria', 'dispense', 'Dispense') if not os.path.basename(f).startswith('~$')]
+    if not exams: print('  nessun file .docx in esami/'); return None
+    os.makedirs(out, exist_ok=True); out_img = os.path.join(out, 'img'); os.makedirs(out_img, exist_ok=True)
+    url = f'materie/{mid}/data/img/'
+    tmp = os.path.join(CACHE, 'docx-' + mid); shutil.rmtree(tmp, ignore_errors=True)
+    data = {'caps': [], 'html': {}, 'tikz': {}, 'macros': {}, 'livelli': {}}
+    # dispense -> capitoli di sola teoria
+    th_caps = []
+    for i, f in enumerate(theory, 1):
+        cid = f'D{i}'; md = docx_md(f, os.path.join(tmp, cid))
+        lines = [plain(x) for x in md.split('\n') if plain(x)]
+        title = None
+        for k, l in enumerate(lines[:30]):
+            if re.match(r'^PARTE\b', l) and k + 1 < len(lines): title = lines[k + 1]; break
+        if not title:
+            title = re.sub(r'^[0-9A-Z]{1,3}_', '', os.path.splitext(os.path.basename(f))[0]).replace('_', ' ').strip()
+        html = md_html(md)
+        # titoli in grassetto -> veri titoli (per l'indice della teoria)
+        html = re.sub(r'(?:<blockquote>\s*)?<p><strong>(\d+(?:\.\d+)+\s+[^<]{3,90})</strong></p>(?:\s*</blockquote>)?', r'<h2>\1</h2>', html)
+        html = re.sub(r'<p><strong>(CAPITOLO\s+\d+[^<]*)</strong></p>\s*<p><strong>([^<]+)</strong></p>', r'<h1>\1 · \2</h1>', html)
+        html = re.sub(r'<p>━+</p>', '<hr>', html)
+        n2 = [0]
+        def hid(m): n2[0] += 1; return f'<h2 id="s{n2[0]}">'
+        html = re.sub(r'<h2>', hid, html)
+        html = fix_imgs(html, os.path.join(tmp, cid), out_img, url)
+        data['html'][f'C|{cid}'] = html
+        th_caps.append((cid, title))
+    lez = []
+    for d in ('lezioni', 'slide', 'pdf'):
+        if os.path.isdir(os.path.join(mdir, d)): lez = sorted(glob.glob(os.path.join(mdir, d, '*.pdf')), key=natkey); break
+    lez += [f for f in sorted(glob.glob(os.path.join(mdir, 'teoria', '*.pdf')), key=natkey)]
+    for i, f in enumerate(lez, 1):
+        cid = f'L{i}'
+        title = re.sub(r'^\d+[A-Z]?[_ .-]+', '', os.path.splitext(os.path.basename(f))[0]).replace('_', ' ').strip()
+        sub = os.path.join(out_img, cid); os.makedirs(sub, exist_ok=True)
+        subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=78', '-scale-to', '1400', f, os.path.join(sub, 'p')], check=True)
+        pages = sorted(glob.glob(os.path.join(sub, 'p-*.jpg')), key=natkey)
+        html = f'<h1>{title}</h1><p class="note">Slide della lezione · {len(pages)} pagine</p>' + ''.join(
+            f'<p><img class="pg" loading="lazy" src="{url}{cid}/{os.path.basename(g)}" alt="{title}, pagina {k}"></p>' for k, g in enumerate(pages, 1))
+        data['html'][f'C|{cid}'] = html; th_caps.append((cid, 'Lezione · ' + title))
+    links = ''.join(f'<li>⟦th¦{c}¦¦{t}⟧</li>' for c, t in th_caps)
+    # esami -> capitoli di esercizi
+    for i, f in enumerate(exams, 1):
+        cid = f'E{i}'; md = docx_md(f, os.path.join(tmp, cid))
+        intro, qs, sols, parts = parse_exam(md)
+        if not qs: print(f'  {os.path.basename(f)}: nessuna domanda numerata trovata'); continue
+        for k, name in enumerate(parts, 1): data['livelli'].setdefault(str(k), name)
+        exs = []
+        for n in sorted(qs):
+            q = qs[n]; qmd = '\n\n'.join(q['md']); key = f'{cid}.{n}'
+            smd = '\n\n'.join(sols.get(n, []))
+            opts = options_of(qmd); ans = plain(smd)
+            letters = re.findall(r'\b([a-h])\b', ans) if opts and len(ans) < 20 else []
+            if letters and all(l in opts for l in letters):
+                smd = f'**Risposta: {", ".join(letters)}**\n\n' + '\n\n'.join(f'**{l})** {opts[l]}' for l in letters)
+            elif re.fullmatch(r'(Vero|Falso)\.?', ans, re.I):
+                smd = f'**Risposta: {ans}**'
+            head = f'<p class="note">{q["topic"]}</p>' if q['topic'] else ''
+            data['html'][f'T|{key}'] = head + fix_imgs(md_html(qmd), os.path.join(tmp, cid), out_img, url)
+            data['html'][f'S|{key}'] = fix_imgs(md_html(smd), os.path.join(tmp, cid), out_img, url) if smd.strip() else ''
+            exs.append({'id': key, 'lv': q['part'] or 0, 'raw': plain(qmd)[:4000], 'solraw': plain(smd)[:4000], 'box': []})
+        title = f'Esame {i}'
+        m = re.search(r'Versione\s+(\d+)', md)
+        data['caps'].append({'id': cid, 'title': title + (f' (versione {m.group(1)})' if m and m.group(1) != str(i) else ''), 'ex': exs})
+        data['html'][f'C|{cid}'] = md_html('\n\n'.join(intro)) + (f'<h2 id="disp">Dispense del corso</h2><ul>{links}</ul>' if links else '')
+    for cid, title in th_caps: data['caps'].append({'id': cid, 'title': title, 'ex': []})
+    data['html']['C|INTRO'] = (f'<h1>{cfg.get("nome", mid)}</h1><p>Esami di autoverifica con soluzioni e dispense del corso.</p><h2 id="disp">Dispense</h2><ul>{links}</ul>')
+    stage = os.path.join(CACHE, f'stage-{mid}.json'); json.dump(data, open(stage, 'w'), ensure_ascii=False)
+    r = subprocess.run(['node', os.path.join(TOOLS, 'render.js'), stage, out], capture_output=True, text=True)
+    print('  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  '))
+    return sum(len(c['ex']) for c in data['caps']) if r.returncode == 0 else None
+
 APP_FILES = ['index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '.nojekyll']
 
 def main():
@@ -447,10 +603,10 @@ def main():
         if not re.fullmatch(r'[a-z0-9-]+', mid): print(f'! nome cartella non valido: {mid} (usa minuscole, numeri e trattini)'); continue
         try: cfg = json.load(open(cfgf, encoding='utf-8'))
         except Exception as e: print(f'! {mid}/materia.json non valido: {e}'); continue
-        tipo = cfg.get('tipo') or ('pdf' if glob.glob(os.path.join(mdir, '*.pdf')) else 'latex')
+        tipo = cfg.get('tipo') or ('pdf' if glob.glob(os.path.join(mdir, '*.pdf')) else 'docx' if glob.glob(os.path.join(mdir, '*', '*.docx')) else 'latex')
         out = os.path.join(OUT, 'materie', mid, 'data'); shutil.rmtree(out, ignore_errors=True)
         print(f'• {mid} ({tipo})')
-        try: n = build_pdf(mid, mdir, cfg, out) if tipo == 'pdf' else build_latex(mid, mdir, cfg, out)
+        try: n = build_pdf(mid, mdir, cfg, out) if tipo == 'pdf' else build_docx(mid, mdir, cfg, out) if tipo == 'docx' else build_latex(mid, mdir, cfg, out)
         except Exception as e: print(f'  ERRORE: {e}'); n = None
         if n: subjects.append({'id': mid, 'nome': cfg.get('nome', mid), 'breve': cfg.get('breve', ''), 'tipo': tipo, 'n': n, 'colore': cfg.get('colore', '')})
     os.makedirs(os.path.join(OUT, 'materie'), exist_ok=True)

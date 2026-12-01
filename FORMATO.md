@@ -11,7 +11,7 @@ In ogni cartella serve un file **`materia.json`**:
 { "nome": "Fisica 1", "breve": "Meccanica", "tipo": "latex", "colore": "#0b7a4f" }
 ```
 
-`tipo` può essere `latex` o `pdf`. `breve` e `colore` sono facoltativi.
+`tipo` può essere `latex`, `pdf` o `docx`. `breve` e `colore` sono facoltativi.
 
 ---
 
@@ -30,6 +30,22 @@ materie/chimica/
   numeri in `Soluzioni.pdf` e mostra solo quelle pagine. Altrimenti mostra tutte le soluzioni.
 - La teoria si sfoglia come pagine nel pannello Teoria.
 - I PDF devono contenere testo vero (non solo scansioni) perché funzioni la ricerca dei numeri.
+
+## Materia da Word (.docx): esami con domande numerate + dispense
+
+```
+materie/leghe-metalliche/
+  materia.json        { "nome": "Leghe Metalliche", "tipo": "docx" }
+  esami/              un file .docx per esame (Esame_1.docx, Esame_2.docx, ...)
+  teoria/             dispense in .docx (immagini e grafici compresi)
+  lezioni/            slide o dispense in PDF (diventano pagine da sfogliare)
+```
+
+Negli esami ogni domanda inizia con il numero in grassetto (**1.**, **2.**, ...).
+Le opzioni a scelta multipla sono righe come **a)** testo. Un paragrafo "Parte A ...", "Parte B ..."
+divide l'esame in gruppi (diventano le sezioni nell'indice). Dopo un paragrafo **Soluzioni**
+le risposte hanno lo stesso numero: **1.** b — l'app mostra anche il testo dell'opzione giusta.
+Le immagini nelle domande (diagrammi, grafici) vengono mostrate e si ingrandiscono con un tocco.
 
 ## Materia da LaTeX (la più completa: formule, livelli, risultati, teoria a riquadri)
 

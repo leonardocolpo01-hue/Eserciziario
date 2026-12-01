@@ -64,7 +64,7 @@ function theory(cap, html) {
   return { html, toc };
 }
 
-const index = { caps: [] };
+const index = { caps: [], livelli: d.livelli || {} };
 let total = 0;
 for (const c of d.caps) {
   const th = theory(c.id, d.html['C|' + c.id] || '');

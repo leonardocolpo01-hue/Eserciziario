@@ -160,6 +160,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .cnt .katex{font-size:1.08em}
 .cnt table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto}
 .cnt td,.cnt th{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+.cnt img{max-width:100%;height:auto;border-radius:6px;background:#fff;cursor:zoom-in}
+#lightbox{position:fixed;inset:0;z-index:60;background:#0b1220ee;display:grid;place-items:center;padding:24px;cursor:zoom-out}
+#lightbox[hidden]{display:none}
+#lightbox img{max-width:100%;max-height:calc(100dvh - 80px);background:#fff;border-radius:8px}
+#lightbox p{color:#fff9;font-size:13px;margin:8px 0 0}
 .cnt figure.tz{margin:10px auto;background:#fff;border-radius:10px;padding:8px;width:fit-content;max-width:100%;overflow-x:auto}
 .cnt figure.tz svg{display:block;max-width:100%;height:auto}
 .box{border:1.5px solid var(--bc);background:color-mix(in srgb,var(--bc) 7%,transparent);border-radius:10px;padding:0 12px 8px;margin:12px 0;scroll-margin-top:12px}
@@ -297,6 +302,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
   </div>
 </div>
 <div id="scrim"></div>
+<div id="lightbox" role="dialog" aria-label="Immagine ingrandita" hidden><img alt=""><p>Tocca per chiudere</p></div>
 <nav id="drawer" aria-label="Indice degli esercizi">
   <div class="dhead"><button id="dMat" class="matbtn" aria-label="Cambia materia"><span id="dTitle">Quaderno</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button><button class="bb" id="dClose" aria-label="Chiudi l'indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dtools">
@@ -320,7 +326,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LVN = {0:'esercizi',1:'base',2:'intermedio',3:'avanzato',4:'livello esame'}, LVD = {0:'',1:'●',2:'●●',3:'●●●',4:'★'};
-const lvHtml = n => `<span class="lv lv${n}">${LVD[n]} ${LVN[n]}</span>`;
+const lvHtml = n => { const cu = INDEX && INDEX.livelli && INDEX.livelli[n]; return cu ? `<span class="lv lv${n}">${esc(cu)}</span>` : `<span class="lv lv${n}">${LVD[n]} ${LVN[n]}</span>`; };
 const ls = {get(k,d){try{const v=localStorage.getItem('aq:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
             set(k,v){try{localStorage.setItem('aq:'+k,JSON.stringify(v))}catch(e){}}};
 
@@ -1275,6 +1281,11 @@ function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else prog.s[c
 $('#sOk').onclick = () => setStatus('ok'); $('#sRev').onclick = () => setStatus('rev');
 $('#stmtTog').onclick = () => { const cl = $('#stmt').classList.toggle('closed'); $('#stmtTog').style.transform = cl ? 'rotate(180deg)' : ''; $('#stmtTog').setAttribute('aria-label', cl ? 'Mostra tutto il testo' : 'Riduci il testo'); };
 $('#stmtBody').addEventListener('click', linkClick);
+document.addEventListener('click', e => {   // immagini di testi, soluzioni e teoria: tocca per ingrandire
+  const im = e.target.closest('.cnt img'); if (!im) return;
+  const lb = $('#lightbox'); lb.querySelector('img').src = im.currentSrc || im.src; lb.querySelector('img').alt = im.alt || ''; lb.hidden = false;
+});
+$('#lightbox').onclick = () => { $('#lightbox').hidden = true; };
 
 // ---------- pannello ----------
 function openPanel(p) {
@@ -1295,17 +1306,17 @@ function linkClick(e) {
   if (a.dataset.th) { showTheory(a.dataset.th, a.dataset.anc); }
 }
 function showTheory(c, anc) {
-  thCap = c; thAnc = anc || null;
-  if (panel !== 'th') openPanel('th'); else renderPanel();
+  if (panel !== 'th') openPanel('th');
+  thCap = c; thAnc = anc || null; renderPanel();
 }
 async function renderPanel() {
   if (panel === 'th') {
     const c = thCap || capOf(cur);
     pbody.innerHTML = '<p class="note">Carico la teoria…</p>';
     let d; try { d = await loadCap(c); } catch (e) { pbody.innerHTML = '<p class="note">Non riesco a caricare la teoria.</p>'; return; }
-    if (panel !== 'th') return;
+    if (panel !== 'th' || (thCap || capOf(cur)) !== c) return;
     const toc = (d.toc || []).map(([id, t]) => `<button data-anc="${esc(id)}">${esc(t)}</button>`).join('');
-    const back = c !== capOf(cur) ? `<button class="bigbtn sec" id="thBack">Torna alla teoria di ${esc(capOf(cur))}</button>` : '';
+    const back = c !== capOf(cur) ? `<button class="bigbtn sec" id="thBack">Torna a ${esc(((INDEX.caps.find(x => x.id === capOf(cur)) || {}).title) || capOf(cur))}</button>` : '';
     pbody.innerHTML = back + (toc ? `<div class="ptoc">${toc}</div>` : '') + `<div class="cnt">${d.th}</div>`;
     pbody.querySelectorAll('.ptoc button').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.anc); el && el.scrollIntoView({block: 'start'}); });
     const bk = $('#thBack'); if (bk) bk.onclick = () => showTheory(capOf(cur));
@@ -1318,7 +1329,7 @@ async function renderPanel() {
     if (e.box.length) {
       h += reveal.box ? `<div class="res cnt">${e.box.map(b => `<div>${b}</div>`).join('')}</div>`
                       : `<button class="bigbtn sec" id="rvBox">Mostra solo il risultato</button>`;
-    } else if ((MATS.find(m => m.id === MAT) || {}).tipo !== 'pdf') h += `<p class="note">Questa soluzione non ha un risultato riquadrato: apri lo svolgimento.</p>`;
+    } else if (((MATS.find(m => m.id === MAT) || {}).tipo || 'latex') === 'latex') h += `<p class="note">Questa soluzione non ha un risultato riquadrato: apri lo svolgimento.</p>`;
     h += reveal.full ? `<div class="cnt">${e.s || '<p class="note">Soluzione non disponibile.</p>'}</div>`
                      : `<button class="bigbtn" id="rvFull">Mostra lo svolgimento completo</button>`;
     pbody.innerHTML = h;
@@ -1523,18 +1534,24 @@ function renderIndex() {
       '<p class="note" style="padding:12px 14px">Per aggiungere una materia metti i suoi file nella cartella <b>materie</b> del repository su GitHub (vedi FORMATO.md).</p>';
     return;
   }
+  const thOnly = INDEX.caps.filter(c => !c.ex.length);
   for (const c of INDEX.caps) {
+    if (!c.ex.length) continue;
     const ids = c.ex.map(e => e[0]); const done = ids.filter(i => prog.s[i] === 'ok').length;
     const show = ex => filt === 'all' || (filt === 'rev' ? prog.s[ex[0]] === 'rev' : !prog.s[ex[0]]);
     const vis = c.ex.filter(show); if (!vis.length && filt !== 'all') continue;
     const open = openCaps.has(c.id) || filt !== 'all';
-    let body = `<button class="thlink" data-th="${c.id}">Teoria del capitolo ${c.id}</button>`;
+    let body = thOnly.length ? `<button class="thlink" data-th="${c.id}">Indice delle dispense</button>` : `<button class="thlink" data-th="${c.id}">Teoria del capitolo ${c.id}</button>`;
     for (const lv of [0, 1, 2, 3, 4]) {
       const row = vis.filter(e => e[1] === lv); if (!row.length) continue;
       body += `<div class="lvrow">${lvHtml(lv)}${row.map(e => `<button class="${chipCls(e[0])}" data-ex="${e[0]}" aria-label="Esercizio ${e[0]}">${e[0].split('.')[1]}</button>`).join('')}</div>`;
     }
     h += `<div class="ch${open ? ' open' : ''}" data-c="${c.id}"><button class="chh" aria-expanded="${open}"><span class="cid">${c.id}</span><span class="ctt">${esc(c.title)}</span><span class="cpr">${done}/${ids.length}</span></button>
       <div class="meter"><i style="width:${ids.length ? done / ids.length * 100 : 0}%"></i></div><div class="chb">${body}</div></div>`;
+  }
+  if (thOnly.length && filt === 'all') {
+    const grp = (pre, name) => { const cs = thOnly.filter(c => c.id.startsWith(pre)); return cs.length ? `<p class="note" style="padding:14px 14px 2px;font-weight:700">${name}</p>` + cs.map(c => `<button class="mcard" data-th="${c.id}" style="padding:10px 14px"><div><b style="font-size:15px">${esc(c.title.replace(/^Lezione · /, ''))}</b></div></button>`).join('') : ''; };
+    h += grp('D', 'Dispense') + grp('L', 'Slide delle lezioni');
   }
   list.innerHTML = h || '<p class="note" style="padding:14px">Nessun esercizio con questo filtro.</p>';
 }
@@ -1603,7 +1620,7 @@ async function prefetch(mid) {   // scarica tutta la materia per usarla offline
   for (const c of INDEX ? INDEX.caps : []) {
     if (MAT !== mid) return;
     try { const r = await fetch('materie/' + mid + '/data/' + c.id + '.json'); const t = await r.text();
-      for (const m of t.matchAll(/src=\\?"(materie\/[^"\\]+)\\?"/g)) { if (MAT !== mid) return; await fetch(m[1]).catch(() => {}); } } catch (e) {}
+      for (const m of t.matchAll(/src=\\?"(materie\/[^"\\]+)\\?"/g)) { if (/\/img\/L\d+\//.test(m[1])) continue; if (MAT !== mid) return; await fetch(m[1]).catch(() => {}); } } catch (e) {}
   }
 }
 let pickMat = false;
