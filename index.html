@@ -74,8 +74,34 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .sz{border-radius:50%;background:#141a24}
 #brushes{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);display:none;gap:6px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:8px;box-shadow:0 10px 30px #14468c33;z-index:4;max-width:calc(100% - 16px);overflow-x:auto}
 #brushes.on{display:flex}
-#settings{position:absolute;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);display:none;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #14468c33;z-index:4;width:min(360px,calc(100% - 24px));font-size:14px}
-#settings.on{display:grid;gap:10px}
+#settings{position:fixed;right:12px;top:calc(max(6px,env(safe-area-inset-top)) + 62px);display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0b1e4033;z-index:30;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;font-size:15px}
+#settings.on{display:flex}
+#settings .sh{display:flex;align-items:center;gap:8px;padding:12px 10px 10px 18px;border-bottom:1px solid var(--line);flex:none}
+#settings .sh b{flex:1;font-size:17px;font-weight:800}
+#settings .sh button{width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+#settings .sh button svg{width:20px;height:20px}
+#settings .sb{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 18px;overscroll-behavior:contain}
+#settings h4{margin:16px 0 8px;font-size:12.5px;font-weight:700;color:var(--mute);text-transform:none;letter-spacing:.01em}
+#settings .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#settings .tile{border:2px solid var(--line);border-radius:12px;padding:6px 6px 7px;display:grid;gap:5px;justify-items:center;font-size:13px;font-weight:600}
+#settings .tile[aria-pressed=true]{border-color:var(--blue2);background:var(--soft)}
+#settings .pv{width:100%;height:44px;border-radius:7px;border:1px solid #0002;position:relative;overflow:hidden}
+#settings .pv i{position:absolute;left:12%;right:18%;top:52%;height:3px;border-radius:2px;transform:rotate(-8deg)}
+#settings .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+#settings .row:first-of-type{border-top:0}
+#settings .row .tx{flex:1}
+#settings .row .tx b{display:block;font-size:15px;font-weight:650}
+#settings .hint{font-size:13px;color:var(--mute);line-height:1.35;margin:2px 0 0}
+#settings .tg{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .15s}
+#settings .tg::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
+#settings .tg[aria-pressed=true]{background:var(--green)}
+#settings .tg[aria-pressed=true]::after{transform:translateX(20px)}
+#settings .corners{width:92px;height:64px;border:2px solid var(--line);border-radius:10px;position:relative;flex:none}
+#settings .corners button{position:absolute;width:30px;height:26px;border-radius:7px;display:grid;place-items:center}
+#settings .corners button i{width:16px;height:10px;border-radius:5px;background:var(--line)}
+#settings .corners button[aria-pressed=true] i{background:var(--blue2)}
+#settings .corners [data-v=tl]{top:2px;left:2px}#settings .corners [data-v=tr]{top:2px;right:2px}#settings .corners [data-v=bl]{bottom:2px;left:2px}#settings .corners [data-v=br]{bottom:2px;right:2px}
+@media (prefers-reduced-motion:reduce){#settings .tg,#settings .tg::after{transition:none}}
 #zbadge{position:absolute;z-index:3;display:flex;align-items:center;gap:0;background:#141a2466;color:#fff;border-radius:999px;padding:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.6;transition:opacity .2s;touch-action:none;-webkit-user-select:none;user-select:none}
 #zbadge:hover,#zbadge.drag,#zbadge:active{opacity:1}
 #zbadge button{color:#fff;height:40px;min-width:40px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:14px;padding:0 10px}
@@ -97,12 +123,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #selbar .cdot i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:block}
 #selbar button[aria-pressed=true]{background:#1f6feb}
 #selbar .sep2{width:1px;background:#ffffff33;margin:6px 2px}
-#settings .lab{font-weight:700;font-size:13px;color:#5b6576;margin-bottom:4px}
-#settings .seg{display:flex;gap:4px;background:#eef1f6;border-radius:10px;padding:3px}
-#settings .seg button{flex:1;height:38px;border-radius:8px;font-weight:600;font-size:14px}
-#settings .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0002}
-#settings .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #0003;vertical-align:-2px;margin-right:5px}
-#settings .hint{font-size:12.5px;color:#5b6576;line-height:1.35}
 #brushes button{display:grid;justify-items:center;gap:2px;padding:6px 8px;border-radius:12px;font-size:13px;font-weight:600;min-width:96px}
 #brushes button[aria-checked=true]{background:#e3eaf6}
 #brushes canvas{width:90px;height:34px}
@@ -1114,29 +1134,41 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-function seg(key, opts, cur) { return `<div class="seg">${opts.map(([v, l]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join('')}</div>`; }
+function tg(key, on) { return `<button class="tg" role="switch" data-k="${key}" data-v="${!on}" aria-pressed="${on}" aria-checked="${on}"></button>`; }
 function settingsUI() {
+  const ink = {white: '#1a1a1a', yellow: '#1a1a1a', black: '#f2f2f2'};
+  const themes = [['white', 'Bianco'], ['yellow', 'Giallo'], ['black', 'Nero']].map(([v, l]) => { const T = THEMES[v];
+    return `<button class="tile" data-k="theme" data-v="${v}" aria-pressed="${sheetTheme === v}"><span class="pv" style="background:${T.bg}"><i style="background:${ink[v]}"></i></span>${l}</button>`; }).join('');
+  const T = TH, pat = {grid: `background-color:${T.bg};background-image:linear-gradient(${T.grid} 1px,transparent 1px),linear-gradient(90deg,${T.grid} 1px,transparent 1px);background-size:9px 9px`,
+    lines: `background-color:${T.bg};background-image:linear-gradient(transparent 10px,${T.line} 10px,${T.line} 11px,transparent 11px);background-size:100% 12px`, blank: `background:${T.bg}`};
+  const papers = [['grid', 'Quadretti'], ['lines', 'Righe'], ['blank', 'Vuoto']].map(([v, l]) => `<button class="tile" data-k="paper" data-v="${v}" aria-pressed="${paper === v}"><span class="pv" style="${pat[v]}"></span>${l}</button>`).join('');
+  const corners = ['tl', 'tr', 'bl', 'br'].map(v => `<button data-k="zoomPos" data-v="${v}" aria-pressed="${zoomPos === v}" aria-label="Angolo ${{tl: 'in alto a sinistra', tr: 'in alto a destra', bl: 'in basso a sinistra', br: 'in basso a destra'}[v]}"><i></i></button>`).join('');
   $('#settings').innerHTML = `
-    <div><div class="lab">Colore del foglio</div>${seg('theme', [['white', '<span class="sw" style="background:#fff"></span>Bianco'], ['yellow', '<span class="sw" style="background:#fdf3b8"></span>Giallo'], ['black', '<span class="sw" style="background:#15171c"></span>Nero']], sheetTheme)}
-      <div class="hint" style="margin-top:4px">Sul foglio nero l'inchiostro nero diventa bianco, e gli altri colori si schiariscono.</div></div>
-    <div><div class="lab">Righe</div>${seg('paper', [['grid', 'Quadretti'], ['lines', 'Righe'], ['blank', 'Vuoto']], paper)}</div>
-    <div><div class="lab">Zoom con due dita</div>${seg('zoomLock', [[false, 'Libero'], [true, 'Bloccato']], zoomLock)}</div>
-    <div><div class="lab">Posizione del lucchetto e dello zoom</div>${seg('zoomPos', [['tl', '↖ Alto sx'], ['tr', 'Alto dx ↗'], ['bl', '↙ Basso sx'], ['br', 'Basso dx ↘']], zoomPos)}
-      <div class="hint" style="margin-top:4px">Puoi anche trascinarlo con il dito nell'angolo che preferisci. Tocca la percentuale per tornare al 100%.</div></div>
-    <div><div class="lab">Forme automatiche</div>${seg('shapes', [[true, 'Attive'], [false, 'Spente']], shapesOn)}
-      <div class="hint" style="margin-top:4px">Finisci il tratto e <b>tieni fermo il pennino</b> mezzo secondo: linee, cerchi, rettangoli, triangoli, radici, integrali e curve vengono raddrizzati. La linea poi segue il pennino finché non lo alzi.</div></div>
-    <div><div class="lab">Un dito</div>${seg('finger', [['scroll', 'Scorre il foglio'], ['draw', 'Scrive']], finger)}</div>`;
+    <div class="sh"><b>Impostazioni del foglio</b><button data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sb">
+      <h4>Colore del foglio</h4><div class="tiles">${themes}</div>
+      <p class="hint">Sul foglio nero l'inchiostro nero diventa bianco e gli altri colori si schiariscono. Cambia solo come lo vedi.</p>
+      <h4>Righe</h4><div class="tiles">${papers}</div>
+      <h4>Scrittura</h4>
+      <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati.</p></div>${tg('shapes', shapesOn)}</div>
+      <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
+      <h4>Zoom</h4>
+      <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
+      <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
+    </div>`;
 }
 $('#settings').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { $('#settings').classList.remove('on'); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k, v = b.dataset.v, val = v === 'true' ? true : v === 'false' ? false : v;
   if (k === 'theme') { sheetTheme = val; ls.set('theme', val); applyTheme(); }
   if (k === 'paper') { paper = val; ls.set('paper', val); render(); }
   if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); zoomUI(); }
+  const sc = $('#settings .sb') ? $('#settings .sb').scrollTop : 0;
   if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
   if (k === 'shapes') { shapesOn = val; ls.set('shapes', val); }
-  if (k === 'finger') { finger = val; ls.set('finger', val); }
-  settingsUI();
+  if (k === 'finger') { finger = val === true ? 'draw' : val === false ? 'scroll' : val; ls.set('finger', finger); }
+  settingsUI(); $('#settings .sb').scrollTop = sc;
 });
 $('#tSet').onclick = () => { const m = $('#settings'); closeBrushes(); if (m.classList.toggle('on')) settingsUI(); };
 applyTheme(); zoomUI();
