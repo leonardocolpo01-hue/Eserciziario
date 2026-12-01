@@ -1,0 +1,127 @@
+% =====================================================================
+\section{Serie}\label{sec:B6}
+% =====================================================================
+Corrisponde al capitolo 6 della dispensa. Nei temi recenti la serie compare quasi sempre nell'esercizio
+2, \emph{dopo} uno sviluppo di MacLaurin: ``determinare $\alpha>0$ tale che la serie $\sum\big(f(\frac1{n^\alpha})-\dots\big)$
+converga''. La strategia è sempre la stessa: sviluppo asintotico del termine generale e confronto con
+la serie armonica generalizzata. Dimostrazioni \Dm: serie geometrica, divergenza della serie armonica,
+condizione necessaria, confronto, confronto asintotico, rapporto e radice, assoluta convergenza.
+
+\subsection{Definizioni}
+\begin{definizione}[Def.~6.1]
+Data $(a_n)_{n\ge N}$, la \textbf{serie} $\sum_{n=N}^\infty a_n$ è la successione delle \textbf{somme parziali}
+$s_n=a_N+a_{N+1}+\dots+a_n$. La serie è \textbf{convergente} (con somma $s$) se $s_n\to s\in\R$,
+\textbf{divergente} se $s_n\to\pm\infty$, \textbf{irregolare} se $(s_n)$ non ha limite.
+\end{definizione}
+\begin{semplice}
+Ci sono due successioni diverse: i \emph{termini} $a_n$ e le \emph{somme parziali} $s_n$. ``La serie
+converge'' riguarda $s_n$. I primi termini non cambiano il carattere della serie (cambiano la somma).
+\end{semplice}
+\begin{teorema}[serie geometrica \Dm]
+$\displaystyle\sum_{n=0}^\infty q^n$ converge se e solo se $|q|<1$, e in tal caso $\displaystyle\sum_{n=0}^\infty q^n=\frac1{1-q}$;
+diverge a $+\infty$ se $q\ge1$; è irregolare se $q\le-1$.
+\end{teorema}\label{dim:seriegeom}
+\begin{dimo}
+Per $q\ne1$, $s_n=\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}$ (progressione geometrica, cap.~B1). Se $|q|<1$,
+$q^{n+1}\to0$ e $s_n\to\frac1{1-q}$. Se $q>1$, $q^{n+1}\to+\infty$ e, poiché $1-q<0$, $s_n\to+\infty$; se
+$q=1$, $s_n=n+1\to+\infty$. Se $q\le-1$, $(q^{n+1})$ è irregolare (successioni geometriche, cap.~B3) e
+quindi anche $(s_n)$.
+\end{dimo}
+\begin{esempio}[serie telescopica di Mengoli]
+$\sum_{n\ge1}\frac1{n(n+1)}=\sum\big(\frac1n-\frac1{n+1}\big)$: $s_n=1-\frac1{n+1}\to1$. Somma $1$.
+\end{esempio}
+\begin{teorema}[condizione necessaria \Dm\ (Teor.~6.2)]
+Se $\sum a_n$ converge, allora $a_n\to0$. Il viceversa è falso: $\frac1n\to0$ ma $\sum\frac1n$ diverge.
+\end{teorema}\label{dim:condnec}
+\begin{dimo}
+$a_n=s_n-s_{n-1}$. Se $s_n\to s$, anche $s_{n-1}\to s$, quindi $a_n\to s-s=0$.
+\end{dimo}
+Uso pratico: se $a_n\not\to0$ la serie \emph{non} converge (es.\ $\sum\big(1+\frac1n\big)^n$, $a_n\to e$).
+\begin{teorema}[linearità (Teor.~6.4)]
+Se $\sum a_n$ e $\sum b_n$ convergono, $\sum(\lambda a_n+b_n)=\lambda\sum a_n+\sum b_n$.
+\end{teorema}
+
+\subsection{Serie a termini non negativi}
+Se $a_n\ge0$, $(s_n)$ è crescente: la serie \textbf{converge oppure diverge a $+\infty$}, non è mai irregolare.
+\begin{teorema}[criterio del confronto \Dm\ (Teor.~6.5)]
+Se $0\le a_n\le b_n$ definitivamente: $\sum b_n$ converge $\Rightarrow\sum a_n$ converge; $\sum a_n$ diverge $\Rightarrow\sum b_n$ diverge.
+\end{teorema}\label{dim:confrserie}
+\begin{dimo}
+Togliendo i primi termini, supponiamo $a_n\le b_n$ per ogni $n\ge N$. Siano $s_n=\sum_{k=N}^na_k$,
+$t_n=\sum_{k=N}^nb_k$: allora $s_n\le t_n$. Se $\sum b_n$ converge a $t$, $t_n\le t$ (crescente), quindi
+$s_n\le t$: $(s_n)$ crescente e limitata converge. Se $\sum a_n$ diverge, $s_n\to+\infty$ e per il
+confronto $t_n\to+\infty$.
+\end{dimo}
+\begin{teorema}[criterio del confronto asintotico \Dm\ (Teor.~6.6)]
+Se $a_n,b_n>0$ e $a_n\sim b_n$, allora $\sum a_n$ e $\sum b_n$ hanno lo stesso carattere.
+\end{teorema}\label{dim:confrasint}
+\begin{dimo}
+$\frac{b_n}{a_n}\to1$, quindi definitivamente $\frac12<\frac{b_n}{a_n}<\frac32$, cioè $\frac12a_n<b_n<\frac32a_n$.
+Da $b_n<\frac32a_n$: se $\sum a_n$ converge, converge $\sum b_n$; da $\frac12a_n<b_n$: se $\sum a_n$
+diverge, diverge $\sum b_n$. Per simmetria vale anche scambiando i ruoli.
+\end{dimo}
+\begin{teorema}[serie armonica e armonica generalizzata \Dm\ per la divergenza dell'armonica]
+$\displaystyle\sum_{n\ge1}\frac1{n^\alpha}$ converge se e solo se $\alpha>1$. In particolare la serie armonica $\sum\frac1n$ diverge.
+\end{teorema}\label{dim:armonica}
+\begin{dimo}[divergenza della serie armonica]
+$\ln\big(1+\frac1n\big)\sim\frac1n$ e entrambe sono positive: per il confronto asintotico basta vedere che
+$\sum\ln\big(1+\frac1n\big)$ diverge. Ma è telescopica:
+$s_n=\sum_{k=1}^n\big(\ln(k+1)-\ln k\big)=\ln(n+1)\to+\infty$.
+Per $\alpha\le1$: $\frac1{n^\alpha}\ge\frac1n$ e si conclude per confronto. Per $\alpha=1+\beta>1$:
+$b_n=\frac1{n^\beta}-\frac1{(n+1)^\beta}$ ha somma telescopica $1$ e $b_n\sim\frac{\beta}{n^{1+\beta}}$ (dallo
+sviluppo $(1+\frac1n)^{-\beta}=1-\frac\beta n+o(\frac1n)$), quindi $\sum\frac1{n^\alpha}$ converge per confronto asintotico.
+\end{dimo}
+\begin{teorema}[criteri della radice e del rapporto per le serie \Dm\ (Teor.~6.8) \uscita]
+Sia $a_n\ge0$. (1) Se $\sqrt[n]{a_n}\to\ell$: $\ell<1\Rightarrow\sum a_n$ converge; $\ell>1\Rightarrow$ diverge.
+(2) Se $a_n>0$ e $\frac{a_{n+1}}{a_n}\to\ell$: $\ell<1\Rightarrow$ converge; $\ell>1\Rightarrow$ diverge.
+Se $\ell=1$ non si può concludere ($\sum\frac1n$ e $\sum\frac1{n^2}$ hanno entrambe $\ell=1$).
+\end{teorema}\label{dim:rappserie}
+\begin{dimo}[rapporto]
+($\ell<1$) Con $q=\frac{1+\ell}2\in\,]\ell,1[$: definitivamente $a_{n+1}<qa_n$, quindi (come nel cap.~B3)
+$a_n\le Cq^n$ per $n\ge N$, e $\sum q^n$ converge (geometrica): confronto. ($\ell>1$) Definitivamente
+$a_{n+1}>a_n>0$: $a_n$ non tende a $0$, la serie diverge per la condizione necessaria. (La radice è
+analoga: $a_n<q^n$ definitivamente se $\ell<1$; $a_n>1$ definitivamente se $\ell>1$.)
+\end{dimo}
+\begin{metodo}[serie a termini positivi: quale criterio?]
+\begin{itemize}
+\item Termine generale con potenze, radici, logaritmi, funzioni di $\frac1n$: \textbf{sviluppo/asintotico} e confronto con $\sum\frac1{n^\alpha}$. È il metodo dei temi d'esame.
+\item Fattoriali, esponenziali $a^n$: \textbf{rapporto}. Potenze $n$-esime $(\dots)^n$: \textbf{radice}.
+\item Prima di tutto: $a_n\to0$? Se no, la serie non converge.
+\end{itemize}
+\end{metodo}
+
+\subsection{Serie a termini di segno variabile}
+\begin{definizione}[Def.~6.9]
+$\sum a_n$ è \textbf{assolutamente convergente} se $\sum|a_n|$ converge.
+\end{definizione}
+\begin{teorema}[assolutamente convergente $\Rightarrow$ convergente \Dm\ (Teor.~6.10)]\end{teorema}\label{dim:assoluta}
+\begin{dimo}
+Siano $a_n^+=\max\{a_n,0\}$ e $a_n^-=\max\{-a_n,0\}$. Allora $a_n=a_n^+-a_n^-$, $0\le a_n^\pm\le|a_n|$.
+Per confronto $\sum a_n^+$ e $\sum a_n^-$ convergono, quindi per linearità converge $\sum a_n=\sum(a_n^+-a_n^-)$.
+\end{dimo}
+\begin{teorema}[criterio di Leibniz (Teor.~6.11) \uscita]
+Se $a_n\ge0$, $(a_n)$ è \textbf{decrescente} (definitivamente) e $a_n\to0$, allora $\sum(-1)^na_n$ converge.
+\end{teorema}
+\begin{esempio}
+La serie $\sum\frac{(-1)^n}n$ converge per Leibniz, ma non assolutamente, perché $\sum\frac1n$ diverge:
+si dice \emph{semplicemente} convergente. Invece $\sum\frac{\sin n}{n^2}$ converge assolutamente, perché
+$|a_n|\le\frac1{n^2}$.
+\end{esempio}
+\begin{metodo}[serie con $(-1)^n$, come nel tema di gennaio 2026]
+\begin{enumerate}
+\item \textbf{Assoluta}: studia $\sum|a_n|$ con gli asintotici (serie a termini positivi).
+\item \textbf{Semplice}: se non c'è assoluta convergenza, prova Leibniz: verifica $a_n\ge0$, $a_n\to0$ e la \emph{monotonia} (spesso: $a_n=g(\frac1n)$ con $g$ crescente vicino a $0$).
+\item Se il termine è una differenza di due pezzi, ciascuno ``alla Leibniz'', usa la linearità.
+\end{enumerate}
+\end{metodo}
+
+\subsection{Serie di Taylor (cenni)}
+Se $f$ ha derivate di ogni ordine, la \textbf{serie di Taylor} di centro $x_0$ è
+$\sum_k\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$. Per esempio, per ogni $x\in\R$:
+$e^x=\sum_{k\ge0}\frac{x^k}{k!}$, $\sin x=\sum_{k\ge0}(-1)^k\frac{x^{2k+1}}{(2k+1)!}$; per $|x|<1$:
+$\frac1{1-x}=\sum_{k\ge0}x^k$. (Si dimostrano con la formula di Taylor con resto di Lagrange, Teor.~6.12.)
+
+\begin{collegamento}
+\vaiesercizi{B6.1}{B6.28}
+Gli esercizi \ref{E-es:B6.21}--\ref{E-es:B6.25} sono le serie dei temi d'esame 2025--2026.
+\end{collegamento}

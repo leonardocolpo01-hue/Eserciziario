@@ -1,0 +1,137 @@
+% =====================================================================
+\section{Funzioni}\label{sec:B2}
+% =====================================================================
+Corrisponde al capitolo 2 della dispensa. Le funzioni elementari e i grafici sono nei capp.~A8, A9,
+A11: qui ci sono le \emph{definizioni} che possono essere chieste alla prova di teoria (iniettiva,
+suriettiva, biettiva, monotona, pari, dispari, periodica, limitata, dominio, immagine, composta,
+inversa) e le due dimostrazioni \Dm: \emph{una funzione strettamente monotona è iniettiva} e la
+\emph{formula per $\settsh$}.
+
+\subsection{Funzioni tra insiemi}
+\begin{definizione}[Def.~2.1--2.2]
+Una \textbf{funzione} $f:A\to B$ è una legge che associa a \emph{ogni} $x\in A$ (il \textbf{dominio})
+\emph{uno e un solo} $f(x)\in B$ (il \textbf{codominio}). L'\textbf{immagine} di $f$ è
+$f(A)=\{f(x):x\in A\}\subset B$; più in generale, per $E\subset A$, $f(E)=\{f(x):x\in E\}$. La
+\textbf{controimmagine} di $F\subset B$ è $f^{-1}(F)=\{x\in A: f(x)\in F\}$.
+\end{definizione}
+\begin{definizione}[Def.~2.10: iniettiva, suriettiva, biettiva \uscita]
+$f:A\to B$ è
+\begin{itemize}
+\item \textbf{iniettiva} se $\forall x_1,x_2\in A,\ x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)$ (equivalentemente $f(x_1)=f(x_2)\Rightarrow x_1=x_2$);
+\item \textbf{suriettiva} se $f(A)=B$, cioè $\forall y\in B,\ \exists x\in A,\ f(x)=y$;
+\item \textbf{biettiva} se è iniettiva e suriettiva: $\forall y\in B,\ \exists!\,x\in A,\ f(x)=y$.
+\end{itemize}
+\end{definizione}
+\begin{semplice}
+Graficamente (per $f:\R\to\R$): iniettiva significa che ogni retta orizzontale incontra il grafico
+\emph{al più una volta}; suriettiva che ogni retta orizzontale $y=b$ con $b$ nel codominio lo incontra
+\emph{almeno una volta}. $x\mapsto x^2$ da $\R$ a $\R$ non è né iniettiva ($(-1)^2=1^2$) né suriettiva
+($-1$ non è un quadrato); da $[0,+\infty[$ a $[0,+\infty[$ è biettiva.
+\end{semplice}
+
+\subsection{Funzioni reali di variabile reale: proprietà}
+\begin{definizione}[Def.~2.3--2.8]
+Sia $f:D\to\R$, $D\subset\R$.
+\begin{itemize}
+\item \textbf{Dominio naturale}: il più grande $D$ su cui l'espressione ha senso (cap.~A11). \textbf{Grafico}: $\{(x,f(x)):x\in D\}$.
+\item \textbf{Pari}: $D$ simmetrico e $f(-x)=f(x)$ $\forall x\in D$. \textbf{Dispari}: $D$ simmetrico e $f(-x)=-f(x)$ $\forall x\in D$.
+\item \textbf{Crescente}: $\forall x_1,x_2\in D,\ x_1<x_2\Rightarrow f(x_1)\le f(x_2)$; \textbf{strettamente crescente}: $x_1<x_2\Rightarrow f(x_1)<f(x_2)$. Analogamente \textbf{decrescente} ($\ge$) e \textbf{strettamente decrescente} ($>$). \textbf{Monotona}: crescente o decrescente.
+\item \textbf{Limitata superiormente} se $f(D)$ lo è: $\exists M,\ \forall x\in D,\ f(x)\le M$; \textbf{inferiormente} analogamente; \textbf{limitata} se entrambe, cioè $\exists M,\ \forall x\in D,\ |f(x)|\le M$. Si pone $\sup_Df=\sup f(D)$, $\inf_Df=\inf f(D)$.
+\item \textbf{Periodica} di periodo $T>0$: $\forall x\in D$, $x+T\in D$ e $f(x+T)=f(x)$.
+\end{itemize}
+\end{definizione}
+\begin{esempio}[funzioni a tratti, parte intera, mantissa]
+La \textbf{parte intera} $\lfloor x\rfloor$ è il più grande intero $\le x$: $\lfloor2{,}7\rfloor=2$,
+$\lfloor-2{,}7\rfloor=-3$. La \textbf{mantissa} (parte frazionaria) è $x-\lfloor x\rfloor\in[0,1[$:
+è periodica di periodo $1$. Entrambe sono funzioni definite a tratti, con salti negli interi.
+\end{esempio}
+\begin{errori}
+\begin{itemize}
+\item ``Crescente'' nel linguaggio della dispensa permette tratti costanti; per escluderli si dice ``strettamente crescente''.
+\item $\frac1x$ è strettamente decrescente su $]0,+\infty[$ e su $]-\infty,0[$, ma \emph{non} su $\R\setminus\{0\}$.
+\item Per dire che $f$ non è limitata non basta che ``vada all'infinito'' a occhio: serve mostrare che per ogni $M$ esiste $x$ con $f(x)>M$.
+\end{itemize}
+\end{errori}
+
+\subsection{Composizione}
+\begin{definizione}[Def.~2.9]
+Se $g:A\to B$ e $f:B'\to C$ con $g(A)\subset B'$, la \textbf{composta} è $f\circ g:A\to C$,
+$(f\circ g)(x)=f(g(x))$. Per funzioni reali il dominio di $f\circ g$ è $\{x\in\dom g: g(x)\in\dom f\}$.
+\end{definizione}
+\begin{esempio}
+$f(x)=\ln x$, $g(x)=x^2-1$: $(f\circ g)(x)=\ln(x^2-1)$ con dominio $|x|>1$; $(g\circ f)(x)=(\ln x)^2-1$
+con dominio $x>0$. In generale $f\circ g\ne g\circ f$.
+\end{esempio}
+
+\subsection{Funzione inversa}
+\begin{definizione}[Def.~2.12]
+Se $f:A\to B$ è biettiva, la \textbf{funzione inversa} $f^{-1}:B\to A$ associa a ogni $y\in B$ l'unico
+$x\in A$ con $f(x)=y$. Allora $f^{-1}(f(x))=x$ per $x\in A$ e $f(f^{-1}(y))=y$ per $y\in B$.
+Se $f:D\to\R$ è solo iniettiva, si considera $f:D\to f(D)$, che è biettiva, e se ne prende l'inversa.
+\end{definizione}
+\begin{teorema}[Prop.~2.13]
+Il grafico di $f^{-1}$ è il simmetrico del grafico di $f$ rispetto alla retta $y=x$. Se $f$ è
+strettamente crescente (decrescente), anche $f^{-1}$ lo è.
+\end{teorema}
+\begin{metodo}[calcolare l'inversa]
+Scrivi $y=f(x)$, ricava $x$ in funzione di $y$ (verificando che la soluzione sia unica nel dominio),
+poi scrivi $f^{-1}(y)=\dots$ e indica il dominio di $f^{-1}$, che è l'immagine di $f$.
+\end{metodo}
+\begin{esempio}
+$f(x)=\frac{x+1}{x-2}$, $x\ne2$. $y=\frac{x+1}{x-2}\iff y(x-2)=x+1\iff x(y-1)=2y+1\iff x=\frac{2y+1}{y-1}$
+(per $y\ne1$). Quindi $f$ è iniettiva, $f(\R\setminus\{2\})=\R\setminus\{1\}$ e $f^{-1}(y)=\frac{2y+1}{y-1}$.
+\end{esempio}
+
+\begin{teorema}[strettamente monotona $\Rightarrow$ iniettiva \Dm\ (Teor.~2.11)]
+Se $f:D\to\R$ è strettamente monotona, allora $f$ è iniettiva.
+\end{teorema}\label{dim:monotonainiettiva}
+\begin{dimo}
+Supponiamo $f$ strettamente crescente. Siano $x_1,x_2\in D$ con $x_1\ne x_2$; a meno di scambiare i
+nomi, possiamo supporre $x_1<x_2$. Per la stretta crescenza $f(x_1)<f(x_2)$, quindi in particolare
+$f(x_1)\ne f(x_2)$. Dunque $f$ è iniettiva. Il caso strettamente decrescente è identico, con
+$f(x_1)>f(x_2)$.
+\end{dimo}
+Il \emph{viceversa è falso}: $f(x)=\frac1x$ è iniettiva su $\R\setminus\{0\}$ ma non è monotona; anche
+$f(x)=x$ per $x\in[0,1]$, $f(x)=3-x$ per $x\in\,]1,2]$ è iniettiva e non monotona (su un intervallo,
+una funzione \emph{continua} e iniettiva è invece strettamente monotona: cap.~B4).
+
+\subsection{Funzioni elementari: dove trovarle}
+Potenze e radici (Def.~2.14--2.16): capp.~A1, A3. Esponenziali e logaritmi, numero di Nepero
+(Def.~2.17--2.21): cap.~A8. Trigonometriche e loro inverse: cap.~A9. Grafici e trasformazioni: cap.~A11.
+
+\subsection{Funzioni iperboliche e loro inverse}
+\begin{definizione}
+\[
+\sinh x=\frac{e^x-e^{-x}}2,\qquad \cosh x=\frac{e^x+e^{-x}}2,\qquad \tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}.
+\]
+\end{definizione}
+\begin{teorema}[proprietà]
+$\cosh^2x-\sinh^2x=1$; $\sinh$ è dispari, strettamente crescente, $\sinh(\R)=\R$; $\cosh$ è pari,
+$\cosh x\ge1$, strettamente crescente su $[0,+\infty[$; $\tanh$ è dispari, strettamente crescente,
+$\tanh(\R)=\ ]-1,1[$, con asintoti $y=\pm1$.
+\end{teorema}
+\begin{dimo}[di $\cosh^2x-\sinh^2x=1$]
+$\cosh^2x-\sinh^2x=(\cosh x-\sinh x)(\cosh x+\sinh x)=e^{-x}\cdot e^{x}=1$.
+\end{dimo}
+Le inverse: $\settsh:\R\to\R$ (inversa di $\sinh$), $\settch:[1,+\infty[\to[0,+\infty[$ (inversa di
+$\cosh$ ristretto a $[0,+\infty[$), $\settth:\,]-1,1[\to\R$ (inversa di $\tanh$).
+\begin{teorema}[formula per $\settsh$ \Dm]
+$\forall y\in\R,\quad \settsh(y)=\ln\big(y+\sqrt{y^2+1}\big)$.
+\end{teorema}\label{dim:settsh}
+\begin{dimo}
+Sia $y\in\R$. Cerco $x\in\R$ con $\sinh x=y$:
+\[
+\frac{e^x-e^{-x}}2=y\iff e^{2x}-2ye^x-1=0\quad\text{(moltiplicando per }2e^x>0\text{)}.
+\]
+Con $z=e^x$: $z^2-2yz-1=0$, con $\Delta=4y^2+4=4(1+y^2)>0$ e radici
+$z_1=y-\sqrt{1+y^2}$, $z_2=y+\sqrt{1+y^2}$. Poiché $\sqrt{1+y^2}>\sqrt{y^2}=|y|\ge y$, si ha $z_1<0$:
+va scartata perché $z=e^x>0$. Invece $z_2>0$ (perché $\sqrt{1+y^2}>|y|\ge-y$). Quindi l'unica soluzione
+è $e^x=y+\sqrt{1+y^2}$, cioè $x=\ln\big(y+\sqrt{y^2+1}\big)$. Questo dimostra che $\sinh$ è biettiva da
+$\R$ in $\R$ e dà la formula dell'inversa.
+\end{dimo}
+Analogamente (esercizi \ref{E-es:B2.17}, \ref{E-es:B2.18}): $\settch(y)=\ln\big(y+\sqrt{y^2-1}\big)$ per
+$y\ge1$, e $\settth(y)=\frac12\ln\frac{1+y}{1-y}$ per $|y|<1$.
+
+\begin{collegamento}
+\vaiesercizi{B2.1}{B2.26}
+\end{collegamento}

@@ -1,0 +1,164 @@
+% =====================================================================
+\section{Trigonometria}\label{sec:A9}
+% =====================================================================
+Nel test hai scritto $\sin\frac\pi6=\frac{\sqrt3}2$ e $\tan\frac\pi4=\frac12$. I valori notevoli vanno
+saputi \emph{a memoria e senza esitazione}: compaiono nei limiti notevoli, negli sviluppi di Taylor,
+negli integrali e nelle soluzioni delle equazioni differenziali ($e^{-t}\cos2t$). Qui trovi anche la
+disuguaglianza $|\sin x|\le|x|$ e la formula di prostaferesi, che servono per la dimostrazione (D)
+della continuità del seno.
+
+\subsection{Radianti e circonferenza goniometrica}
+\begin{definizione}
+La misura in \textbf{radianti} di un angolo è la lunghezza dell'arco che esso stacca sulla circonferenza
+di raggio $1$. Un giro completo misura $2\pi$, quindi
+\[ \alpha_{\text{rad}}=\frac{\pi}{180}\,\alpha_{\text{gradi}}:\qquad 30^\circ=\tfrac\pi6,\ 45^\circ=\tfrac\pi4,\ 60^\circ=\tfrac\pi3,\ 90^\circ=\tfrac\pi2,\ 180^\circ=\pi. \]
+Sulla circonferenza goniometrica (centro l'origine, raggio $1$) il punto $P$ associato all'angolo $x$
+(misurato in senso antiorario dal semiasse positivo delle $x$) ha coordinate
+\[ P=(\cos x,\ \sin x),\qquad \tan x=\frac{\sin x}{\cos x}\ \ \Big(x\ne\frac\pi2+k\pi\Big). \]
+\end{definizione}
+In Analisi gli angoli sono \textbf{sempre in radianti}: il limite $\frac{\sin x}{x}\to1$ è vero solo così.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.1]
+\draw[->] (-1.3,0)--(1.4,0) node[right]{$x$};
+\draw[->] (0,-1.2)--(0,1.3) node[above]{$y$};
+\draw[thick] (0,0) circle (1);
+\coordinate (P) at (40:1);
+\draw[very thick,teoria] (0,0)--(P);
+\draw[dashed] (P)--(P|-0,0) node[below]{$\cos x$};
+\draw[dashed] (P)--(0,0|-P) node[left]{$\sin x$};
+\fill (P) circle (0.025) node[above right]{$P$};
+\draw (0.25,0) arc (0:40:0.25); \node at (20:0.38) {$x$};
+\draw[errore,thick] (1,0)--(1,{tan(40)}) node[right]{$\tan x$};
+\draw[dotted] (0,0)--(1,{tan(40)});
+\end{tikzpicture}
+\end{center}
+
+\subsection{Valori notevoli}
+\begin{teorema}[da sapere a memoria]
+\renewcommand{\arraystretch}{1.6}
+\begin{center}
+\begin{tabular}{c|ccccc|ccc}
+\toprule
+$x$ & $0$ & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$ & $\pi$ & $\frac32\pi$ & $2\pi$\\\midrule
+$\sin x$ & $0$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & $1$ & $0$ & $-1$ & $0$\\
+$\cos x$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$ & $-1$ & $0$ & $1$\\
+$\tan x$ & $0$ & $\frac{\sqrt3}3$ & $1$ & $\sqrt3$ & $\nexists$ & $0$ & $\nexists$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+\begin{semplice}
+\textbf{Trucco per ricordarli}: la riga del seno nel primo quadrante è
+$\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2$; quella del coseno è la stessa
+al contrario. Controllo di buon senso: $\frac\pi6$ è un angolo piccolo, quindi il seno è piccolo
+($\frac12$) e il coseno grande ($\frac{\sqrt3}2\approx0{,}87$). A $\frac\pi4$ seno e coseno sono
+uguali, quindi $\tan\frac\pi4=1$.
+\end{semplice}
+
+\subsection{Relazioni fondamentali e archi associati}
+\begin{teorema}
+\[ \sin^2x+\cos^2x=1,\qquad -1\le\sin x\le1,\quad -1\le\cos x\le1,\qquad 1+\tan^2x=\frac1{\cos^2x}. \]
+\textbf{Periodicità}: $\sin$ e $\cos$ hanno periodo $2\pi$, $\tan$ ha periodo $\pi$.\\
+\textbf{Parità}: $\sin(-x)=-\sin x$ e $\tan(-x)=-\tan x$ (dispari), $\cos(-x)=\cos x$ (pari).\\
+\textbf{Archi associati}:
+\[
+\begin{array}{lll}
+\sin(\pi-x)=\sin x & \cos(\pi-x)=-\cos x & \tan(\pi-x)=-\tan x\\
+\sin(\pi+x)=-\sin x & \cos(\pi+x)=-\cos x & \tan(\pi+x)=\tan x\\
+\sin(\frac\pi2-x)=\cos x & \cos(\frac\pi2-x)=\sin x & \\
+\sin(\frac\pi2+x)=\cos x & \cos(\frac\pi2+x)=-\sin x &
+\end{array}
+\]
+\end{teorema}
+\begin{semplice}
+Non serve imparare la tabella degli archi associati: disegna la circonferenza, metti l'angolo $x$
+piccolo nel primo quadrante e guarda dove va il punto. Per esempio $\frac56\pi=\pi-\frac\pi6$ sta nel
+secondo quadrante, simmetrico di $\frac\pi6$ rispetto all'asse $y$: stesso seno ($\frac12$), coseno
+opposto ($-\frac{\sqrt3}2$).
+\end{semplice}
+
+\subsection{Formule}
+\begin{teorema}[formule di addizione, duplicazione, bisezione, prostaferesi]
+\begin{align*}
+\sin(a\pm b)&=\sin a\cos b\pm\cos a\sin b, & \cos(a\pm b)&=\cos a\cos b\mp\sin a\sin b,\\
+\sin2x&=2\sin x\cos x, & \cos2x&=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x,\\
+\cos^2x&=\frac{1+\cos2x}{2}, & \sin^2x&=\frac{1-\cos2x}{2},\\
+\end{align*}
+\[ \sin p-\sin q=2\cos\frac{p+q}2\,\sin\frac{p-q}2,\qquad \cos p-\cos q=-2\sin\frac{p+q}2\,\sin\frac{p-q}2. \]
+\end{teorema}
+Le formule $\cos^2x=\frac{1+\cos2x}2$ e $\sin^2x=\frac{1-\cos2x}2$ servono negli integrali
+($\int\sin^2x\,dx$). La prostaferesi serve per dimostrare che il seno è continuo.
+
+\subsection{Una disuguaglianza fondamentale}
+\begin{teorema}
+Per ogni $x\in\R$:\qquad $|\sin x|\le|x|$. \qquad Inoltre, per $0<x<\frac\pi2$: \ $\sin x<x<\tan x$.
+\end{teorema}
+\begin{semplice}
+Per $0<x<\frac\pi2$: $\sin x$ è la lunghezza del segmento verticale da $P$ all'asse, $x$ è la lunghezza
+dell'arco, che è più lungo; $\tan x$ è il segmento tangente, ancora più lungo (vedi la figura sopra).
+Per $x\ge\frac\pi2>1$ la disuguaglianza è ovvia perché $|\sin x|\le1$. Da $\sin x<x<\tan x$ nascerà il
+limite notevole $\lim_{x\to0}\frac{\sin x}x=1$.
+\end{semplice}
+
+\subsection{Grafici e funzioni inverse}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=12cm,height=5cm,xmin=-6.6,xmax=6.6,ymin=-2.6,ymax=2.6,
+  xtick={-6.283,-4.712,-3.1416,-1.5708,1.5708,3.1416,4.712,6.283},
+  xticklabels={$-2\pi$,$-\frac32\pi$,$-\pi$,$-\frac\pi2$,$\frac\pi2$,$\pi$,$\frac32\pi$,$2\pi$},
+  ytick={-1,1},samples=200,legend style={font=\footnotesize,at={(1,1)},anchor=north east}]
+\addplot[very thick,teoria,domain=-6.6:6.6]{sin(deg(x))}; \addlegendentry{$\sin x$}
+\addplot[very thick,errore,domain=-6.6:6.6]{cos(deg(x))}; \addlegendentry{$\cos x$}
+\addplot[thick,semplice,domain=-1.25:1.25]{tan(deg(x))}; \addlegendentry{$\tan x$}
+\addplot[thick,semplice,domain=1.89:4.39]{tan(deg(x))};
+\addplot[thick,semplice,domain=-4.39:-1.89]{tan(deg(x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{definizione}[funzioni trigonometriche inverse]
+\begin{itemize}
+\item $\arcsin:[-1,1]\to[-\frac\pi2,\frac\pi2]$: \ $\arcsin y$ è l'unico $x\in[-\frac\pi2,\frac\pi2]$ con $\sin x=y$.
+\item $\arccos:[-1,1]\to[0,\pi]$: \ $\arccos y$ è l'unico $x\in[0,\pi]$ con $\cos x=y$.
+\item $\arctan:\R\to\ ]-\frac\pi2,\frac\pi2[$: \ $\arctan y$ è l'unico $x\in\ ]-\frac\pi2,\frac\pi2[$ con $\tan x=y$.
+\end{itemize}
+$\arctan$ è crescente e si avvicina a $\frac\pi2$ per $y\to+\infty$ e a $-\frac\pi2$ per $y\to-\infty$:
+il suo grafico ha due \textbf{asintoti orizzontali} $y=\pm\frac\pi2$.
+\end{definizione}
+Attenzione: $\arcsin(\sin x)=x$ \emph{solo} se $x\in[-\frac\pi2,\frac\pi2]$; per esempio
+$\arcsin(\sin\frac34\pi)=\arcsin\frac{\sqrt2}2=\frac\pi4$.
+
+\subsection{Equazioni e disequazioni elementari}
+\begin{metodo}[equazioni elementari, $k\in\Z$]
+\begin{itemize}
+\item $\sin x=a$ ($|a|\le1$): \ $x=\arcsin a+2k\pi\ \ \vee\ \ x=\pi-\arcsin a+2k\pi$.
+\item $\cos x=a$ ($|a|\le1$): \ $x=\pm\arccos a+2k\pi$.
+\item $\tan x=a$: \ $x=\arctan a+k\pi$.
+\end{itemize}
+Se $|a|>1$, $\sin x=a$ e $\cos x=a$ non hanno soluzioni. Equazioni più complicate si riconducono a
+queste con le formule o con sostituzioni ($t=\cos x$, ecc.).
+\end{metodo}
+\begin{metodo}[disequazioni elementari]
+Risolvi prima l'equazione associata nell'intervallo $[0,2\pi[$, segna i punti sulla circonferenza e
+leggi gli archi in cui vale la disuguaglianza (per $\sin x>a$: i punti sopra la retta $y=a$; per
+$\cos x>a$: i punti a destra della retta $x=a$). Poi aggiungi la periodicità.
+\end{metodo}
+\begin{esempio}
+$\sin x>\frac12$ in $[0,2\pi[$: l'equazione dà $\frac\pi6$ e $\frac56\pi$; i punti con ordinata maggiore di $\frac12$ stanno sull'arco tra i due: $\frac\pi6<x<\frac56\pi$. In $\R$: $\frac\pi6+2k\pi<x<\frac56\pi+2k\pi$.
+\end{esempio}
+
+\begin{errori}
+\begin{itemize}
+\item $\sin\frac\pi6=\frac{\sqrt3}2$ \textbf{NO}: $\frac12$. E $\tan\frac\pi4=1$, non $\frac12$.
+\item Usare i gradi in Analisi: $\sin30$ è il seno di $30$ radianti.
+\item $\sin2x=2\sin x$ \textbf{NO}: $\sin2x=2\sin x\cos x$. E $\sin(a+b)\ne\sin a+\sin b$.
+\item Dimenticare le soluzioni periodiche ($+2k\pi$) o la seconda famiglia ($\pi-\arcsin a$).
+\item $\arcsin(\sin x)=x$ per ogni $x$ \textbf{NO}.
+\item $\sin^2x$ significa $(\sin x)^2$, mentre $\sin(x^2)$ è un'altra funzione.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A9.1}{A9.24}
+Il primo blocco \livello{1} va fatto finché non lo sai senza guardare la tabella.
+\end{collegamento}

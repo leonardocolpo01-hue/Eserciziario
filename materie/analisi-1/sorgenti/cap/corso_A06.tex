@@ -1,0 +1,113 @@
+% =====================================================================
+\section{Valore assoluto}\label{sec:A6}
+% =====================================================================
+Il valore assoluto compare in quasi ogni studio di funzione d'esame (gennaio 2026:
+$f(x)=\frac{x^2+2|x-1|+1}{x+2}$) ed è la causa di uno degli errori più ricorrenti nei temi del tuo
+corso: \emph{il valore assoluto va spezzato in ogni calcolo e dà asintoti obliqui diversi in $+\infty$ e
+$-\infty$}. Nel test hai sbagliato $|x-2|<3$ e $|2x-1|\le3$ nello stesso modo: hai preso la zona esterna.
+
+\subsection{Definizione e significato}
+\begin{definizione}[valore assoluto]
+\[
+|a|=\begin{cases}a & \text{se } a\ge0\\ -a & \text{se } a<0\end{cases}
+\qquad\text{e quindi}\qquad
+|A(x)|=\begin{cases}A(x) & \text{dove } A(x)\ge0\\ -A(x) & \text{dove } A(x)<0.\end{cases}
+\]
+\end{definizione}
+\begin{semplice}
+$|a|$ è la \emph{distanza} di $a$ da $0$ sulla retta, e $|x-c|$ è la distanza tra $x$ e $c$. Così
+$|x-2|<3$ si legge ``i punti a distanza minore di $3$ da $2$'': sono quelli tra $2-3=-1$ e $2+3=5$.
+Il segno meno nella definizione serve a rendere positivo un numero negativo: $|-7|=-(-7)=7$.
+Quindi $-x$ \emph{non} è necessariamente negativo: se $x=-5$, $-x=5$.
+\end{semplice}
+
+\begin{teorema}[proprietà, $a,b\in\R$]
+\[
+|a|\ge0,\quad |a|=0\iff a=0,\quad |-a|=|a|,\quad |ab|=|a||b|,\quad \Big|\frac ab\Big|=\frac{|a|}{|b|},
+\]
+\[ |a|^2=a^2,\qquad \sqrt{a^2}=|a|, \]
+\[
+|a+b|\le|a|+|b|\ \ \text{(disuguaglianza triangolare, dimostrazione nel cap.~B1)},\qquad \big||a|-|b|\big|\le|a-b|.
+\]
+In generale $|a+b|\ne|a|+|b|$: $|3+(-5)|=2\ne8$.
+\end{teorema}
+
+\subsection{Equazioni}
+\begin{teorema}[equazioni con valore assoluto]
+\begin{itemize}
+\item $|A|=k$ con $k>0$ $\iff A=k\ \vee\ A=-k$;\quad con $k=0$ $\iff A=0$;\quad con $k<0$: \emph{impossibile}.
+\item $|A|=|B|\iff A=B\ \vee\ A=-B$.
+\item $|A|=B(x)$: si risolve \textbf{per casi} (vedi il metodo sotto), oppure $\iff B\ge0$ e ($A=B$ o $A=-B$).
+\end{itemize}
+\end{teorema}
+
+\subsection{Disequazioni: le due forme fondamentali}
+\begin{teorema}[il cuore del capitolo, $k>0$]
+\[
+\boxed{|A|<k\iff -k<A<k}\qquad\qquad \boxed{|A|>k\iff A<-k\ \ \vee\ \ A>k}
+\]
+(analogamente con $\le$ e $\ge$). Valgono anche con $k$ sostituito da un'espressione $B(x)$:
+$|A|<B\iff -B<A<B$ \ e \ $|A|>B\iff A<-B\ \vee\ A>B$.
+\end{teorema}
+\begin{semplice}
+\textbf{Minore} $\Rightarrow$ zona \textbf{interna} (un sistema: le due condizioni valgono \emph{insieme}).
+\textbf{Maggiore} $\Rightarrow$ zona \textbf{esterna} (un'unione: basta che valga \emph{una} delle due).
+Se ti confondi, prova un numero: per $|x-2|<3$ il punto $x=2$ dà $0<3$, quindi il centro dell'intervallo
+è soluzione e la zona giusta è quella interna.
+\end{semplice}
+\begin{esempio}[l'ultimo errore del test]
+$|2x-1|\le3\iff-3\le2x-1\le3\iff-2\le2x\le4\iff-1\le x\le2$. Si lavora sulla catena di
+disuguaglianze in un colpo solo, sommando $1$ e dividendo per $2>0$ in tutti e tre i membri.
+\end{esempio}
+\begin{esempio}
+$|x^2-5|<4\iff-4<x^2-5<4\iff1<x^2<9$, cioè $x^2>1$ \emph{e} $x^2<9$: $1<|x|<3$, quindi
+$]-3,-1[\,\cup\,]1,3[$.
+\end{esempio}
+Casi particolari: $|A|<k$ con $k\le0$ non ha soluzioni; $|A|>k$ con $k<0$ è sempre vera (dove $A$ esiste).
+
+\subsection{Il metodo generale: spezzare in casi}
+\begin{metodo}[più valori assoluti, o valore assoluto insieme ad altri termini]
+\begin{enumerate}
+\item Trova dove ciascun argomento si annulla: questi punti dividono $\R$ in intervalli.
+\item In ogni intervallo ogni valore assoluto ha un segno fisso: riscrivilo \emph{senza} valore assoluto.
+\item Risolvi l'equazione o disequazione ottenuta \emph{in quell'intervallo} e \textbf{interseca} il risultato con l'intervallo.
+\item La soluzione finale è l'\textbf{unione} dei risultati dei vari intervalli.
+\end{enumerate}
+\end{metodo}
+\begin{esempio}
+$|x|+|x-2|=4$. Punti: $0$ e $2$.
+\begin{itemize}
+\item $x<0$: $-x-(x-2)=4\iff-2x=2\iff x=-1$: accettabile perché $-1<0$.
+\item $0\le x<2$: $x-(x-2)=4\iff2=4$: nessuna soluzione.
+\item $x\ge2$: $x+x-2=4\iff x=3$: accettabile.
+\end{itemize}
+Soluzioni: $x=-1$ e $x=3$.
+\end{esempio}
+
+\subsection{Funzioni con valore assoluto: scriverle a tratti}
+\begin{metodo}[il primo passo di ogni studio di funzione con $|\ |$]
+Scrivi subito la funzione \textbf{a tratti}, poi lavora su ciascun tratto separatamente (segno, limiti,
+asintoti, derivate). Ad esempio, per il tema di gennaio 2026:
+\[
+f(x)=\frac{x^2+2|x-1|+1}{x+2}=
+\begin{cases}\dfrac{x^2+2x-1}{x+2} & x\ge1\\[8pt] \dfrac{x^2-2x+3}{x+2} & x<1,\ x\ne-2.\end{cases}
+\]
+Per $x\to+\infty$ si usa il primo tratto, per $x\to-\infty$ il secondo: per questo gli asintoti obliqui
+possono essere diversi (qui $y=x$ in $+\infty$ e $y=x-4$ in $-\infty$).
+\end{metodo}
+
+\begin{errori}
+\begin{itemize}
+\item $|x-2|<3\Rightarrow x<-1\vee x>5$ \textbf{NO}: con il minore la zona è interna, $-1<x<5$.
+\item $|x|=-2\Rightarrow x=\pm2$ \textbf{NO}: un valore assoluto non è mai negativo, impossibile.
+\item $|-x|=x$ \textbf{NO} in generale: $|-x|=|x|$.
+\item $|a+b|=|a|+|b|$ \textbf{NO} (vale solo se $a,b$ hanno lo stesso segno).
+\item Nel metodo per casi, dimenticare di intersecare con l'intervallo (accettare $x=-2$ trovato nel caso $x\ge1$).
+\item Usare la stessa espressione della funzione in $+\infty$ e in $-\infty$ senza spezzare il valore assoluto.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A6.1}{A6.24}
+Gli esercizi \ref{E-es:A6.21} e \ref{E-es:A6.22} sono i primi due punti del tema di gennaio 2026.
+\end{collegamento}

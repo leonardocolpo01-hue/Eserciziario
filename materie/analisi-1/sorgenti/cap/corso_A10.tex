@@ -1,0 +1,96 @@
+% =====================================================================
+\section{Geometria analitica essenziale}\label{sec:A10}
+% =====================================================================
+Della geometria analitica in Analisi servono poche cose, ma servono sempre: la \emph{retta}
+(asintoti obliqui, retta tangente), la \emph{parabola} (segno dei trinomi), l'\emph{iperbole}
+$y=\frac{ax+b}{cx+d}$ (il prototipo di funzione con un asintoto verticale e uno orizzontale) e la
+\emph{circonferenza}.
+
+\subsection{Punti e distanze}
+Dati $A=(x_1,y_1)$ e $B=(x_2,y_2)$:\qquad
+$\overline{AB}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$,\qquad punto medio $M=\big(\frac{x_1+x_2}2,\frac{y_1+y_2}2\big)$.
+
+\subsection{La retta}
+\begin{teorema}[equazioni della retta]
+\begin{itemize}
+\item Forma esplicita: $y=mx+q$, dove $m$ è il \textbf{coefficiente angolare} (pendenza) e $q$ l'ordinata all'origine. Le rette verticali $x=k$ non si scrivono così.
+\item Forma implicita: $ax+by+c=0$; se $b\ne0$, $m=-\frac ab$.
+\item Retta per $P_0=(x_0,y_0)$ con pendenza $m$: \quad $\boxed{y-y_0=m(x-x_0)}$.
+\item Retta per due punti con $x_1\ne x_2$: \quad $m=\dfrac{y_2-y_1}{x_2-x_1}$, poi la formula precedente.
+\item $m=\tan\theta$, dove $\theta$ è l'angolo che la retta forma con il semiasse positivo delle $x$.
+\item Rette \textbf{parallele}: $m_1=m_2$. Rette \textbf{perpendicolari}: $m_1m_2=-1$.
+\item Distanza di $P_0$ dalla retta $ax+by+c=0$: \quad $d=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$.
+\end{itemize}
+\end{teorema}
+\begin{semplice}
+La formula $y-y_0=m(x-x_0)$ è quella che userai per la \textbf{retta tangente} al grafico di $f$ nel
+punto $x_0$: $y=f(x_0)+f'(x_0)(x-x_0)$, dove la pendenza $m=f'(x_0)$ è la derivata (cap.~B5).
+Un \textbf{asintoto obliquo} $y=mx+q$ è anch'esso una retta: la funzione ``si appoggia'' a essa per $x\to\pm\infty$.
+\end{semplice}
+\begin{esempio}
+Retta per $A=(1,2)$ e $B=(3,8)$: $m=\frac{8-2}{3-1}=3$, quindi $y-2=3(x-1)$, cioè $y=3x-1$.
+\end{esempio}
+
+\subsection{La parabola}
+\begin{teorema}[parabola con asse verticale $y=ax^2+bx+c$, $a\ne0$]
+\begin{itemize}
+\item Concavità verso l'alto se $a>0$, verso il basso se $a<0$.
+\item Vertice $V=\Big(-\dfrac b{2a},\,-\dfrac{\Delta}{4a}\Big)$; asse di simmetria $x=-\dfrac b{2a}$.
+\item Intersezioni con l'asse $x$: le soluzioni di $ax^2+bx+c=0$ (due, una o nessuna secondo $\Delta$).
+\item Intersezione con l'asse $y$: $(0,c)$.
+\end{itemize}
+\end{teorema}
+È il disegno che sta dietro alla regola ``positivo fuori dalle radici'' del cap.~A5.
+
+\subsection{La circonferenza}
+Centro $C=(\alpha,\beta)$, raggio $r>0$: \ $(x-\alpha)^2+(y-\beta)^2=r^2$. Sviluppando si ottiene la
+forma $x^2+y^2+ax+by+c=0$, con centro $\big(-\frac a2,-\frac b2\big)$ e raggio
+$r=\sqrt{\frac{a^2}4+\frac{b^2}4-c}$ (se il radicando è positivo). La retta tangente in un punto $P$ è
+perpendicolare al raggio $CP$.
+
+\subsection{L'iperbole equilatera e la funzione omografica}
+\begin{teorema}
+Il grafico di $y=\dfrac kx$ ($k\ne0$) è un'iperbole equilatera con asintoti gli assi. Più in generale la
+\textbf{funzione omografica}
+\[ y=\frac{ax+b}{cx+d}\qquad(c\ne0,\ ad-bc\ne0) \]
+ha \textbf{asintoto verticale} $x=-\dfrac dc$ e \textbf{asintoto orizzontale} $y=\dfrac ac$. Con la
+divisione si scrive $y=\frac ac+\frac{K}{cx+d}$: è l'iperbole $y=\frac kx$ traslata.
+\end{teorema}
+\begin{esempio}
+$y=\dfrac{2x+1}{x-3}=2+\dfrac{7}{x-3}$: asintoti $x=3$ e $y=2$. Per $x$ vicino a $3$ la frazione
+$\frac7{x-3}$ diventa enorme (positiva a destra, negativa a sinistra); per $x$ grande diventa piccola e $y\approx2$.
+\end{esempio}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=7.5cm,height=5.5cm,xmin=-6,xmax=10,ymin=-8,ymax=12,xlabel=$x$,ylabel=$y$,samples=120]
+\addplot[very thick,teoria,domain=-6:2.4]{(2*x+1)/(x-3)};
+\addplot[very thick,teoria,domain=3.6:10]{(2*x+1)/(x-3)};
+\addplot[dashed,errore] coordinates {(3,-8) (3,12)};
+\addplot[dashed,errore,domain=-6:10]{2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Tangenza senza derivate}
+\begin{metodo}[retta tangente a una conica]
+Una retta è tangente a una parabola (o circonferenza) se il sistema retta--curva ha \textbf{una sola}
+soluzione (doppia): si impone $\Delta=0$ all'equazione di secondo grado risolvente.
+\end{metodo}
+\begin{esempio}
+Tangente a $y=x^2$ in $(1,1)$: rette per $(1,1)$: $y=m(x-1)+1$. Sistema: $x^2=mx-m+1$, cioè
+$x^2-mx+m-1=0$, con $\Delta=m^2-4m+4=(m-2)^2$. Tangenza $\iff m=2$: $y=2x-1$.
+Nel cap.~B5 lo ritroverai come $f'(1)=2$ per $f(x)=x^2$.
+\end{esempio}
+
+\begin{errori}
+\begin{itemize}
+\item Confondere la pendenza delle perpendicolari: è $-\frac1m$, non $-m$ né $\frac1m$.
+\item Scrivere una retta verticale come $y=mx+q$: la retta $x=3$ non ha pendenza.
+\item Credere che il grafico non possa mai attraversare un asintoto orizzontale o obliquo: può farlo (l'asintoto riguarda solo il comportamento per $x\to\pm\infty$).
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A10.1}{A10.20}
+L'esercizio \ref{E-es:A10.19} è il grafico del tema di gennaio 2026, a partire dai risultati: è il punto (f) dell'esercizio d'esame.
+\end{collegamento}

@@ -1,0 +1,155 @@
+% =====================================================================
+\section{Numeri, frazioni, potenze}\label{sec:A1}
+% =====================================================================
+Questo capitolo è il pavimento di tutto il resto. Nel test diagnostico l'errore
+$2^3\cdot2^{-5}/2^{-1}=2^{-3}$ (invece di $2^{-1}$) e la confusione tra i segni nelle
+disuguaglianze nascono qui. Non saltarlo anche se ti sembra facile: ogni regola che
+segue la userai centinaia di volte nei limiti, nelle derivate e negli integrali.
+
+\subsection{Gli insiemi numerici}
+\begin{definizione}
+\begin{itemize}
+\item $\N=\{0,1,2,3,\dots\}$: numeri \textbf{naturali} (nella dispensa lo $0$ è incluso).
+\item $\Z=\{\dots,-2,-1,0,1,2,\dots\}$: numeri \textbf{interi}.
+\item $\Q=\left\{\frac pq : p\in\Z,\ q\in\Z\setminus\{0\}\right\}$: numeri \textbf{razionali} (frazioni).
+\item $\R$: numeri \textbf{reali}; i reali non razionali si dicono \textbf{irrazionali} (es.\ $\sqrt2$, $\pi$, $e$).
+\end{itemize}
+Vale $\N\subset\Z\subset\Q\subset\R$. Un razionale ha una scrittura decimale \emph{finita} o
+\emph{periodica}; un irrazionale ha una scrittura decimale infinita non periodica.
+\end{definizione}
+
+\begin{semplice}
+Ogni insieme ``ripara'' un difetto del precedente: in $\N$ non puoi fare $3-5$, in $\Z$ non puoi
+fare $3:5$, in $\Q$ non esiste un numero il cui quadrato sia $2$. In $\R$ invece non mancano
+``buchi'': è la proprietà dell'estremo superiore che vedrai nel capitolo~B1.
+\end{semplice}
+
+\begin{metodo}[da decimale periodico a frazione]
+Numeratore: il numero scritto senza virgola (antiperiodo e periodo compresi) meno il numero
+formato dalle cifre prima del periodo. Denominatore: tanti $9$ quante sono le cifre del periodo,
+seguiti da tanti $0$ quante sono le cifre dell'antiperiodo (dopo la virgola).
+\[
+1{,}2\overline{3}=\frac{123-12}{90}=\frac{111}{90}=\frac{37}{30},\qquad
+0{,}\overline{27}=\frac{27}{99}=\frac{3}{11}.
+\]
+\end{metodo}
+
+\subsection{Frazioni}
+\begin{teorema}[operazioni con le frazioni, $b,d\neq0$]
+\[
+\frac ab+\frac cd=\frac{ad+bc}{bd},\qquad
+\frac ab\cdot\frac cd=\frac{ac}{bd},\qquad
+\frac{a/b}{c/d}=\frac ab\cdot\frac dc\ \ (c\neq0),\qquad
+\frac{ka}{kb}=\frac ab\ \ (k\neq0).
+\]
+\textbf{Segno:} $\ \dfrac{-a}{b}=\dfrac{a}{-b}=-\dfrac ab$ \quad e \quad $\dfrac{-a}{-b}=\dfrac ab$.
+\end{teorema}
+Per sommare conviene usare il \emph{minimo comune multiplo} dei denominatori, non il prodotto:
+\[
+\frac{5}{6}-\frac{7}{10}=\frac{25-21}{30}=\frac{4}{30}=\frac{2}{15}.
+\]
+
+\begin{semplice}
+\textbf{Regola dei segni della divisione} (la stessa della moltiplicazione): una frazione è
+\emph{positiva} se numeratore e denominatore hanno lo \emph{stesso} segno, \emph{negativa} se hanno
+segno \emph{opposto}. È la regola che ti è servita per $\dfrac{-3}{x+2}>0\iff x+2<0$: il
+numeratore $-3$ è sempre negativo, quindi la frazione è positiva solo quando anche il
+denominatore è negativo.
+\end{semplice}
+
+\begin{metodo}[frazione di frazioni]
+Riduci numeratore e denominatore a \emph{una sola} frazione ciascuno, poi moltiplica per il
+reciproco del denominatore:
+\[
+\frac{\frac12-\frac13}{\frac14+\frac16}=\frac{\frac{1}{6}}{\frac{5}{12}}=\frac16\cdot\frac{12}{5}=\frac25.
+\]
+\end{metodo}
+
+\subsection{Ordine e disuguaglianze: le regole che non puoi sbagliare}\label{sub:ordine}
+\begin{teorema}[regole delle disuguaglianze, $a,b,c\in\R$]
+\begin{enumerate}[label=(\arabic*)]
+\item $a<b\iff a+c<b+c$ \hfill (sommare lo stesso numero non cambia il verso)
+\item se $c>0$: $\ a<b\iff ac<bc$ \hfill (moltiplicare per un \emph{positivo} conserva il verso)
+\item se $c<0$: $\ a<b\iff ac>bc$ \hfill (moltiplicare per un \emph{negativo} \textbf{inverte} il verso)
+\item in particolare $a<b\iff -a>-b$
+\item se $a,b$ hanno lo \emph{stesso segno}: $\ a<b\iff \dfrac1a>\dfrac1b$
+\item se $0\le a<b$: $\ a^2<b^2$ e $\sqrt a<\sqrt b$ \ (ma \emph{non} se $a$ è negativo: $-3<2$ e $9>4$)
+\end{enumerate}
+\end{teorema}
+
+\begin{esempio}
+Risolvi $-2x\le 6$. Divido entrambi i membri per $-2$, che è negativo: il verso si inverte,
+\[ -2x\le6\iff x\ge -3. \]
+Controllo con un numero: $x=0$ soddisfa $-2\cdot0=0\le6$ ed è $\ge-3$. \checkmark
+\end{esempio}
+
+\begin{esempio}
+Se $a<b$ è vero che $\frac1a>\frac1b$? Dipende. Con $a=2$, $b=3$: $\frac12>\frac13$ \checkmark.
+Con $a=-1$, $b=2$: $\frac1{-1}=-1$ e $\frac12$, e $-1>\frac12$ è \emph{falso}. La regola (5)
+vale solo se $a$ e $b$ hanno lo stesso segno.
+\end{esempio}
+
+\subsection{Potenze}
+\begin{definizione}[potenze]
+Per $a\in\R$ e $n\in\N$, $n\ge1$: $\ a^n=\underbrace{a\cdot a\cdots a}_{n\text{ volte}}$. Inoltre
+\[
+a^0=1\ (a\neq0),\qquad a^{-n}=\frac1{a^n}\ (a\ne0),\qquad
+a^{\frac mn}=\sqrt[n]{a^m}\ \ (a>0,\ m\in\Z,\ n\ge1).
+\]
+Per $a>0$ la potenza $a^x$ ha senso per ogni $x\in\R$ (la definizione rigorosa è nel cap.~2 della dispensa).
+\end{definizione}
+
+\begin{teorema}[proprietà delle potenze, $a,b>0$, $x,y\in\R$]
+\[
+a^x a^y=a^{x+y},\qquad \frac{a^x}{a^y}=a^{x-y},\qquad (a^x)^y=a^{xy},\qquad
+(ab)^x=a^xb^x,\qquad \Big(\frac ab\Big)^x=\frac{a^x}{b^x}.
+\]
+\end{teorema}
+
+\begin{semplice}
+Quando dividi potenze con la stessa base \textbf{sottrai l'esponente del denominatore},
+con il suo segno. Se l'esponente al denominatore è negativo, sottrarlo significa sommare:
+\[
+\frac{2^3\cdot2^{-5}}{2^{-1}}=2^{3+(-5)-(-1)}=2^{3-5+1}=2^{-1}=\frac12.
+\]
+Un esponente negativo non rende il numero negativo: $2^{-3}=\frac18>0$. Indica il
+\emph{reciproco}.
+\end{semplice}
+
+\begin{esempio}
+$16^{-\frac34}=\dfrac{1}{16^{3/4}}=\dfrac1{(\sqrt[4]{16})^3}=\dfrac1{2^3}=\dfrac18$.
+Conviene \emph{prima} estrarre la radice (numeri piccoli), \emph{poi} elevare.
+\end{esempio}
+
+\begin{esempio}[raccoglimento di potenze]
+$\dfrac{2^{n+2}-2^n}{3\cdot2^{n-1}}=\dfrac{2^n(2^2-1)}{3\cdot2^{n}\cdot2^{-1}}=\dfrac{3}{3\cdot\frac12}=2.$
+\ Si raccoglie la potenza \emph{più bassa} comune ($2^n$) e si usa $2^{n+2}=2^n\cdot2^2$.
+\end{esempio}
+
+\subsection{Raccogliere il termine dominante (ponte verso l'analisi)}
+Nei limiti (capitoli B3--B4) farai continuamente questa operazione: raccogliere il termine
+che ``cresce di più''. È solo algebra delle potenze:
+\[
+\frac{2n^2+n}{3n^2-1}=\frac{n^2\big(2+\frac1n\big)}{n^2\big(3-\frac1{n^2}\big)}=\frac{2+\frac1n}{3-\frac1{n^2}},
+\qquad
+\frac{2^n+3^n}{3^n}=\Big(\frac23\Big)^n+1 .
+\]
+Le regole usate: $\frac{n}{n^2}=n^{1-2}=n^{-1}=\frac1n$ e $\frac{2^n}{3^n}=\big(\frac23\big)^n$.
+Il confronto tra esponenti che ti ha messo in difficoltà nell'esercizio con parametro è
+esattamente questo: $\dfrac{n^\alpha}{n^2}=n^{\alpha-2}$, e conta solo il \emph{segno} di $\alpha-2$.
+
+\begin{errori}
+\begin{itemize}
+\item $\dfrac{a^m}{a^{-k}}=a^{m-k}$ \textbf{NO}: è $a^{m-(-k)}=a^{m+k}$.
+\item $-3^2=9$ \textbf{NO}: $-3^2=-(3^2)=-9$, mentre $(-3)^2=9$. L'esponente si applica solo a ciò che ha subito a sinistra.
+\item $(a+b)^2=a^2+b^2$ \textbf{NO}: $(a+b)^2=a^2+2ab+b^2$. Le potenze si distribuiscono sui \emph{prodotti}, non sulle \emph{somme}.
+\item $2^{-3}<0$ \textbf{NO}: $2^{-3}=\frac18>0$. Una potenza di base positiva è sempre positiva.
+\item Dividere una disuguaglianza per un numero negativo senza invertire il verso.
+\item $\dfrac{a+b}{a}=b$ \textbf{NO}: si semplificano solo i \emph{fattori}, mai gli addendi. $\dfrac{a+b}{a}=1+\dfrac ba$.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A1.1}{A1.24}
+I livelli \livello{1} e \livello{2} sono obbligatori; il \livello{4} è il ponte verso i limiti.
+\end{collegamento}

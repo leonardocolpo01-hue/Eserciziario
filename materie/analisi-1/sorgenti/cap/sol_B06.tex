@@ -1,0 +1,77 @@
+% ---------------- Soluzioni B6 ----------------
+\sol{B6.1}{Geometriche con $|q|<1$: $\frac1{1-1/3}=\boxed{\frac32}$;\quad $\sum_{n\ge1}q^n=\frac1{1-q}-1=\frac q{1-q}=\frac{2/5}{3/5}=\boxed{\frac23}$;\quad $\frac1{1+1/2}=\boxed{\frac23}$.}
+
+\sol{B6.2}{Mengoli: $\boxed1$. Per la seconda: $\frac1{n(n+2)}=\frac12\big(\frac1n-\frac1{n+2}\big)$; la somma parziale telescopica è $\frac12\big(1+\frac12-\frac1{N+1}-\frac1{N+2}\big)\to\frac12\cdot\frac32=\boxed{\frac34}$ (sopravvivono i primi due termini positivi e gli ultimi due negativi).}
+
+\sol{B6.3}{I termini generali tendono rispettivamente a $1$, $e$, $\cos0=1$: non tendono a $0$, quindi per la condizione necessaria le serie non convergono (essendo a termini positivi, divergono a $+\infty$).}
+
+\sol{B6.4}{Armonica generalizzata $\sum\frac1{n^\alpha}$, convergente se e solo se $\alpha>1$: \textbf{converge} ($\alpha=2$), \textbf{diverge} ($\alpha=\frac12$), \textbf{converge} ($\alpha=1{,}01$), \textbf{diverge} ($\alpha=0{,}99$).}
+
+\sol{B6.5}{$\frac{n+1}{n^3+2}\sim\frac1{n^2}$: converge. $\frac1{2n-1}\sim\frac1{2n}$: diverge. $\frac{\sqrt n}{n^2+1}\sim\frac1{n^{3/2}}$: converge. (Termini positivi, confronto asintotico.)}
+
+\sol{B6.6}{$\frac{a_{n+1}}{a_n}=\frac{n+1}{2n}\to\frac12<1$: converge. $\frac{(n+1)!}{10^{n+1}}\cdot\frac{10^n}{n!}=\frac{n+1}{10}\to+\infty$: diverge. $\frac3{n+1}\to0$: converge (e la somma è $e^3$).}
+
+\sol{B6.7}{Con $t=\frac1n\to0$ (o $\frac1{n^2}$): $\sin\frac1{n^2}\sim\frac1{n^2}$ converge; $1-\cos\frac1n\sim\frac1{2n^2}$ converge; $\ln(1+\frac1n)\sim\frac1n$ diverge; $e^{1/n}-1\sim\frac1n$ diverge. Tutti i termini sono positivi.}
+
+\sol{B6.8}{Radice: $\sqrt[n]{n^2/3^n}=\frac{(\sqrt[n]n)^2}3\to\frac13<1$: converge. $\sqrt[n]{a_n}=\frac n{2n+1}\to\frac12<1$: converge.}
+
+\sol{B6.9}{$\frac{\ln n}{\sqrt n}\to0$, quindi definitivamente $\ln n\le\sqrt n$ e $\frac{\ln n}{n^2}\le\frac1{n^{3/2}}$: converge per confronto.
+Per $n\ge3$, $\ln n\ge1$, quindi $\frac{\ln n}n\ge\frac1n$: diverge per confronto.}
+
+\sol{B6.10}{$\sum\frac{(-1)^n}n$: $\frac1n\ge0$, decrescente, $\to0$: converge per Leibniz; non assolutamente ($\sum\frac1n$ diverge). $\sum\frac{(-1)^n}{n^2}$: $\sum\frac1{n^2}$ converge, quindi converge assolutamente (e quindi semplicemente).}
+
+\sol{B6.11}{$\big|\frac{\sin n}{n^2}\big|\le\frac1{n^2}$ e $\sum\frac1{n^2}$ converge: per confronto $\sum\big|\frac{\sin n}{n^2}\big|$ converge; la serie è assolutamente convergente, quindi convergente (Teor.~6.10).}
+
+\sol{B6.12}{\textbf{Assoluta}: $\frac n{n^2+1}\sim\frac1n$: $\sum|a_n|$ diverge. \textbf{Semplice}: $a_n=\frac n{n^2+1}\ge0$, $a_n\to0$; decrescente perché $f(x)=\frac x{x^2+1}$ ha $f'(x)=\frac{1-x^2}{(x^2+1)^2}\le0$ per $x\ge1$. Per Leibniz la serie converge (semplicemente, non assolutamente).}
+
+\sol{B6.13}{$s_N=\sum_{n=1}^N(\sqrt{n+1}-\sqrt n)=\sqrt{N+1}-1\to+\infty$: diverge. Asintoticamente: $\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\sim\frac1{2\sqrt n}$, armonica con $\alpha=\frac12$: diverge.}
+
+\sol{B6.14}{Per linearità $\sum\big(\frac13\big)^n+\sum\big(\frac12\big)^n=\frac32+2=\boxed{\frac72}$. $\frac1{n^2+n}=\frac1{n(n+1)}$: Mengoli, somma $\boxed1$.}
+
+\sol{B6.15}{$\frac{a_{n+1}}{a_n}=\frac{(n+1)^{n+1}}{(n+1)!}\cdot\frac{n!}{n^n}=\Big(\frac{n+1}n\Big)^n=\Big(1+\frac1n\Big)^n\to e>1$: \textbf{diverge}. (Anche: $a_n=\frac{n^n}{n!}\ge1$, quindi $a_n\not\to0$.)}
+
+\sol{B6.16}{$\frac{a_{n+1}}{a_n}=\frac{((n+1)!)^2}{(2n+2)!}\cdot\frac{(2n)!}{(n!)^2}=\frac{(n+1)^2}{(2n+1)(2n+2)}\to\frac14<1$: \textbf{converge}.}
+
+\sol{B6.17}{$\sqrt[n]{a_n}=\big(1-\frac1n\big)^n\to e^{-1}<1$: \textbf{converge}.}
+
+\sol{B6.18}{$\sqrt[n]{a_n}=\frac1{\ln n}\to0<1$: \textbf{converge}.}
+
+\sol{B6.19}{$n^\alpha(1-\cos\frac1n)\sim\frac12n^{\alpha-2}$: converge $\iff\alpha-2<-1\iff\boxed{\alpha<1}$.
+$n^\alpha(\sqrt{n^2+1}-n)\sim\frac12n^{\alpha-1}$ (B3.26): converge $\iff\alpha-1<-1\iff\boxed{\alpha<0}$.}
+
+\sol{B6.20}{$\sum\frac{x^n}n$: $\frac{a_{n+1}}{a_n}=\frac{n}{n+1}x\to x$. Converge per $x<1$, diverge per $x>1$; per $x=1$ è l'armonica, diverge. \textbf{Converge $\iff0<x<1$}.
+$\sum\frac{x^n}{n^2}$: stesso rapporto; per $x=1$ è $\sum\frac1{n^2}$, converge. \textbf{Converge $\iff0<x\le1$}.}
+
+\sol{B6.21}{Per B5.31 con $x=\frac1n$: $|a_n|\sim\frac1{n^\alpha}$ se $\alpha<1$, $|a_n|\sim\frac{20}{n^3}$ se $\alpha=1$, $|a_n|\sim\frac1n$ se $\alpha>1$.
+\textbf{Assoluta} (confronto asintotico con l'armonica generalizzata): converge \textbf{solo per $\alpha=1$}.
+\textbf{Semplice}: le due serie
+\[ \sum(-1)^n\sin\frac1n\qquad\text{e}\qquad\sum(-1)^n\sin\Big(\frac4n+\frac1{n^\alpha}\Big) \]
+soddisfano Leibniz per ogni $\alpha>0$: i termini sono positivi e infinitesimi; sono decrescenti perché $\sin$ è crescente su $[0,\frac\pi2]$ e gli argomenti sono decrescenti e definitivamente in $[0,\frac\pi2]$. Per linearità la serie data \textbf{converge per ogni $\alpha>0$}. (Soluzione ufficiale.)}
+
+\sol{B6.22}{Da B5.23 con $x=\frac1n$: $\sin(\sin\frac1n)=\frac1n-\frac1{3n^3}+o(\frac1{n^3})$; inoltre $\ln(1+\frac1{n^{2\alpha}})=\frac1{n^{2\alpha}}-\frac1{2n^{4\alpha}}+o(\frac1{n^{4\alpha}})$.
+\begin{itemize}
+\item $\alpha>\frac12$: $\frac1{n^{2\alpha}}=o(\frac1n)$, $a_n\sim\frac1n$: diverge.
+\item $\alpha<\frac12$: $a_n\sim-\frac1{n^{2\alpha}}$ con $2\alpha<1$: diverge (a $-\infty$; termini definitivamente negativi).
+\item $\alpha=\frac12$: $a_n=\frac1n-\frac1{3n^3}-\frac1n+\frac1{2n^2}+o(\frac1{n^2})\sim\frac1{2n^2}$: \textbf{converge}.
+\end{itemize}
+Risposta: $\boxed{\alpha=\frac12}$.}
+
+\sol{B6.23}{Da B5.25: $g(x)=x-\frac{x^2}2+o(x^2)$, quindi $g(\frac1{n^\alpha})-\frac1{n^2}=\frac1{n^\alpha}-\frac1{2n^{2\alpha}}-\frac1{n^2}+o\big(\frac1{n^{2\alpha}}\big)$.
+\begin{itemize}
+\item $\alpha<2$: $a_n\sim\frac1{n^\alpha}$: diverge per $\alpha\le1$, converge per $1<\alpha<2$.
+\item $\alpha=2$: $a_n\sim-\frac1{2n^4}$: converge. \quad $\alpha>2$: $a_n\sim-\frac1{n^2}$: converge.
+\end{itemize}
+Risposta: $\boxed{\alpha>1}$. (Più rapido: $\sum\frac1{n^2}$ converge, quindi la serie converge se e solo se converge $\sum g(\frac1{n^\alpha})$, con $g(\frac1{n^\alpha})\sim\frac1{n^\alpha}$.)}
+
+\sol{B6.24}{(ii) Da B5.24: $\sin(\log(1+t))=t-\frac{t^2}2+o(t^2)$ con $t=\frac1{n^\alpha}$: $a_n=\frac1n-\frac1{n^\alpha}+\frac1{2n^{2\alpha}}+o\big(\frac1{n^{2\alpha}}\big)$.
+$\alpha<1$: $a_n\sim-\frac1{n^\alpha}$, diverge. $\alpha=1$: $a_n\sim\frac1{2n^2}$, converge. $\alpha>1$: $a_n\sim\frac1n$, diverge. \textbf{Converge solo per $\alpha=1$}.\\
+(iii) $b_n=\sin(\log(1+\frac1{n^\alpha}))$ è positiva, infinitesima e decrescente ($t\mapsto\sin(\log(1+t))$ è crescente vicino a $0$ e $\frac1{n^\alpha}$ decresce): per Leibniz \textbf{converge per ogni $\alpha>0$}.}
+
+\sol{B6.25}{$a_n>0$ perché $4n^2+n+1>4n^2$ e $\cos(n^2+1)+3\ge2$. Poiché $2\le\cos(n^2+1)+3\le4$, $2b_n\le a_n\le4b_n$ con $b_n=\frac{\sqrt{4n^2+n+1}-2n}{n^\alpha}$: per confronto $\sum a_n$ e $\sum b_n$ hanno lo stesso carattere.
+Razionalizzando $\sqrt{4n^2+n+1}-2n=\frac{n+1}{\sqrt{4n^2+n+1}+2n}\to\frac14$, quindi $b_n\sim\frac1{4n^\alpha}$: \textbf{converge se e solo se $\alpha>1$}.}
+
+\sol{B6.26}{Corso, p.~\pageref{C-dim:seriegeom}, p.~\pageref{C-dim:condnec}, p.~\pageref{C-dim:armonica}. \textbf{Griglia}: somme parziali $\frac{1-q^{n+1}}{1-q}$ e discussione dei casi; $a_n=s_n-s_{n-1}$; per l'armonica, confronto asintotico con $\ln(1+\frac1n)$ e somma telescopica $\ln(n+1)\to+\infty$.}
+
+\sol{B6.27}{Corso, p.~\pageref{C-dim:confrserie} e p.~\pageref{C-dim:confrasint}. \textbf{Griglia}: termini $\ge0$ (le somme parziali sono crescenti: convergenza $\iff$ limitatezza); ipotesi ``definitivamente''; nel confronto asintotico la scelta $\frac12<\frac{b_n}{a_n}<\frac32$ e le due implicazioni.}
+
+\sol{B6.28}{Enunciato del rapporto: se $a_n>0$ e $\frac{a_{n+1}}{a_n}\to\ell$, per $\ell<1$ la serie converge, per $\ell>1$ diverge, per $\ell=1$ non si conclude (Corso p.~\pageref{C-dim:rappserie}). Assoluta convergenza: p.~\pageref{C-dim:assoluta}. Leibniz: $a_n\ge0$, decrescente, infinitesima $\Rightarrow\sum(-1)^na_n$ converge.}

@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\input{comune}
+\externaldocument[C-]{Corso}
+\externaldocument[S-]{Soluzioni}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Analisi 1 -- Esercizi}\lhead{\small\nouppercase{\leftmark}}\cfoot{\thepage}
+\renewcommand{\thesection}{A\arabic{section}}
+\newcommand{\deftesto}[3]{%
+  \par\needspace{3\baselineskip}\smallskip
+  \noindent\phantomsection\textbf{Esercizio #1}\label{es:#1}\ \ {\small\livello{#2}}%
+  \hfill{\small\color{link}$\to$ soluzione p.~\pageref{S-sol:#1}}\par\nopagebreak
+  #3\par}
+\newcommand{\teoriacap}[1]{\noindent{\small\color{link}Teoria: documento \emph{Corso}, \S\ref{C-sec:#1}, p.~\pageref{C-sec:#1}.}\par}
+\newcommand{\capitolo}[3]{\section{#2}\label{secE:#1}\teoriacap{#1}\input{cap/testi_#3}}
+\begin{document}
+\input{cap/front_esercizi}
+\tableofcontents
+\clearpage
+\part*{Parte A -- Le basi}
+\addcontentsline{toc}{part}{Parte A -- Le basi}
+%%CAPITOLI_A
+%%PARTE_B
+%%CAPITOLI_B
+\end{document}

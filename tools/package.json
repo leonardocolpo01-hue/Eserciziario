@@ -1,0 +1,1 @@
+{ "name": "quaderno-tools", "private": true, "dependencies": { "katex": "0.16.11" } }

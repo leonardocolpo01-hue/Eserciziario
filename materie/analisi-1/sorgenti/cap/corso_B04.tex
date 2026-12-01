@@ -1,0 +1,238 @@
+% =====================================================================
+\section{Limiti di funzioni e continuità}\label{sec:B4}
+% =====================================================================
+Corrisponde al capitolo 4 della dispensa. Dimostrazioni \Dm: permanenza del segno (prima e seconda
+forma), continuità del seno, i tre limiti notevoli $(1+\frac1x)^x$, $\frac{e^x-1}x$,
+$\frac{(1+x)^\alpha-1}x$, regola per gli asintoti, teorema degli zeri, teorema dei valori intermedi.
+È anche il capitolo dei punti (a) e (b) dell'esercizio 1 d'esame: limiti agli estremi, asintoti,
+discontinuità e prolungamenti.
+
+\subsection{Limite di una funzione}
+\begin{definizione}[punto di accumulazione, estremi del dominio]
+$c\in\R\cup\{\pm\infty\}$ è un \textbf{punto di accumulazione} di $D$ se esiste una successione
+$(a_n)$ di punti di $D$, con $a_n\ne c$, tale che $a_n\to c$. Nella dispensa si considerano $c$ punti
+di $D$ o estremi degli intervalli che compongono $D$ (es.\ per $\frac1x$: $c=0$, $c=\pm\infty$).
+\end{definizione}
+\begin{definizione}[limite: definizione con gli intorni (Def.~4.1--4.4)]
+\begin{itemize}
+\item $\lim_{x\to c}f(x)=\ell$ ($c,\ell\in\R$):\quad $\forall\eps>0,\ \exists\delta>0,\ \forall x\in D,\ 0<|x-c|<\delta\Rightarrow|f(x)-\ell|<\eps$.
+\item $\lim_{x\to+\infty}f(x)=\ell$:\quad $\forall\eps>0,\ \exists A>0,\ \forall x\in D,\ x>A\Rightarrow|f(x)-\ell|<\eps$.
+\item $\lim_{x\to c}f(x)=+\infty$:\quad $\forall M>0,\ \exists\delta>0,\ \forall x\in D,\ 0<|x-c|<\delta\Rightarrow f(x)>M$.
+\item $\lim_{x\to+\infty}f(x)=+\infty$:\quad $\forall M>0,\ \exists A>0,\ \forall x\in D,\ x>A\Rightarrow f(x)>M$ (e analoghi).
+\end{itemize}
+\end{definizione}
+\begin{teorema}[definizione successionale (Teor.~4.6--4.7) \uscita]
+Sono equivalenti: (1) $f(x)\to\ell$ per $x\to c$; (2) per \emph{ogni} successione $(a_n)$ con $a_n\in D$,
+$a_n\ne c$ definitivamente e $a_n\to c$, si ha $f(a_n)\to\ell$.
+\end{teorema}
+\begin{semplice}
+La (2) è la definizione che il programma chiama \emph{successionale}: il limite di $f$ in $c$ è $\ell$ se,
+comunque ti avvicini a $c$ con una successione, i valori $f(a_n)$ si avvicinano a $\ell$. Tutti i
+teoremi sulle successioni (algebra, confronto, permanenza del segno, unicità) passano così alle funzioni.
+Ed è il modo più comodo per dimostrare che un limite \textbf{non esiste}: bastano due successioni
+$a_n\to c$, $b_n\to c$ con $f(a_n)$ e $f(b_n)$ che hanno limiti diversi.
+\end{semplice}
+\begin{esempio}
+$\lim_{x\to0}\sin\frac1x$ non esiste: con $a_n=\frac1{n\pi}\to0$ si ha $\sin\frac1{a_n}=\sin(n\pi)=0\to0$;
+con $b_n=\frac1{\frac\pi2+2n\pi}\to0$ si ha $\sin\frac1{b_n}=1\to1$.
+\end{esempio}
+\begin{teorema}[unicità del limite (Teor.~4.5)]
+Se esiste, il limite di $f(x)$ per $x\to c$ è unico (segue dall'unicità per le successioni).
+\end{teorema}
+\begin{definizione}[limite destro e sinistro (Def.~4.8)]
+$\lim_{x\to x_0^+}f(x)=\ell$ se la definizione vale considerando solo $x>x_0$ (cioè $x\in\,]x_0,x_0+\delta[$);
+$\lim_{x\to x_0^-}$ con $x<x_0$. Inoltre $f(x)\to\ell^+$ (per eccesso) se $f(x)\to\ell$ e $f(x)>\ell$
+definitivamente (Def.~4.22).
+\end{definizione}
+\begin{teorema}[Teor.~4.10]
+Se $x_0$ è interno al dominio (o $f$ è definita a destra e a sinistra di $x_0$):
+$\lim_{x\to x_0}f(x)=\ell\iff\lim_{x\to x_0^+}f(x)=\lim_{x\to x_0^-}f(x)=\ell$.
+\end{teorema}
+
+\subsection{Continuità e discontinuità}
+\begin{definizione}[Def.~4.11, 4.34 \uscita]
+$f:D\to\R$ è \textbf{continua in $x_0\in D$} se $\lim_{x\to x_0}f(x)=f(x_0)$ (se $x_0$ è isolato, è continua
+per convenzione). È continua in $E\subset D$ se lo è in ogni punto di $E$.
+\textbf{Criterio}: se $x_0$ è interno, $f$ è continua in $x_0\iff\lim_{x\to x_0^+}f=\lim_{x\to x_0^-}f=f(x_0)$.
+\end{definizione}
+\begin{definizione}[classificazione delle discontinuità in $x_0\in D$ \uscita]
+\begin{enumerate}
+\item \textbf{Salto}: i limiti destro $\ell_d$ e sinistro $\ell_s$ esistono finiti e $\ell_d\ne\ell_s$ (salto $=\ell_d-\ell_s$).
+\item \textbf{Eliminabile}: $\lim_{x\to x_0}f(x)=\ell$ esiste finito ma $\ell\ne f(x_0)$.
+\item \textbf{Essenziale}: in tutti gli altri casi, cioè se almeno uno dei limiti laterali non esiste o è infinito.
+\end{enumerate}
+\end{definizione}
+Esempi: $\sgn$ ha in $0$ un salto ($1-(-1)=2$); $\frac1x$ per $x>0$, $0$ per $x\le0$ ha in $0$ una
+discontinuità essenziale (limite destro $+\infty$); $\sin\frac1x$ (con valore $0$ in $0$) essenziale; la
+funzione di Dirichlet ($1$ sui razionali, $0$ sugli irrazionali) è discontinua in ogni punto.
+\begin{teorema}[prolungamento per continuità (Teor.~4.33) \uscita]
+Sia $x_0\notin D$ un estremo di $D$. Se $\lim_{x\to x_0}f(x)=\ell$ esiste \textbf{finito}, la funzione
+$\hat f(x)=f(x)$ per $x\in D$, $\hat f(x_0)=\ell$ è l'unica estensione di $f$ continua in $x_0$: il
+\textbf{prolungamento per continuità}.
+\end{teorema}
+\begin{semplice}
+All'esame il prolungamento va \emph{motivato} dicendo quale valore si assegna: ``poiché
+$\lim_{x\to0}\frac{\sin x}x=1$, $f$ si prolunga per continuità in $0$ ponendo $f(0)=1$''. Se il limite
+è infinito o non esiste, il prolungamento non è possibile.
+\end{semplice}
+
+\begin{definizione}[definitivamente (Def.~4.12)]
+$P(x)$ vale definitivamente per $x\to x_0\in\R$ se $\exists\delta>0$ tale che $P(x)$ vale per ogni
+$x\in D$ con $0<|x-x_0|<\delta$; per $x\to+\infty$ se $\exists A$ tale che vale per ogni $x\in D$, $x>A$.
+\end{definizione}
+\begin{teorema}[permanenza del segno per funzioni, prima forma \Dm\ \uscita\ (Teor.~4.13)]
+Se $f(x)\to\ell$ per $x\to x_0$ e $\ell>0$, allora $f(x)>0$ definitivamente per $x\to x_0$ (analogamente
+con $\ell<0$).
+\end{teorema}\label{dim:permf1}
+\begin{dimo}[caso $x_0,\ell\in\R$, $\ell>0$; gli altri sono analoghi]
+Scelgo $\eps=\ell>0$ nella definizione di limite: $\exists\delta>0$ tale che per ogni $x\in D$ con
+$0<|x-x_0|<\delta$ si ha $\ell-\ell<f(x)<\ell+\ell$, cioè $0<f(x)<2\ell$. Quindi $f(x)>0$ definitivamente.
+\end{dimo}
+\begin{teorema}[permanenza del segno per funzioni, seconda forma \Dm\ (Teor.~4.14)]
+Se $f(x)\to\ell$ per $x\to x_0$ e $f(x)\ge0$ definitivamente, allora $\ell\ge0$ (analogamente con $\le$).
+Più in generale (Cor.~4.20) se $f\to\ell_1$, $g\to\ell_2$ e $f\le g$ definitivamente, allora $\ell_1\le\ell_2$.
+\end{teorema}\label{dim:permf2}
+\begin{dimo}[per assurdo]
+Se fosse $\ell<0$, per la prima forma $f(x)<0$ definitivamente per $x\to x_0$, contro l'ipotesi
+$f(x)\ge0$ definitivamente (le due proprietà varrebbero insieme vicino a $x_0$). Quindi $\ell\ge0$.
+\end{dimo}
+
+\subsection{Calcolo dei limiti}
+\begin{teorema}[algebra dei limiti, confronto, composizione (Teor.~4.15--4.25)]
+Valgono l'algebra dei limiti (con le stesse forme indeterminate delle successioni, e le regole
+$\frac{\ell}{0^+}=\pm\infty$, $\frac\ell{0^-}=\mp\infty$ per $\ell\ne0$), il teorema del confronto,
+``infinitesima per limitata $\to0$'' (Cor.~4.19) e la \textbf{sostituzione}: se $g(x)\to t_0$ per
+$x\to x_0$, con $g(x)\ne t_0$ definitivamente, e $f(t)\to\ell$ per $t\to t_0$, allora $f(g(x))\to\ell$.
+Le funzioni continue sono stabili per somma, prodotto, quoziente e composizione (Cor.~4.16, 4.26).
+\end{teorema}
+\begin{teorema}[limiti notevoli 1 (Teor.~4.21)]
+Per $x\to0$:\quad $\dfrac{\sin x}x\to1$,\quad $\dfrac{\tan x}x\to1$,\quad $\dfrac{1-\cos x}{x^2}\to\dfrac12$,\quad $\dfrac{\ln(1+x)}x\to1$.
+\end{teorema}
+\begin{dimo}[di $\frac{\sin x}x\to1$, idea]
+Per $0<x<\frac\pi2$ vale $\sin x<x<\tan x$ (cap.~A9). Dividendo per $\sin x>0$: $1<\frac x{\sin x}<\frac1{\cos x}$,
+quindi $\cos x<\frac{\sin x}x<1$. Poiché $\cos x\to1$, per il confronto $\frac{\sin x}x\to1$ per $x\to0^+$;
+la funzione è pari, quindi vale anche per $x\to0^-$. Poi $\frac{1-\cos x}{x^2}=\frac{\sin^2x}{x^2(1+\cos x)}\to\frac12$.
+\end{dimo}
+\begin{teorema}[continuità delle funzioni elementari (Teor.~4.27)]
+$\ln$ è continua su $]0,+\infty[$, $e^x$ su $\R$, $x^\alpha$ su $]0,+\infty[$, $\sin$ e $\cos$ su $\R$; di
+conseguenza tutte le funzioni costruite da queste con operazioni e composizioni sono continue dove definite.
+\end{teorema}
+\begin{teorema}[continuità della funzione seno \Dm]
+La funzione $\sin$ è continua in ogni $x_0\in\R$.
+\end{teorema}\label{dim:seno}
+\begin{dimo}
+\emph{Passo 1}: $\sin t\to0$ e $\cos t\to1$ per $t\to0$. Infatti $0\le|\sin t|\le|t|$ per ogni $t$ e
+$|t|\to0$: per il confronto $\sin t\to0$. Inoltre $1-\cos t=2\sin^2\frac t2$ e $\sin\frac t2\to0$
+(sostituzione), quindi $\cos t\to1$.
+\emph{Passo 2}: sia $x_0\in\R$. Per la formula di addizione, con $t=x-x_0$,
+\[ \sin x=\sin(x_0+(x-x_0))=\sin x_0\cos(x-x_0)+\cos x_0\sin(x-x_0). \]
+Per $x\to x_0$ si ha $t=x-x_0\to0$, quindi per sostituzione $\cos(x-x_0)\to1$ e $\sin(x-x_0)\to0$.
+Per l'algebra dei limiti $\sin x\to\sin x_0\cdot1+\cos x_0\cdot0=\sin x_0$: $\sin$ è continua in $x_0$.
+\end{dimo}
+(Con lo stesso metodo $\cos x=\cos x_0\cos(x-x_0)-\sin x_0\sin(x-x_0)\to\cos x_0$. Un'altra dimostrazione usa
+$|\sin a-\sin b|\le|a-b|$, esercizio A9.21.)
+
+\begin{teorema}[limiti notevoli 3 \Dm\ (Teor.~4.28)]
+\[ \text{(1)}\ \lim_{x\to\pm\infty}\Big(1+\frac1x\Big)^x=e,\qquad \text{(2)}\ \lim_{x\to0}\frac{e^x-1}x=1,\qquad \text{(3)}\ \lim_{x\to0}\frac{(1+x)^\alpha-1}x=\alpha\ \ (\alpha\in\R). \]
+\end{teorema}\label{dim:notevoli}
+\begin{dimo}
+(1) $\big(1+\frac1x\big)^x=\exp\Big(\frac{\ln(1+\frac1x)}{1/x}\Big)$. Per $x\to\pm\infty$, $t=\frac1x\to0$ (con
+$t\ne0$) e $\frac{\ln(1+t)}t\to1$ (limite notevole 1); poiché $\exp$ è continua in $1$, per sostituzione
+il limite è $e^1=e$.\\
+(2) Pongo $t=e^x-1$: per $x\to0$, $t\to0$ e $t\ne0$ per $x\ne0$; inoltre $x=\ln(1+t)$. Per sostituzione
+$\lim_{x\to0}\frac{e^x-1}x=\lim_{t\to0}\frac{t}{\ln(1+t)}=\frac11=1$.\\
+(3) Se $\alpha=0$ è ovvio. Se $\alpha\ne0$: $(1+x)^\alpha=e^{\alpha\ln(1+x)}$ e
+\[ \frac{(1+x)^\alpha-1}{x}=\frac{e^{\alpha\ln(1+x)}-1}{\alpha\ln(1+x)}\cdot\frac{\alpha\ln(1+x)}x. \]
+Per $x\to0$: $s=\alpha\ln(1+x)\to0$ (e $s\ne0$ per $x\ne0$ vicino a $0$), quindi il primo fattore tende a $1$
+per (2) e sostituzione; il secondo tende a $\alpha\cdot1$. Il limite è $\alpha$.
+\end{dimo}
+
+\begin{teorema}[limiti notevoli 2 e gerarchia (Teor.~4.23--4.24)]
+$a^x\to+\infty$ ($a>1$, $x\to+\infty$), $\ln x\to-\infty$ ($x\to0^+$), ecc. (cap.~A11). Per $\alpha,\beta,\gamma>0$,
+per $x\to+\infty$: $\frac{(\ln x)^\alpha}{x^\beta}\to0$ e $\frac{x^\beta}{e^{\gamma x}}\to0$; per $x\to0^+$: $x^\beta|\ln x|^\alpha\to0$.
+\end{teorema}
+
+\subsection{Confronti, asintoti, studio qualitativo}
+\begin{definizione}[Def.~4.29: o-piccolo e asintotico per funzioni]
+Per $x\to x_0$ (con $g\ne0$ definitivamente): $f=o(g)$ se $\frac fg\to0$; $f\sim g$ se $\frac fg\to1$.
+Valgono le stesse regole e il principio di sostituzione (Teor.~4.31) delle successioni, con le stime
+notevoli per $t\to0$: $\sin t\sim t$, $1-\cos t\sim\frac{t^2}2$, $\tan t\sim t$, $\ln(1+t)\sim t$,
+$e^t-1\sim t$, $(1+t)^\alpha-1\sim\alpha t$, $\arctan t\sim t$, $\sinh t\sim t$.
+\end{definizione}
+\begin{definizione}[asintoti \uscita]
+\begin{itemize}
+\item $x=x_0$ è \textbf{asintoto verticale} se almeno uno dei limiti $\lim_{x\to x_0^\pm}f(x)$ è $\pm\infty$.
+\item $y=\ell$ è \textbf{asintoto orizzontale} in $+\infty$ se $\lim_{x\to+\infty}f(x)=\ell\in\R$ (analogo in $-\infty$).
+\item $y=mx+q$, $m\ne0$, è \textbf{asintoto obliquo} in $+\infty$ se $\lim_{x\to+\infty}\big(f(x)-(mx+q)\big)=0$.
+\end{itemize}
+\end{definizione}
+\begin{teorema}[regola per gli asintoti obliqui e orizzontali \Dm\ (Prop.~4.32)]
+Se $y=mx+q$ è asintoto di $f$ in $+\infty$, allora $m=\lim\limits_{x\to+\infty}\frac{f(x)}x$ e
+$q=\lim\limits_{x\to+\infty}\big(f(x)-mx\big)$. Viceversa, se questi due limiti esistono finiti, $y=mx+q$ è
+asintoto in $+\infty$. Analogamente in $-\infty$.
+\end{teorema}\label{dim:asintoti}
+\begin{dimo}
+Se $y=mx+q$ è asintoto, $f(x)=mx+q+o(1)$ per $x\to+\infty$; allora $\frac{f(x)}x=m+\frac{q+o(1)}x\to m$ e
+$f(x)-mx=q+o(1)\to q$. Viceversa, se $f(x)-mx\to q$ allora $f(x)-(mx+q)\to0$, cioè $f(x)=mx+q+o(1)$.
+\end{dimo}
+\begin{metodo}[studio qualitativo di funzione senza derivate]
+\begin{enumerate}
+\item \textbf{Dominio} (procedura del cap.~A11) e, se c'è un valore assoluto, scrittura \textbf{a tratti}.
+\item \textbf{Segno} e zeri (cap.~A5), \textbf{simmetrie} e periodicità.
+\item \textbf{Limiti agli estremi} del dominio: in ogni punto escluso da destra e da sinistra; in $\pm\infty$ (separatamente se c'è $|x|$ o $\sqrt{x^2+\dots}$).
+\item \textbf{Asintoti}: verticali dai limiti infiniti; orizzontali se il limite all'infinito è finito; altrimenti obliqui con $m$ e $q$ (in $+\infty$ e in $-\infty$ separatamente).
+\item \textbf{Discontinuità} e \textbf{prolungamenti} (motivando il valore assegnato).
+\end{enumerate}
+\end{metodo}
+\begin{esempio}[asintoti con valore assoluto e radice]
+$f(x)=\sqrt{x^2+2x+2}+\frac1{x+1}$ (luglio 2025). Scrivo $\sqrt{x^2+2x+2}=\sqrt{(x+1)^2+1}$. Per
+$x\to+\infty$: $\frac{f(x)}x\to1$ e $f(x)-x=\big(\sqrt{(x+1)^2+1}-(x+1)\big)+1+\frac1{x+1}\to0+1+0=1$:
+asintoto $y=x+1$. Per $x\to-\infty$: $\sqrt{(x+1)^2+1}\sim|x+1|=-(x+1)$, quindi $m=-1$ e
+$f(x)+x\to-1$: asintoto $y=-x-1$. Gli asintoti in $\pm\infty$ sono \emph{diversi}.
+\end{esempio}
+
+\subsection{Proprietà globali delle funzioni continue}
+\begin{teorema}[teorema degli zeri \Dm\ \uscita\ (Teor.~4.35)]
+Siano $[a,b]$ un intervallo chiuso e limitato e $f:[a,b]\to\R$ \textbf{continua}, con $f(a)$ e $f(b)$ di
+\textbf{segni opposti}. Allora esiste $c\in\,]a,b[$ tale che $f(c)=0$.
+\end{teorema}\label{dim:zeri}
+\begin{dimo}[bisezione; caso $f(a)<0<f(b)$]
+Sia $c_1=\frac{a+b}2$. Se $f(c_1)=0$ ho finito; se $f(c_1)>0$ pongo $[a_1,b_1]=[a,c_1]$, se $f(c_1)<0$ pongo
+$[a_1,b_1]=[c_1,b]$. In entrambi i casi $f(a_1)<0<f(b_1)$, e ripeto. Se non trovo mai uno zero esatto,
+costruisco $(a_n)$ crescente, $(b_n)$ decrescente, con $a\le a_n\le b_n\le b$, $f(a_n)<0<f(b_n)$ e
+$b_n-a_n=\frac{b-a}{2^n}$. $(a_n)$ è crescente e limitata ($a_n\le b$): converge a un $c\in[a,b]$
+(Teor.~3.15). Inoltre $b_n=a_n+\frac{b-a}{2^n}\to c$. Per la continuità di $f$ in $c$ (definizione
+successionale), $f(a_n)\to f(c)$ e $f(b_n)\to f(c)$. Per la permanenza del segno (seconda forma) da
+$f(a_n)<0$ segue $f(c)\le0$, da $f(b_n)>0$ segue $f(c)\ge0$. Quindi $f(c)=0$, e $c\ne a,b$ perché
+$f(a),f(b)\ne0$: $c\in\,]a,b[$.
+\end{dimo}
+\begin{teorema}[teorema dei valori intermedi \Dm\ (Teor.~4.36)]
+Sia $I$ un intervallo e $f:I\to\R$ continua. Se $x_1,x_2\in I$ e $y_0$ è compreso strettamente tra
+$f(x_1)$ e $f(x_2)$, esiste $x_0$ compreso strettamente tra $x_1$ e $x_2$ con $f(x_0)=y_0$.
+\end{teorema}\label{dim:intermedi}
+\begin{dimo}
+Caso $x_1<x_2$ e $f(x_1)<y_0<f(x_2)$ (gli altri sono analoghi). Sia $g(x)=f(x)-y_0$ su $[x_1,x_2]$: è
+continua, $g(x_1)<0<g(x_2)$. Per il teorema degli zeri esiste $x_0\in\,]x_1,x_2[$ con $g(x_0)=0$, cioè
+$f(x_0)=y_0$.
+\end{dimo}
+\begin{teorema}[teorema di Weierstrass (Teor.~4.37--4.38), senza dimostrazione]
+Se $f:[a,b]\to\R$ è continua su un intervallo \textbf{chiuso e limitato}, $f$ ha massimo e minimo assoluti,
+e $f([a,b])=[m,M]$.
+\end{teorema}
+\begin{semplice}
+Ogni ipotesi è essenziale. Senza ``chiuso'': $f(x)=x$ su $]0,1[$ non ha né massimo né minimo. Senza
+``limitato'': $f(x)=x$ su $[0,+\infty[$ non ha massimo. Senza continuità: $f(x)=x$ per $x\in[0,1[$,
+$f(1)=0$ non ha massimo su $[0,1]$. E $\frac1x$ su $]0,1]$ non è nemmeno limitata.
+\end{semplice}
+\begin{teorema}[monotonia e continuità (Teor.~4.39--4.42)]
+Una funzione monotona su $]a,b[$ ha in ogni punto limiti destro e sinistro finiti (al più salti) e ha
+limiti agli estremi. Una funzione \emph{continua} su un intervallo è iniettiva se e solo se è
+strettamente monotona; in tal caso l'inversa è continua (per questo $\arcsin$, $\arctan$, $\settsh$,
+\dots\ sono continue).
+\end{teorema}
+
+\begin{collegamento}
+\vaiesercizi{B4.1}{B4.32}
+Gli esercizi \ref{E-es:B4.25}--\ref{E-es:B4.28} sono i punti (a)--(b) di quattro temi d'esame
+(gennaio 2026, luglio 2025, settembre 2026, febbraio 2025).
+\end{collegamento}

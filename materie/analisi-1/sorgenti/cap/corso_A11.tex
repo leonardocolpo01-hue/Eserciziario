@@ -1,0 +1,137 @@
+% =====================================================================
+\section{Funzioni elementari, grafici, dominio}\label{sec:A11}
+% =====================================================================
+Questo capitolo chiude la Parte A e fa da ponte verso il cap.~B2 (Funzioni). Raccoglie il
+``catalogo'' dei grafici elementari, le trasformazioni che permettono di disegnare grafici nuovi senza
+calcoli, e la procedura completa per il \textbf{dominio naturale}, che è sempre il punto (a)
+dell'esercizio 1 d'esame.
+
+\subsection{Funzione, dominio, immagine, grafico}
+\begin{definizione}
+Una funzione reale di variabile reale $f:D\to\R$ associa a ogni $x\in D$ un unico numero $f(x)$.
+Il \textbf{dominio naturale} di un'espressione $f(x)$ è il più grande insieme di $x\in\R$ per cui
+l'espressione ha senso. L'\textbf{immagine} è $f(D)=\{f(x):x\in D\}$. Il \textbf{grafico} è l'insieme
+dei punti $(x,f(x))$ del piano, con $x\in D$.
+\end{definizione}
+
+\subsection{Il catalogo dei grafici elementari}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{lllX}
+\toprule
+\textbf{funzione} & \textbf{dominio} & \textbf{immagine} & \textbf{proprietà da ricordare}\\\midrule
+$x^n$, $n$ pari & $\R$ & $[0,+\infty[$ & pari; decrescente su $]-\infty,0]$, crescente su $[0,+\infty[$\\
+$x^n$, $n$ dispari & $\R$ & $\R$ & dispari, crescente\\
+$\frac1x$ & $\R\setminus\{0\}$ & $\R\setminus\{0\}$ & dispari; asintoti $x=0$, $y=0$; decrescente su ciascuna semiretta (\emph{non} su tutto il dominio)\\
+$\frac1{x^2}$ & $\R\setminus\{0\}$ & $]0,+\infty[$ & pari; asintoti $x=0$, $y=0$\\
+$\sqrt x$ & $[0,+\infty[$ & $[0,+\infty[$ & crescente, tangente verticale in $0$\\
+$\sqrt[3]x$ & $\R$ & $\R$ & dispari, crescente\\
+$|x|$ & $\R$ & $[0,+\infty[$ & pari, punto angoloso in $0$\\
+$e^x$ & $\R$ & $]0,+\infty[$ & crescente; asintoto $y=0$ per $x\to-\infty$\\
+$\ln x$ & $]0,+\infty[$ & $\R$ & crescente; asintoto $x=0$; $\ln1=0$\\
+$\sin x$, $\cos x$ & $\R$ & $[-1,1]$ & periodo $2\pi$; $\sin$ dispari, $\cos$ pari\\
+$\tan x$ & $x\ne\frac\pi2+k\pi$ & $\R$ & periodo $\pi$, dispari, asintoti verticali\\
+$\arcsin x$ & $[-1,1]$ & $[-\frac\pi2,\frac\pi2]$ & dispari, crescente\\
+$\arccos x$ & $[-1,1]$ & $[0,\pi]$ & decrescente\\
+$\arctan x$ & $\R$ & $]-\frac\pi2,\frac\pi2[$ & dispari, crescente, asintoti $y=\pm\frac\pi2$\\
+$\sinh x$ & $\R$ & $\R$ & dispari, crescente\\
+$\cosh x$ & $\R$ & $[1,+\infty[$ & pari, minimo $1$ in $x=0$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Trasformazioni di grafici}
+\begin{teorema}[dal grafico di $f$ al grafico di \dots]
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$f(x)+k$ & traslazione verticale di $k$ (in su se $k>0$)\\
+$f(x-h)$ & traslazione orizzontale di $h$ (a \emph{destra} se $h>0$)\\
+$-f(x)$ & simmetria rispetto all'asse $x$\\
+$f(-x)$ & simmetria rispetto all'asse $y$\\
+$k\,f(x)$, $k>0$ & dilatazione verticale\\
+$f(kx)$, $k>0$ & compressione orizzontale di fattore $k$\\
+$|f(x)|$ & le parti sotto l'asse $x$ si ribaltano sopra\\
+$f(|x|)$ & si tiene la parte con $x\ge0$ e la si ribalta a sinistra (funzione pari)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+\begin{semplice}
+$f(x-2)$ si sposta a \emph{destra}, non a sinistra: il valore che $f$ assumeva in $0$, ora lo assume
+in $x=2$. Per esempio $\ln(x+1)$ è $\ln x$ spostato di $1$ a \emph{sinistra}, con asintoto $x=-1$.
+\end{semplice}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=7cm,height=5cm,xmin=-3.5,xmax=3.5,ymin=-2.2,ymax=2.5,xlabel=$x$,ylabel=$y$,samples=150,
+  legend style={font=\footnotesize,at={(1.05,1)},anchor=north west}]
+\addplot[very thick,teoria,domain=0.05:3.5]{ln(x)}; \addlegendentry{$\ln x$}
+\addplot[very thick,errore,domain=0.05:3.5]{abs(ln(x))}; \addlegendentry{$|\ln x|$}
+\addplot[very thick,semplice,dashed,domain=-3.5:-0.05]{ln(abs(x))}; \addlegendentry{$\ln|x|$ (per $x<0$)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Simmetrie e periodicità}
+\begin{definizione}
+Sia $D$ \textbf{simmetrico} rispetto a $0$ (cioè $x\in D\Rightarrow-x\in D$). $f$ è \textbf{pari} se
+$f(-x)=f(x)$ per ogni $x\in D$ (grafico simmetrico rispetto all'asse $y$), \textbf{dispari} se
+$f(-x)=-f(x)$ (grafico simmetrico rispetto all'origine). $f$ è \textbf{periodica} di periodo $T>0$ se
+$f(x+T)=f(x)$ per ogni $x$.
+\end{definizione}
+\begin{metodo}[come si controlla]
+\begin{enumerate}
+\item Controlla che il dominio sia simmetrico. Se non lo è, $f$ non è né pari né dispari (gennaio 2026: $D=\R\setminus\{-2\}$).
+\item Calcola $f(-x)$ e confrontalo con $f(x)$ e $-f(x)$.
+\item Se $f$ dipende solo da $|x|$ (o da $x^2$) è pari: settembre 2026, $f(x)=\frac{|x|}2+\ln\frac{2|x|-2}{|x|-2}$.
+\item Per mostrare che $f$ \emph{non} è pari basta un controesempio: un $x_0$ con $f(-x_0)\ne f(x_0)$.
+\end{enumerate}
+Una funzione pari o dispari si studia per $x\ge0$ e si deduce il resto per simmetria.
+\end{metodo}
+
+\subsection{Il dominio naturale: procedura d'esame}
+\begin{metodo}[dominio naturale]
+\begin{enumerate}
+\item Elenca \emph{tutte} le operazioni delicate presenti nell'espressione, anche annidate:
+\begin{center}
+\begin{tabular}{ll}
+denominatore & $\ne0$\\
+radice di indice pari & radicando $\ge0$\\
+logaritmo & argomento $>0$\\
+$\arcsin$, $\arccos$ & argomento in $[-1,1]$\\
+$\tan$ & argomento $\ne\frac\pi2+k\pi$\\
+potenza $A^B$ con esponente reale & base $A>0$ (scrivendo $A^B=e^{B\ln A}$)\\
+\end{tabular}
+\end{center}
+\item Scrivi ogni condizione come disequazione e \textbf{mettile a sistema} (intersezione).
+\item Risolvi ogni disequazione \emph{completamente} (tabella dei segni per le fratte).
+\item Scrivi il risultato con gli intervalli, controllando gli estremi (inclusi o esclusi).
+\end{enumerate}
+\end{metodo}
+\begin{esempio}[tema di febbraio 2026]
+$f(x)=\sqrt{\dfrac{x(x+4)^2}{x-2}}$. Serve $\dfrac{x(x+4)^2}{x-2}\ge0$ con $x\ne2$. Il fattore $(x+4)^2$ è
+$\ge0$ e si annulla solo in $x=-4$: il segno è quello di $\frac x{x-2}$, che è $\ge0$ per $x\le0$ o
+$x>2$; il punto $x=-4$ (dove la frazione vale $0$) è già compreso. $D=\,]-\infty,0]\cup\,]2,+\infty[$,
+come nella soluzione ufficiale.
+\end{esempio}
+\begin{esempio}[tema di gennaio 2023, il trucco del quadrato]
+$f(x)=x+4+\arccos\Big(-\dfrac{|x+2|}{x+3}\Big)$. Serve $x\ne-3$ e $-1\le-\frac{|x+2|}{x+3}\le1$, cioè
+$\frac{|x+2|}{|x+3|}\le1$, cioè $|x+2|\le|x+3|$. Entrambi i membri sono $\ge0$: elevo al quadrato,
+$x^2+4x+4\le x^2+6x+9\iff x\ge-\frac52$. $D=\big[-\frac52,+\infty\big[$.
+\end{esempio}
+
+\begin{errori}
+\begin{itemize}
+\item Dimenticare una condizione annidata: in $\sqrt{\ln x-1}$ servono $x>0$ \emph{e} $\ln x\ge1$.
+\item Risolvere a metà la disequazione fratta del dominio di un logaritmo (errore ricorrente nei temi del corso).
+\item Dichiarare pari una funzione il cui dominio non è simmetrico.
+\item Confondere $f(x-h)$ (a destra) con $f(x)-h$ (in giù).
+\item Credere che $\frac1x$ sia decrescente su tutto $\R\setminus\{0\}$: $-1<1$ ma $\frac1{-1}<\frac11$.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A11.1}{A11.24}
+Gli esercizi \ref{E-es:A11.21}--\ref{E-es:A11.24} sono i punti (a) di quattro temi d'esame (2023--2026). Con questi finisce la Parte A: se il livello \livello{2} di tutti i capitoli ti viene, sei pronto per la Parte B.
+\end{collegamento}

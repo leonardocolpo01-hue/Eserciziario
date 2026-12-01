@@ -1,0 +1,148 @@
+% =====================================================================
+\section{Calcolo letterale e polinomi}\label{sec:A2}
+% =====================================================================
+Scomporre e semplificare è il gesto più frequente di tutta l'Analisi: lo fai per trovare dominio e
+segno, per calcolare limiti $\frac00$, per gli asintoti obliqui (divisione), per integrare le funzioni
+razionali (fratti semplici). Qui raccogliamo tutte le tecniche.
+
+\subsection{Monomi e polinomi}
+\begin{definizione}
+Un \textbf{polinomio} nella variabile $x$ è un'espressione
+$P(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0$ con $a_i\in\R$. Se $a_n\neq0$, $n$ è il \textbf{grado}
+di $P$ e $a_n$ il \textbf{coefficiente direttivo}. Un numero $r$ è una \textbf{radice} (o zero) di $P$
+se $P(r)=0$.
+\end{definizione}
+
+\subsection{Prodotti notevoli}
+\begin{teorema}[da sapere a memoria in entrambi i versi]
+\begin{align*}
+(a+b)^2&=a^2+2ab+b^2 & (a-b)^2&=a^2-2ab+b^2\\
+(a+b)(a-b)&=a^2-b^2 & (a+b+c)^2&=a^2+b^2+c^2+2ab+2ac+2bc\\
+(a+b)^3&=a^3+3a^2b+3ab^2+b^3 & (a-b)^3&=a^3-3a^2b+3ab^2-b^3\\
+a^3-b^3&=(a-b)(a^2+ab+b^2) & a^3+b^3&=(a+b)(a^2-ab+b^2)
+\end{align*}
+\end{teorema}
+\begin{semplice}
+Letti da sinistra a destra servono a \emph{sviluppare}; letti da destra a sinistra servono a
+\emph{scomporre}. All'esame ti servono soprattutto da destra a sinistra: riconoscere che
+$4x^2+12x+9$ è $(2x+3)^2$ o che $x^2-25$ è $(x-5)(x+5)$.
+Il binomio di Newton (cap.~B1) generalizza $(a+b)^2$ e $(a+b)^3$ a $(a+b)^n$.
+\end{semplice}
+
+\subsection{Scomposizione in fattori}
+\begin{metodo}[ordine in cui provare]
+\begin{enumerate}
+\item \textbf{Raccoglimento totale}: $6x^3-9x^2=3x^2(2x-3)$.
+\item \textbf{Raccoglimento parziale}: $ax+ay+bx+by=a(x+y)+b(x+y)=(a+b)(x+y)$.
+\item \textbf{Prodotti notevoli} (differenza di quadrati, quadrato di binomio, somma/differenza di cubi).
+\item \textbf{Trinomio di secondo grado}: se $ax^2+bx+c$ ha discriminante $\Delta=b^2-4ac\ge0$ e radici $x_1,x_2$, allora
+\[ ax^2+bx+c=a(x-x_1)(x-x_2). \]
+Se $\Delta<0$ il trinomio \emph{non} si scompone in $\R$ e ha sempre il segno di $a$.
+\item \textbf{Regola di Ruffini} per gradi $\ge3$ (vedi sotto).
+\end{enumerate}
+Dopo ogni passo controlla se i fattori ottenuti si scompongono ancora.
+\end{metodo}
+
+\begin{esempio}
+$2x^2-7x+3$: $\Delta=49-24=25$, radici $x=\frac{7\pm5}{4}$, cioè $3$ e $\frac12$. Quindi
+$2x^2-7x+3=2(x-3)\big(x-\tfrac12\big)=(x-3)(2x-1)$. Controllo sviluppando: $2x^2-x-6x+3$. \checkmark
+\end{esempio}
+
+\begin{teorema}[Teorema del resto e di Ruffini]
+Il resto della divisione di un polinomio $P(x)$ per $x-r$ è $P(r)$. In particolare
+\[ P(r)=0\iff P(x)=(x-r)\,Q(x)\ \text{ per un polinomio } Q \text{ di grado } \deg P-1. \]
+Se $P$ ha coefficienti interi, le eventuali radici razionali $\frac pq$ (ridotte) hanno $p$ divisore
+del termine noto e $q$ divisore del coefficiente direttivo.
+\end{teorema}
+
+\begin{esempio}[Ruffini]
+$P(x)=x^3-6x^2+11x-6$. Candidati: divisori di $6$, cioè $\pm1,\pm2,\pm3,\pm6$. $P(1)=1-6+11-6=0$:
+divido per $x-1$ con lo schema di Ruffini
+\[
+\begin{array}{c|cccc}
+ & 1 & -6 & 11 & -6\\
+1 &  & 1 & -5 & 6\\\hline
+ & 1 & -5 & 6 & \ 0
+\end{array}
+\qquad\Rightarrow\qquad P(x)=(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3).
+\]
+Nello schema: abbassi il primo coefficiente, lo moltiplichi per la radice e lo scrivi sotto il
+successivo, sommi, e ripeti. L'ultimo numero è il resto e deve essere $0$.
+\end{esempio}
+
+\subsection{Divisione tra polinomi}
+\begin{teorema}[divisione euclidea]
+Dati $A(x)$ e $B(x)\neq0$, esistono e sono unici due polinomi $Q$ (quoziente) e $R$ (resto) tali che
+\[ A(x)=B(x)\,Q(x)+R(x),\qquad \deg R<\deg B. \]
+Equivalentemente $\dfrac{A(x)}{B(x)}=Q(x)+\dfrac{R(x)}{B(x)}$.
+\end{teorema}
+\begin{esempio}
+$(2x^3+3x^2-5x+1):(x^2+x-1)$. Divido il termine di grado massimo: $2x^3:x^2=2x$; sottraggo
+$2x(x^2+x-1)=2x^3+2x^2-2x$ e resta $x^2-3x+1$. Poi $x^2:x^2=1$; sottraggo $x^2+x-1$ e resta $-4x+2$,
+di grado $1<2$: mi fermo.
+\[ 2x^3+3x^2-5x+1=(x^2+x-1)(2x+1)+(-4x+2). \]
+\end{esempio}
+\begin{semplice}
+È la stessa divisione con resto delle elementari ($17=5\cdot3+2$). In Analisi ti serve per due cose:
+trovare l'\emph{asintoto obliquo} di una funzione razionale (il quoziente $Q$, se ha grado $1$) e
+\emph{integrare} una funzione razionale in cui il numeratore ha grado $\ge$ di quello del denominatore.
+\end{semplice}
+
+\subsection{Frazioni algebriche}
+\begin{metodo}[semplificare una frazione algebrica]
+\begin{enumerate}
+\item Scrivi le \textbf{condizioni di esistenza} (C.E.): il denominatore \emph{di partenza} $\neq0$.
+\item Scomponi numeratore e denominatore in fattori.
+\item Semplifica i \emph{fattori} comuni (mai gli addendi).
+\item Le C.E. restano quelle del punto 1, anche se il fattore è sparito.
+\end{enumerate}
+\end{metodo}
+\begin{esempio}
+$\dfrac{x^2-9}{x^2+3x}=\dfrac{(x-3)(x+3)}{x(x+3)}=\dfrac{x-3}{x}$ con C.E. $x\neq0$ e $x\neq-3$.
+\end{esempio}
+\begin{semplice}
+Le due funzioni $\frac{x^2-9}{x^2+3x}$ e $\frac{x-3}{x}$ coincidono ovunque tranne in $x=-3$, dove la
+prima non è definita. È esattamente la situazione della \emph{discontinuità eliminabile} (cap.~B4):
+il valore $\frac{-3-3}{-3}=2$ è quello che si assegna nel \emph{prolungamento per continuità}.
+\end{semplice}
+
+\subsection{Completamento del quadrato}
+\begin{teorema}
+Per $a\ne0$:\qquad $ax^2+bx+c=a\Big(x+\dfrac{b}{2a}\Big)^2-\dfrac{\Delta}{4a}$, \quad con $\Delta=b^2-4ac$.
+\end{teorema}
+\begin{esempio}
+$x^2+6x+13=(x^2+6x+9)+4=(x+3)^2+4$. \quad $2x^2-4x+5=2(x^2-2x)+5=2\big[(x-1)^2-1\big]+5=2(x-1)^2+3$.
+\end{esempio}
+\begin{semplice}
+Si aggiunge e si toglie il numero che serve per avere un quadrato perfetto. Ti servirà per gli
+integrali del tipo $\int\frac{dx}{x^2+6x+13}=\int\frac{dx}{(x+3)^2+4}$, che portano all'arcotangente,
+e per trovare il vertice di una parabola.
+\end{semplice}
+
+\subsection{Fratti semplici (anticipazione per gli integrali)}
+\begin{metodo}[denominatore con due radici reali distinte]
+Se $\deg N<2$ e $x_1\ne x_2$:\quad $\dfrac{N(x)}{(x-x_1)(x-x_2)}=\dfrac{A}{x-x_1}+\dfrac{B}{x-x_2}$.
+Moltiplica per il denominatore: $N(x)=A(x-x_2)+B(x-x_1)$; poni $x=x_1$ per trovare $A$, poi $x=x_2$
+per trovare $B$.
+\end{metodo}
+\begin{esempio}
+$\dfrac1{x^2+4x+3}=\dfrac1{(x+1)(x+3)}=\dfrac A{x+1}+\dfrac B{x+3}$, quindi $1=A(x+3)+B(x+1)$.
+Con $x=-1$: $1=2A$, $A=\frac12$. Con $x=-3$: $1=-2B$, $B=-\frac12$.
+\end{esempio}
+
+\begin{errori}
+\begin{itemize}
+\item $\dfrac{x^2+3}{x}=x+3$ \textbf{NO}: $\dfrac{x^2+3}{x}=x+\dfrac3x$. Si semplificano solo i fattori.
+\item $(x-3)^2=x^2-9$ \textbf{NO}: $(x-3)^2=x^2-6x+9$; $x^2-9=(x-3)(x+3)$.
+\item Dimenticare il coefficiente $a$ nella scomposizione: $2x^2-7x+3\ne(x-3)(x-\frac12)$.
+\item Perdere le C.E. dopo aver semplificato: $\frac{x^2-9}{x+3}=x-3$ \emph{solo per} $x\ne-3$.
+\item Sbagliare i segni togliendo una parentesi preceduta da meno: $-(x^2-3x+1)=-x^2+3x-1$.
+\item Nella divisione, dimenticare i termini mancanti: dividendo $x^3+1$ scrivilo come $x^3+0x^2+0x+1$.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A2.1}{A2.24}
+Gli esercizi \ref{E-es:A2.21}--\ref{E-es:A2.23} sono gli stessi passaggi che troverai negli integrali
+del tema di luglio 2025 e negli asintoti obliqui degli studi di funzione.
+\end{collegamento}

@@ -1,0 +1,113 @@
+% =====================================================================
+\section{Esponenziali e logaritmi}\label{sec:A8}
+% =====================================================================
+Esponenziale e logaritmo sono ovunque in Analisi: limiti notevoli, gerarchia degli infiniti,
+derivate, integrali, equazioni differenziali (la soluzione di $y'=ay$ è $Ce^{at}$). Nella dispensa
+(Def.~2.19 e seguenti) \textbf{$\log$ e $\ln$ indicano entrambi il logaritmo naturale}, in base $e$.
+
+\subsection{La funzione esponenziale}
+\begin{definizione}
+Per $a>0$ la funzione esponenziale di base $a$ è $x\mapsto a^x$, definita su tutto $\R$. Il
+\textbf{numero di Nepero} è $e=\lim_{n\to\infty}\big(1+\frac1n\big)^n\approx2{,}718$ (cap.~B3).
+\end{definizione}
+\begin{teorema}[proprietà di $a^x$, $a>0$, $a\ne1$]
+\begin{itemize}
+\item $a^x>0$ per ogni $x$ \ (non si annulla mai); \ $a^0=1$.
+\item Se $a>1$ è strettamente \textbf{crescente}; se $0<a<1$ è strettamente \textbf{decrescente}.
+\item Quindi $a^{x_1}=a^{x_2}\iff x_1=x_2$, e
+\[ a>1:\ \ a^{x_1}<a^{x_2}\iff x_1<x_2;\qquad\qquad 0<a<1:\ \ a^{x_1}<a^{x_2}\iff x_1>x_2. \]
+\item Tutte le esponenziali si scrivono in base $e$: $\ a^x=e^{x\ln a}$.
+\end{itemize}
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=7cm,height=5.2cm,xmin=-3,xmax=3,ymin=-0.5,ymax=6,
+  xlabel=$x$,ylabel=$y$,samples=80,legend style={font=\footnotesize,at={(0.02,0.98)},anchor=north west}]
+\addplot[very thick,teoria,domain=-3:1.8]{exp(x)}; \addlegendentry{$e^x$}
+\addplot[very thick,errore,domain=-2.58:3]{(0.5)^x}; \addlegendentry{$(1/2)^x$}
+\addplot[thick,semplice,domain=0.01:3]{ln(x)}; \addlegendentry{$\ln x$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Il logaritmo}
+\begin{definizione}[logaritmo]
+Per $a>0$, $a\ne1$ e $b>0$: \qquad $\log_ab=c\iff a^c=b$.\\
+Il logaritmo è l'esponente da dare alla base per ottenere l'argomento. Esiste solo per \textbf{argomento
+strettamente positivo}.
+\end{definizione}
+\begin{teorema}[proprietà, $x,y>0$, $k\in\R$]
+\[
+\log_a(xy)=\log_ax+\log_ay,\qquad \log_a\frac xy=\log_ax-\log_ay,\qquad \log_a(x^k)=k\log_ax,
+\]
+\[
+a^{\log_ax}=x,\qquad \log_a(a^x)=x,\qquad \log_a1=0,\qquad \log_aa=1,
+\]
+\[ \log_ab=\frac{\ln b}{\ln a}\quad\text{(cambio di base)}. \]
+\textbf{Monotonia}: per $a>1$, $\log_a$ è crescente; per $0<a<1$ è decrescente.
+\end{teorema}
+\begin{semplice}
+Il logaritmo ``abbassa'' gli esponenti e trasforma prodotti in somme. È per questo che in Analisi si
+scrive $x^x=e^{x\ln x}$ o $(1+\frac1n)^n=e^{n\ln(1+\frac1n)}$: si porta tutto all'esponente, dove si sa
+calcolare il limite. Non esistono invece regole per $\log(x+y)$: \ $\ln(x+y)\ne\ln x+\ln y$.
+\end{semplice}
+
+\begin{esempio}
+$\log_28=3$ perché $2^3=8$;\ \ $\log_3\frac19=-2$ perché $3^{-2}=\frac19$;\ \ $\log_{1/2}4=-2$ perché $(\frac12)^{-2}=4$;\ \
+$\ln\sqrt e=\frac12$.
+\end{esempio}
+
+\subsection{Equazioni}
+\begin{metodo}[equazioni esponenziali]
+\begin{enumerate}
+\item \textbf{Stessa base}: $a^{f(x)}=a^{g(x)}\iff f(x)=g(x)$. Es.\ $4^x=8\iff2^{2x}=2^3\iff x=\frac32$.
+\item \textbf{Basi diverse}: prendi il logaritmo di entrambi i membri. Es.\ $2^x=5\iff x=\log_25=\frac{\ln5}{\ln2}$.
+\item \textbf{Sostituzione} $t=a^x$ (con $t>0$!) quando compaiono $a^{2x}$ e $a^x$. Es.\ $e^{2x}-e^x-6=0$: $t^2-t-6=0$, $t=3$ o $t=-2$; si scarta $t=-2$ perché $e^x>0$; quindi $x=\ln3$.
+\end{enumerate}
+\end{metodo}
+\begin{metodo}[equazioni logaritmiche]
+\begin{enumerate}
+\item Scrivi le \textbf{C.E.}: ogni argomento $>0$.
+\item Usa le proprietà per ottenere $\log_aA=\log_aB$ (allora $A=B$) oppure $\log_aA=c$ (allora $A=a^c$).
+\item Scarta le soluzioni fuori dalle C.E.
+\end{enumerate}
+Es.\ $\ln x+\ln(x-1)=\ln6$: C.E.\ $x>1$; $\ln(x(x-1))=\ln6$, $x^2-x-6=0$, $x=3$ o $x=-2$; solo $x=3$.
+\end{metodo}
+
+\subsection{Disequazioni}
+\begin{metodo}[disequazioni esponenziali e logaritmiche]
+Porta i due membri alla stessa base, poi confronta gli esponenti (o gli argomenti):
+\begin{itemize}
+\item base $>1$: il verso \textbf{resta};\qquad base tra $0$ e $1$: il verso \textbf{si inverte};
+\item per i logaritmi, metti a sistema con le C.E. (argomenti $>0$).
+\end{itemize}
+\end{metodo}
+\begin{esempio}
+$\ln(2x-1)<0$. C.E.: $x>\frac12$. Poiché $0=\ln1$ e $\ln$ è crescente: $2x-1<1\iff x<1$. Soluzione $\frac12<x<1$.
+\end{esempio}
+\begin{esempio}
+$\big(\frac12\big)^{x^2}\ge\big(\frac12\big)^4$: base $\frac12<1$, il verso si inverte: $x^2\le4\iff-2\le x\le2$.
+\end{esempio}
+
+\subsection{Funzioni iperboliche (anticipazione del cap.~B2)}
+\[
+\sinh x=\frac{e^x-e^{-x}}{2},\qquad \cosh x=\frac{e^x+e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x},\qquad \cosh^2x-\sinh^2x=1.
+\]
+Risolvere $\sinh x=y$ è un'equazione esponenziale con la sostituzione $t=e^x$: da qui viene la formula
+$\settsh y=\ln\big(y+\sqrt{y^2+1}\big)$, una delle dimostrazioni (D) del programma.
+
+\begin{errori}
+\begin{itemize}
+\item $\ln(a+b)=\ln a+\ln b$ \textbf{NO}. Anche $e^{a+b}\ne e^a+e^b$: è $e^ae^b$.
+\item $\ln(x^2)=2\ln x$ \textbf{non sempre}: $\ln(x^2)$ esiste per $x\ne0$, $2\ln x$ solo per $x>0$. Corretto: $\ln(x^2)=2\ln|x|$.
+\item $(\ln x)^2=\ln(x^2)$ \textbf{NO}: il primo è il quadrato del logaritmo.
+\item Non invertire il verso con base tra $0$ e $1$.
+\item Dimenticare le C.E. nelle equazioni logaritmiche, o accettare $t=a^x<0$.
+\item $\ln0=0$ \textbf{NO}: $\ln0$ non esiste; $\ln1=0$.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A8.1}{A8.24}
+\end{collegamento}

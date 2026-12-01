@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Quaderno di Analisi 1</title>
+<title>Quaderno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#14468c">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Analisi 1">
+<meta name="apple-mobile-web-app-title" content="Quaderno">
 <style>
 /* VOICE: quaderno di lavoro, calmo e preciso, niente fronzoli: lo strumento è la pagina.
    IDEA: il quaderno a quadretti dello studente, con la copertina blu del Corso.
@@ -169,6 +169,13 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 @media (prefers-reduced-motion:reduce){#drawer{transition:none}}
 .dhead{display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));background:var(--bar);color:#fff}
 .dhead h2{margin:0;font-size:20px;font-weight:800;flex:1}
+.matbtn{flex:1;display:flex;align-items:center;gap:6px;font-size:20px;font-weight:800;color:#fff;text-align:left;min-height:44px}
+.matbtn svg{width:20px;height:20px;flex:none}
+.mcard{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-bottom:1px solid var(--line);text-align:left}
+.mcard b{display:block;font-size:16px}.mcard span{font-size:13px;color:var(--mute)}
+.mcard i{width:10px;align-self:stretch;border-radius:4px;background:var(--blue);flex:none}
+.mcard[aria-current=true]{background:var(--soft)}
+.pg{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 1px 4px #0002}
 .dtools{padding:10px 14px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
 .dtools input{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
 .flt{display:flex;gap:6px;flex-wrap:wrap}
@@ -268,9 +275,9 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 </div>
 <div id="scrim"></div>
 <nav id="drawer" aria-label="Indice degli esercizi">
-  <div class="dhead"><h2>Analisi 1</h2><button class="bb" id="dClose" aria-label="Chiudi l'indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dhead"><button id="dMat" class="matbtn" aria-label="Cambia materia"><span id="dTitle">Quaderno</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button><button class="bb" id="dClose" aria-label="Chiudi l'indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dtools">
-    <input id="dSearch" placeholder="Vai a un esercizio, es. B5.12" inputmode="text" autocomplete="off" autocapitalize="characters">
+    <input id="dSearch" placeholder="Vai a un esercizio (es. B5.12) o a un capitolo" inputmode="text" autocomplete="off" autocapitalize="characters">
     <div class="flt" id="dFlt">
       <button data-f="all" aria-pressed="true">Tutti</button>
       <button data-f="todo" aria-pressed="false">Da fare</button>
@@ -289,7 +296,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 // ---------- utilità ----------
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LVN = {1:'base',2:'intermedio',3:'avanzato',4:'livello esame'}, LVD = {1:'●',2:'●●',3:'●●●',4:'★'};
+const LVN = {0:'esercizi',1:'base',2:'intermedio',3:'avanzato',4:'livello esame'}, LVD = {0:'',1:'●',2:'●●',3:'●●●',4:'★'};
 const lvHtml = n => `<span class="lv lv${n}">${LVD[n]} ${LVN[n]}</span>`;
 const ls = {get(k,d){try{const v=localStorage.getItem('aq:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
             set(k,v){try{localStorage.setItem('aq:'+k,JSON.stringify(v))}catch(e){}}};
@@ -309,11 +316,19 @@ const idb = (() => {
 })();
 
 // ---------- dati ----------
-let INDEX = null; const CAPS = {}; const FLAT = [];
+let INDEX = null, CAPS = {}; const FLAT = [];
+// materie: ogni materia ha i suoi dati in materie/<id>/data/ e salvataggi separati (Analisi 1 tiene le chiavi di prima)
+let MAT = 'analisi-1', MATS = [], MATNAME = 'Analisi 1';
+const LEG = () => MAT === 'analisi-1';
+const KP = () => LEG() ? '' : MAT + '/';           // chiavi locali dei fogli
+const KR = () => LEG() ? '' : MAT + '~';           // chiavi sul tuo account
+const PK = () => LEG() ? 'prog' : 'prog:' + MAT;
+const RPK = () => LEG() ? 'progress' : 'progress~' + MAT;
+const CK = () => LEG() ? 'cur' : 'cur:' + MAT;
 const capOf = id => id.split('.')[0];
 async function loadCap(c) {
   if (CAPS[c]) return CAPS[c];
-  const r = await fetch('data/' + c + '.json'); if (!r.ok) throw new Error('capitolo ' + c);
+  const r = await fetch('materie/' + MAT + '/data/' + c + '.json'); if (!r.ok) throw new Error('capitolo ' + c);
   return CAPS[c] = await r.json();
 }
 
@@ -1138,14 +1153,14 @@ function changed() { dirty = true; setSync('Salvataggio…'); clearTimeout(saveT
 async function save() {
   clearTimeout(saveT); if (!dirty || !cur) return; dirty = false;
   const id = cur, enc = encode(strokes), u = Date.now();
-  await idb.set('ink:' + id, {v: enc, u});
+  await idb.set('ink:' + KP() + id, {v: enc, u});
   const had = !!prog.k[id], has = strokes.length > 0;
   if (had !== has) { if (has) prog.k[id] = 1; else delete prog.k[id]; saveProg(); renderIndex(); }
   if (RDB) {
     const parts = []; for (let i = 0; i < enc.length; i += 200000) parts.push(enc.slice(i, i + 200000));
     if (!parts.length) parts.push('[]');
-    const ok = await rset('ink_' + id, {v: parts[0], n: parts.length, u});
-    for (let i = 1; i < parts.length; i++) await rset('ink_' + id + '~' + i, {v: parts[i]});
+    const ok = await rset('ink_' + KR() + id, {v: parts[0], n: parts.length, u});
+    for (let i = 1; i < parts.length; i++) await rset('ink_' + KR() + id + '~' + i, {v: parts[i]});
     if (!ok) { setSync('Non salvato sul tuo account: riprovo'); dirty = true; saveT = setTimeout(save, 8000); return; }
   }
   if (!dirty) syncLabel();
@@ -1153,24 +1168,24 @@ async function save() {
 async function loadInk(id) {
   const tok = ++loadTok;
   sel = null; lasso = null; selDrag = null; strokes = []; undoS = []; redoS = []; undoBtns(); scrollY = 0; render(); drawSel();
-  let best = await idb.get('ink:' + id);
+  let best = await idb.get('ink:' + KP() + id);
   if (tok !== loadTok) return;
   if (best) { strokes = decode(best.v); render(); }
   if (RDB) {
-    const r = await rget('ink_' + id);
+    const r = await rget('ink_' + KR() + id);
     if (tok !== loadTok || !r) return;
     if (!best || r.u > best.u) {
       let v = r.v;
-      for (let i = 1; i < (r.n || 1); i++) { const q = await rget('ink_' + id + '~' + i); v += q ? q.v : ''; }
+      for (let i = 1; i < (r.n || 1); i++) { const q = await rget('ink_' + KR() + id + '~' + i); v += q ? q.v : ''; }
       if (tok !== loadTok || dirty) return;
-      strokes = decode(v); idb.set('ink:' + id, {v, u: r.u}); clampScroll(); render();
+      strokes = decode(v); idb.set('ink:' + KP() + id, {v, u: r.u}); clampScroll(); render();
     }
   }
 }
 let progT = null;
-function saveProg() { prog.u = Date.now(); ls.set('prog', prog); idb.set('prog', prog); clearTimeout(progT); progT = setTimeout(() => rset('progress', prog), 800); }
+function saveProg() { prog.u = Date.now(); ls.set(PK(), prog); idb.set(PK(), prog); clearTimeout(progT); progT = setTimeout(() => rset(RPK(), prog), 800); }
 async function loadProg() {
-  const l = (await idb.get('prog')) || ls.get('prog', null);
+  const l = (await idb.get(PK())) || ls.get(PK(), null);
   if (l && l.s) prog = l;
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
@@ -1179,10 +1194,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 async function openEx(id, opts = {}) {
   if (!FLAT.includes(id)) return;
   if (cur && cur !== id) await save();
-  cur = id; ls.set('cur', id);
-  try { history.replaceState(null, '', '#es-' + id.replace('.', '-')); } catch (e) {}
+  cur = id; ls.set(CK(), id);
+  try { history.replaceState(null, '', '#m-' + MAT + '--' + id.replace('.', '-')); } catch (e) {}
   const c = capOf(id), info = INDEX.caps.find(x => x.id === c), lv = info.ex.find(e => e[0] === id)[1];
-  $('#tId').textContent = 'Esercizio ' + id;
+  const isPdf = (MATS.find(m => m.id === MAT) || {}).tipo === 'pdf';
+  $('#tId').textContent = isPdf ? 'Pagina ' + id.split('.')[1] : 'Esercizio ' + id;
   $('#tSub').textContent = c + ' · ' + info.title;
   $('#lvTag').innerHTML = lvHtml(lv);
   statusUI();
@@ -1247,7 +1263,7 @@ async function renderPanel() {
     if (e.box.length) {
       h += reveal.box ? `<div class="res cnt">${e.box.map(b => `<div>${b}</div>`).join('')}</div>`
                       : `<button class="bigbtn sec" id="rvBox">Mostra solo il risultato</button>`;
-    } else h += `<p class="note">Questa soluzione non ha un risultato riquadrato: apri lo svolgimento.</p>`;
+    } else if ((MATS.find(m => m.id === MAT) || {}).tipo !== 'pdf') h += `<p class="note">Questa soluzione non ha un risultato riquadrato: apri lo svolgimento.</p>`;
     h += reveal.full ? `<div class="cnt">${e.s || '<p class="note">Soluzione non disponibile.</p>'}</div>`
                      : `<button class="bigbtn" id="rvFull">Mostra lo svolgimento completo</button>`;
     pbody.innerHTML = h;
@@ -1348,9 +1364,9 @@ async function askAi(kind, q) {
   const um = {role: 'user', show, img: blob ? URL.createObjectURL(blob) : null};
   msgs.push(um); const am = {role: 'assistant', text: ''}; msgs.push(am);
   if (panel === 'ai' && cur === id) renderAi();
-  const ctxText = `Sei il tutor di Analisi Matematica 1 di Leonardo, studente lavoratore di Ingegneria Meccatronica (Università di Padova, sede di Vicenza). Lavora su un eserciziario con questo esercizio.
+  const ctxText = `Sei il tutor di ${MATNAME} di Leonardo, studente lavoratore di Ingegneria Meccatronica (Università di Padova, sede di Vicenza). Lavora su un eserciziario con questo esercizio.
 
-ESERCIZIO ${id} (testo in LaTeX):
+ESERCIZIO ${id} (testo in LaTeX o estratto dal PDF):
 ${e.raw}
 
 SOLUZIONE UFFICIALE (LaTeX, solo per te: non copiarla, non svelarla tutta):
@@ -1389,7 +1405,7 @@ Regole: rispondi in italiano, breve e concreto. Scrivi le formule tra $...$ (in 
 const STANDALONE = !(window.claude && window.claude.use);
 async function promptFor(kind) {
   const id = cur, d = await loadCap(capOf(id)), e = d.ex[id];
-  return `Sono Leonardo, studio Analisi 1 (Ingegneria Meccatronica, UniPD Vicenza). Nella foto c'è il mio foglio scritto a mano per l'esercizio ${id}.\n\nTesto (LaTeX):\n${e.raw}\n\nSoluzione ufficiale (LaTeX, solo per te: non svelarla tutta):\n${e.solraw || '(non disponibile)'}\n\n` +
+  return `Sono Leonardo, studio ${MATNAME} (Ingegneria Meccatronica, UniPD Vicenza). Nella foto c'è il mio foglio scritto a mano per l'esercizio ${id}.\n\nTesto (LaTeX):\n${e.raw}\n\nSoluzione ufficiale (LaTeX, solo per te: non svelarla tutta):\n${e.solraw || '(non disponibile)'}\n\n` +
     (kind === 'check' ? 'Controlla i miei passaggi: dimmi qual è il PRIMO errore e quale regola ho violato. Se è tutto giusto, dimmi quali giustificazioni mancherebbero all\'esame. Se ho sbagliato non darmi la soluzione completa, solo un suggerimento.'
                       : 'Dammi UN indizio per andare avanti, senza risolvere l\'esercizio.');
 }
@@ -1419,7 +1435,8 @@ async function importBackup(f) {
     const j = JSON.parse(await f.text()); if (j.app !== 'quaderno-analisi' || !j.data) throw 0;
     let n = 0;
     for (const [k, v] of Object.entries(j.data)) {
-      if (k === 'prog') { prog = {s: {...prog.s, ...(v.s || {})}, k: {...prog.k, ...(v.k || {})}, u: Date.now()}; continue; }
+      if (k === PK()) { prog = {s: {...prog.s, ...(v.s || {})}, k: {...prog.k, ...(v.k || {})}, u: Date.now()}; continue; }
+      if (k.startsWith('prog')) { const c0 = await idb.get(k); if (!c0 || (v.u || 0) > (c0.u || 0)) await idb.set(k, v); continue; }
       const curV = await idb.get(k);
       if (!curV || (v.u || 0) > (curV.u || 0)) { await idb.set(k, v); n++; }
     }
@@ -1446,13 +1463,18 @@ const openCaps = new Set();
 function renderIndex() {
   if (!INDEX || !document.body.classList.contains('idx')) return;
   const list = $('#dlist'); let h = '';
+  if (pickMat || !INDEX) {
+    list.innerHTML = '<p class="note" style="padding:12px 14px 4px">Scegli la materia</p>' + MATS.map(m => `<button class="mcard" data-mat="${esc(m.id)}" aria-current="${m.id === MAT}"><i style="${m.colore ? 'background:' + esc(m.colore) : ''}"></i><div><b>${esc(m.nome)}</b><span>${m.n} ${m.tipo === 'pdf' ? 'pagine di esercizi (PDF)' : 'esercizi'}${m.breve ? ' · ' + esc(m.breve) : ''}</span></div></button>`).join('') +
+      '<p class="note" style="padding:12px 14px">Per aggiungere una materia metti i suoi file nella cartella <b>materie</b> del repository su GitHub (vedi FORMATO.md).</p>';
+    return;
+  }
   for (const c of INDEX.caps) {
     const ids = c.ex.map(e => e[0]); const done = ids.filter(i => prog.s[i] === 'ok').length;
     const show = ex => filt === 'all' || (filt === 'rev' ? prog.s[ex[0]] === 'rev' : !prog.s[ex[0]]);
     const vis = c.ex.filter(show); if (!vis.length && filt !== 'all') continue;
     const open = openCaps.has(c.id) || filt !== 'all';
     let body = `<button class="thlink" data-th="${c.id}">Teoria del capitolo ${c.id}</button>`;
-    for (const lv of [1, 2, 3, 4]) {
+    for (const lv of [0, 1, 2, 3, 4]) {
       const row = vis.filter(e => e[1] === lv); if (!row.length) continue;
       body += `<div class="lvrow">${lvHtml(lv)}${row.map(e => `<button class="${chipCls(e[0])}" data-ex="${e[0]}" aria-label="Esercizio ${e[0]}">${e[0].split('.')[1]}</button>`).join('')}</div>`;
     }
@@ -1462,6 +1484,7 @@ function renderIndex() {
   list.innerHTML = h || '<p class="note" style="padding:14px">Nessun esercizio con questo filtro.</p>';
 }
 $('#dlist').addEventListener('click', e => {
+  const mb = e.target.closest('[data-mat]'); if (mb) { pickMat = false; if (mb.dataset.mat !== MAT) { closeIdx(); openSubject(mb.dataset.mat); } else renderIndex(); return; }
   const ch = e.target.closest('.chh');
   if (ch) { const id = ch.parentNode.dataset.c; openCaps.has(id) ? openCaps.delete(id) : openCaps.add(id); renderIndex(); return; }
   const x = e.target.closest('[data-ex]'); if (x) { closeIdx(); openEx(x.dataset.ex); return; }
@@ -1476,8 +1499,10 @@ $('#dIntro').onclick = () => { closeIdx(); showTheory('INTRO'); };
 $('#dSearch').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   let v = e.target.value.trim().toUpperCase().replace(',', '.').replace(/\s/g, '');
-  if (/^[AB]\d+$/.test(v)) { openCaps.add(v); renderIndex(); return; }
-  if (FLAT.includes(v)) { e.target.value = ''; closeIdx(); openEx(v); } else toast('Esercizio ' + v + ' non trovato');
+  const cap = INDEX && INDEX.caps.find(c => c.id.toUpperCase() === v);
+  if (cap) { openCaps.add(cap.id); renderIndex(); return; }
+  const hit = FLAT.find(x => x.toUpperCase() === v);
+  if (hit) { e.target.value = ''; closeIdx(); openEx(hit); } else toast('Esercizio ' + v + ' non trovato');
 });
 
 // ---------- tastiera (PC) ----------
@@ -1489,26 +1514,61 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- avvio ----------
+function parseHash() {
+  const h = location.hash;
+  let m = h.match(/^#es-([AB]\d+)-(\d+)$/); if (m) return {mat: 'analisi-1', id: m[1] + '.' + m[2]};
+  m = h.match(/^#m-([a-z0-9-]+?)--(.+)$/); if (m) { const i = m[2].lastIndexOf('-'); return {mat: m[1], id: i > 0 ? m[2].slice(0, i) + '.' + m[2].slice(i + 1) : m[2]}; }
+  return null;
+}
+async function syncProgCloud() {
+  if (!RDB) return;
+  const r = await rget(RPK());
+  if (r && r.s && (!prog.u || (r.u || 0) > prog.u)) { prog = {s: r.s || {}, k: r.k || {}, u: r.u}; ls.set(PK(), prog); idb.set(PK(), prog); statusUI(); renderIndex(); }
+  else if (prog.u && (!r || (r.u || 0) < prog.u)) rset(RPK(), prog);
+}
+async function openSubject(mid, startId) {
+  if (cur) await save();
+  const m = MATS.find(x => x.id === mid) || MATS[0]; if (!m) return false;
+  MAT = m.id; MATNAME = m.nome; ls.set('mat', MAT);
+  CAPS = {}; INDEX = null; FLAT.length = 0; cur = null; prog = {s: {}, k: {}};
+  $('#dTitle').textContent = m.nome;
+  try { const r = await fetch('materie/' + MAT + '/data/index.json'); INDEX = await r.json(); }
+  catch (e) { toast('Non riesco a caricare ' + m.nome); return false; }
+  for (const c of INDEX.caps) for (const e of c.ex) FLAT.push(e[0]);
+  $('#dIntro').style.display = m.tipo === 'pdf' ? 'none' : '';
+  await loadProg(); syncProgCloud();
+  const start = startId && FLAT.includes(startId) ? startId : ls.get(CK(), FLAT[0]);
+  thCap = null; reveal = {box: false, full: false};
+  await openEx(FLAT.includes(start) ? start : FLAT[0]);
+  prefetch(MAT);
+  return true;
+}
+async function prefetch(mid) {   // scarica tutta la materia per usarla offline
+  await new Promise(r => setTimeout(r, 2500));
+  for (const c of INDEX ? INDEX.caps : []) {
+    if (MAT !== mid) return;
+    try { const r = await fetch('materie/' + mid + '/data/' + c.id + '.json'); const t = await r.text();
+      for (const m of t.matchAll(/src=\\?"(materie\/[^"\\]+)\\?"/g)) { if (MAT !== mid) return; await fetch(m[1]).catch(() => {}); } } catch (e) {}
+  }
+}
+let pickMat = false;
+$('#dMat').onclick = () => { pickMat = !pickMat; renderIndex(); };
 (async () => {
   toolUI(); syncLabel();
-  try { const r = await fetch('data/index.json'); INDEX = await r.json(); }
-  catch (e) { $('#loading').textContent = 'Non riesco a caricare gli esercizi. Ricarica la pagina.'; return; }
-  for (const c of INDEX.caps) for (const e of c.ex) FLAT.push(e[0]);
-  await loadProg();
-  const h = (location.hash.match(/^#es-([AB]\d+)-(\d+)$/) || []);
-  const start = h[1] ? h[1] + '.' + h[2] : ls.get('cur', FLAT[0]);
+  try { const r = await fetch('materie/index.json'); MATS = (await r.json()).materie || []; } catch (e) { MATS = []; }
+  if (!MATS.length) { $('#loading').textContent = 'Nessuna materia trovata. Controlla la cartella materie su GitHub.'; return; }
+  const h = parseHash(), mid = h && MATS.some(m => m.id === h.mat) ? h.mat : ls.get('mat', MATS[0].id);
+  const ok = await openSubject(MATS.some(m => m.id === mid) ? mid : MATS[0].id, h ? h.id : null);
   $('#loading').style.display = 'none';
-  openEx(FLAT.includes(start) ? start : FLAT[0]);
-  window.addEventListener('hashchange', () => { const m = location.hash.match(/^#es-([AB]\d+)-(\d+)$/); if (m && m[1] + '.' + m[2] !== cur) openEx(m[1] + '.' + m[2]); });
+  if (!ok) return;
+  window.addEventListener('hashchange', () => { const q = parseHash(); if (!q) return; if (q.mat !== MAT) openSubject(q.mat, q.id); else if (q.id !== cur) openEx(q.id); });
   // capacità di claude.ai (assenti fuori da claude.ai)
   if (window.claude && window.claude.use) {
     claude.use('sample').then(async s => { if (!s) return; sample = s; try { imgOk = !!(await s.limits()).images; } catch (e) { imgOk = false; } if (panel === 'ai') renderAi(); }).catch(() => {});
     Promise.all([claude.use('db'), claude.use('user')]).then(async ([db, u]) => {
       if (!db || !u) return; const id = await u.id(); if (!id) return;
       RDB = db; UID = id; cloudState = 'cloud'; syncLabel();
-      const r = await rget('progress');
-      if (r && r.s && (!prog.u || (r.u || 0) > prog.u)) { prog = {s: r.s || {}, k: r.k || {}, u: r.u}; ls.set('prog', prog); idb.set('prog', prog); statusUI(); renderIndex(); }
-      else if (prog.u && (!r || (r.u || 0) < prog.u)) rset('progress', prog);
+      await syncProgCloud();
       if (cur && !dirty) loadInk(cur);
     }).catch(() => {});
   }

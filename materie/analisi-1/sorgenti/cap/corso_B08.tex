@@ -1,0 +1,137 @@
+% =====================================================================
+\section{Equazioni differenziali}\label{sec:B8}
+% =====================================================================
+Corrisponde al capitolo 8 della dispensa ed è l'\textbf{esercizio 3} di quasi tutti i temi: un'equazione
+a variabili separabili (con soluzioni costanti e problema di Cauchy), oppure una lineare del primo
+ordine, oppure una lineare del secondo ordine a coefficienti costanti con termine noto esponenziale.
+Gli esercizi d'esame sono molto ripetitivi: se impari i tre metodi, sono punti sicuri.
+
+\subsection{Equazioni lineari del primo ordine}
+\begin{definizione}[Def.~8.1]
+Un'equazione \textbf{lineare del primo ordine} è $y'+a(t)y=b(t)$ con $a,b$ continue su un intervallo
+$I$; è \textbf{omogenea} se $b\equiv0$. Una soluzione è una funzione $y:I\to\R$ derivabile che soddisfa
+l'equazione per ogni $t\in I$.
+\end{definizione}
+\begin{teorema}[soluzione generale dell'omogenea \Dm\ (Teor.~8.2)]
+Se $A$ è una primitiva di $a$ su $I$, le soluzioni di $y'+a(t)y=0$ sono tutte e sole le funzioni
+$y(t)=Ce^{-A(t)}$, $C\in\R$.
+\end{teorema}\label{dim:omogenea}
+\begin{dimo}
+Ogni $y=Ce^{-A}$ è soluzione: $y'+ay=-Ca e^{-A}+aCe^{-A}=0$. Viceversa, se $y$ è soluzione, sia
+$z(t)=y(t)e^{A(t)}$: $z'=y'e^{A}+ya e^{A}=(y'+ay)e^A=0$ su $I$, quindi $z$ è costante (derivata nulla su
+un intervallo): $z=C$, cioè $y=Ce^{-A}$.
+\end{dimo}
+\begin{teorema}[struttura delle soluzioni (Teor.~8.3) e metodo di variazione della costante]
+Se $y_p$ è una soluzione particolare di $y'+ay=b$, tutte le soluzioni sono $y=Ce^{-A(t)}+y_p(t)$.
+Una soluzione particolare si trova con la \textbf{variazione della costante}: moltiplicando per
+$e^{A(t)}$ l'equazione diventa $\big(y\,e^{A(t)}\big)'=b(t)e^{A(t)}$, quindi
+\[ y(t)=e^{-A(t)}\Big(\int b(t)e^{A(t)}\,dt+C\Big). \]
+\end{teorema}
+\begin{teorema}[problema di Cauchy, esistenza e unicità \Dm\ (Teor.~8.4)]
+Per ogni $t_0\in I$, $y_0\in\R$ esiste un'unica soluzione di $y'+a(t)y=b(t)$ su $I$ con $y(t_0)=y_0$.
+\end{teorema}\label{dim:cauchy1}
+\begin{dimo}
+\emph{Esistenza}: con $A(t)=\int_{t_0}^ta(s)\,ds$ (primitiva con $A(t_0)=0$), la funzione
+$y(t)=y_0e^{-A(t)}+e^{-A(t)}\int_{t_0}^tb(s)e^{A(s)}ds$ è soluzione (per i teoremi precedenti e il teorema
+fondamentale) e $y(t_0)=y_0$. \emph{Unicità}: se $z$ è un'altra soluzione con $z(t_0)=y_0$, sia
+$w=e^{A}(z-y)$: $w'=e^A\big((z'+az)-(y'+ay)\big)=e^A(b-b)=0$, quindi $w$ è costante e $w(t_0)=0$: $z=y$.
+\end{dimo}
+\begin{metodo}[lineare del primo ordine]
+(1) Scrivi l'equazione nella forma $y'+a(t)y=b(t)$. (2) Trova una primitiva $A$ di $a$. (3) Moltiplica
+per $e^{A}$: $(ye^A)'=be^A$; integra; dividi per $e^A$. (4) Se c'è la condizione iniziale, determina $C$.
+\end{metodo}
+\begin{esempio}[luglio 2025]
+$y'+6t^2y=3t^2$, $y(0)=0$. $A(t)=2t^3$. $(ye^{2t^3})'=3t^2e^{2t^3}$, quindi $ye^{2t^3}=\frac12e^{2t^3}+C$
+e $y=\frac12+Ce^{-2t^3}$. Da $y(0)=0$: $C=-\frac12$, $y(t)=\frac12\big(1-e^{-2t^3}\big)$. Per $t\to+\infty$,
+$y\to\frac12$; per $t\to-\infty$, $e^{-2t^3}\to+\infty$ e $y\to-\infty$.
+\end{esempio}
+
+\subsection{Equazioni lineari del secondo ordine}
+\begin{teorema}[Teor.~8.5--8.8]
+Per $y''+a(t)y'+b(t)y=f(t)$ ($a,b,f$ continue su $I$): il problema di Cauchy $y(t_0)=y_0$,
+$y'(t_0)=y_1$ ha un'unica soluzione (ammesso). Le soluzioni dell'omogenea formano uno spazio
+vettoriale di dimensione $2$ \Dm: tutte le soluzioni dell'omogenea sono $c_1y_1+c_2y_2$ con $y_1,y_2$
+indipendenti (criterio del Wronskiano: $W=y_1y_2'-y_1'y_2\ne0$). Le soluzioni della completa sono
+$y=y_{om}+y_p$ \Dm\ con $y_p$ particolare.
+\end{teorema}
+\begin{dimo}[di $y=y_{om}+y_p$ (Teor.~8.6)]
+Se $y_p$ risolve la completa e $y_{om}$ l'omogenea, per linearità $y_{om}+y_p$ risolve la completa. Viceversa,
+se $y$ risolve la completa, $y-y_p$ risolve l'omogenea (la differenza dei termini noti è $f-f=0$).
+\end{dimo}
+
+\subsection{Coefficienti costanti}
+\begin{teorema}[omogenea $y''+ay'+by=0$ (Prop.~8.9, Teor.~8.10), \Dm\ nel caso $\Delta>0$]
+$e^{\lambda t}$ è soluzione $\iff\lambda^2+a\lambda+b=0$ (\textbf{equazione caratteristica}). Con $\Delta=a^2-4b$:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ll}
+\toprule
+$\Delta>0$, radici reali $\lambda_1\ne\lambda_2$ & $y=c_1e^{\lambda_1t}+c_2e^{\lambda_2t}$\\
+$\Delta=0$, radice doppia $\lambda$ & $y=(c_1+c_2t)e^{\lambda t}$\\
+$\Delta<0$, radici $\alpha\pm i\beta$ & $y=e^{\alpha t}\big(c_1\cos\beta t+c_2\sin\beta t\big)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+\begin{dimo}[caso $\Delta>0$]
+$y=e^{\lambda t}$: $y''+ay'+by=(\lambda^2+a\lambda+b)e^{\lambda t}=0\iff\lambda$ è radice. Con due radici reali
+distinte, $y_1=e^{\lambda_1t}$, $y_2=e^{\lambda_2t}$ sono soluzioni e $W(0)=\begin{vmatrix}1&1\\\lambda_1&\lambda_2\end{vmatrix}=\lambda_2-\lambda_1\ne0$: sono
+indipendenti, quindi generano tutte le soluzioni.
+\end{dimo}
+\begin{metodo}[soluzione particolare per somiglianza]
+Sia $P(\lambda)=\lambda^2+a\lambda+b$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\small\begin{tabular}{p{0.36\linewidth}p{0.54\linewidth}}
+\toprule
+\textbf{termine noto} $f(t)$ & \textbf{si cerca} $y_p$\\\midrule
+polinomio di grado $n$ & polinomio di grado $n$ (moltiplicato per $t$ se $b=0$, per $t^2$ se $a=b=0$)\\
+$q(t)e^{\mu t}$, $q$ polinomio di grado $n$ & $t^m\,r(t)e^{\mu t}$, $r$ di grado $n$, $m=$ molteplicità di $\mu$ come radice di $P$ ($0,1,2$)\\
+$e^{\alpha t}\cos\beta t$ o $e^{\alpha t}\sin\beta t$ & $t^m e^{\alpha t}(A\cos\beta t+B\sin\beta t)$, $m=1$ se $\alpha+i\beta$ è radice\\
+\bottomrule
+\end{tabular}
+\end{center}
+Se $f=f_1+f_2$, si sommano le soluzioni particolari relative a $f_1$ e $f_2$ (\textbf{sovrapposizione}).
+\end{metodo}
+\begin{semplice}
+``Risonanza'': se il termine noto è già soluzione dell'omogenea (es.\ $e^{2t}$ con radice $\lambda=2$),
+il tentativo $Ae^{2t}$ dà $0=e^{2t}$, impossibile: bisogna moltiplicare per $t$ (o $t^2$ se la radice è
+doppia). Nel tema di febbraio 2025: $y''-4y'+4y=e^{2t}$ ha $\lambda=2$ doppia, quindi $y_p=At^2e^{2t}$ con $A=\frac12$.
+\end{semplice}
+\begin{metodo}[problema di Cauchy del secondo ordine]
+Scrivi la soluzione generale $y=c_1y_1+c_2y_2+y_p$, calcola $y'$, imponi $y(t_0)=y_0$ e $y'(t_0)=y_1$:
+ottieni un sistema lineare $2\times2$ in $c_1,c_2$ (cap.~A4).
+\end{metodo}
+
+\subsection{Equazioni a variabili separabili}
+\begin{definizione}
+Un'equazione $y'=f(t)\,g(y)$ con $f$ continua su $I$ e $g$ continua su $J$ si dice a \textbf{variabili separabili}.
+\end{definizione}
+\begin{metodo}[variabili separabili]
+\begin{enumerate}
+\item \textbf{Soluzioni costanti}: per ogni $y_0$ con $g(y_0)=0$, la funzione $y\equiv y_0$ è soluzione.
+\item Per $g(y)\ne0$: separa $\frac{y'}{g(y)}=f(t)$ e integra: $\int\frac{dy}{g(y)}=\int f(t)\,dt$, cioè $G(y)=F(t)+C$.
+\item Ricava $y$ (se possibile) e imponi la condizione iniziale; indica l'\textbf{intervallo massimale} su cui la soluzione è definita (deve contenere $t_0$).
+\end{enumerate}
+\end{metodo}
+\begin{teorema}[esistenza e unicità (Teor.~8.11)]
+Se $f$ è continua e $g$ è di classe $C^1$ vicino a $y_0$, il problema $y'=f(t)g(y)$, $y(t_0)=y_0$ ha
+un'unica soluzione locale. In particolare, se $g(y_0)=0$ l'unica soluzione è quella costante
+$y\equiv y_0$: le soluzioni non costanti \emph{non attraversano} quelle costanti.
+\end{teorema}
+\begin{semplice}
+Senza la regolarità di $g$ l'unicità può mancare: $y'=3y^{2/3}$, $y(0)=0$ ha le soluzioni $y\equiv0$ e
+$y=t^3$ ($g(y)=3y^{2/3}$ non è derivabile in $0$). Nel tema di settembre 2026 ($y'=\frac{12}5\frac{x}{1+x^4}y^{1/6}$)
+il dato iniziale è positivo, dove $y^{1/6}$ è $C^1$: la soluzione è unica.
+\end{semplice}
+\begin{esempio}[gennaio 2026]
+$5y'=\frac{y^2-3y-4}{x}$. Soluzioni costanti: $y^2-3y-4=0$, cioè $y\equiv4$ e $y\equiv-1$. Per le altre:
+$\frac{5}{(y-4)(y+1)}=\frac1{y-4}-\frac1{y+1}$ (A4.23), quindi $\ln\big|\frac{y-4}{y+1}\big|=\ln|x|+c$, cioè
+$\frac{y-4}{y+1}=Kx$, $y=\frac{4+Kx}{1-Kx}$. I dati $y(1)=4$ e $y(1)=-1$ danno le soluzioni costanti
+(per l'unicità).
+\end{esempio}
+
+\begin{collegamento}
+\vaiesercizi{B8.1}{B8.26}
+Gli esercizi \ref{E-es:B8.21}--\ref{E-es:B8.25} sono gli esercizi 3 dei temi 2025--2026.
+\end{collegamento}

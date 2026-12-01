@@ -1,0 +1,158 @@
+% =====================================================================
+\section{Integrali}\label{sec:B7}
+% =====================================================================
+Corrisponde al capitolo 7 della dispensa. All'esame compare quasi sempre un \textbf{integrale
+generalizzato con parametro}: si studia la convergenza vicino a ciascun estremo e poi si calcola
+l'integrale per un valore del parametro (temi di luglio 2025, febbraio 2026, luglio 2026, settembre 2026). Nella teoria escono la
+\emph{media integrale}, il \emph{teorema fondamentale}, l'\emph{integrazione per parti} e \emph{per sostituzione}.
+
+\subsection{Integrale di Riemann}
+\begin{definizione}[Def.~7.1, idea]
+Per $f:[a,b]\to\R$ limitata si suddivide $[a,b]$ in intervalli $[x_{k-1},x_k]$ e si formano le
+\textbf{somme di Cauchy--Riemann} $\sum_kf(\xi_k)(x_k-x_{k-1})$ con $\xi_k\in[x_{k-1},x_k]$. $f$ è
+\textbf{integrabile} se, raffinando le suddivisioni, le somme tendono a un unico numero
+$\int_a^bf(x)\,dx$. Se $f\ge0$ è l'area sotto il grafico.
+\end{definizione}
+\begin{teorema}[Teor.~7.2--7.6]
+Le funzioni continue e le funzioni monotone su $[a,b]$ sono integrabili. L'integrale è
+\textbf{lineare}, \textbf{monotono} ($f\le g\Rightarrow\int f\le\int g$), \textbf{additivo}
+($\int_a^c=\int_a^b+\int_b^c$), e $\big|\int_a^bf\big|\le\int_a^b|f|$. Si pone $\int_b^a=-\int_a^b$.
+\end{teorema}
+\begin{teorema}[teorema della media integrale \Dm\ \uscita\ (Teor.~7.7)]
+Se $f:[a,b]\to\R$ è continua ($a<b$), esiste $c\in[a,b]$ tale che $f(c)=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx$.
+\end{teorema}\label{dim:media}
+\begin{dimo}
+Per Weierstrass $f$ ha minimo $m$ e massimo $M$ su $[a,b]$: $m\le f(x)\le M$. Per la monotonia
+dell'integrale $m(b-a)\le\int_a^bf\le M(b-a)$, cioè $\mu=\frac1{b-a}\int_a^bf\in[m,M]$. Per il teorema dei
+valori intermedi (una funzione continua su un intervallo assume tutti i valori tra minimo e massimo)
+esiste $c\in[a,b]$ con $f(c)=\mu$.
+\end{dimo}
+
+\subsection{Primitive e teorema fondamentale}
+\begin{definizione}[Def.~7.8, 7.10, 7.11]
+$F$ è una \textbf{primitiva} di $f$ su $I$ se $F'=f$ su $I$; si scrive $\int f(x)\,dx=F(x)+c$
+(integrale indefinito). Se $f$ è integrabile su ogni $[a,b]\subset I$ e $c\in I$, la
+\textbf{funzione integrale} è $I_c(x)=\int_c^xf(t)\,dt$.
+\end{definizione}
+\begin{teorema}[le primitive differiscono per una costante \Dm\ (Teor.~7.9)]
+Se $F_1,F_2$ sono primitive di $f$ su un \textbf{intervallo} $I$, allora $F_1-F_2$ è costante su $I$.
+\end{teorema}\label{dim:primitive}
+\begin{dimo}
+$(F_1-F_2)'=f-f=0$ su $I$; per il teorema delle funzioni a derivata nulla (cap.~B5, su un intervallo) $F_1-F_2$ è costante.
+\end{dimo}
+\begin{teorema}[teorema fondamentale del calcolo integrale, prima forma \Dm\ \uscita\ (Teor.~7.12)]
+Se $f:I\to\R$ è continua sull'intervallo $I$ e $c\in I$, la funzione integrale $I_c$ è derivabile e
+$I_c'(x)=f(x)$ per ogni $x\in I$: è una primitiva di $f$.
+\end{teorema}\label{dim:tfci1}
+\begin{dimo}
+Sia $x\in I$ e $h\ne0$. Per l'additività $I_c(x+h)-I_c(x)=\int_x^{x+h}f(t)\,dt$. Per la media integrale
+esiste $x(h)$ tra $x$ e $x+h$ con $\int_x^{x+h}f=h\,f(x(h))$, quindi $\frac{I_c(x+h)-I_c(x)}h=f(x(h))$.
+Poiché $|x(h)-x|\le|h|$, $x(h)\to x$ per $h\to0$, e per la continuità di $f$ in $x$: $f(x(h))\to f(x)$.
+Quindi $I_c'(x)=f(x)$.
+\end{dimo}
+\begin{teorema}[teorema fondamentale, seconda forma \Dm\ (Teor.~7.13)]
+Se $f:[a,b]\to\R$ è continua e $F$ è una sua primitiva, $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)=\big[F(x)\big]_a^b$.
+\end{teorema}\label{dim:tfci2}
+\begin{dimo}
+$I_a$ è una primitiva (prima forma), quindi $I_a=F+K$ (Teor.~7.9). Allora
+$\int_a^bf=I_a(b)-I_a(a)=(F(b)+K)-(F(a)+K)=F(b)-F(a)$.
+\end{dimo}
+\begin{semplice}
+Calcolare un integrale definito si riduce a trovare una primitiva. Derivare una funzione integrale con
+estremo variabile: $\frac{d}{dx}\int_0^{g(x)}f(t)\,dt=f(g(x))\,g'(x)$ (catena).
+\end{semplice}
+
+\subsection{Calcolo di primitive}
+\begin{teorema}[primitive immediate]
+\renewcommand{\arraystretch}{1.5}
+\begin{center}\small
+\begin{tabular}{lll}
+$\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}+c\ (\alpha\ne-1)$ & $\int\frac{dx}x=\ln|x|+c$ & $\int e^xdx=e^x+c$\\
+$\int\sin x\,dx=-\cos x+c$ & $\int\cos x\,dx=\sin x+c$ & $\int\frac{dx}{\cos^2x}=\tan x+c$\\
+$\int\frac{dx}{1+x^2}=\arctan x+c$ & $\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+c$ & $\int\frac{f'(x)}{f(x)}dx=\ln|f(x)|+c$\\
+$\int f'(x)f(x)^\alpha dx=\frac{f(x)^{\alpha+1}}{\alpha+1}+c$ & $\int f'(x)e^{f(x)}dx=e^{f(x)}+c$ & $\int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa+c$
+\end{tabular}
+\end{center}
+\end{teorema}
+\begin{teorema}[integrazione per sostituzione \Dm\ (Teor.~7.14)]
+Se $f$ è continua e $\varphi$ è derivabile con derivata continua:
+$\displaystyle\int f(\varphi(t))\varphi'(t)\,dt=F(\varphi(t))+c$ dove $F$ è una primitiva di $f$; per gli integrali
+definiti $\displaystyle\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt=\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx$.
+\end{teorema}\label{dim:sostituz}
+\begin{dimo}
+Per la regola della catena $\big(F(\varphi(t))\big)'=F'(\varphi(t))\varphi'(t)=f(\varphi(t))\varphi'(t)$. La formula
+definita segue dal teorema fondamentale: entrambi i membri valgono $F(\varphi(\beta))-F(\varphi(\alpha))$.
+\end{dimo}
+\begin{teorema}[integrazione per parti \Dm\ \uscita\ (Teor.~7.15)]
+Se $f,g$ sono derivabili con derivata continua sull'intervallo $I$:
+$\displaystyle\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$, e
+$\displaystyle\int_a^bfg'=\big[fg\big]_a^b-\int_a^bf'g$.
+\end{teorema}\label{dim:parti}
+\begin{dimo}
+Per la regola di Leibniz $(fg)'=f'g+fg'$, quindi $fg$ è una primitiva di $f'g+fg'$:
+$\int(f'g+fg')=fg+c$. Per linearità $\int fg'=fg-\int f'g$ (la costante si incorpora). Nel caso definito
+si applica il teorema fondamentale a $(fg)'=f'g+fg'$.
+\end{dimo}
+\begin{metodo}[quale tecnica usare]
+\begin{itemize}
+\item Compare una funzione e la sua derivata ($xe^{x^2}$, $\frac{\ln x}x$, $\sin x\cos^2x$): \textbf{sostituzione} $t=$ funzione interna.
+\item Prodotto polinomio $\times$ ($e^x$, $\sin$, $\cos$): \textbf{per parti} derivando il polinomio. Con $\ln x$ o $\arctan x$: per parti \emph{derivando} il logaritmo/arcotangente ($\int\ln x=\int1\cdot\ln x$).
+\item $e^x\sin x$: per parti due volte e si risolve l'equazione nell'integrale.
+\item Funzione razionale $\frac{N}{D}$: (1) se $\deg N\ge\deg D$, \textbf{divisione}; (2) denominatore di secondo grado: $\Delta>0$ fratti semplici ($\ln$), $\Delta=0$ ($\frac{-1}{x-x_0}$), $\Delta<0$ completamento del quadrato e $\arctan$ (cap.~A2).
+\item Radici $\sqrt{a^2-x^2}$: $x=a\sin t$. Esponenziali $e^x$: $t=e^x$. $\sqrt x$: $t=\sqrt x$. Trigonometriche razionali: $t=\tan\frac x2$ (nel formulario).
+\item Funzioni pari su $[-a,a]$: $\int_{-a}^af=2\int_0^af$; dispari: $\int_{-a}^af=0$. Valori assoluti: spezza l'intervallo dove cambia il segno.
+\end{itemize}
+\end{metodo}
+\begin{esempio}[razionale con $\Delta<0$]
+\[ \int\frac{dx}{x^2+2x+5}=\int\frac{dx}{(x+1)^2+4}=\frac12\arctan\frac{x+1}2+c,\qquad \int\frac{2x+2}{x^2+2x+5}dx=\ln(x^2+2x+5)+c \]
+(nel secondo il numeratore è la derivata del denominatore).
+\end{esempio}
+
+\subsection{Integrali generalizzati}
+\begin{definizione}[Def.~7.17, 7.20, 7.22]
+\begin{itemize}
+\item Se $f$ è continua su $[a,+\infty[$: $\int_a^{+\infty}f=\lim_{b\to+\infty}\int_a^bf$ (prima specie).
+\item Se $f$ è continua su $[a,b[$ e illimitata vicino a $b$: $\int_a^bf=\lim_{c\to b^-}\int_a^cf$ (seconda specie).
+\item Su un intervallo aperto $]a,b[$ si spezza in un punto intermedio: $\int_a^b=\int_a^m+\int_m^b$, e converge se e solo se convergono \emph{entrambi}.
+\end{itemize}
+L'integrale è \textbf{convergente} se il limite è finito, \textbf{divergente} se è $\pm\infty$.
+È \textbf{assolutamente convergente} se converge $\int|f|$; assolutamente convergente $\Rightarrow$ convergente (Teor.~7.23).
+\end{definizione}
+\begin{teorema}[integrali di riferimento (Teor.~7.21) \uscita]
+\[ \int_1^{+\infty}\frac{dx}{x^\alpha}\ \text{converge}\iff\alpha>1;\qquad \int_0^1\frac{dx}{x^\alpha}\ \text{converge}\iff\alpha<1. \]
+Più in generale $\int_a^{+\infty}\frac{dx}{x^\alpha(\ln x)^\beta}$ ($a>1$) converge $\iff\alpha>1$ oppure ($\alpha=1$ e $\beta>1$);
+$\int_0^b\frac{dx}{x^\alpha|\ln x|^\beta}$ ($b<1$) converge $\iff\alpha<1$ oppure ($\alpha=1$ e $\beta>1$).
+Vicino a un punto finito $x_0$: $\int\frac{dx}{|x-x_0|^\alpha}$ converge $\iff\alpha<1$.
+\end{teorema}
+\begin{teorema}[criterio del confronto \Dm\ (Teor.~7.18) e del confronto asintotico (Teor.~7.19)]
+Siano $f,g$ continue su $[a,b[$ ($b\le+\infty$) con $0\le f\le g$: se $\int_a^bg$ converge, converge
+$\int_a^bf$; se $\int_a^bf$ diverge, diverge $\int_a^bg$. Se $f,g>0$ e $f\sim g$ per $x\to b^-$, i due
+integrali hanno lo stesso carattere.
+\end{teorema}\label{dim:confrint}
+\begin{dimo}[confronto]
+$F(c)=\int_a^cf$ e $G(c)=\int_a^cg$ sono crescenti in $c$ (integrandi $\ge0$) e $F\le G$. Se $\int_a^bg=L$
+converge, $G(c)\le L$, quindi $F$ è crescente e limitata e ha limite finito per $c\to b^-$ (limite di
+funzioni monotone). Se $F\to+\infty$, anche $G\ge F$ tende a $+\infty$.
+\end{dimo}
+\begin{metodo}[convergenza di un integrale generalizzato con parametro (schema d'esame)]
+\begin{enumerate}
+\item Individua \emph{tutti} i punti problematici: estremi infiniti e punti in cui $f$ è illimitata (zeri del denominatore, $\ln$ in $0$, \dots). Spezza l'integrale in modo che ogni pezzo abbia un solo problema.
+\item Vicino a ciascun punto trova un \textbf{asintotico} $f\sim\frac{C}{|x-x_0|^\gamma}$ (o $\frac C{x^\gamma}$ all'infinito), usando gli sviluppi notevoli ($\arctan t\sim t$, $\ln(1+t)\sim t$, \dots) e controllando il segno.
+\item Confronto asintotico con gli integrali di riferimento: ottieni una condizione sul parametro per ogni punto.
+\item L'integrale converge per i parametri che soddisfano \emph{tutte} le condizioni (intersezione).
+\end{enumerate}
+\end{metodo}
+\begin{esempio}[luglio 2026]
+$\int_0^2\frac{x^{4-\alpha}}{(4-x^2)^{1/\alpha}}dx$, $\alpha\ne0$. In $0^+$: $\sim\frac{x^{4-\alpha}}{4^{1/\alpha}}$, converge
+$\iff4-\alpha>-1\iff\alpha<5$. In $2^-$: $4-x^2=(2-x)(2+x)$, $f\sim\frac{2^{4-\alpha}}{4^{1/\alpha}}\frac1{(2-x)^{1/\alpha}}$,
+converge $\iff\frac1\alpha<1\iff\alpha>1\vee\alpha<0$. Risultato: $\alpha<0$ oppure $1<\alpha<5$.
+\end{esempio}
+\begin{teorema}[confronto serie--integrale (Teor.~7.24)]
+Se $f\ge0$ è decrescente (definitivamente) su $[a,+\infty[$, la serie $\sum f(n)$ e l'integrale
+$\int_a^{+\infty}f$ hanno lo stesso carattere. Es.: $\sum\frac1{n\ln n}$ diverge, $\sum\frac1{n(\ln n)^2}$ converge.
+\end{teorema}
+
+\begin{collegamento}
+\vaiesercizi{B7.1}{B7.30}
+Gli esercizi \ref{E-es:B7.24}--\ref{E-es:B7.28} sono gli integrali generalizzati dei temi 2025--2026.
+\end{collegamento}

@@ -1,0 +1,262 @@
+% =====================================================================
+\section{Insiemi e numeri}\label{sec:B1}
+% =====================================================================
+Corrisponde al capitolo 1 della dispensa. Qui la novità rispetto alla Parte A è il \emph{linguaggio}:
+quantificatori, negazioni, dimostrazioni. All'esame di teoria possono chiederti le definizioni di
+maggiorante, estremo superiore, insieme numerabile, e le sette dimostrazioni \Dm\ del capitolo:
+$\sqrt2$ irrazionale, disuguaglianza triangolare, $\Q$ numerabile, $\R$ non numerabile, somma dei
+primi $n$ naturali, somma della progressione geometrica, disuguaglianza di Bernoulli.
+
+\subsection{Insiemi e operazioni}
+\begin{definizione}
+$x\in A$: $x$ appartiene ad $A$. $A\subset B$ ($A$ incluso in $B$): $\forall x,\ x\in A\Rightarrow x\in B$.
+$A=B\iff A\subset B$ e $B\subset A$. Operazioni:
+\[
+A\cup B=\{x: x\in A\ \vee\ x\in B\},\quad A\cap B=\{x: x\in A\ \wedge\ x\in B\},\quad A\setminus B=\{x\in A: x\notin B\},
+\]
+\[ A\times B=\{(a,b): a\in A,\ b\in B\}\ \ \text{(prodotto cartesiano)}, \]
+\[ \mathcal P(A)=\{E: E\subset A\}\ \ \text{(insieme delle parti, Def.~1.1)}. \]
+\end{definizione}
+Se $A$ ha $n$ elementi, $\mathcal P(A)$ ne ha $2^n$ (ogni elemento può esserci o non esserci).
+
+\subsection{Logica elementare}
+\begin{definizione}[quantificatori e connettivi]
+$\forall$ ``per ogni'', $\exists$ ``esiste'', $\neg$ ``non'', $\wedge$ ``e'', $\vee$ ``o'', $\Rightarrow$ ``implica'',
+$\iff$ ``se e solo se''. L'implicazione $p\Rightarrow q$ è falsa \emph{solo} quando $p$ è vera e $q$ è falsa.
+\end{definizione}
+\begin{teorema}[negazioni]
+\[
+\neg(\forall x,\ p(x))\iff\exists x,\ \neg p(x),\qquad \neg(\exists x,\ p(x))\iff\forall x,\ \neg p(x),
+\]
+\[
+\neg(p\wedge q)\iff\neg p\vee\neg q,\qquad \neg(p\vee q)\iff\neg p\wedge\neg q,\qquad \neg(p\Rightarrow q)\iff p\wedge\neg q.
+\]
+\end{teorema}
+\begin{metodo}[negare una frase con più quantificatori]
+Si scambia ogni $\forall$ con $\exists$ e viceversa, \emph{lasciando invariato l'ordine}, e si nega la
+proprietà finale. Esempio, la definizione di $\lim a_n=\ell$ e la sua negazione:
+\[
+\forall\eps>0,\ \exists N\in\N,\ \forall n\ge N,\ |a_n-\ell|<\eps
+\qquad\leadsto\qquad
+\exists\eps>0,\ \forall N\in\N,\ \exists n\ge N,\ |a_n-\ell|\ge\eps.
+\]
+\end{metodo}
+\begin{semplice}
+L'ordine dei quantificatori conta: ``$\forall x\in\R,\ \exists y\in\R,\ y>x$'' (dato un numero, ne
+trovo uno più grande: vero) è diverso da ``$\exists y\in\R,\ \forall x\in\R,\ y>x$'' (c'è un numero più
+grande di tutti: falso). Nella definizione di limite $N$ viene \emph{dopo} $\eps$: dipende da $\eps$.
+\end{semplice}
+
+\begin{definizione}[implicazioni collegate a $p\Rightarrow q$]
+\textbf{Controinversa}: $\neg q\Rightarrow\neg p$ (è \emph{equivalente} a $p\Rightarrow q$).
+\textbf{Reciproca}: $q\Rightarrow p$ (\emph{non} equivalente). Si dice che $p$ è condizione
+\emph{sufficiente} per $q$ e $q$ è condizione \emph{necessaria} per $p$.
+\end{definizione}
+\begin{metodo}[metodi di dimostrazione]
+\begin{itemize}
+\item \textbf{Controesempio}: per dimostrare che ``$\forall x,\ p(x)$'' è falsa basta un $x$ con $p(x)$ falsa.
+\item \textbf{Controinversa}: per dimostrare $p\Rightarrow q$ si dimostra $\neg q\Rightarrow\neg p$.
+\item \textbf{Per assurdo}: si suppone falsa la tesi e si arriva a una contraddizione.
+\item \textbf{Per induzione}: per enunciati del tipo ``$\forall n\ge n_0,\ p(n)$'' (\S\ref{sub:induzione}).
+\end{itemize}
+\end{metodo}
+Esempio di controinversa (dispensa): da ``$n$ dispari $\Rightarrow n^2$ dispari'' segue ``$n^2$ pari $\Rightarrow n$ pari''.
+
+\begin{teorema}[$\sqrt2$ è irrazionale \Dm\ \uscita]
+Non esiste un numero razionale il cui quadrato sia $2$.
+\end{teorema}\label{dim:radice2}
+\begin{dimo}[per assurdo]
+Supponiamo che esista $r\in\Q$, $r>0$, con $r^2=2$ (se $r<0$ si considera $-r$). Allora $r=\frac mn$ con
+$m,n\in\N\setminus\{0\}$ \emph{senza fattori comuni} (frazione ridotta ai minimi termini). Da
+$\frac{m^2}{n^2}=2$ segue $m^2=2n^2$, quindi $m^2$ è pari, quindi $m$ è pari (controinversa di ``$m$
+dispari $\Rightarrow m^2$ dispari''): $m=2k$ con $k\in\N\setminus\{0\}$. Sostituendo, $4k^2=2n^2$, cioè
+$n^2=2k^2$: anche $n^2$ è pari, quindi $n$ è pari. Allora $m$ e $n$ hanno il fattore comune $2$,
+contro l'ipotesi. Assurdo.
+\end{dimo}
+\begin{errori}
+\begin{itemize}
+\item Dimenticare ``senza fattori comuni'': è l'ipotesi che produce la contraddizione.
+\item Dire ``$m^2$ pari quindi $m$ pari'' senza giustificarlo (è la controinversa di ``$m$ dispari $\Rightarrow m^2$ dispari'', che si dimostra: $(2h+1)^2=2(2h^2+2h)+1$).
+\end{itemize}
+\end{errori}
+
+\subsection{Campi ordinati e proprietà archimedea}
+$\R$ è un \textbf{campo ordinato} (Def.~1.2--1.4): somma e prodotto con le solite proprietà, e una
+relazione d'ordine totale compatibile ($a\le b\Rightarrow a+c\le b+c$; $a\le b$, $c\ge0\Rightarrow ac\le bc$).
+Anche $\Q$ lo è.
+\begin{teorema}[proprietà archimedea]
+Per ogni $x>0$ e ogni $y\in\R$ esiste $n\in\N$ tale che $nx>y$. In particolare, per ogni $\eps>0$
+esiste $n\in\N$, $n\ge1$, con $\frac1n<\eps$.
+\end{teorema}
+È lo strumento con cui, nelle verifiche di limiti, si trova $N$: ``scelgo $N\in\N$ con $N>\frac1\eps$''.
+
+\subsection{Maggioranti, estremo superiore e inferiore}
+\begin{definizione}[Def.~1.5--1.7]
+Sia $E\subset\R$.
+\begin{itemize}
+\item $M$ è un \textbf{maggiorante} di $E$ se $\forall x\in E,\ x\le M$. $E$ è \textbf{limitato superiormente} se ha un maggiorante.
+\item $m$ è un \textbf{minorante} di $E$ se $\forall x\in E,\ m\le x$. $E$ è \textbf{limitato inferiormente} se ha un minorante; \textbf{limitato} se ha entrambi.
+\item $M$ è il \textbf{massimo} di $E$ se è un maggiorante \emph{e} $M\in E$; analogamente il \textbf{minimo}.
+\item Se $E\ne\emptyset$ è limitato superiormente, l'\textbf{estremo superiore} $\sup E$ è il \emph{minimo dei maggioranti}. Se $E\ne\emptyset$ è limitato inferiormente, l'\textbf{estremo inferiore} $\inf E$ è il \emph{massimo dei minoranti}. Se $E$ non è limitato superiormente si pone $\sup E=+\infty$ (e $\inf E=-\infty$ se non è limitato inferiormente).
+\end{itemize}
+\end{definizione}
+\begin{teorema}[proprietà dell'estremo superiore, ammessa (Teor.~1.8)]
+Ogni sottoinsieme di $\R$ non vuoto e limitato superiormente ha un estremo superiore in $\R$
+(e ogni sottoinsieme non vuoto limitato inferiormente ha un estremo inferiore, con $\inf E=-\sup(-E)$).
+\end{teorema}
+$\Q$ non ha questa proprietà: $\{r\in\Q: r>0,\ r^2\le2\}$ è limitato ma il suo sup ($\sqrt2$) non è in $\Q$.
+
+\begin{teorema}[proprietà caratteristica (Teor.~1.9 e 1.10) \uscita]
+Sia $E\subset\R$ non vuoto e limitato superiormente, $M\in\R$. Allora
+\[
+M=\sup E\iff\begin{cases}\text{(i)}\ \ \forall x\in E,\ x\le M & (M\text{ è un maggiorante})\\
+\text{(ii)}\ \forall\eps>0,\ \exists x\in E,\ x>M-\eps & (M-\eps\text{ non è maggiorante}).\end{cases}
+\]
+Analogamente $m=\inf E\iff$ (i) $\forall x\in E,\ x\ge m$ e (ii) $\forall\eps>0,\ \exists x\in E,\ x<m+\eps$.
+\end{teorema}
+\begin{semplice}
+(ii) dice che, per quanto poco tu scenda sotto $M$ (di $\eps$), trovi ancora elementi di $E$ più in alto:
+quindi $M-\eps$ non è un maggiorante, e $M$ è il più piccolo. Il sup può non appartenere all'insieme
+(in quel caso non c'è massimo).
+\end{semplice}
+\begin{metodo}[calcolare sup, inf, max, min di $E=\{a_n:n\in\N\}$]
+\begin{enumerate}
+\item Scrivi i primi termini e intuisci il comportamento (crescente? decrescente? a che valore si avvicina?).
+\item Dimostra la monotonia: $a_{n+1}-a_n\ge0$ (o $\le0$), oppure riscrivi $a_n$ in modo che sia evidente.
+\item Se $(a_n)$ è crescente: $\min E=a_{n_0}$ (il primo termine) e $\sup E=\lim a_n$; dimostra il sup con la proprietà caratteristica e controlla se è raggiunto.
+\end{enumerate}
+\end{metodo}
+\begin{esempio}[dalla dispensa]
+$E=\left\{\frac{2n-1}{3n+1}:n\in\N\right\}$. Scrivo $a_n=\frac{2n-1}{3n+1}=\frac23-\frac{5/3}{3n+1}$
+(divisione). Poiché $3n+1$ cresce, $a_n$ è crescente: $\min E=a_0=-1$. Candidato sup: $\frac23$.
+(i) $a_n<\frac23$ per ogni $n$ (si sottrae una quantità positiva). (ii) Dato $\eps>0$, cerco $n$ con
+$a_n>\frac23-\eps\iff\frac{5}{3(3n+1)}<\eps\iff n>\frac{5}{9\eps}-\frac13$, che esiste per la proprietà
+archimedea. Quindi $\sup E=\frac23$, non raggiunto: $E$ non ha massimo.
+\end{esempio}
+
+\subsection{Intervalli, densità, valore assoluto}
+Un \textbf{intervallo} è un $I\subset\R$ tale che $x,y\in I$, $x<z<y\Rightarrow z\in I$ (Def.~1.11).
+$\Q$ è \textbf{denso} in $\R$ (Teor.~1.13): tra due reali distinti c'è sempre un razionale.
+Valore assoluto e sue proprietà: cap.~A6.
+\begin{teorema}[disuguaglianza triangolare \Dm\ (Teor.~1.15)]
+$\forall a,b\in\R,\quad |a+b|\le|a|+|b|$.
+\end{teorema}\label{dim:triangolare}
+\begin{dimo}
+Per la proprietà $-|x|\le x\le|x|$ si ha $-|a|\le a\le|a|$ e $-|b|\le b\le|b|$. Sommando membro a membro:
+$-(|a|+|b|)\le a+b\le|a|+|b|$. Per la proprietà $|y|\le k\iff-k\le y\le k$ (con $k=|a|+|b|\ge0$) si
+conclude $|a+b|\le|a|+|b|$.
+\end{dimo}
+
+\subsection{Cardinalità e numerabilità}
+\begin{definizione}[Def.~1.16--1.17]
+$A$ e $B$ hanno la \textbf{stessa cardinalità} se esiste una corrispondenza biunivoca (biiezione) tra
+$A$ e $B$. $A$ è \textbf{numerabile} se ha la stessa cardinalità di $\N$, cioè se i suoi elementi si
+possono disporre in un elenco infinito $a_0,a_1,a_2,\dots$ senza ripetizioni.
+\end{definizione}
+Esempi: $\N$, $\Z$ (elenco $0,1,-1,2,-2,\dots$), i numeri pari, i quadrati.
+\begin{teorema}[$\Q$ è numerabile \Dm\ (Teor.~1.18)]\end{teorema}\label{dim:Qnum}
+\begin{dimo}
+Basta costruire un elenco di tutti gli elementi di $\Q$. \emph{Primo passo}: $\Q_+=\{r\in\Q:r>0\}$.
+Si dispongono le frazioni $\frac pq$ ($p,q\ge1$) in una tabella infinita (riga $q$, colonna $p$) e la si
+percorre lungo le diagonali ($p+q=2,3,4,\dots$), saltando i numeri già incontrati
+($\frac22=\frac11$, ecc.): si ottiene un elenco $r_1,r_2,r_3,\dots$ in cui ogni razionale positivo
+compare esattamente una volta, cioè una biiezione $n\leftrightarrow r_n$ tra $\N\setminus\{0\}$ e $\Q_+$.
+\emph{Secondo passo}: l'elenco $0,\ r_1,\ -r_1,\ r_2,\ -r_2,\dots$ contiene ogni razionale una sola volta:
+è una biiezione tra $\N$ e $\Q$.
+\end{dimo}
+\begin{teorema}[$\R$ non è numerabile \Dm\ (Teorema di Cantor 1.19)]\end{teorema}\label{dim:Rnonnum}
+\begin{dimo}[procedimento diagonale]
+Un sottoinsieme infinito di un insieme numerabile è numerabile; quindi basta dimostrare che $[0,1]$ non
+è numerabile. Per assurdo, sia $[0,1]=\{r_1,r_2,r_3,\dots\}$ un elenco di tutti i suoi elementi. Scrivo
+ciascuno in forma decimale: $r_n=0{,}a_{n,1}a_{n,2}a_{n,3}\dots$ con $a_{n,j}\in\{0,\dots,9\}$. Definisco
+$r=0{,}b_1b_2b_3\dots$ con $b_i=1$ se $a_{i,i}\ne1$ e $b_i=2$ se $a_{i,i}=1$. Allora $r\in[0,1]$, ma per
+ogni $n$ la $n$-esima cifra di $r$ è diversa da quella di $r_n$ ($b_n\ne a_{n,n}$), quindi $r\ne r_n$ per
+ogni $n$. Dunque $r$ non è nell'elenco: assurdo.
+\end{dimo}
+(Usando solo le cifre $1$ e $2$ si evita il problema delle doppie scritture come $0{,}0999\ldots=0{,}1$.)
+
+\subsection{Sommatorie}
+\begin{definizione}[Def.~1.20]
+$\displaystyle\sum_{k=m}^na_k=a_m+a_{m+1}+\dots+a_n$. L'indice è muto.
+\end{definizione}
+\begin{teorema}[proprietà]
+Linearità: $\sum(ca_k+b_k)=c\sum a_k+\sum b_k$. Somma di una costante: $\sum_{k=m}^nc=(n-m+1)c$.
+Scomposizione: $\sum_{k=m}^na_k=\sum_{k=m}^pa_k+\sum_{k=p+1}^na_k$. Traslazione:
+$\sum_{k=m}^na_k=\sum_{k=m-p}^{n-p}a_{k+p}$. Riflessione: $\sum_{k=1}^na_k=\sum_{k=1}^na_{n-k+1}$.
+Somma telescopica: $\sum_{k=1}^n(b_{k+1}-b_k)=b_{n+1}-b_1$.
+\end{teorema}
+\begin{teorema}[somma dei primi $n$ naturali \Dm]
+$\displaystyle\forall n\ge1,\quad \sum_{k=1}^nk=\frac{n(n+1)}2.$
+\end{teorema}\label{dim:gauss}
+\begin{dimo}[con le proprietà delle sommatorie]
+Sia $S_n=\sum_{k=1}^nk$. Per riflessione degli indici $S_n=\sum_{k=1}^n(n-k+1)$. Sommando e usando la linearità:
+$2S_n=\sum_{k=1}^n\big(k+(n-k+1)\big)=\sum_{k=1}^n(n+1)=n(n+1)$ (somma di una costante con $n$ termini).
+Quindi $S_n=\frac{n(n+1)}2$.
+\end{dimo}
+(Una seconda dimostrazione, per induzione, è nel \S\ref{sub:induzione}.)
+\begin{teorema}[somma di una progressione geometrica \Dm]
+$\displaystyle\forall q\in\R,\ q\ne1,\ \forall n\in\N:\quad \sum_{k=0}^nq^k=1+q+\dots+q^n=\frac{1-q^{n+1}}{1-q}.$
+Per $q=1$ la somma vale $n+1$.
+\end{teorema}\label{dim:geom}
+\begin{dimo}
+Sia $S_n=\sum_{k=0}^nq^k$. Allora $qS_n=\sum_{k=0}^nq^{k+1}=\sum_{k=1}^{n+1}q^k$ (traslazione). Sottraendo,
+tutti i termini da $q^1$ a $q^n$ si cancellano:
+$S_n-qS_n=q^0-q^{n+1}$, cioè $(1-q)S_n=1-q^{n+1}$. Poiché $q\ne1$, divido per $1-q\ne0$.
+\end{dimo}
+
+\subsection{Il principio di induzione}\label{sub:induzione}
+\begin{teorema}[principio di induzione]
+Sia $p(n)$ una proprietà dipendente da $n\in\N$ e sia $n_0\in\N$. Se
+\begin{enumerate}
+\item (\emph{passo base}) $p(n_0)$ è vera, e
+\item (\emph{passo induttivo}) per ogni $n\ge n_0$, $p(n)\Rightarrow p(n+1)$,
+\end{enumerate}
+allora $p(n)$ è vera per ogni $n\ge n_0$.
+\end{teorema}
+\begin{metodo}[come si scrive una dimostrazione per induzione]
+Scrivi esplicitamente: chi è $p(n)$ e chi è $n_0$; il passo base (calcolando entrambi i membri); nel
+passo induttivo ``Sia $n\ge n_0$ e supponiamo $p(n)$ vera (ipotesi induttiva)'', poi parti da un membro
+di $p(n+1)$, usa l'ipotesi induttiva \emph{indicandolo}, e arriva all'altro membro.
+\end{metodo}
+\begin{esempio}[somma dei primi $n$ naturali, per induzione]
+$p(n):\ \sum_{k=1}^nk=\frac{n(n+1)}2$, $n_0=1$. Base: $1=\frac{1\cdot2}2$. Passo: supposta $p(n)$,
+$\sum_{k=1}^{n+1}k=\sum_{k=1}^nk+(n+1)\overset{\text{ip.ind.}}=\frac{n(n+1)}2+(n+1)=\frac{(n+1)(n+2)}2$,
+che è $p(n+1)$.
+\end{esempio}
+\begin{teorema}[disuguaglianza di Bernoulli \Dm]
+$\forall n\in\N,\ \forall x\in\R$ con $x>-1$:\qquad $(1+x)^n\ge1+nx$.
+\end{teorema}\label{dim:bernoulli}
+\begin{dimo}[per induzione su $n$]
+$p(n)$: ``$\forall x>-1,\ (1+x)^n\ge1+nx$''; $n_0=0$.
+\emph{Base}: $(1+x)^0=1\ge1=1+0\cdot x$.
+\emph{Passo induttivo}: sia $n\in\N$ e supponiamo $p(n)$ vera. Sia $x>-1$. Allora
+\[
+(1+x)^{n+1}=(1+x)(1+x)^n\ \underset{(*)}{\ge}\ (1+x)(1+nx)=1+(n+1)x+nx^2\ \ge\ 1+(n+1)x,
+\]
+dove in $(*)$ si è usata l'ipotesi induttiva moltiplicata per $1+x>0$ (\textbf{qui serve $x>-1$}: il
+verso si conserva perché il fattore è positivo), e nell'ultimo passaggio $nx^2\ge0$. Quindi $p(n+1)$ è vera.
+\end{dimo}
+\begin{errori}
+\begin{itemize}
+\item In Bernoulli non dire dove si usa $x>-1$: è l'ipotesi che vale punti.
+\item Nel passo induttivo, \emph{assumere} $p(n+1)$ e lavorarci sopra fino a ottenere una cosa vera: è un ragionamento sbagliato. Si parte da un membro e si arriva all'altro.
+\item Dimenticare il passo base.
+\end{itemize}
+\end{errori}
+
+\subsection{Fattoriali, binomiali, binomio di Newton}
+\begin{definizione}[Def.~1.21--1.22]
+$0!=1$, $n!=n(n-1)\cdots2\cdot1$. Per $0\le k\le n$: $\displaystyle\binom nk=\frac{n!}{k!\,(n-k)!}$.
+\end{definizione}
+\begin{teorema}[proprietà e binomio di Newton (Teor.~1.23)]
+$\binom n0=\binom nn=1$, $\binom nk=\binom n{n-k}$, $\binom nk+\binom n{k+1}=\binom{n+1}{k+1}$ (triangolo di
+Tartaglia). $\binom nk$ è il numero di sottoinsiemi di $k$ elementi di un insieme con $n$ elementi. Per
+ogni $a,b\in\R$, $n\in\N$:
+\[ (a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k. \]
+\end{teorema}
+
+\begin{collegamento}
+\vaiesercizi{B1.1}{B1.28}
+Gli esercizi \livello{4} sono domande di teoria nello stile della prova: scrivili come all'esame e
+confrontali con le dimostrazioni di questo capitolo.
+\end{collegamento}

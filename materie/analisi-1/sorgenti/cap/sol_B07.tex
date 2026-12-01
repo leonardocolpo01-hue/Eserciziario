@@ -1,0 +1,90 @@
+% ---------------- Soluzioni B7 ----------------
+\sol{B7.1}{$x^3-x^2+x+c$;\quad $\ln|x|+e^x+c$;\quad $-\cos x+\arctan x+c$. (Linearità e primitive immediate.)}
+
+\sol{B7.2}{$\big[\frac{x^3}3\big]_0^1=\frac13$;\quad $[-\cos x]_0^\pi=1-(-1)=2$;\quad $[\ln x]_1^e=1$. (Teorema fondamentale, seconda forma.)}
+
+\sol{B7.3}{$\frac23x^{3/2}+c$;\quad $-\frac1x+c$;\quad $\arcsin x+c$;\quad $\ln|x+3|+c$.}
+
+\sol{B7.4}{$\frac13\int_0^3x^2dx=\frac13\cdot9=3$. $f(c)=c^2=3$ con $c\in[0,3]$: $c=\sqrt3$.}
+
+\sol{B7.5}{Per il teorema fondamentale $F'(x)=e^{-x^2}$. $G(x)=H(x^2)$ con $H(u)=\int_0^u\sin t\,dt$, quindi per la catena $G'(x)=H'(x^2)\cdot2x=2x\sin(x^2)$.}
+
+\sol{B7.6}{$x^3\cos x$ è dispari (dispari per pari) e l'intervallo è simmetrico: $\int_{-1}^1=0$. $|x|$ è pari: $2\int_0^2x\,dx=4$.}
+
+\sol{B7.7}{$\frac{e^{3x}}3+c$;\quad $\frac{\sin2x}2+c$;\quad $\ln(x^2+1)+c$ (forma $\frac{f'}f$).}
+
+\sol{B7.8}{$t=x^2$, $dt=2x\,dx$: $\frac12e^{x^2}+c$. $t=\cos x$, $dt=-\sin x\,dx$: $-\frac{\cos^3x}3+c$. $t=\ln x$, $dt=\frac{dx}x$: $\frac{(\ln x)^2}2+c$.}
+
+\sol{B7.9}{$\int xe^x=xe^x-\int e^x=(x-1)e^x+c$ ($f=x$, $g'=e^x$).
+$\int x\sin x=-x\cos x+\int\cos x=-x\cos x+\sin x+c$.
+$\int\ln x=\int1\cdot\ln x=x\ln x-\int x\cdot\frac1x=x\ln x-x+c$.}
+
+\sol{B7.10}{$\int x^2e^x=x^2e^x-2\int xe^x=x^2e^x-2(x-1)e^x=(x^2-2x+2)e^x+c$.
+$I=\int e^x\sin x=e^x\sin x-\int e^x\cos x=e^x\sin x-\big(e^x\cos x+\int e^x\sin x\big)$, cioè $I=e^x(\sin x-\cos x)-I$, quindi $I=\frac{e^x(\sin x-\cos x)}2+c$.}
+
+\sol{B7.11}{Da A2.21: $\int\frac{dx}{x^2+4x+3}=\frac12\ln|x+1|-\frac12\ln|x+3|+c=\frac12\ln\Big|\frac{x+1}{x+3}\Big|+c$.
+Da A2.22: $\int\frac{2x+1}{x^2-x-2}dx=\frac53\ln|x-2|+\frac13\ln|x+1|+c$.}
+
+\sol{B7.12}{$\int\frac{dx}{(x+1)^2+4}=\frac12\arctan\frac{x+1}2+c$.
+$\frac{x+3}{x^2+2x+5}=\frac12\cdot\frac{2x+2}{x^2+2x+5}+\frac{2}{x^2+2x+5}$, quindi l'integrale è $\frac12\ln(x^2+2x+5)+\arctan\frac{x+1}2+c$.
+(Trucco: far comparire al numeratore la derivata del denominatore, il resto va nell'arcotangente.)}
+
+\sol{B7.13}{$\int\frac{dx}{(x+2)^2}=-\frac1{x+2}+c$. $\frac x{(x+1)^2}=\frac{(x+1)-1}{(x+1)^2}=\frac1{x+1}-\frac1{(x+1)^2}$: integrale $\ln|x+1|+\frac1{x+1}+c$.}
+
+\sol{B7.14}{$\big[\frac12\ln(1+x^2)\big]_0^1=\frac{\ln2}2$.
+$\int_0^{\pi/2}\frac{1+\cos2x}2dx=\big[\frac x2+\frac{\sin2x}4\big]_0^{\pi/2}=\frac\pi4$.
+Per parti: $\int_1^ex\ln x=\big[\frac{x^2}2\ln x\big]_1^e-\int_1^e\frac x2=\frac{e^2}2-\frac{e^2-1}4=\frac{e^2+1}4$.}
+
+\sol{B7.15}{$\int_0^1(1-x)+\int_1^2(x-1)=\frac12+\frac12=\boxed1$.
+$|x^2-1|=1-x^2$ su $[-1,1]$ e $x^2-1$ su $[1,2]$: $\int_{-1}^1(1-x^2)=\frac43$, $\int_1^2(x^2-1)=\big[\frac{x^3}3-x\big]_1^2=\frac23+\frac23=\frac43$. Totale $\boxed{\frac83}$.}
+
+\sol{B7.16}{$\lim_{b\to\infty}\big[-\frac1x\big]_1^b=1$;\quad $\lim_{c\to0^+}[2\sqrt x]_c^1=2$;\quad $\lim_{b\to\infty}[-e^{-x}]_0^b=1$;\quad $\lim_{b\to\infty}\ln b=+\infty$: diverge.}
+
+\sol{B7.17}{Divisione: $x^3=x(x^2+1)-x$, quindi $\frac{x^3}{x^2+1}=x-\frac x{x^2+1}$. Integrale: $\frac{x^2}2-\frac12\ln(x^2+1)+c$.}
+
+\sol{B7.18}{$x=2\sin t$, $t\in[-\frac\pi2,\frac\pi2]$, $dx=2\cos t\,dt$, $\sqrt{4-4\sin^2t}=2\cos t$ ($\cos t\ge0$):
+$\int4\cos^2t\,dt=2t+\sin2t+c=2t+2\sin t\cos t+c$. Tornando a $x$ ($t=\arcsin\frac x2$, $\cos t=\frac{\sqrt{4-x^2}}2$):
+\[ \int\sqrt{4-x^2}\,dx=2\arcsin\frac x2+\frac x2\sqrt{4-x^2}+c. \]
+$\int_0^2=2\cdot\frac\pi2+0=\pi$: è l'area di un quarto di cerchio di raggio $2$ ($\frac{4\pi}4$).}
+
+\sol{B7.19}{Il denominatore è $(e^x+2)^2$. Con $t=e^x$, $dt=e^x\,dx$: $\int\frac{dt}{(t+2)^2}=-\frac1{t+2}+c=-\frac1{e^x+2}+c$.}
+
+\sol{B7.20}{$t=\sqrt x$, $x=t^2$, $dx=2t\,dt$: $\int\frac{2t}{1+t}dt=2\int\Big(1-\frac1{1+t}\Big)dt=2t-2\ln(1+t)+c=2\sqrt x-2\ln(1+\sqrt x)+c$.}
+
+\sol{B7.21}{Primo: in $0^+$, $x^2+\sqrt x\sim\sqrt x$, quindi $f\sim\frac1{x^{1/2}}$: converge ($\frac12<1$); in $+\infty$, $f\sim\frac1{x^2}$: converge. \textbf{Converge}.
+Secondo: $0\le\frac{\sin^2x}{x^2}\le\frac1{x^2}$: \textbf{converge} per confronto.
+$\int_c^1\ln x=[x\ln x-x]_c^1=-1-c\ln c+c\to-1$ per $c\to0^+$ ($c\ln c\to0$): \textbf{vale $-1$}.}
+
+\sol{B7.22}{$t=\ln x$, $dt=\frac{dx}x$: $\int_{\ln2}^{+\infty}\frac{dt}{t^2}=\frac1{\ln2}$. Invece $\int_{\ln2}^{+\infty}\frac{dt}t=+\infty$: diverge.}
+
+\sol{B7.23}{$f(x)=\frac1{x\ln x}$ e $f(x)=\frac1{x\ln^2x}$ sono positive e decrescenti su $[2,+\infty[$; per il confronto serie--integrale e B7.22: $\sum\frac1{n\ln n}$ \textbf{diverge}, $\sum\frac1{n\ln^2n}$ \textbf{converge}.}
+
+\sol{B7.24}{L'integrando è positivo e continuo su $]0,+\infty[$ ($x^2+6x+5=(x+1)(x+5)>0$).
+(a) In $0^+$: $f\sim\frac{x^\alpha}5$, converge $\iff\alpha>-1$.
+(b) In $+\infty$: $f\sim x^{\alpha-2}$, converge $\iff\alpha-2<-1\iff\alpha<1$. \textbf{Converge $\iff-1<\alpha<1$}.
+(c) $\alpha=0$: $\frac1{(x+1)(x+5)}=\frac14\big(\frac1{x+1}-\frac1{x+5}\big)$, quindi
+$\int_0^{+\infty}=\frac14\Big[\ln\frac{x+1}{x+5}\Big]_0^{+\infty}=\frac14\big(0-\ln\frac15\big)=\boxed{\frac{\ln5}4}$.}
+
+\sol{B7.25}{L'integrando è $\frac{e^x}{(e^x+2)^2}\tanh(x^\alpha)\ge0$.
+(a) In $0$: se $\alpha\ge0$ è continuo anche in $0$ (per $\alpha=0$, $x^0=1$); se $\alpha<0$, $x^\alpha\to+\infty$ e $\tanh(x^\alpha)\to1$: l'integrando ha limite finito $\frac19$. \textbf{Converge in $0$ per ogni $\alpha$}.
+(b) In $+\infty$: $\frac{e^x}{(e^x+2)^2}\sim e^{-x}$ e $|\tanh|\le1$: per confronto con $\int e^{-x}$ \textbf{converge per ogni $\alpha$}.
+(c) $\alpha=0$: $\tanh1\int_0^{+\infty}\frac{e^x}{(e^x+2)^2}dx=\tanh1\Big[-\frac1{e^x+2}\Big]_0^{+\infty}=\boxed{\frac{\tanh1}3}$ (B7.19).}
+
+\sol{B7.26}{È l'esempio del Corso (e la soluzione ufficiale): converge $\iff\boxed{\alpha<0\ \text{oppure}\ 1<\alpha<5}$.
+$\alpha=2$: $\int_0^2\frac{x^2}{\sqrt{4-x^2}}dx$. Con $x=2\sin t$: $\int_0^{\pi/2}\frac{4\sin^2t\cdot2\cos t}{2\cos t}dt=4\int_0^{\pi/2}\sin^2t\,dt=4\cdot\frac\pi4=\boxed\pi$.}
+
+\sol{B7.27}{(a) $\beta=0$: $\arctan1=\frac\pi4$, $I_0=\frac4\pi\int_0^{+\infty}\frac{dx}{(x+1)(x+3)}=\frac4\pi\cdot\frac12\Big[\ln\frac{x+1}{x+3}\Big]_0^{+\infty}=\frac2\pi\ln3$.
+(b) In $0^+$: $\arctan(x^\beta)\sim x^\beta$, $x^2+4x+3\to3$: $f\sim\frac1{3x^\beta}$, converge $\iff\beta<1$.
+(c) In $+\infty$ (con $\beta>0$): $\arctan(x^\beta)\to\frac\pi2$, $f\sim\frac2{\pi x^2}$: \textbf{converge per ogni $\beta>0$}.
+(d) \textbf{Converge $\iff0<\beta<1$}.}
+
+\sol{B7.28}{(a) $\ln(x-3)=\ln(1+(x-4))=(x-4)+o(x-4)$ per $x\to4$.
+(b) In $4^+$: $f_\alpha\sim\frac{(x-4)^{\alpha-1}}{4^\alpha\arctan(4^{\alpha-2})}$, integrabile $\iff\alpha-1>-1\iff\alpha>0$ (sempre).
+In $+\infty$: se $\alpha>2$, $\arctan(x^{\alpha-2})\to\frac\pi2$ e $f_\alpha\sim\frac2\pi\frac{(\ln x)^{\alpha-1}}{x^\alpha}$: converge. Se $\alpha=2$: $f_2\sim\frac{4\ln x}{\pi x^2}$: converge. Se $0<\alpha<2$: $x^{\alpha-2}\to0$, $\arctan(x^{\alpha-2})\sim x^{\alpha-2}$, $f_\alpha\sim\frac{(\ln x)^{\alpha-1}}{x^{2\alpha-2}}$: converge $\iff2\alpha-2>1$ (per $2\alpha-2=1$ servirebbe $1-\alpha>1$, impossibile), cioè $\alpha>\frac32$.
+\textbf{Converge $\iff\alpha>\frac32$}.
+(c) $f_2=\frac4\pi\cdot\frac{\ln(x-3)}{x^2}$. Per parti: $\int\frac{\ln(x-3)}{x^2}=-\frac{\ln(x-3)}x+\int\frac{dx}{x(x-3)}$, e $\frac1{x(x-3)}=\frac13\big(\frac1{x-3}-\frac1x\big)$:
+\[ \int f_2(x)\,dx=\frac4\pi\Big[-\frac{\ln(x-3)}x+\frac13\ln\frac{x-3}x\Big]+c\qquad(x>3). \]}
+
+\sol{B7.29}{Corso, p.~\pageref{C-dim:media}, p.~\pageref{C-dim:tfci1}, p.~\pageref{C-dim:tfci2}. \textbf{Griglia}: media integrale: Weierstrass, monotonia dell'integrale, valori intermedi; TFCI: additività, media integrale su $[x,x+h]$, $x(h)\to x$, continuità di $f$; seconda forma: Teor.~7.9 sulle primitive (su un intervallo!).}
+
+\sol{B7.30}{Corso, p.~\pageref{C-dim:parti}, p.~\pageref{C-dim:sostituz}, p.~\pageref{C-dim:confrint}. \textbf{Griglia}: ipotesi ($f,g$ con derivata continua su un intervallo); regola di Leibniz $(fg)'=f'g+fg'$; linearità; per la sostituzione la regola della catena; per il confronto, monotonia della funzione integrale e limite delle funzioni monotone limitate.}

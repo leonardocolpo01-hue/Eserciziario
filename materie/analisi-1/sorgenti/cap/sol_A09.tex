@@ -1,0 +1,115 @@
+% ---------------- Soluzioni A9 ----------------
+\sol{A9.1}{Moltiplico per $\frac\pi{180}$ (gradi $\to$ radianti) o per $\frac{180}\pi$ (radianti $\to$ gradi).
+$30^\circ=\frac\pi6$, $45^\circ=\frac\pi4$, $120^\circ=\frac23\pi$, $270^\circ=\frac32\pi$;\quad $\frac56\pi=150^\circ$, $\frac34\pi=135^\circ$, $\frac74\pi=315^\circ$.}
+
+\sol{A9.2}{$\sin\frac\pi6=\frac12$;\ $\cos\frac\pi3=\frac12$;\ $\tan\frac\pi4=1$;\ $\sin\frac\pi2=1$;\ $\cos\pi=-1$;\ $\tan\frac\pi6=\frac{1/2}{\sqrt3/2}=\frac1{\sqrt3}=\frac{\sqrt3}3$;\ $\cos\frac\pi6=\frac{\sqrt3}2$;\ $\sin\frac32\pi=-1$;\ $\tan0=0$.}
+
+\sol{A9.3}{\begin{itemize}
+\item $\frac56\pi=\pi-\frac\pi6$: $\sin(\pi-\frac\pi6)=\sin\frac\pi6=\frac12$.
+\item $\frac23\pi=\pi-\frac\pi3$: $\cos(\pi-\frac\pi3)=-\cos\frac\pi3=-\frac12$.
+\item $\frac34\pi=\pi-\frac\pi4$: $\tan(\pi-\frac\pi4)=-\tan\frac\pi4=-1$.
+\item $\frac76\pi=\pi+\frac\pi6$: $\sin(\pi+\frac\pi6)=-\sin\frac\pi6=-\frac12$.
+\item $\cos(-\frac\pi3)=\cos\frac\pi3=\frac12$ (coseno pari).
+\item $\sin(-\frac\pi4)=-\sin\frac\pi4=-\frac{\sqrt2}2$ (seno dispari).
+\end{itemize}}
+
+\sol{A9.4}{Dalla relazione fondamentale $\cos^2x=1-\sin^2x=1-\frac9{25}=\frac{16}{25}$, quindi $\cos x=\pm\frac45$. Nel secondo quadrante ($\frac\pi2<x<\pi$) il coseno è negativo: $\boxed{\cos x=-\frac45}$. Allora $\boxed{\tan x=\frac{3/5}{-4/5}=-\frac34}$.}
+
+\sol{A9.5}{\begin{itemize}
+\item $\sin x=\frac12$: $x=\frac\pi6$ e $x=\pi-\frac\pi6=\frac56\pi$.
+\item $\cos x=0$: $x=\frac\pi2$ e $x=\frac32\pi$.
+\item $\tan x=1$: $x=\frac\pi4$ e $x=\frac\pi4+\pi=\frac54\pi$ (periodo $\pi$).
+\end{itemize}}
+
+\sol{A9.6}{Il valore va scelto nell'immagine della funzione inversa.
+$\arcsin\frac12=\frac\pi6$;\ $\arccos(-1)=\pi$;\ $\arctan1=\frac\pi4$;\ $\arcsin(-\frac{\sqrt2}2)=-\frac\pi4$ (in $[-\frac\pi2,\frac\pi2]$);\ $\arctan(-\sqrt3)=-\frac\pi3$;\ $\arccos\frac12=\frac\pi3$.}
+
+\sol{A9.7}{$\sin x=\frac{\sqrt3}2$. In $[0,2\pi[$: $x=\frac\pi3$ e $x=\pi-\frac\pi3=\frac23\pi$. In $\R$:
+\[ \boxed{x=\frac\pi3+2k\pi\ \ \vee\ \ x=\frac23\pi+2k\pi,\quad k\in\Z}. \]}
+
+\sol{A9.8}{Pongo $y=2x$: $\cos y=\frac12\iff y=\pm\frac\pi3+2k\pi$. Quindi $2x=\pm\frac\pi3+2k\pi$ e, dividendo per $2$ (anche il periodo!):
+\[ \boxed{x=\pm\frac\pi6+k\pi,\quad k\in\Z}. \]}
+
+\sol{A9.9}{Con $t=\cos x$: $2t^2-t-1=(2t+1)(t-1)=0$, $t=1$ o $t=-\frac12$.
+$\cos x=1\iff x=2k\pi$;\ $\cos x=-\frac12\iff x=\pm\frac23\pi+2k\pi$.
+\[ \boxed{x=2k\pi\ \ \vee\ \ x=\pm\frac23\pi+2k\pi}. \]}
+
+\sol{A9.10}{Non divido per $\sin x$ (perderei soluzioni). $\sin x(\sin x-1)=0$:
+$\sin x=0\iff x=k\pi$;\ $\sin x=1\iff x=\frac\pi2+2k\pi$. $\boxed{x=k\pi\ \vee\ x=\frac\pi2+2k\pi}$.}
+
+\sol{A9.11}{Formule di sottrazione con $a=\frac\pi3$, $b=\frac\pi4$:
+\[ \sin\frac\pi{12}=\sin\frac\pi3\cos\frac\pi4-\cos\frac\pi3\sin\frac\pi4=\frac{\sqrt3}2\cdot\frac{\sqrt2}2-\frac12\cdot\frac{\sqrt2}2=\boxed{\frac{\sqrt6-\sqrt2}4}, \]
+\[ \cos\frac\pi{12}=\cos\frac\pi3\cos\frac\pi4+\sin\frac\pi3\sin\frac\pi4=\frac{\sqrt2}4+\frac{\sqrt6}4=\boxed{\frac{\sqrt6+\sqrt2}4}. \]}
+
+\sol{A9.12}{$\sin(\pi-x)=\sin x$, $\cos(\frac\pi2-x)=\sin x$, $\sin(-x)=-\sin x$: totale $\boxed{\sin x}$.\\
+$\cos(\pi+x)=-\cos x$, $\cos(-x)=\cos x$: totale $\boxed0$.}
+
+\sol{A9.13}{$(\sin x+\cos x)^2=\sin^2x+2\sin x\cos x+\cos^2x=1+\sin2x$. \checkmark\\
+$\cos^4x-\sin^4x=(\cos^2x-\sin^2x)(\cos^2x+\sin^2x)=\cos2x\cdot1=\cos2x$. \checkmark\ (differenza di quadrati)}
+
+\sol{A9.14}{\begin{itemize}
+\item $\sin x>\frac12$: è l'esempio del Corso, $\boxed{\frac\pi6<x<\frac56\pi}$.
+\item $\cos x\le0$: punti della circonferenza con ascissa $\le0$, cioè secondo e terzo quadrante, estremi inclusi: $\boxed{\frac\pi2\le x\le\frac32\pi}$.
+\end{itemize}}
+
+\sol{A9.15}{\textbf{Identità}: $\sqrt2\sin(x+\frac\pi4)=\sqrt2\big(\sin x\cdot\frac{\sqrt2}2+\cos x\cdot\frac{\sqrt2}2\big)=\sin x+\cos x$. \checkmark\\
+Quindi $\sin(x+\frac\pi4)=\frac1{\sqrt2}=\frac{\sqrt2}2$, cioè $x+\frac\pi4=\frac\pi4+2k\pi$ oppure $x+\frac\pi4=\frac34\pi+2k\pi$, ossia $x=2k\pi$ o $x=\frac\pi2+2k\pi$.
+In $[0,2\pi[$: $\boxed{x=0,\ x=\frac\pi2}$. Verifica: $0+1=1$, $1+0=1$. \checkmark}
+
+\sol{A9.16}{$\tan x=\pm\sqrt3\iff x=\pm\frac\pi3+k\pi$, $k\in\Z$.}
+
+\sol{A9.17}{$2\cos^2x-1=\cos2x$. Con $y=2x\in[0,4\pi[$: $\cos y>0\iff y\in[0,\frac\pi2[\,\cup\,]\frac32\pi,\frac52\pi[\,\cup\,]\frac72\pi,4\pi[$.
+Divido per $2$: $\boxed{x\in\left[0,\frac\pi4\right[\cup\left]\frac34\pi,\frac54\pi\right[\cup\left]\frac74\pi,2\pi\right[}$.
+In alternativa: $\cos^2x>\frac12\iff|\cos x|>\frac{\sqrt2}2$, che dà gli stessi archi.}
+
+\sol{A9.18}{Il periodo di $\sin(\omega x)$ e $\cos(\omega x)$ è $\frac{2\pi}\omega$; quello di $\tan(\omega x)$ è $\frac\pi\omega$. Il periodo della somma è il minimo comune multiplo dei periodi.
+\begin{itemize}
+\item $\sin3x$: $\frac23\pi$; $\cos2x$: $\pi$. Il più piccolo numero multiplo di entrambi è $2\pi$ ($=3\cdot\frac23\pi=2\cdot\pi$). Periodo $\boxed{2\pi}$.
+\item $\sin\frac{10}3x$: $\frac{2\pi}{10/3}=\frac35\pi$; $\tan5x$: $\frac\pi5$. Poiché $\frac35\pi=3\cdot\frac\pi5$, il periodo è $\boxed{\frac35\pi}$.
+\end{itemize}}
+
+\sol{A9.19}{\begin{itemize}
+\item $\sin\frac34\pi=\frac{\sqrt2}2$, e $\arcsin\frac{\sqrt2}2=\boxed{\frac\pi4}$ (non $\frac34\pi$, che non sta in $[-\frac\pi2,\frac\pi2]$).
+\item $\cos(-\frac\pi3)=\frac12$, $\arccos\frac12=\boxed{\frac\pi3}$.
+\item $\tan\pi=0$, $\arctan0=\boxed0$.
+\end{itemize}}
+
+\sol{A9.20}{Da $\cos2x=1-2\sin^2x$ ricavo $\sin^2x=\frac{1-\cos2x}2$. Con $x=\frac\pi8$:
+$\sin^2\frac\pi8=\frac{1-\cos\frac\pi4}2=\frac{1-\frac{\sqrt2}2}{2}=\frac{2-\sqrt2}4$. Poiché $\frac\pi8$ è nel primo quadrante il seno è positivo:
+$\boxed{\sin\frac\pi8=\frac{\sqrt{2-\sqrt2}}2}$.}
+
+\sol{A9.21}{Dalla prostaferesi e da $|uv|=|u||v|$:
+\[ |\sin a-\sin b|=2\,\Big|\cos\frac{a+b}2\Big|\,\Big|\sin\frac{a-b}2\Big|. \]
+Poiché $|\cos t|\le1$ per ogni $t$ e $|\sin t|\le|t|$ per ogni $t$:
+\[ |\sin a-\sin b|\le2\cdot1\cdot\Big|\frac{a-b}2\Big|=|a-b|. \qquad\square \]
+\textbf{Perché serve}: se $a$ si avvicina a $b$, allora $|\sin a-\sin b|$ diventa piccolo quanto $|a-b|$: è la continuità del seno in $b$. Nel cap.~B4 lo scriveremo con le successioni: se $x_n\to b$ allora $0\le|\sin x_n-\sin b|\le|x_n-b|\to0$ e per il teorema del confronto $\sin x_n\to\sin b$.}
+
+\sol{A9.22}{\begin{enumerate}[label=(\alph*)]
+\item $\arctan x$ si avvicina a $\frac\pi2$ per $x$ grande positivo e a $-\frac\pi2$ per $x$ grande negativo: asintoti orizzontali $\boxed{y=\frac\pi2\ \text{a destra},\ y=-\frac\pi2\ \text{a sinistra}}$.
+\item $x=0{,}01$: $\frac1x=100$, e $\arctan100$ è vicinissimo a $\frac\pi2\approx1{,}57$. $x=-0{,}01$: $\frac1x=-100$, $\arctan(-100)\approx-\frac\pi2$.
+Avvicinandosi a $0$ da destra $\arctan\frac1x$ si avvicina a $\frac\pi2$, da sinistra a $-\frac\pi2$: due valori finiti \emph{diversi}. In $x=0$ la funzione ha una \textbf{discontinuità a salto} (cap.~B4), con salto $\pi$.
+\end{enumerate}}
+
+\sol{A9.23}{\begin{itemize}
+\item $\cos^2x=\dfrac{1+\cos2x}2$ (bisezione).
+\item $\sin x\cos x=\dfrac{\sin2x}2$ (duplicazione).
+\item $\sin^2x\cos^2x=(\sin x\cos x)^2=\dfrac{\sin^22x}4=\dfrac14\cdot\dfrac{1-\cos4x}2=\dfrac{1-\cos4x}8$.
+\end{itemize}
+Così $\int\cos^2x\,dx=\frac x2+\frac{\sin2x}4+c$ diventa immediato (cap.~B7).}
+
+\sol{A9.24}{\begin{itemize}
+\item Per $x\in[0,\pi]$, $x$ sta nell'immagine di $\arccos$, quindi $\arccos(\cos x)=x$.
+\item Per $x\in[-\pi,0]$, $-x\in[0,\pi]$ e $\cos x=\cos(-x)$, quindi $\arccos(\cos x)=-x$.
+\item Dunque su $[-\pi,\pi]$ vale $f(x)=|x|$; inoltre $f$ ha periodo $2\pi$ (perché $\cos$ lo ha).
+\end{itemize}
+Il grafico è un'onda triangolare tra $0$ e $\pi$, con vertici in basso nei multipli pari di $\pi$ e in alto nei multipli dispari:
+\begin{center}
+\begin{tikzpicture}[xscale=0.7,yscale=0.7]
+\draw[->] (-3.6,0)--(10,0) node[right]{$x$};
+\draw[->] (0,-0.5)--(0,3.8) node[above]{$y$};
+\draw[very thick,teoria] (-3.1416,3.1416)--(0,0)--(3.1416,3.1416)--(6.2832,0)--(9.4248,3.1416);
+\foreach \x/\l in {-3.1416/-\pi,3.1416/\pi,6.2832/2\pi,9.4248/3\pi} \node[below] at (\x,0) {$\l$};
+\node[left] at (0,3.1416) {$\pi$}; \draw[dashed] (-3.6,3.1416)--(10,3.1416);
+\end{tikzpicture}
+\end{center}
+$f$ è pari, continua, con punti angolosi in $x=k\pi$.}

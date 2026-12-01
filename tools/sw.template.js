@@ -1,0 +1,34 @@
+// Quaderno — funziona offline dopo la prima apertura.
+// L'app è in cache con una versione; i dati delle materie si aggiornano in sottofondo.
+const VERSION = '__VERSION__';
+const CORE = 'quaderno-core-' + VERSION;
+const DATA = 'quaderno-data';
+const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CORE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('quaderno-') && k !== CORE && k !== DATA && k !== 'quaderno-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request; if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.hostname.endsWith('googleapis.com') || u.hostname.endsWith('gstatic.com')) {
+    e.respondWith(caches.open('quaderno-fonts').then(c => c.match(req).then(r => r || fetch(req).then(n => { c.put(req, n.clone()); return n; }))));
+    return;
+  }
+  if (u.origin !== location.origin) return;
+  const isData = u.pathname.includes('/materie/');
+  if (!isData) {   // app: prima la cache della versione
+    e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req)).catch(() => caches.match('index.html')));
+    return;
+  }
+  // dati delle materie: risposta subito dalla cache, aggiornamento in sottofondo
+  e.respondWith(caches.open(DATA).then(async c => {
+    const hit = await c.match(req, {ignoreSearch: true});
+    const net = fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; }).catch(() => null);
+    if (hit) { e.waitUntil(net); return hit; }
+    return (await net) || new Response('{}', {status: 503, headers: {'Content-Type': 'application/json'}});
+  }));
+});

@@ -1,0 +1,75 @@
+% ---------------- Soluzioni A10 ----------------
+\sol{A10.1}{$\overline{AB}=\sqrt{(4-1)^2+(6-2)^2}=\sqrt{9+16}=\boxed5$;\quad $M=\big(\frac{1+4}2,\frac{2+6}2\big)=\boxed{\big(\frac52,4\big)}$.}
+
+\sol{A10.2}{$m=\frac{8-2}{3-1}=3$. Retta per $A$: $y-2=3(x-1)\iff\boxed{y=3x-1}$. Verifica con $B$: $3\cdot3-1=8$. \checkmark}
+
+\sol{A10.3}{$y-(-1)=-\frac12(x-2)\iff y+1=-\frac x2+1\iff\boxed{y=-\frac12x}$. (Passa anche per l'origine.)}
+
+\sol{A10.4}{Ricavo $y$: $3y=-2x+6\iff y=-\frac23x+2$. $\boxed{m=-\frac23,\ q=2}$.}
+
+\sol{A10.5}{$a=1>0$: concavità verso l'alto. $x_V=-\frac b{2a}=2$, $y_V=4-8+3=-1$: $\boxed{V=(2,-1)}$, asse $x=2$.
+Asse $x$: $x^2-4x+3=0\iff x=1\vee x=3$, punti $(1,0)$ e $(3,0)$. Asse $y$: $(0,3)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=6cm,height=4.8cm,xmin=-1,xmax=5,ymin=-1.5,ymax=4,xlabel=$x$,ylabel=$y$,samples=80]
+\addplot[very thick,teoria,domain=-0.3:4.3]{x^2-4*x+3};
+\addplot[only marks,mark=*] coordinates {(1,0)(3,0)(0,3)(2,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+
+\sol{A10.6}{Parallela: stessa pendenza $m=2$: $y-1=2(x-1)\iff\boxed{y=2x-1}$.
+Perpendicolare: $m=-\frac12$: $y-1=-\frac12(x-1)\iff\boxed{y=-\frac12x+\frac32}$.}
+
+\sol{A10.7}{Sistema: $x^2=x+2\iff x^2-x-2=0\iff x=2\vee x=-1$. Punti $\boxed{(2,4),\ (-1,1)}$.}
+
+\sol{A10.8}{Completo i quadrati: $(x^2-4x+4)+(y^2+6y+9)=3+4+9$, cioè $(x-2)^2+(y+3)^2=16$. Centro $\boxed{(2,-3)}$, raggio $\boxed4$.}
+
+\sol{A10.9}{È l'esempio del Corso: rette per $(1,1)$: $y=m(x-1)+1$; sistema con $y=x^2$: $x^2-mx+m-1=0$, $\Delta=(m-2)^2=0\iff m=2$. $\boxed{y=2x-1}$.}
+
+\sol{A10.10}{Divisione: $2x+1=2(x-3)+7$, quindi $y=\boxed{2+\dfrac7{x-3}}$. Asintoto verticale $x=3$ (il denominatore si annulla, il numeratore no), asintoto orizzontale $y=2$. Il grafico è quello disegnato nel Corso (iperbole con centro $(3,2)$, rami nel primo e terzo ``quadrante'' rispetto agli asintoti, perché $7>0$).}
+
+\sol{A10.11}{$x^2-2x>x\iff x^2-3x>0\iff x(x-3)>0\iff\boxed{x<0\ \vee\ x>3}$.}
+
+\sol{A10.12}{$m=\tan\frac34\pi=-1$: $\boxed{y=-x}$.}
+
+\sol{A10.13}{$d=\dfrac{|3\cdot1+4\cdot2-1|}{\sqrt{9+16}}=\dfrac{10}5=\boxed2$.}
+
+\sol{A10.14}{Il centro è l'origine; il raggio verso $(3,4)$ ha pendenza $\frac43$. La tangente è perpendicolare: $m=-\frac34$.
+$y-4=-\frac34(x-3)\iff\boxed{y=-\frac34x+\frac{25}4}$ (o $3x+4y=25$).}
+
+\sol{A10.15}{Sistema: $x^2+1=kx\iff x^2-kx+1=0$. Tangenza: $\Delta=k^2-4=0\iff\boxed{k=\pm2}$.}
+
+\sol{A10.16}{$3-x=-(x+2)+5$, quindi $y=-1+\dfrac5{x+2}$. Asintoti $\boxed{x=-2,\ y=-1}$. Il grafico è un'iperbole con centro $(-2,-1)$; poiché $5>0$, a destra di $x=-2$ sta sopra $y=-1$ e a sinistra sta sotto. Interseca gli assi in $(3,0)$ e $(0,\frac32)$.}
+
+\sol{A10.17}{$f(x)-(x+2)=\dfrac{1-x}{x^2+1}$.
+$x=10$: $\frac{-9}{101}\approx-0{,}089$;\ $x=100$: $\frac{-99}{10001}\approx-0{,}0099$;\ $x=-100$: $\frac{101}{10001}\approx0{,}0101$.
+La differenza si avvicina a $0$ da entrambi i lati: la retta $y=x+2$ è asintoto obliquo in $\pm\infty$ (a destra il grafico sta sotto, a sinistra sopra).
+\textbf{Intersezione}: $f(x)=x+2\iff1-x=0\iff x=1$. Il grafico attraversa l'asintoto nel punto $\boxed{(1,3)}$: un asintoto può essere attraversato.}
+
+\sol{A10.18}{\begin{itemize}
+\item $y=x^2$, $x_0=-1$: $f(x_0)=1$, $m=-2$. $y=1-2(x+1)=\boxed{-2x-1}$.
+\item $y=\frac1x$, $x_0=2$: $f(x_0)=\frac12$, $m=-\frac14$. $y=\frac12-\frac14(x-2)=\boxed{-\frac x4+1}$.
+\end{itemize}
+Verifica: $\frac1x=-\frac x4+1$; moltiplico per $4x$ ($x\ne0$): $4=-x^2+4x\iff x^2-4x+4=0\iff(x-2)^2=0$: una sola soluzione (doppia) $x=2$. \checkmark}
+
+\sol{A10.19}{Si mettono prima gli elementi ``rigidi'' (asintoti tratteggiati, punti notevoli), poi si raccorda rispettando monotonia e segno. $x_-\approx-5{,}32$, $f(x_-)\approx-12{,}63$, $f(1)\approx0{,}67$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=9cm,height=7cm,xmin=-14,xmax=8,ymin=-26,ymax=12,xlabel=$x$,ylabel=$y$,samples=200]
+\addplot[very thick,teoria,domain=-14:-2.15]{(x^2-2*x+3)/(x+2)};
+\addplot[very thick,teoria,domain=-1.75:1]{(x^2-2*x+3)/(x+2)};
+\addplot[very thick,teoria,domain=1:8]{(x^2+2*x-1)/(x+2)};
+\addplot[dashed,errore] coordinates {(-2,-26) (-2,12)};
+\addplot[dashed,semplice,domain=-14:8]{x};
+\addplot[dashed,esempio,domain=-14:8]{x-4};
+\addplot[only marks,mark=*] coordinates {(-5.3166,-12.633) (1,0.6667)};
+\node[font=\footnotesize] at (axis cs:-5.3,-15) {max loc.};
+\node[font=\footnotesize] at (axis cs:2.6,-1.3) {min (angoloso)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Tratteggiati: l'asintoto verticale $x=-2$ e gli asintoti obliqui $y=x$ (verde) e $y=x-4$ (marrone). Nota che a sinistra il grafico ha un massimo locale \emph{negativo} e poi scende verso $-\infty$ avvicinandosi a $x=-2$.}
+
+\sol{A10.20}{Forma con il vertice: $y=a(x-1)^2-4$. Passaggio per $(3,0)$: $0=4a-4$, $a=1$. Quindi $\boxed{y=(x-1)^2-4=x^2-2x-3}$.
+Zeri: $(x-1)^2=4\iff x-1=\pm2\iff x=3\vee x=-1$. Segno ($a>0$): positiva per $x<-1$ o $x>3$, negativa tra $-1$ e $3$.}

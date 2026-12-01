@@ -1,0 +1,114 @@
+% ---------------- Soluzioni B4 ----------------
+\sol{B4.1}{\textbf{Con $\eps$-$\delta$}: $\forall\eps>0,\ \exists\delta>0,\ \forall x\in D,\ 0<|x-2|<\delta\Rightarrow|f(x)-5|<\eps$.
+\textbf{Successionale}: per ogni successione $(a_n)$ con $a_n\in D$, $a_n\ne2$ e $a_n\to2$, si ha $f(a_n)\to5$.
+\textbf{$\lim_{x\to+\infty}f(x)=-\infty$}: $\forall M>0,\ \exists A>0,\ \forall x\in D,\ x>A\Rightarrow f(x)<-M$.}
+
+\sol{B4.2}{$\frac{x^2-9}{x-3}=x+3$ per $x\ne3$, limite $\boxed6$ (forma $\frac00$ risolta semplificando).
+$\frac{x^2+2x}x=x+2\to\boxed2$. $\frac{2x^3-x}{x^3+1}=\frac{2-\frac1{x^2}}{1+\frac1{x^3}}\to\boxed2$.}
+
+\sol{B4.3}{\begin{itemize}
+\item $\frac1{x-1}$: per $x\to1^+$ il denominatore $\to0^+$: $+\infty$; per $x\to1^-$: $-\infty$.
+\item $e^{1/x}$: per $x\to0^+$, $\frac1x\to+\infty$ e $e^{1/x}\to+\infty$; per $x\to0^-$, $\frac1x\to-\infty$ e $e^{1/x}\to0^+$.
+\item $\frac{|x|}x=1$ per $x>0$, $=-1$ per $x<0$: limiti $1$ e $-1$.
+\end{itemize}
+In nessuno dei tre casi esiste il limite (bilatero) per $x\to x_0$.}
+
+\sol{B4.4}{$\frac{\sin3x}x=3\cdot\frac{\sin3x}{3x}\to\boxed3$ (sostituzione $t=3x$).
+$\frac{\tan2x}{\sin5x}\sim\frac{2x}{5x}=\boxed{\frac25}$.
+$\frac{e^{2x}-1}x=2\cdot\frac{e^{2x}-1}{2x}\to\boxed2$.
+$\frac{\ln(1+3x)}x=3\cdot\frac{\ln(1+3x)}{3x}\to\boxed3$.}
+
+\sol{B4.5}{$f$ è continua in $0$ se e solo se $\lim_{x\to0}f(x)=f(0)$, cioè $1=a$: $\boxed{a=1}$ (limite notevole $\frac{\sin x}x\to1$).}
+
+\sol{B4.6}{\begin{enumerate}[label=(\alph*)]
+\item Limiti laterali $1$ e $-1$, finiti e diversi: \textbf{salto} di ampiezza $2$.
+\item $\lim_{x\to1}\frac{x^2-1}{x-1}=\lim(x+1)=2$, finito ma $\ne f(1)=0$: \textbf{eliminabile} (ridefinendo $f(1)=2$ diventa continua).
+\item Limiti laterali $+\infty$ e $-\infty$: \textbf{essenziale}.
+\end{enumerate}}
+
+\sol{B4.7}{Dominio $x\ne3$. Per $x\to3$: numeratore $\to7$, denominatore $\to0^\pm$: $\lim_{x\to3^+}f=+\infty$, $\lim_{x\to3^-}f=-\infty$: \textbf{asintoto verticale $x=3$}.
+Per $x\to\pm\infty$: $f(x)=\frac{2+\frac1x}{1-\frac3x}\to2$: \textbf{asintoto orizzontale $y=2$} (in entrambi i versi).}
+
+\sol{B4.8}{$+\infty$: $\sqrt{x^2+x}-x=\frac{x}{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+\frac1x}+1}\to\boxed{\frac12}$ (per $x>0$, $\sqrt{x^2}=x$).\\
+$-\infty$: $\sqrt{x^2+x}+x=\frac{x}{\sqrt{x^2+x}-x}$. Per $x<0$, $\sqrt{x^2+x}=|x|\sqrt{1+\frac1x}=-x\sqrt{1+\frac1x}$, quindi
+$\frac{x}{-x\sqrt{1+\frac1x}-x}=\frac{-1}{\sqrt{1+\frac1x}+1}\to\boxed{-\frac12}$.}
+
+\sol{B4.9}{Razionalizzando: $\frac{(1+x)-1}{x(\sqrt{1+x}+1)}=\frac1{\sqrt{1+x}+1}\to\frac12$. Con il limite notevole (3), $\alpha=\frac12$: $\frac{(1+x)^{1/2}-1}x\to\frac12$. $\boxed{\frac12}$.}
+
+\sol{B4.10}{$\big(1+\frac3x\big)^x=e^{x\ln(1+3/x)}$ e $x\ln(1+\frac3x)=3\cdot\frac{\ln(1+3/x)}{3/x}\to3$: limite $\boxed{e^3}$.
+$(1+2x)^{1/x}=e^{\ln(1+2x)/x}$ e $\frac{\ln(1+2x)}x\to2$: limite $\boxed{e^2}$.}
+
+\sol{B4.11}{$|x\sin\frac1x|\le|x|\to0$: per il confronto (o ``infinitesima per limitata'') il limite è $\boxed0$.
+$\frac{\sin x}x=\frac1x\cdot\sin x$, infinitesima per limitata: $\boxed0$. (Non confondere con $x\to0$, dove il limite è $1$.)}
+
+\sol{B4.12}{\textbf{$\sin\frac1x$}: con $a_n=\frac1{n\pi}$ e $b_n=\frac1{\pi/2+2n\pi}$, entrambe $\to0$ con termini $\ne0$, si ha $\sin\frac1{a_n}=0\to0$ e $\sin\frac1{b_n}=1\to1$. Se il limite $\ell$ esistesse, per la definizione successionale dovrebbe essere $\ell=0$ e $\ell=1$: assurdo.\\
+\textbf{$\cos x$ in $+\infty$}: $x_n=2n\pi\to+\infty$ dà $\cos x_n=1$; $y_n=\pi+2n\pi\to+\infty$ dà $\cos y_n=-1$. Il limite non esiste.}
+
+\sol{B4.13}{Divisione: $\frac{x^2+1}{x-1}=x+1+\frac2{x-1}$. Dominio $x\ne1$.
+Verticale: per $x\to1^\pm$ il numeratore $\to2$, il denominatore $\to0^\pm$: $\pm\infty$: \textbf{asintoto $x=1$}.
+Obliquo: $m=\lim\frac{f(x)}x=\lim\frac{x^2+1}{x^2-x}=1$, $q=\lim(f(x)-x)=\lim\frac{x+1}{x-1}=1$: \textbf{$y=x+1$} in $+\infty$ e in $-\infty$.}
+
+\sol{B4.14}{Dominio $x\ne0$.
+\begin{itemize}
+\item $x\to0^+$: con $t=\frac1x\to+\infty$, $xe^{1/x}=\frac{e^t}t\to+\infty$ (gerarchia): \textbf{asintoto verticale $x=0$} (da destra).
+\item $x\to0^-$: $e^{1/x}\to0$ e $x\to0$: il prodotto $\to0$. Da sinistra niente asintoto (limite finito $0$).
+\item Obliqui: $m=\lim_{x\to\pm\infty}e^{1/x}=e^0=1$; $q=\lim x(e^{1/x}-1)$; con $t=\frac1x\to0$: $\frac{e^t-1}t\to1$. \textbf{Asintoto $y=x+1$} in $\pm\infty$.
+\end{itemize}}
+
+\sol{B4.15}{$\lim_{x\to0}\frac{e^x-1}x=1$ (limite notevole \Dm): si prolunga ponendo $\boxed{f(0)=1}$.
+$g(x)=x\ln|x|$: per la gerarchia $|x|\,\ln|x|\to0$ per $x\to0$ (con $t=|x|\to0^+$: $t\ln t\to0$), quindi $|g(x)|=|x|\,|\ln|x||\to0$ e $g(x)\to0$: si prolunga con $\boxed{g(0)=0}$.}
+
+\sol{B4.16}{$f(x)=x^3+x-1$ è continua su $\R$. $f(0)=-1<0$ e $f(1)=1>0$: per il teorema degli zeri esiste $c\in]0,1[$ con $f(c)=0$.
+\textbf{Unicità}: $f$ è strettamente crescente (B2.8), quindi iniettiva: si annulla al più una volta su tutto $\R$. Quindi la soluzione è unica e sta in $]0,1[$.}
+
+\sol{B4.17}{$\tan x-\sin x=\tan x(1-\cos x)$. Allora $\frac{\tan x-\sin x}{x^3}=\frac{\tan x}x\cdot\frac{1-\cos x}{x^2}\to1\cdot\frac12=\boxed{\frac12}$.
+(Sostituire $\tan x\sim x$ e $\sin x\sim x$ nella \emph{differenza} darebbe $\frac{0}{x^3}$: sbagliato.)}
+
+\sol{B4.18}{$\frac{\cos3x-\cos x}{x^2}=\frac{(\cos3x-1)-(\cos x-1)}{x^2}=-\frac{1-\cos3x}{x^2}+\frac{1-\cos x}{x^2}$. Il primo pezzo: $\frac{1-\cos3x}{(3x)^2}\cdot9\to\frac92$. Limite $-\frac92+\frac12=\boxed{-4}$.}
+
+\sol{B4.19}{$x^{1/x}=e^{\ln x/x}$ e $\frac{\ln x}x\to0$ (gerarchia): limite $\boxed1$.
+$x^x=e^{x\ln x}$ e $x\ln x\to0$ per $x\to0^+$: limite $\boxed1$.}
+
+\sol{B4.20}{$\sqrt[3]{1+x}-1\sim\frac x3$ (notevole con $\alpha=\frac13$) e $\sin2x\sim2x$. Rapporto $\sim\frac{x/3}{2x}=\boxed{\frac16}$.}
+
+\sol{B4.21}{\textbf{Dominio}: $x^2+2x\ge0\iff x\le-2\vee x\ge0$. Nessun asintoto verticale ($f$ è continua nel dominio, che è chiuso).
+\textbf{$+\infty$}: $f(x)=\frac{2x}{\sqrt{x^2+2x}+x}=\frac{2}{\sqrt{1+\frac2x}+1}\to1$: \textbf{asintoto orizzontale $y=1$}.
+\textbf{$-\infty$}: $\frac{f(x)}x=\frac{\sqrt{x^2+2x}}x-1=-\sqrt{1+\frac2x}-1\to-2=m$ (per $x<0$, $\sqrt{x^2}=-x$).
+$q=\lim(f(x)+2x)=\lim\big(\sqrt{x^2+2x}+x\big)=-1$ (A3.23). \textbf{Asintoto obliquo $y=-2x-1$} in $-\infty$.}
+
+\sol{B4.22}{Weierstrass: senza ``chiuso'', $f(x)=x$ su $]0,1[$ non ha massimo né minimo; senza ``limitato'', $f(x)=x$ su $[0,+\infty[$ non ha massimo; senza continuità, $f(x)=x$ su $[0,1[$ e $f(1)=0$ ha $\sup=1$ non raggiunto.
+Zeri: $f(x)=-1$ su $[-1,0[$, $f(x)=1$ su $[0,1]$ ha segni opposti agli estremi ma non si annulla mai (non è continua in $0$).}
+
+\sol{B4.23}{Per $x\ne1$ entrambi i tratti sono continui. In $x=1$: $f(1)=1+a$, $\lim_{x\to1^-}f=1+a$, $\lim_{x\to1^+}f=\ln1+2=2$. Continua $\iff1+a=2\iff\boxed{a=1}$.}
+
+\sol{B4.24}{\textbf{Dominio} $\R$. Con $t=x-2$: $f(2+t)=(1+t^2)\arctan|t|=f(2-t)$: grafico \textbf{simmetrico rispetto alla retta $x=2$}. Non è pari né dispari: $f(1)=2\arctan1=\frac\pi2$ e $f(-1)=10\arctan3\ne\pm\frac\pi2$.
+\textbf{Asintoti}: niente verticali ($f$ continua su $\R$). Per $x\to\pm\infty$, $\arctan|x-2|\to\frac\pi2$ e $f(x)\sim\frac\pi2(x-2)^2\to+\infty$; $\frac{f(x)}x\to\pm\infty$: \textbf{nessun asintoto orizzontale o obliquo}.}
+
+\sol{B4.25}{Dominio, segno, simmetrie: A6.21 ($D=\R\setminus\{-2\}$; $f<0$ per $x<-2$, $f>0$ per $x>-2$; né pari né dispari).
+\textbf{Verticale}: il numeratore in $-2$ vale $4+6+1=11>0$; $\lim_{x\to-2^\pm}f=\frac{11}{0^\pm}=\pm\infty$: \textbf{asintoto $x=-2$} (bilatero).
+\textbf{Obliqui}: $\frac{f(x)}x=\frac{x^2+2|x-1|+1}{x(x+2)}\sim\frac{x^2}{x^2}=1$, quindi $m=1$ in $\pm\infty$. Con A6.22: $\lim_{x\to+\infty}(f(x)-x)=\lim\frac{-1}{x+2}=0$ e $\lim_{x\to-\infty}(f(x)-x)=\lim\frac{-4x+3}{x+2}=-4$.
+\textbf{Asintoti obliqui $y=x$ in $+\infty$ e $y=x-4$ in $-\infty$.} (Soluzione ufficiale identica.)}
+
+\sol{B4.26}{\textbf{Dominio}: $x^2+2x+2=(x+1)^2+1>0$ sempre; $x\ne-1$. $D=\R\setminus\{-1\}$.
+\textbf{Verticale}: per $x\to-1^\pm$, $\sqrt{\cdot}\to1$ e $\frac1{x+1}\to\pm\infty$: \textbf{$x=-1$}.
+\textbf{$+\infty$}: $\frac{f(x)}x\to1$; $f(x)-x=\big(\sqrt{(x+1)^2+1}-(x+1)\big)+1+\frac1{x+1}$, e il primo pezzo è $\frac1{\sqrt{(x+1)^2+1}+(x+1)}\to0$. $q=1$: \textbf{$y=x+1$}.
+\textbf{$-\infty$}: $\sqrt{(x+1)^2+1}=|x+1|\sqrt{1+\frac1{(x+1)^2}}$ con $|x+1|=-(x+1)$: $m=-1$; $f(x)+x=\big(\sqrt{(x+1)^2+1}+(x+1)\big)-1+\frac1{x+1}\to0-1+0$. \textbf{$y=-x-1$}.}
+
+\sol{B4.27}{\textbf{Dominio e simmetria}: A11.21, $D=]-\infty,-2[\cup]-1,1[\cup]2,+\infty[$, $f$ pari. Studio $x\ge0$.
+\textbf{Verticali}: $x\to2^+$: $\frac{2x-2}{x-2}\to\frac2{0^+}=+\infty$, $\ln\to+\infty$: $f\to+\infty$. $x\to1^-$: numeratore $\to0^-$, denominatore $\to-1$: frazione $\to0^+$, $\ln\to-\infty$: $f\to-\infty$. Per simmetria anche in $-2^-$ ($+\infty$) e $-1^+$ ($-\infty$): \textbf{asintoti $x=\pm1$, $x=\pm2$}.
+\textbf{Obliqui}: per $x\to+\infty$, $\ln\frac{2x-2}{x-2}\to\ln2$; $m=\frac12$, $q=\lim(f-\frac x2)=\ln2$: \textbf{$y=\frac x2+\ln2$}; per simmetria \textbf{$y=-\frac x2+\ln2$} in $-\infty$. (Soluzione ufficiale: $y=\pm\frac x2+\ln a$, $a=2$.)}
+
+\sol{B4.28}{\textbf{Dominio}: $x\ne2$. \textbf{Verticale}: per $x\to2$, $x^2-x\to2$ e $\ln|x-2|\to-\infty$: $f\to-\infty$ da entrambi i lati, \textbf{asintoto $x=2$}.
+\textbf{All'infinito}: $f(x)\sim x^2\to+\infty$ e $\frac{f(x)}x=x-1+\frac{\ln|x-2|}x\to\pm\infty$ (il logaritmo è trascurabile rispetto a $x$): \textbf{nessun asintoto orizzontale o obliquo}.}
+
+\sol{B4.29}{Corso: definizione (\S\ref{C-sec:B4}, Teor.~4.7), dimostrazioni p.~\pageref{C-dim:permf1} e p.~\pageref{C-dim:permf2}.
+\textbf{Griglia}: nella successionale ``per \emph{ogni} successione con $a_n\in D$, $a_n\ne c$, $a_n\to c$''; prima forma con $\eps=\ell$ e conclusione ``definitivamente'' (cioè in un intorno bucato di $x_0$); seconda forma per assurdo con la prima forma; osservare che da $f>0$ segue solo $\ell\ge0$ (es.\ $x^2\to0$).}
+
+\sol{B4.30}{Corso, p.~\pageref{C-dim:zeri} e p.~\pageref{C-dim:intermedi}.
+\textbf{Griglia (zeri)}: ipotesi complete (intervallo \emph{chiuso e limitato}, $f$ \emph{continua} su $[a,b]$, segni opposti); costruzione per bisezione con le tre proprietà di $(a_n),(b_n)$; convergenza di $(a_n)$ (monotona limitata) e di $(b_n)$ allo stesso $c$; uso della continuità e della permanenza del segno (seconda forma); $c\in]a,b[$. \textbf{Valori intermedi}: funzione ausiliaria $g=f-y_0$ e riduzione al teorema degli zeri.}
+
+\sol{B4.31}{Corso, p.~\pageref{C-dim:notevoli} e p.~\pageref{C-dim:seno}.
+\textbf{Griglia}: scrittura come esponenziale e sostituzione $t=\frac1x$ in (1), citando la continuità di $\exp$; sostituzione $t=e^x-1$ in (2) con $x=\ln(1+t)$; in (3) moltiplicare e dividere per $\alpha\ln(1+x)$ e usare (2). Seno: $\sin t\to0$ e $\cos t\to1$ per $t\to0$ (con $|\sin t|\le|t|$), formula di addizione, sostituzione $t=x-x_0$.}
+
+\sol{B4.32}{Definizioni: Corso, \S\ref{C-sec:B4}; regola: p.~\pageref{C-dim:asintoti}; Weierstrass: ipotesi ``$f$ continua su $[a,b]$ chiuso e limitato'', tesi ``$f$ ha massimo e minimo assoluti''.
+\textbf{Griglia}: la regola ha \emph{due} implicazioni (asintoto $\Rightarrow$ formule; formule finite $\Rightarrow$ asintoto); scrivere $f(x)=mx+q+o(1)$; distinguere $+\infty$ e $-\infty$; per Weierstrass aggiungere un controesempio per ogni ipotesi.}

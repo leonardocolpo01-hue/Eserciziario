@@ -1,0 +1,268 @@
+% =====================================================================
+\section{Successioni e limiti di successioni}\label{sec:B3}
+% =====================================================================
+Corrisponde al capitolo 3 della dispensa. È il capitolo più ricco di dimostrazioni \Dm: unicità del
+limite, convergente $\Rightarrow$ limitata, algebra dei limiti (somma e prodotto), permanenza del segno,
+successioni geometriche, teorema del confronto, criteri del rapporto e della radice, principio di
+sostituzione degli asintotici. Dall'analisi dei temi, le più uscite sono contrassegnate con \uscita.
+
+\subsection{Definizioni di base}
+\begin{definizione}[Def.~3.1--3.2]
+Una \textbf{successione} è una funzione $a:\{n\in\N:n\ge n_0\}\to\R$, $n\mapsto a_n$; si scrive $(a_n)_{n\ge n_0}$.
+È \textbf{limitata superiormente} se $\exists M\in\R,\ \forall n\ge n_0,\ a_n\le M$; \textbf{inferiormente}
+se $\exists m,\ \forall n,\ a_n\ge m$; \textbf{limitata} se $\exists M>0,\ \forall n,\ |a_n|\le M$.
+\end{definizione}
+\begin{definizione}[limite di successione: i quattro casi \uscita]
+\begin{itemize}
+\item $\lim a_n=\ell\in\R$ ($(a_n)$ \textbf{converge} a $\ell$, Def.~3.4):\qquad $\forall\eps>0,\ \exists N\in\N,\ \forall n\ge N,\ |a_n-\ell|<\eps$.
+\item $\lim a_n=+\infty$ (Def.~3.8):\qquad $\forall M>0,\ \exists N\in\N,\ \forall n\ge N,\ a_n>M$.
+\item $\lim a_n=-\infty$:\qquad $\forall M>0,\ \exists N\in\N,\ \forall n\ge N,\ a_n<-M$.
+\item $(a_n)$ è \textbf{irregolare} se non è né convergente né divergente (Def.~3.9).
+\end{itemize}
+Una successione che tende a $0$ si dice \textbf{infinitesima}; una divergente si dice \textbf{infinita}.
+\end{definizione}
+\begin{semplice}
+All'esame la definizione viene chiesta in un caso specifico: ``nel caso $\lim a_n=3$'' si scrive
+$\forall\eps>0,\ \exists N\in\N,\ \forall n\ge N,\ |a_n-3|<\eps$. Lettura: per quanto stretta sia la
+striscia $]3-\eps,3+\eps[$, da un certo indice $N$ in poi \emph{tutti} i termini stanno dentro.
+Gli errori che costano punti: invertire $\eps$ e $N$; dimenticare il $\forall$ davanti a $n\ge N$;
+scrivere $a_n>0$ invece di $a_n>M$ nella divergenza (refuso nella Def.~3.8 della dispensa).
+\end{semplice}
+
+\begin{metodo}[verificare un limite con la definizione]
+\textbf{Caso finito}: fissa $\eps>0$; calcola e semplifica $|a_n-\ell|$; se serve, \emph{maggiora} con
+una quantità più semplice ($|a_n-\ell|\le\frac cn$); risolvi $\frac cn<\eps$; scegli $N\in\N$ con
+$N>\frac c\eps$ (proprietà archimedea); scrivi la catena per $n\ge N$ e la conclusione.
+\textbf{Caso $+\infty$}: fissa $M>0$; \emph{minora} $a_n$ con una quantità più semplice ($a_n\ge cn$);
+scegli $N>\frac Mc$; catena e conclusione.\\
+Per stare sotto $\eps$ serve una stima \emph{dall'alto}; per superare $M$ serve una stima \emph{dal basso}.
+\end{metodo}
+\begin{esempio}
+$\lim\frac{3n-1}{n+2}=3$. Sia $\eps>0$. $\left|\frac{3n-1}{n+2}-3\right|=\frac{7}{n+2}<\frac7n$. Scelgo
+$N\in\N$ con $N>\frac7\eps$. Per $n\ge N$: $\left|\frac{3n-1}{n+2}-3\right|<\frac7n\le\frac7N<\eps$.
+\end{esempio}
+
+\begin{teorema}[unicità del limite \Dm\ \uscita\ (Teor.~3.6)]
+Se esiste, il limite di una successione è unico.
+\end{teorema}\label{dim:unicita}
+\begin{dimo}[caso di due limiti finiti, per assurdo]
+Sia $a_n\to\ell_1$ e $a_n\to\ell_2$ con $\ell_1\ne\ell_2$. Sia $\eps=\frac{|\ell_1-\ell_2|}2>0$. Per la
+definizione con questo $\eps$: $\exists N_1,\ \forall n\ge N_1,\ |a_n-\ell_1|<\eps$ e
+$\exists N_2,\ \forall n\ge N_2,\ |a_n-\ell_2|<\eps$. Sia $N=\max\{N_1,N_2\}$: $a_N$ soddisfa entrambe.
+Per la disuguaglianza triangolare
+\[ |\ell_1-\ell_2|\le|\ell_1-a_N|+|a_N-\ell_2|<\eps+\eps=|\ell_1-\ell_2|, \]
+cioè $|\ell_1-\ell_2|<|\ell_1-\ell_2|$: assurdo.
+\end{dimo}
+(Perché $\eps$ è metà della distanza: così le due strisce non si sovrappongono e $2\eps=|\ell_1-\ell_2|$.)
+
+\begin{teorema}[convergente $\Rightarrow$ limitata \Dm\ (Teor.~3.7)]
+Se $(a_n)_{n\ge n_0}$ è convergente, allora è limitata. Il viceversa è falso: $(-1)^n$.
+\end{teorema}\label{dim:limitata}
+\begin{dimo}
+Sia $a_n\to\ell$. Con $\eps=1$: $\exists N,\ \forall n\ge N,\ |a_n-\ell|<1$, e quindi per la
+disuguaglianza triangolare $|a_n|\le|a_n-\ell|+|\ell|<1+|\ell|$. Sia
+$M=\max\{|a_{n_0}|,\dots,|a_{N-1}|,\,1+|\ell|\}$ (massimo di un insieme finito). Per $n\ge N$:
+$|a_n|<1+|\ell|\le M$; per $n_0\le n\le N-1$: $|a_n|\le M$ perché $|a_n|$ è uno degli elementi.
+Quindi $|a_n|\le M$ per ogni $n$.
+\end{dimo}
+
+\begin{teorema}[successioni notevoli (Prop.~3.10)]
+$n^\alpha\to+\infty$ se $\alpha>0$, $\to1$ se $\alpha=0$, $\to0$ se $\alpha<0$. Inoltre $\sqrt[n]a\to1$
+($a>0$), $\sqrt[n]n\to1$.
+\end{teorema}
+
+\subsection{Calcolo dei limiti}
+\begin{definizione}[proprietà vera definitivamente (Def.~3.11)]
+$p(n)$ vale \textbf{definitivamente} se $\exists N,\ \forall n\ge N,\ p(n)$ è vera.
+\end{definizione}
+\begin{teorema}[permanenza del segno, prima forma \Dm\ \uscita\ (Teor.~3.12)]
+Se $a_n\to a\in\R$ con $a>0$, allora $a_n>0$ definitivamente. (Se $a<0$, $a_n<0$ definitivamente.)
+\end{teorema}\label{dim:perm1}
+\begin{dimo}
+Scelgo $\eps=a>0$ nella definizione: $\exists N,\ \forall n\ge N,\ a-a<a_n<a+a$, cioè $0<a_n<2a$. Quindi
+$a_n>0$ definitivamente. Se $a<0$: $-a_n\to-a>0$, quindi definitivamente $-a_n>0$, cioè $a_n<0$.
+\end{dimo}
+
+\begin{teorema}[algebra dei limiti, caso finito (Teor.~3.13) \uscita]
+Se $a_n\to a$ e $b_n\to b$ con $a,b\in\R$, allora $a_n+b_n\to a+b$, $a_nb_n\to ab$, $ca_n\to ca$, e se
+$b\ne0$, $\frac{a_n}{b_n}\to\frac ab$.
+\end{teorema}
+\begin{dimo}[somma \Dm]\label{dim:somma}
+Sia $\eps>0$. Allora $\frac\eps2>0$ e per la definizione $\exists N_a,\ \forall n\ge N_a,\ |a_n-a|<\frac\eps2$ e
+$\exists N_b,\ \forall n\ge N_b,\ |b_n-b|<\frac\eps2$. Sia $N=\max\{N_a,N_b\}$ e $n\ge N$. Allora
+\[ |(a_n+b_n)-(a+b)|\le|a_n-a|+|b_n-b|<\tfrac\eps2+\tfrac\eps2=\eps \]
+(disuguaglianza triangolare; $n\ge N_a$ e $n\ge N_b$). Quindi $a_n+b_n\to a+b$.
+\end{dimo}
+\begin{dimo}[prodotto \Dm]\label{dim:prodotto}
+$(a_n)$ è convergente, quindi limitata (Teor.~3.7): sia $M>0$ con $|a_n|\le M$ per ogni $n$. Sia $\eps>0$;
+allora $\frac{\eps}{M+|b|}>0$ e $\exists N_a,\ \forall n\ge N_a,\ |a_n-a|<\frac\eps{M+|b|}$,
+$\exists N_b,\ \forall n\ge N_b,\ |b_n-b|<\frac\eps{M+|b|}$. Sia $N=\max\{N_a,N_b\}$, $n\ge N$. Aggiungendo e
+togliendo $a_nb$:
+\[
+|a_nb_n-ab|=|a_n(b_n-b)+(a_n-a)b|\le|a_n||b_n-b|+|a_n-a||b|<M\frac\eps{M+|b|}+|b|\frac\eps{M+|b|}=\eps.
+\]
+\end{dimo}
+\begin{teorema}[algebra dei limiti infiniti e forme indeterminate]
+Con le convenzioni $\ell+\infty=+\infty$, $(+\infty)+(+\infty)=+\infty$, $\ell\cdot(+\infty)=\pm\infty$
+($\ell\ne0$, col segno di $\ell$), $\frac\ell{\pm\infty}=0$, $\frac{\ell}{0^+}=\pm\infty$ ($\ell\ne0$), le
+regole valgono anche con limiti infiniti. Restano \textbf{forme indeterminate}:
+\[ +\infty-\infty,\qquad 0\cdot\infty,\qquad \frac{\infty}{\infty},\qquad \frac00,\qquad 1^\infty,\qquad 0^0,\qquad \infty^0. \]
+\end{teorema}
+\begin{semplice}
+``Indeterminata'' significa che conoscere i limiti dei pezzi non basta: $\frac{n^2}{n}\to+\infty$,
+$\frac{n}{n^2}\to0$, $\frac{2n}{n}\to2$, eppure tutte sono $\frac\infty\infty$. Si scioglie
+raccogliendo il termine dominante, razionalizzando, o con gli asintotici (\S\ref{sub:asintotici}).
+\end{semplice}
+
+\subsection{Successioni monotone e sottosuccessioni}
+\begin{teorema}[Teor.~3.15--3.16]
+Una successione crescente ha sempre limite, e $\lim a_n=\sup_na_n$ (finito se e solo se è limitata
+superiormente). Analogamente una decrescente ha limite $\inf_na_n$.
+\end{teorema}
+\begin{definizione}[numero di Nepero]
+$a_n=\big(1+\frac1n\big)^n$ è crescente e limitata (Prop.~3.17), quindi converge: $e=\lim\big(1+\frac1n\big)^n\approx2{,}718$.
+\end{definizione}
+\begin{definizione}[sottosuccessione]
+Se $(n_k)$ è una successione strettamente crescente di indici, $(a_{n_k})_k$ è una
+\textbf{sottosuccessione} di $(a_n)$. Esempi: $(a_{2k})$ (indici pari), $(a_{2k+1})$ (indici dispari).
+\end{definizione}
+\begin{teorema}[Teor.~3.19--3.20]
+Se $a_n\to L$ ($L$ finito o infinito), ogni sottosuccessione tende a $L$.
+\end{teorema}
+\begin{metodo}[dimostrare che un limite non esiste]
+Trova due sottosuccessioni con limiti diversi. Esempio: $a_n=1-3(-1)^n$: $a_{2k}=-2\to-2$,
+$a_{2k+1}=4\to4$: $(a_n)$ è irregolare (limitata).
+\end{metodo}
+
+\subsection{Disuguaglianze e confronti}
+\begin{teorema}[permanenza del segno, seconda forma \Dm\ \uscita\ (Teor.~3.21)]
+Se $a_n\to a$, $b_n\to b$ ($a,b\in\R$) e $a_n\le b_n$ definitivamente, allora $a\le b$.
+\end{teorema}\label{dim:perm2}
+\begin{dimo}[per assurdo]
+Se fosse $b<a$, allora $a_n-b_n\to a-b>0$ (algebra dei limiti) e per la prima forma $a_n-b_n>0$
+definitivamente, cioè $a_n>b_n$ definitivamente: in contraddizione con $a_n\le b_n$ definitivamente.
+\end{dimo}
+Attenzione: da $a_n<b_n$ segue solo $a\le b$ (es.\ $-\frac1n<\frac1n$, limiti entrambi $0$).
+
+\begin{teorema}[teorema del confronto \Dm\ (Teor.~3.22--3.23)]
+(1) Se $a_n\le c_n\le b_n$ definitivamente e $a_n\to\ell$, $b_n\to\ell$ ($\ell\in\R$), allora $c_n\to\ell$.
+(2) Se $a_n\le b_n$ definitivamente e $a_n\to+\infty$, allora $b_n\to+\infty$ (e se $b_n\to-\infty$, allora $a_n\to-\infty$).
+\end{teorema}\label{dim:confronto}
+\begin{dimo}[di (1)]
+Esiste $N_0$ con $a_n\le c_n\le b_n$ per $n\ge N_0$. Sia $\eps>0$: $\exists N_1,\ \forall n\ge N_1,\ \ell-\eps<a_n<\ell+\eps$
+e $\exists N_2,\ \forall n\ge N_2,\ \ell-\eps<b_n<\ell+\eps$. Sia $N=\max\{N_0,N_1,N_2\}$ e $n\ge N$:
+\[ \ell-\eps<a_n\le c_n\le b_n<\ell+\eps, \]
+quindi $|c_n-\ell|<\eps$. (Per (2): dato $M>0$, $a_n>M$ definitivamente, quindi $b_n\ge a_n>M$.)
+\end{dimo}
+\begin{teorema}[Corollario 3.24]
+Se $a_n\to0$ e $(b_n)$ è limitata, allora $a_nb_n\to0$. Es.\ $\frac{\sin n}n\to0$.
+\end{teorema}
+(Dimostrazione: $0\le|a_nb_n|\le M|a_n|\to0$ e confronto.)
+
+\begin{teorema}[successioni geometriche \Dm\ (Teor.~3.26)]
+La successione $(q^n)_{n\ge0}$ è: convergente a $0$ se $|q|<1$; costante $1$ se $q=1$; irregolare
+limitata se $q=-1$; divergente a $+\infty$ se $q>1$; irregolare non limitata se $q<-1$.
+\end{teorema}\label{dim:geometriche}
+\begin{dimo}
+$q=1$: ovvio. $q=-1$: $q^{2k}=1$, $q^{2k+1}=-1$, due sottosuccessioni con limiti diversi.
+\emph{$q>1$}: $q=1+h$ con $h>0$; per Bernoulli $q^n=(1+h)^n\ge1+nh\to+\infty$, quindi $q^n\to+\infty$
+(confronto, caso divergente).
+\emph{$|q|<1$}: se $q=0$ è ovvio; altrimenti $\frac1{|q|}>1$, quindi $\big(\frac1{|q|}\big)^n\to+\infty$ e
+$|q^n|=\frac1{(1/|q|)^n}\to0$, da cui $q^n\to0$.
+\emph{$q<-1$}: $q^n=(-1)^n|q|^n$ con $|q|^n\to+\infty$: $q^{2k}\to+\infty$ e $q^{2k+1}\to-\infty$, quindi non
+è limitata né superiormente né inferiormente, ed è irregolare.
+\end{dimo}
+
+\subsection{Ordini, asintotici e criteri}\label{sub:asintotici}
+\begin{definizione}[Def.~3.28--3.30, 3.37]
+Siano $b_n\ne0$ definitivamente.
+\begin{itemize}
+\item $a_n=o(b_n)$ (``$a_n$ trascurabile rispetto a $b_n$'') se $\frac{a_n}{b_n}\to0$.
+\item $a_n\sim b_n$ (``$a_n$ asintotica a $b_n$'') se $\frac{a_n}{b_n}\to1$.
+\item Per $(a_n),(b_n)$ \emph{infinite}: $a_n$ è un infinito di ordine inferiore / uguale / superiore a $b_n$ se $\frac{a_n}{b_n}\to0$ / $\ell\ne0$ / $\pm\infty$; non confrontabili se $\frac{a_n}{b_n}$ è irregolare.
+\item Per $(a_n),(b_n)$ \emph{infinitesime}: $a_n$ è infinitesimo di ordine superiore / uguale / inferiore a $b_n$ se $\frac{a_n}{b_n}\to0$ / $\ell\ne0$ / $\pm\infty$.
+\end{itemize}
+\end{definizione}
+\begin{semplice}
+Per gli infinitesimi l'ordine ``superiore'' significa che va a zero \emph{più in fretta}: $\frac1{n^2}$
+è infinitesimo di ordine superiore a $\frac1n$. Per gli infiniti ``superiore'' significa che va
+all'infinito più in fretta. Regola pratica con le potenze: $n^\alpha=o(n^\beta)\iff\alpha<\beta$.
+\end{semplice}
+
+\begin{teorema}[criterio del rapporto \Dm\ \uscita\ (Teor.~3.33)]
+Sia $a_n>0$ definitivamente e $\frac{a_{n+1}}{a_n}\to\ell\in[0,+\infty]$. Se $\ell<1$, $a_n\to0$; se $\ell>1$
+(anche $+\infty$), $a_n\to+\infty$. Se $\ell=1$ non si può concludere.
+\end{teorema}\label{dim:rapporto}
+\begin{dimo}
+($\ell<1$) Sia $\eps=\frac{1-\ell}2>0$, così $\ell+\eps=\frac{1+\ell}2<1$. Esiste $N$ con $a_n>0$ e
+$\frac{a_{n+1}}{a_n}<\ell+\eps$ per ogni $n\ge N$. Per $n\ge N+1$, con il prodotto telescopico,
+\[ \frac{a_n}{a_N}=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\frac{a_{N+1}}{a_N}<(\ell+\eps)^{n-N}, \]
+quindi $0<a_n<\frac{a_N}{(\ell+\eps)^N}(\ell+\eps)^n$. Poiché $0<\ell+\eps<1$, $(\ell+\eps)^n\to0$
+(geometrica), e per il confronto $a_n\to0$.
+($\ell>1$) $b_n=\frac1{a_n}>0$ ha $\frac{b_{n+1}}{b_n}=\frac{a_n}{a_{n+1}}\to\frac1\ell<1$ (o $0$ se
+$\ell=+\infty$), quindi $b_n\to0^+$ e $a_n=\frac1{b_n}\to+\infty$.
+\end{dimo}
+(Refuso nella dispensa: nella riga ``$a_{n+1}/a_N<\ell+\eps$'' si legga $a_{n+1}/a_n$. Con $\ell=1$:
+$n\to+\infty$ e $\frac1n\to0$ hanno entrambe rapporto $\to1$.)
+
+\begin{teorema}[criterio della radice \Dm\ (Teor.~3.36)]
+Sia $a_n>0$ definitivamente e $\sqrt[n]{a_n}\to\ell\in[0,+\infty]$. Se $\ell<1$, $a_n\to0$; se $\ell>1$,
+$a_n\to+\infty$. (Refuso nella dispensa: al punto 2 si legga $\ell>1$.)
+\end{teorema}\label{dim:radice}
+\begin{dimo}
+($\ell<1$) Con $\eps=\frac{1-\ell}2$: definitivamente $\sqrt[n]{a_n}<\ell+\eps<1$, cioè
+$0<a_n<(\ell+\eps)^n\to0$; per il confronto $a_n\to0$. ($\ell>1$) Con $b_n=\frac1{a_n}$:
+$\sqrt[n]{b_n}=\frac1{\sqrt[n]{a_n}}\to\frac1\ell<1$, quindi $b_n\to0^+$ e $a_n\to+\infty$.
+\end{dimo}
+
+\begin{teorema}[gerarchia degli infiniti (Teor.~3.35)]
+Per $\alpha,\beta>0$ e $a>1$:\qquad $(\ln n)^\beta=o(n^\alpha)$,\quad $n^\alpha=o(a^n)$,\quad $a^n=o(n!)$,\quad $n!=o(n^n)$.
+\[ (\ln n)^\beta\ \ll\ n^\alpha\ \ll\ a^n\ \ll\ n!\ \ll\ n^n. \]
+\end{teorema}
+
+\begin{teorema}[principio di sostituzione degli asintotici \Dm\ (Teor.~3.38)]
+Se $a_n\sim a'_n$ e $b_n\sim b'_n$, allora $a_nb_n\sim a'_nb'_n$, $\frac{a_n}{b_n}\sim\frac{a'_n}{b'_n}$ e
+$a_n^\alpha\sim(a'_n)^\alpha$. In particolare i limiti di $a_nb_n$ e $a'_nb'_n$ (e dei quozienti) coincidono.
+\end{teorema}\label{dim:sostituzione}
+\begin{dimo}
+$\dfrac{a_nb_n}{a'_nb'_n}=\dfrac{a_n}{a'_n}\cdot\dfrac{b_n}{b'_n}\to1\cdot1=1$;\quad
+$\dfrac{a_n/b_n}{a'_n/b'_n}=\dfrac{a_n/a'_n}{b_n/b'_n}\to\dfrac11=1$;\quad
+$\dfrac{a_n^\alpha}{(a'_n)^\alpha}=\Big(\dfrac{a_n}{a'_n}\Big)^\alpha\to1^\alpha=1$ (algebra dei limiti e continuità di $t^\alpha$).
+\end{dimo}
+\begin{errori}
+\begin{itemize}
+\item Il principio vale per \textbf{prodotti, quozienti e potenze}, \emph{non per somme} e \emph{non negli esponenti}: $n+3\ln n\sim n$ ma $e^{n+3\ln n}=n^3e^n\not\sim e^n$.
+\item Sostituire in una differenza: $\sqrt{n^2+1}\sim n$ non permette di dire $\sqrt{n^2+1}-n\sim n-n=0$.
+\end{itemize}
+\end{errori}
+\begin{teorema}[stime asintotiche notevoli (Prop.~3.39) e Stirling (Teor.~3.40)]
+Se $a_n\to0$, $a_n\ne0$:
+\[ \sin a_n\sim a_n,\qquad 1-\cos a_n\sim\frac{a_n^2}2,\qquad \tan a_n\sim a_n, \]
+\[ \ln(1+a_n)\sim a_n,\qquad e^{a_n}-1\sim a_n,\qquad (1+a_n)^\alpha-1\sim\alpha a_n. \]
+Formula di Stirling (ammessa): $n!\sim\sqrt{2\pi n}\,\big(\frac ne\big)^n$.
+\end{teorema}
+
+\begin{metodo}[calcolo di un limite di successione: ordine dei tentativi]
+\begin{enumerate}
+\item Sostituisci: se non è una forma indeterminata, usa l'algebra dei limiti.
+\item Polinomi e potenze: raccogli il termine dominante, o usa $\sim$ (``tengo il termine di grado massimo'').
+\item Esponenziali, potenze, logaritmi, fattoriali: gerarchia degli infiniti.
+\item Differenze di radici: razionalizza.
+\item Funzioni di un infinitesimo ($\sin\frac1n$, $\ln(1+\frac2n)$, \dots): stime asintotiche notevoli.
+\item Forme $1^\infty$: scrivi $a_n^{b_n}=e^{b_n\ln a_n}$ e calcola il limite dell'esponente.
+\item Termini oscillanti limitati ($\sin n$, $(-1)^n$): confronto o corollario ``infinitesima per limitata''.
+\item Prodotti con fattoriali o potenze $n$-esime: criterio del rapporto o della radice.
+\item Con un parametro: individua i valori del parametro che cambiano il termine dominante e discuti caso per caso.
+\end{enumerate}
+\end{metodo}
+\begin{esempio}[l'esercizio con parametro del compitino]
+$a_n=\frac{n^\alpha+3n}{n^2+1}$. Divido per $n^2$: $a_n=\frac{n^{\alpha-2}+\frac3n}{1+\frac1{n^2}}$. Il
+denominatore tende a $1$ e $\frac3n\to0$; decide $n^{\alpha-2}$: per $\alpha<2$, $a_n\to0$; per
+$\alpha=2$, $a_n\to1$; per $\alpha>2$, $a_n\to+\infty$.
+\end{esempio}
+
+\begin{collegamento}
+\vaiesercizi{B3.1}{B3.32}
+Gli esercizi \ref{E-es:B3.25}--\ref{E-es:B3.29} sono limiti con parametro nello stile del compitino;
+\ref{E-es:B3.30}--\ref{E-es:B3.32} sono domande di teoria uscite nei temi (febbraio 2025, giugno 2023).
+\end{collegamento}

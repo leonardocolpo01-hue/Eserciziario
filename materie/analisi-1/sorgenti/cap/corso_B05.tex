@@ -1,0 +1,262 @@
+% =====================================================================
+\section{Derivate e studio di funzione}\label{sec:B5}
+% =====================================================================
+Corrisponde al capitolo 5 della dispensa ed è il capitolo più importante per l'esame scritto:
+l'\textbf{esercizio 1} è sempre uno studio di funzione completo (dominio, asintoti, derivabilità e
+punti angolosi, monotonia ed estremi, grafico), e il punto (a) dell'\textbf{esercizio 2} è spesso uno
+sviluppo di MacLaurin o un ordine di infinitesimo. Nella prova di teoria escono spesso Fermat,
+Rolle, Lagrange e la regola di Leibniz (derivata del prodotto).
+
+\begin{semplice}
+\textbf{Formulario}: agli appelli ufficiali viene consegnato un formulario con le formule di addizione e
+bisezione, le formule di $\settsh$, $\settch$, $\settth$ e gli sviluppi di MacLaurin delle funzioni
+elementari. \emph{Non} contiene le derivate né le regole di derivazione: quelle vanno sapute.
+\end{semplice}
+
+\subsection{Definizioni di base}
+\begin{definizione}[rapporto incrementale e derivata (Def.~5.1--5.3) \uscita]
+Sia $f$ definita in un intorno di $x_0$. Il \textbf{rapporto incrementale} è
+$R_{x_0}(h)=\dfrac{f(x_0+h)-f(x_0)}h$ ($h\ne0$). $f$ è \textbf{derivabile} in $x_0$ se esiste
+\emph{finito}
+\[ f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}. \]
+Se $f$ è derivabile in $x_0$, la \textbf{retta tangente} al grafico in $(x_0,f(x_0))$ è
+$y=f(x_0)+f'(x_0)(x-x_0)$. $f$ è derivabile in $]a,b[$ se lo è in ogni punto.
+\end{definizione}
+\begin{semplice}
+$R_{x_0}(h)$ è la pendenza della retta secante per $(x_0,f(x_0))$ e $(x_0+h,f(x_0+h))$; quando $h\to0$
+la secante diventa la tangente. Fisicamente: se $f(t)$ è la posizione, $f'(t)$ è la velocità istantanea.
+\end{semplice}
+\begin{teorema}[derivabile $\Rightarrow$ continua \Dm\ (Teor.~5.4)]
+Se $f$ è derivabile in $x_0$, allora è continua in $x_0$. Il viceversa è falso ($|x|$ in $0$).
+\end{teorema}\label{dim:derivcontinua}
+\begin{dimo}
+Per $x\ne x_0$: $f(x)=f(x_0)+\dfrac{f(x)-f(x_0)}{x-x_0}\,(x-x_0)$. Per $x\to x_0$ il rapporto tende a
+$f'(x_0)$ (finito) e $x-x_0\to0$, quindi $f(x)\to f(x_0)+f'(x_0)\cdot0=f(x_0)$.
+\end{dimo}
+
+\subsection{Calcolo delle derivate}
+\begin{teorema}[derivate delle funzioni elementari \Dm]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llll}
+$(c)'=0$ & $(x^\alpha)'=\alpha x^{\alpha-1}$ & $(e^x)'=e^x$ & $(a^x)'=a^x\ln a$\\
+$(\ln x)'=\frac1x$ & $(\ln|x|)'=\frac1x$ & $(\sin x)'=\cos x$ & $(\cos x)'=-\sin x$\\
+$(\tan x)'=\frac1{\cos^2x}$ & $(\arcsin x)'=\frac1{\sqrt{1-x^2}}$ & $(\arccos x)'=-\frac1{\sqrt{1-x^2}}$ & $(\arctan x)'=\frac1{1+x^2}$\\
+$(\sinh x)'=\cosh x$ & $(\cosh x)'=\sinh x$ & $(|x|)'=\sgn x\ (x\ne0)$ & $(\sqrt x)'=\frac1{2\sqrt x}$
+\end{tabular}
+\end{center}
+\end{teorema}
+\begin{dimo}[esempi]
+$e^x$: $R_x(h)=e^x\frac{e^h-1}h\to e^x$ (limite notevole). $\sin x$:
+$R_x(h)=\sin x\frac{\cos h-1}h+\cos x\frac{\sin h}h\to\sin x\cdot0+\cos x\cdot1$, perché
+$\frac{\cos h-1}h=-h\frac{1-\cos h}{h^2}\to0$. $x^\alpha$ ($x>0$):
+$R_x(h)=x^{\alpha-1}\frac{(1+h/x)^\alpha-1}{h/x}\to\alpha x^{\alpha-1}$ con $t=\frac hx$ e il limite notevole (3).
+$\ln x$: $R_x(h)=\frac1x\cdot\frac{\ln(1+h/x)}{h/x}\to\frac1x$.
+\end{dimo}
+
+\begin{teorema}[algebra delle derivate \Dm\ per prodotto e inverso (Teor.~5.5) \uscita]
+Se $f,g$ sono derivabili in $x_0$: $(f\pm g)'=f'\pm g'$, $(cf)'=cf'$,
+\[ (fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0)\quad\text{(regola di Leibniz)}, \]
+\[ \Big(\frac1g\Big)'(x_0)=-\frac{g'(x_0)}{g(x_0)^2}\quad(g(x_0)\ne0), \]
+e quindi $\Big(\dfrac fg\Big)'=\dfrac{f'g-fg'}{g^2}$.
+\end{teorema}\label{dim:leibniz}
+\begin{dimo}
+\emph{Prodotto}. Aggiungendo e togliendo $f(x_0+h)g(x_0)$:
+\[ R_{x_0}(h)=f(x_0+h)\,\frac{g(x_0+h)-g(x_0)}h+\frac{f(x_0+h)-f(x_0)}h\,g(x_0). \]
+Per $h\to0$: $f(x_0+h)\to f(x_0)$ perché $f$ è continua in $x_0$ (Teor.~5.4), e i rapporti tendono a
+$g'(x_0)$ e $f'(x_0)$. Quindi $R_{x_0}(h)\to f(x_0)g'(x_0)+f'(x_0)g(x_0)$.\\
+\emph{Inverso}. $\frac1h\Big(\frac1{g(x_0+h)}-\frac1{g(x_0)}\Big)=-\frac{g(x_0+h)-g(x_0)}h\cdot\frac1{g(x_0)g(x_0+h)}\to-\frac{g'(x_0)}{g(x_0)^2}$,
+usando la continuità di $g$ in $x_0$ (che garantisce anche $g(x_0+h)\ne0$ per $h$ piccolo, per la permanenza del segno).
+\end{dimo}
+\begin{teorema}[regola della catena \Dm\ (Teor.~5.6)]
+Se $g$ è derivabile in $x_0$ e $f$ è derivabile in $g(x_0)$, allora $f\circ g$ è derivabile in $x_0$ e
+$(f\circ g)'(x_0)=f'(g(x_0))\,g'(x_0)$.
+\end{teorema}\label{dim:catena}
+\begin{dimo}[versione della dispensa, con $g(x)\ne g(x_0)$ per $x\ne x_0$ vicino a $x_0$]
+Per $x\ne x_0$: $\dfrac{f(g(x))-f(g(x_0))}{x-x_0}=\dfrac{f(g(x))-f(g(x_0))}{g(x)-g(x_0)}\cdot\dfrac{g(x)-g(x_0)}{x-x_0}$.
+Per $x\to x_0$: $g(x)\to g(x_0)$ (continuità), quindi con la sostituzione $y=g(x)$ il primo fattore tende a
+$f'(g(x_0))$; il secondo tende a $g'(x_0)$.
+\end{dimo}
+\begin{teorema}[derivata della funzione inversa \Dm\ (Teor.~5.7, Prop.~5.9)]
+Sia $f:]a,b[\to\R$ continua e iniettiva, derivabile in $x_0$ con $f'(x_0)\ne0$. Allora $f^{-1}$ è derivabile
+in $y_0=f(x_0)$ e $(f^{-1})'(y_0)=\dfrac1{f'(x_0)}=\dfrac1{f'(f^{-1}(y_0))}$.
+\end{teorema}\label{dim:inversa}
+\begin{dimo}
+Per $y\ne y_0$ nell'immagine, con $x=f^{-1}(y)$: $\dfrac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}=\dfrac{x-x_0}{f(x)-f(x_0)}=\dfrac1{\frac{f(x)-f(x_0)}{x-x_0}}$.
+Poiché $f^{-1}$ è continua (Teor.~4.41), $x\to x_0$ quando $y\to y_0$, e il limite è $\frac1{f'(x_0)}$.
+\emph{Applicazione}: $(\arctan y)'=\frac{1}{\tan'(\arctan y)}=\frac1{1+\tan^2(\arctan y)}=\frac1{1+y^2}$; analogamente
+$(\arcsin y)'=\frac1{\cos(\arcsin y)}=\frac1{\sqrt{1-y^2}}$ perché $\cos(\arcsin y)\ge0$.
+\end{dimo}
+\begin{metodo}[derivare senza errori]
+Riconosci la struttura \emph{dall'esterno verso l'interno}: è una somma? un prodotto? un quoziente? una
+composta? Applica la regola corrispondente, e per le composte moltiplica per la derivata
+dell'interno. Esempi: $(e^{\sin x})'=e^{\sin x}\cos x$; $\big(\ln(x^2+1)\big)'=\frac{2x}{x^2+1}$;
+$\big(x^x\big)'=\big(e^{x\ln x}\big)'=x^x(\ln x+1)$; $\big(|x-1|\big)'=\sgn(x-1)$ per $x\ne1$.
+\end{metodo}
+
+\subsection{Teoremi classici sulle funzioni derivabili}
+\begin{definizione}[estremi locali e globali, punti stazionari (Def.~5.10, 5.12)]
+$x_0$ è punto di \textbf{massimo locale} se $\exists\delta>0,\ \forall x\in D\cap\,]x_0-\delta,x_0+\delta[,\ f(x)\le f(x_0)$;
+di \textbf{massimo globale (assoluto)} se $\forall x\in D,\ f(x)\le f(x_0)$; analogamente per il minimo.
+$x_0$ è \textbf{stazionario} se $f'(x_0)=0$.
+\end{definizione}
+\begin{teorema}[teorema di Fermat \Dm\ \uscita\ (Teor.~5.11)]
+Sia $x_0$ un punto \textbf{interno} del dominio di $f$, di estremo locale. Se $f$ è derivabile in $x_0$,
+allora $f'(x_0)=0$.
+\end{teorema}\label{dim:fermat}
+\begin{dimo}[caso minimo locale]
+Definitivamente per $x\to x_0$ si ha $f(x)\ge f(x_0)$. Per $x<x_0$: $\frac{f(x)-f(x_0)}{x-x_0}\le0$
+(numeratore $\ge0$, denominatore $<0$), quindi per la permanenza del segno (seconda forma)
+$f'(x_0)=\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}\le0$. Per $x>x_0$ il rapporto è $\ge0$, quindi
+$f'(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}\ge0$. Dunque $f'(x_0)=0$. (Massimo: analogo.)
+\end{dimo}
+\begin{semplice}
+``Interno'' è essenziale: $f(x)=2x$ su $[0,1]$ ha massimo in $1$ ma $f'(1)=2$. E la condizione è solo
+necessaria: $x^3$ ha $f'(0)=0$ ma $0$ non è un estremo. Gli estremi vanno cercati tra i punti
+stazionari, i punti di non derivabilità e gli estremi del dominio.
+\end{semplice}
+\begin{teorema}[teorema di Rolle \Dm\ \uscita\ (Teor.~5.13)]
+Sia $f:[a,b]\to\R$, $a<b$, con (i) $f$ continua in $[a,b]$, (ii) $f$ derivabile in $]a,b[$,
+(iii) $f(a)=f(b)$. Allora esiste $c\in\,]a,b[$ con $f'(c)=0$.
+\end{teorema}\label{dim:rolle}
+\begin{dimo}
+Per Weierstrass ($f$ continua su $[a,b]$ chiuso e limitato) esistono $x_M,x_m$ di massimo e minimo
+assoluto; siano $M=f(x_M)$, $m=f(x_m)$. Se $M=m$, $f$ è costante e $f'(c)=0$ per ogni $c\in]a,b[$.
+Se $M>m$, poiché $f(a)=f(b)$ i valori $M$ e $m$ non possono essere assunti entrambi agli estremi:
+almeno uno tra $x_M$ e $x_m$ sta in $]a,b[$. È un estremo locale interno in cui $f$ è derivabile,
+quindi per Fermat la derivata vi si annulla.
+\end{dimo}
+\begin{teorema}[teorema di Lagrange (del valor medio) \Dm\ \uscita\ (Teor.~5.14)]
+Se $f:[a,b]\to\R$ è continua in $[a,b]$ e derivabile in $]a,b[$, esiste $c\in\,]a,b[$ con
+$f'(c)=\dfrac{f(b)-f(a)}{b-a}$.
+\end{teorema}\label{dim:lagrange}
+\begin{dimo}
+Sia $g(x)=f(x)-\Big[\frac{f(b)-f(a)}{b-a}(x-a)+f(a)\Big]$ (differenza tra $f$ e la retta secante). $g$ è
+continua in $[a,b]$, derivabile in $]a,b[$, e $g(a)=0=g(b)$. Per Rolle esiste $c\in]a,b[$ con
+$g'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}=0$.
+\end{dimo}
+\begin{teorema}[test di monotonia \Dm\ (Teor.~5.15) e funzioni a derivata nulla \Dm\ (Teor.~5.16)]
+Sia $f:]a,b[\to\R$ derivabile. Allora $f$ è crescente $\iff f'(x)\ge0$ per ogni $x\in]a,b[$ (decrescente
+$\iff f'\le0$). Se $f'>0$ su $]a,b[$, $f$ è strettamente crescente. $f$ è costante su $]a,b[\iff f'\equiv0$.
+\end{teorema}\label{dim:monotonia}
+\begin{dimo}
+($\Rightarrow$) Se $f$ è crescente, $\frac{f(x)-f(x_0)}{x-x_0}\ge0$ per ogni $x\ne x_0$; per la permanenza
+del segno $f'(x_0)\ge0$. ($\Leftarrow$) Siano $x_1<x_2$ in $]a,b[$: per Lagrange su $[x_1,x_2]$ esiste
+$c$ con $f(x_2)-f(x_1)=f'(c)(x_2-x_1)\ge0$. Con $f'>0$ si ottiene $>0$; con $f'\equiv0$ si ottiene
+$f(x_1)=f(x_2)$.
+\end{dimo}
+Serve un \emph{intervallo}: $\arctan x+\arctan\frac1x$ ha derivata nulla su $\R\setminus\{0\}$ ma vale
+$\frac\pi2$ per $x>0$ e $-\frac\pi2$ per $x<0$.
+
+\subsection{Il teorema di de l'Hospital}
+\begin{teorema}[de l'Hospital (Teor.~5.17), senza dimostrazione]
+Siano $f,g$ derivabili in un intorno bucato di $x_0\in\R\cup\{\pm\infty\}$, con $g'\ne0$ lì, e
+$\lim f=\lim g=0$ oppure $\lim|g|=+\infty$. Se esiste $\lim\frac{f'(x)}{g'(x)}=L$, allora $\lim\frac{f(x)}{g(x)}=L$.
+\end{teorema}
+\begin{errori}
+\begin{itemize}
+\item Applicarlo quando non c'è una forma $\frac00$ o $\frac\infty\infty$.
+\item Derivare il quoziente $\frac fg$ invece di derivare numeratore e denominatore separatamente.
+\item Concludere che il limite non esiste perché $\lim\frac{f'}{g'}$ non esiste ($\frac{x+\sin x}x\to1$, ma $\frac{1+\cos x}{1}$ non ha limite).
+\end{itemize}
+\end{errori}
+
+\subsection{Derivata destra e sinistra, non derivabilità, limite della derivata}
+\begin{definizione}[Def.~5.19]
+$f'_+(x_0)=\lim_{h\to0^+}R_{x_0}(h)$, $f'_-(x_0)=\lim_{h\to0^-}R_{x_0}(h)$. In un punto interno,
+$f$ è derivabile $\iff f'_+(x_0)$ e $f'_-(x_0)$ esistono finite e uguali (Prop.~5.20).
+\end{definizione}
+\begin{definizione}[punti di non derivabilità \uscita]
+Sia $f$ continua in $x_0$.
+\begin{itemize}
+\item \textbf{Punto angoloso}: $f'_+(x_0)\ne f'_-(x_0)$, almeno una finita (es.\ $|x|$ in $0$).
+\item \textbf{Cuspide}: $f'_\pm(x_0)$ infinite di segno opposto (es.\ $\sqrt{|x|}$ in $0$).
+\item \textbf{Flesso a tangente verticale}: $f'_+(x_0)=f'_-(x_0)=\pm\infty$ (es.\ $\sqrt[3]x$ in $0$).
+\end{itemize}
+\end{definizione}
+\begin{teorema}[derivata e limite della derivata \Dm\ (Teor.~5.21, Cor.~5.22)]
+Sia $f:[a,b[\to\R$ continua in $a$, derivabile in $]a,b[$, con $f'(x)\to\ell\in\R\cup\{\pm\infty\}$ per
+$x\to a^+$. Allora $f'_+(a)=\ell$. Di conseguenza, se $f$ è continua in $x_0$, derivabile vicino a $x_0$
+(escluso $x_0$) e $\lim_{x\to x_0}f'(x)=\ell$ finito, allora $f$ è derivabile in $x_0$ e $f'(x_0)=\ell$.
+\end{teorema}\label{dim:limderivata}
+\begin{dimo}
+Sia $h>0$. Per Lagrange su $[a,a+h]$ esiste $x(h)\in\,]a,a+h[$ con $R_a(h)=\frac{f(a+h)-f(a)}h=f'(x(h))$.
+Per $h\to0^+$, $a<x(h)<a+h$ implica $x(h)\to a^+$ (confronto), quindi per composizione $R_a(h)=f'(x(h))\to\ell$.
+\end{dimo}
+\begin{metodo}[derivabilità nei punti ``sospetti'' (valore assoluto, radici)]
+\begin{enumerate}
+\item Fuori dai punti sospetti $f$ è derivabile per le regole di calcolo: scrivi $f'$ a tratti.
+\item In un punto sospetto $x_0$, verifica che $f$ sia \emph{continua} in $x_0$.
+\item Calcola $\lim_{x\to x_0^\pm}f'(x)$: per il Teor.~5.21 sono $f'_\pm(x_0)$.
+\item Classifica: uguali e finite $\Rightarrow$ derivabile; diverse $\Rightarrow$ angoloso; infinite $\Rightarrow$ cuspide o flesso verticale.
+\end{enumerate}
+Esempio (gennaio 2026): in $x=1$, $f'_+(1)=\frac{10}9$ e $f'_-(1)=-\frac29$: punto angoloso.
+Attenzione: se $\lim f'$ non esiste, la derivata in $x_0$ potrebbe comunque esistere (si torna al rapporto incrementale).
+\end{metodo}
+
+\subsection{Derivata seconda, convessità, flessi}
+\begin{definizione}[Def.~5.24, 5.28]
+$f$ è \textbf{convessa} su un intervallo $I$ se per ogni $x_1<x_2$ in $I$ il segmento tra
+$(x_1,f(x_1))$ e $(x_2,f(x_2))$ sta sopra il grafico; \textbf{concava} se sta sotto. $x_0$ interno è un
+\textbf{punto di flesso} se $f$ è derivabile in $x_0$ (o $f'(x_0)=\pm\infty$) e la convessità cambia in $x_0$.
+\end{definizione}
+\begin{teorema}[caratterizzazioni (Teor.~5.25--5.27)]
+Se $f$ è derivabile su $I$: $f$ convessa $\iff$ il grafico sta sopra ogni retta tangente $\iff f'$ crescente.
+Se $f$ è derivabile due volte: $f$ convessa $\iff f''\ge0$ su $I$; se $f''>0$ è strettamente convessa.
+\end{teorema}
+
+\subsection{Studio di funzione completo}
+\begin{metodo}[la scaletta dell'esercizio 1 d'esame]
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Dominio}, eventuale scrittura a tratti, \textbf{segno}, zeri, \textbf{simmetrie} e periodicità.
+\item \textbf{Limiti} agli estremi del dominio; \textbf{asintoti} verticali, orizzontali, obliqui (separatamente in $\pm\infty$); continuità e prolungamenti.
+\item \textbf{Derivata prima}: dove $f$ è derivabile per le regole di calcolo; nei punti sospetti, derivate destra e sinistra (Teor.~5.21) e classificazione (angoloso, cuspide, flesso verticale).
+\item \textbf{Monotonia}: segno di $f'$ (tabella dei segni!); punti di massimo e minimo locali e assoluti (confronta i valori con i limiti agli estremi).
+\item (Se richiesta) \textbf{derivata seconda}, convessità, flessi.
+\item \textbf{Grafico}: prima asintoti e punti notevoli, poi i rami rispettando segno e monotonia.
+\end{enumerate}
+\end{metodo}
+\begin{esempio}[$f(x)=\frac{x^2}{x-1}$, svolto in breve]
+(a) $D=\R\setminus\{1\}$; $f>0$ per $x>1$, $f<0$ per $x<1$, $x\ne0$, $f(0)=0$. (b) $x=1$ asintoto
+verticale ($\pm\infty$); $f=x+1+\frac1{x-1}$, asintoto obliquo $y=x+1$. (c) $f'(x)=\frac{x(x-2)}{(x-1)^2}$.
+(d) $f'>0$ per $x<0$ o $x>2$: massimo locale in $0$ ($f=0$), minimo locale in $2$ ($f=4$); nessun estremo
+assoluto (i limiti sono $\pm\infty$). (e) $f''(x)=\frac2{(x-1)^3}$: concava per $x<1$, convessa per $x>1$.
+\end{esempio}
+
+\subsection{Formula di Taylor e ordini di infinitesimo}
+\begin{teorema}[Taylor e MacLaurin con resto di Peano (Teor.~5.32--5.35)]
+Se $f$ è derivabile $n$ volte in $x_0$:
+\[ f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\big((x-x_0)^n\big)\quad\text{per }x\to x_0. \]
+Con $x_0=0$ si chiama formula di MacLaurin. Per $n=1$ è l'approssimazione lineare (la retta tangente).
+\end{teorema}
+\begin{teorema}[sviluppi di MacLaurin notevoli (nel formulario d'esame), per $x\to0$]
+\small
+\begin{align*}
+e^x&=1+x+\tfrac{x^2}2+\tfrac{x^3}6+\dots+\tfrac{x^n}{n!}+o(x^n) & \ln(1+x)&=x-\tfrac{x^2}2+\tfrac{x^3}3-\dots+(-1)^{n+1}\tfrac{x^n}n+o(x^n)\\
+\sin x&=x-\tfrac{x^3}6+\tfrac{x^5}{120}+o(x^6) & \cos x&=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^5)\\
+\sinh x&=x+\tfrac{x^3}6+o(x^4) & \cosh x&=1+\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^5)\\
+\tan x&=x+\tfrac{x^3}3+o(x^4) & \arctan x&=x-\tfrac{x^3}3+\tfrac{x^5}5+o(x^6)\\
+(1+x)^\alpha&=1+\alpha x+\tbinom\alpha2x^2+\dots+\tbinom\alpha nx^n+o(x^n) & \tfrac1{1-x}&=1+x+x^2+\dots+x^n+o(x^n)
+\end{align*}
+\end{teorema}
+\begin{metodo}[sviluppare una composta o un prodotto]
+Sviluppa la funzione interna $u(x)$ (che deve tendere a $0$), poi sostituiscila nello sviluppo della
+funzione esterna, \emph{tenendo solo le potenze fino all'ordine richiesto}. Esempio (febbraio 2026):
+$\sin(\sin x)$ con $u=\sin x=x-\frac{x^3}6+o(x^3)$: $\sin u=u-\frac{u^3}6+o(u^3)=x-\frac{x^3}6-\frac{x^3}6+o(x^3)=x-\frac{x^3}3+o(x^3)$.
+\end{metodo}
+\begin{definizione}[ordine di infinitesimo (Def.~5.36)]
+Se $f(x)\to0$ per $x\to x_0$, $f$ ha \textbf{ordine di infinitesimo} $\alpha>0$ se $f(x)\sim c\,|x-x_0|^\alpha$
+con $c\ne0$ (da entrambi i lati, con costanti eventualmente diverse). Si trova con gli sviluppi: è
+l'esponente del primo termine non nullo.
+\end{definizione}
+\begin{esempio}[tema di gennaio 2026]
+$f_\alpha(x)=5\sin x-\sin(4x+x^\alpha)$, $\alpha>0$. Se $\alpha<1$, $4x+x^\alpha\sim x^\alpha$ e
+$f_\alpha\sim-x^\alpha$: ordine $\alpha$. Se $\alpha>1$, $4x+x^\alpha\sim4x$ e $f_\alpha\sim5x-4x=x$:
+ordine $1$. Se $\alpha=1$: $5\sin x-\sin5x=\big(5x-\frac{5x^3}6\big)-\big(5x-\frac{125x^3}6\big)+o(x^3)=20x^3+o(x^3)$: ordine $3$.
+\end{esempio}
+
+\begin{collegamento}
+\vaiesercizi{B5.1}{B5.36}
+Gli esercizi \ref{E-es:B5.27}--\ref{E-es:B5.31} sono esercizi 1 e 2(a) dei temi d'esame (2025--2026),
+completi; \ref{E-es:B5.32}--\ref{E-es:B5.36} sono le domande di teoria più frequenti.
+\end{collegamento}

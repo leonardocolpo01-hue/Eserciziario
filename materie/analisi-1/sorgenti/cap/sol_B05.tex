@@ -1,0 +1,138 @@
+% ---------------- Soluzioni B5 ----------------
+\sol{B5.1}{$\dfrac{(3+h)^2-9}{h}=\dfrac{6h+h^2}h=6+h\to\boxed6$.\qquad
+$\dfrac1h\Big(\dfrac1{x_0+h}-\dfrac1{x_0}\Big)=\dfrac{x_0-(x_0+h)}{h\,x_0(x_0+h)}=\dfrac{-1}{x_0(x_0+h)}\to\boxed{-\dfrac1{x_0^2}}$.}
+
+\sol{B5.2}{$5x^4-6x$;\quad $\frac1{2\sqrt x}-\frac1{x^2}$;\quad $e^x+xe^x=e^x(1+x)$ (Leibniz);\quad $\cos^2x-\sin^2x=\cos2x$.}
+
+\sol{B5.3}{\begin{itemize}
+\item Quoziente: $\dfrac{2x(x-1)-(x^2+1)}{(x-1)^2}=\dfrac{x^2-2x-1}{(x-1)^2}$.
+\item Catena: $\dfrac{2x}{x^2+1}$.\quad $e^{\sin x}\cos x$.\quad $\dfrac{-2x}{2\sqrt{1-x^2}}=-\dfrac{x}{\sqrt{1-x^2}}$ (per $|x|<1$).
+\end{itemize}}
+
+\sol{B5.4}{$\ln$: $f(1)=0$, $f'(1)=1$: $y=x-1$. $e^x$: $f(0)=1$, $f'(0)=1$: $y=x+1$. (Sono le rette che userai come confronto: $\ln x\le x-1$, $e^x\ge1+x$.)}
+
+\sol{B5.5}{$\frac{2}{1+4x^2}$;\quad $\frac{1/2}{\sqrt{1-x^2/4}}=\frac1{\sqrt{4-x^2}}$;\quad $(e^{x\ln x})'=x^x(\ln x+1)$;\quad $\frac1{x-1}$ (per $x\ne1$).}
+
+\sol{B5.6}{$f'(x)=3x^2-3=3(x-1)(x+1)$: positiva per $|x|>1$, negativa per $|x|<1$. $f$ crescente su $]-\infty,-1]$ e $[1,+\infty[$, decrescente su $[-1,1]$. \textbf{Massimo locale} in $x=-1$ ($f=2$), \textbf{minimo locale} in $x=1$ ($f=-2$). Non assoluti ($f\to\pm\infty$).}
+
+\sol{B5.7}{Forma $\frac00$: $\lim\frac{e^x-1}{2x}$, ancora $\frac00$: $\lim\frac{e^x}{2}=\boxed{\frac12}$. (Più rapido con Taylor: $e^x-1-x=\frac{x^2}2+o(x^2)$.)
+Forma $\frac\infty\infty$: $\lim\frac{1/x}{1/(2\sqrt x)}=\lim\frac{2}{\sqrt x}=\boxed0$.}
+
+\sol{B5.8}{Con $t=2x$ in $e^t$: $1+2x+2x^2+\frac43x^3+o(x^3)$. Con $t=x^2$ in $\cos t$: $1-\frac{x^4}2+o(x^4)$.}
+
+\sol{B5.9}{\begin{itemize}
+\item $|x|$: $R_0(h)=\frac{|h|}h=\pm1$: $f'_+(0)=1$, $f'_-(0)=-1$: \textbf{punto angoloso}.
+\item $\sqrt[3]x$: $R_0(h)=h^{-2/3}\to+\infty$ da entrambi i lati: \textbf{flesso a tangente verticale}.
+\item $\sqrt{|x|}$: $R_0(h)=\frac{\sqrt{|h|}}h\to+\infty$ per $h\to0^+$, $\to-\infty$ per $h\to0^-$: \textbf{cuspide}.
+\end{itemize}
+Tutte e tre sono continue in $0$, ma non derivabili.}
+
+\sol{B5.10}{$f$ è continua ovunque e derivabile per $x\ne\pm1$, con $f'(x)=2x$ per $|x|>1$ e $f'(x)=-2x$ per $|x|<1$.
+In $x=1$: $f'_+(1)=\lim_{x\to1^+}2x=2$, $f'_-(1)=\lim_{x\to1^-}(-2x)=-2$ (Teor.~5.21). In $x=-1$: $f'_-(-1)=-2$, $f'_+(-1)=2$. \textbf{Punti angolosi} in $\pm1$.}
+
+\sol{B5.11}{$f$ continua su $[-1,3]$ (Weierstrass: massimo e minimo esistono). $f'(x)=3x^2-6x=3x(x-2)$: punti stazionari $0$ e $2$, entrambi interni. Confronto i valori:
+$f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(3)=1$. \textbf{Massimo assoluto} $1$ (in $0$ e $3$), \textbf{minimo assoluto} $-3$ (in $-1$ e $2$).}
+
+\sol{B5.12}{(a) $\sin$ è derivabile ovunque; per Lagrange su $[a,b]$ (se $a<b$) esiste $c$ con $\sin b-\sin a=\cos c\,(b-a)$, quindi $|\sin b-\sin a|=|\cos c|\,|b-a|\le|b-a|$.
+(b) $g'(x)=1-\frac1{1+x}=\frac x{1+x}$ su $]-1,+\infty[$: negativa per $-1<x<0$, positiva per $x>0$. Quindi $g$ ha minimo assoluto in $0$, $g(0)=0$: $g(x)\ge0$, cioè $\ln(1+x)\le x$.}
+
+\sol{B5.13}{$f'(x)=(1-x)e^{-x}$, $f''(x)=-e^{-x}-(1-x)e^{-x}=(x-2)e^{-x}$. $f''<0$ per $x<2$ (concava), $f''>0$ per $x>2$ (convessa). \textbf{Flesso} in $x=2$, $f(2)=\frac2{e^2}$.}
+
+\sol{B5.14}{$\sin x-x=-\frac{x^3}6+o(x^3)$: limite $\boxed{-\frac16}$.
+$e^x-1-x-\frac{x^2}2=\frac{x^3}6+o(x^3)$: limite $\boxed{\frac16}$.
+$\ln(1+x)-x=-\frac{x^2}2+o(x^2)$: limite $\boxed{-\frac12}$.}
+
+\sol{B5.15}{$1-\cos x-\frac{x^2}2=1-\big(1-\frac{x^2}2+\frac{x^4}{24}\big)-\frac{x^2}2+o(x^4)=-\frac{x^4}{24}+o(x^4)$: limite $\boxed{-\frac1{24}}$.
+$x-\arctan x=x-\big(x-\frac{x^3}3\big)+o(x^3)=\frac{x^3}3+o(x^3)$: limite $\boxed{\frac13}$.}
+
+\sol{B5.16}{$\sin x-x\sim-\frac{x^3}6$: ordine $3$. $1-\cos2x\sim\frac{(2x)^2}2=2x^2$: ordine $2$.
+$e^x-1-\sin x=\big(x+\frac{x^2}2\big)-x+o(x^2)=\frac{x^2}2+o(x^2)$: ordine $2$.}
+
+\sol{B5.17}{\textbf{Continuità in $0$}: $x^2\ln|x|=x\cdot(x\ln|x|)\to0\cdot0=0=f(0)$ (gerarchia).
+\textbf{Per $x\ne0$}: $f'(x)=2x\ln|x|+x^2\cdot\frac1x=2x\ln|x|+x\to0$.
+Per il Teor.~5.21 (applicato a destra e a sinistra), $f'_+(0)=f'_-(0)=0$: $f$ è derivabile in $0$ e $f'(0)=0$.}
+
+\sol{B5.18}{$h(x)=e^x-1-x$: $h'(x)=e^x-1$, negativa per $x<0$, positiva per $x>0$: minimo assoluto $h(0)=0$, quindi $h\ge0$.
+$k(x)=x-\sin x$ su $[0,+\infty[$: $k'(x)=1-\cos x\ge0$, quindi $k$ crescente e $k(x)\ge k(0)=0$.}
+
+\sol{B5.19}{(a) $D=\R\setminus\{2\}$. Zeri $\pm\sqrt3$. Segno: $f<0$ per $x<-\sqrt3$, $f>0$ su $]-\sqrt3,\sqrt3[$, $f<0$ su $]\sqrt3,2[$, $f>0$ per $x>2$. Nessuna simmetria.
+(b) $x\to2^\pm$: numeratore $\to1$, quindi $f\to\pm\infty$: asintoto $x=2$. Divisione: $f=x+2+\frac1{x-2}$: asintoto obliquo $y=x+2$ in $\pm\infty$.
+(c)--(d) $f'(x)=1-\frac1{(x-2)^2}=\frac{(x-1)(x-3)}{(x-2)^2}$: $f$ crescente su $]-\infty,1]$ e $[3,+\infty[$, decrescente su $[1,2[$ e $]2,3]$. Massimo locale $f(1)=2$, minimo locale $f(3)=6$; nessun estremo assoluto.
+(e) $f''(x)=\frac2{(x-2)^3}$: concava per $x<2$, convessa per $x>2$, nessun flesso.
+(f) Due rami di ``iperbole'' con asintoti $x=2$ e $y=x+2$: a sinistra sale fino a $(1,2)$ e scende a $-\infty$; a destra scende da $+\infty$ a $(3,6)$ e risale lungo l'asintoto.}
+
+\sol{B5.20}{(a) $D=\R$, $f$ dispari ($\arctan$ è dispari). (b) Niente verticali. $\frac{f(x)}x\to1$; $f(x)-x=-2\arctan x\to\mp\pi$ per $x\to\pm\infty$: asintoti $\boxed{y=x-\pi\ \text{in}+\infty,\quad y=x+\pi\ \text{in}-\infty}$.
+(c)--(d) $f'(x)=1-\frac2{1+x^2}=\frac{x^2-1}{x^2+1}$: crescente per $|x|\ge1$, decrescente su $[-1,1]$. Massimo locale $f(-1)=-1+\frac\pi2\approx0{,}57$, minimo locale $f(1)=1-\frac\pi2\approx-0{,}57$.
+(e) $f''(x)=\frac{4x}{(1+x^2)^2}$: concava per $x<0$, convessa per $x>0$, flesso in $0$ (con tangente $y=-x$).
+Zeri: $x=0$ e, per il teorema degli zeri, uno in $]2,3[$ ($f(2)\approx-0{,}21<0$, $f(3)\approx0{,}50>0$), unico perché lì $f$ è strettamente crescente; per disparità uno in $]-3,-2[$.}
+
+\sol{B5.21}{Da B4.14: $D=\R\setminus\{0\}$; asintoto verticale $x=0$ da destra ($+\infty$); $f\to0$ per $x\to0^-$; asintoto obliquo $y=x+1$ in $\pm\infty$. Segno: quello di $x$.
+$f'(x)=e^{1/x}+xe^{1/x}\cdot\Big(-\frac1{x^2}\Big)=e^{1/x}\,\frac{x-1}x$. Segno di $\frac{x-1}x$: positivo per $x<0$ e $x>1$, negativo su $]0,1[$.
+$f$ crescente su $]-\infty,0[$ e $[1,+\infty[$, decrescente su $]0,1]$: \textbf{minimo locale} $f(1)=e$ (non assoluto).
+\textbf{Tangente da sinistra}: con $t=\frac1x\to-\infty$, $f'(x)=e^t(1-t)\to0$ (gerarchia): il grafico arriva nell'origine con tangente \emph{orizzontale} (prolungando $f(0^-)=0$, la derivata sinistra è $0$).}
+
+\sol{B5.22}{(a) $D=\R$; $f\ge0$, $f=0$ solo in $0$. (b) $x\to+\infty$: $\frac{x^2}{e^x}\to0$, asintoto orizzontale $y=0$ a destra. $x\to-\infty$: $f\to+\infty$ e $\frac fx=xe^{-x}\to-\infty$: nessun asintoto a sinistra.
+(c)--(d) $f'(x)=(2x-x^2)e^{-x}=x(2-x)e^{-x}$: decrescente su $]-\infty,0]$, crescente su $[0,2]$, decrescente su $[2,+\infty[$. \textbf{Minimo assoluto} $f(0)=0$; \textbf{massimo locale} $f(2)=\frac4{e^2}\approx0{,}54$ (non assoluto).
+(e) $f''(x)=(x^2-4x+2)e^{-x}$: zeri $2\pm\sqrt2$: convessa fuori, concava tra le radici; due flessi.}
+
+\sol{B5.23}{$\sin(\sin x)$: con $u=\sin x=x-\frac{x^3}6+o(x^3)$, $\sin u=u-\frac{u^3}6+o(u^3)$ e $u^3=x^3+o(x^3)$:
+\[ \sin(\sin x)=x-\frac{x^3}6-\frac{x^3}6+o(x^3)=\boxed{x-\frac{x^3}3+o(x^3)}. \]
+Analogamente $\sinh u=u+\frac{u^3}6$ con $u=x+\frac{x^3}6$: $\boxed{\sinh(\sinh x)=x+\frac{x^3}3+o(x^3)}$.}
+
+\sol{B5.24}{$u=\log(1+x)=x-\frac{x^2}2+\frac{x^3}3+o(x^3)$; $u^3=x^3+o(x^3)$. $\sin u=u-\frac{u^3}6+o(u^3)$:
+\[ \sin(\log(1+x))=x-\frac{x^2}2+\frac{x^3}3-\frac{x^3}6+o(x^3)=\boxed{x-\frac{x^2}2+\frac{x^3}6+o(x^3)}. \]
+Quindi $\sin(\log(1+x))-x+\frac{x^2}2=\frac{x^3}6+o(x^3)$ e il limite è $\boxed{\frac16}$.}
+
+\sol{B5.25}{$\cosh2x=1+2x^2+o(x^2)$; con $\frac1{1+t}=1-t+o(t)$ e $t=2x^2+o(x^2)$: $\boxed{f(x)=1-2x^2+o(x^2)}$.
+$g(x)=\log(1+x)\cdot f(x)=\big(x-\frac{x^2}2+o(x^2)\big)\big(1-2x^2+o(x^2)\big)=\boxed{x-\frac{x^2}2+o(x^2)}$ (il prodotto $x\cdot(-2x^2)$ è già $o(x^2)$).}
+
+\sol{B5.26}{$\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4)$; $e^{\alpha x^2}=1+\alpha x^2+\frac{\alpha^2x^4}2+o(x^4)$. Differenza:
+\[ \cos x-e^{\alpha x^2}=-\Big(\frac12+\alpha\Big)x^2+\Big(\frac1{24}-\frac{\alpha^2}2\Big)x^4+o(x^4). \]
+Se $\alpha\ne-\frac12$: ordine $\boxed2$. Se $\alpha=-\frac12$: il coefficiente di $x^4$ è $\frac1{24}-\frac18=-\frac1{12}\ne0$: ordine $\boxed4$.}
+
+\sol{B5.27}{(a)--(b): B4.25 ($D=\R\setminus\{-2\}$; segno del denominatore; nessuna simmetria; asintoto verticale $x=-2$; obliqui $y=x$ in $+\infty$, $y=x-4$ in $-\infty$).
+(c) Fuori da $x=1$ (e da $-2$) $f$ è derivabile per le regole di calcolo:
+\[ f'(x)=\frac{x^2+4x+5}{(x+2)^2}\ (x>1),\qquad f'(x)=\frac{x^2+4x-7}{(x+2)^2}\ (x<1,\ x\ne-2). \]
+(d) $f$ è continua in $1$ ($f(1)=\frac23$ da entrambe le espressioni). $f'_+(1)=\lim_{x\to1^+}f'=\frac{10}9$, $f'_-(1)=\lim_{x\to1^-}f'=-\frac29$: \textbf{punto angoloso}.
+(e) Per $x>1$: numeratore con $\Delta<0$, $f'>0$. Per $x<1$: radici $x_\pm=-2\pm\sqrt{11}$ con $x_-<-5$, $x_+>1$ (A4.21): $f'>0$ per $x<x_-$, $f'<0$ su $]x_-,-2[\cup]-2,1[$.
+$f$ crescente su $]-\infty,x_-]$, decrescente su $[x_-,-2[$ e su $]-2,1]$, crescente su $[1,+\infty[$. \textbf{Massimo locale} in $x_-$ con $f(x_-)=-6-2\sqrt{11}$; \textbf{minimo locale} in $1$ con $f(1)=\frac23$ (non stazionario: angoloso). Nessun estremo assoluto (limiti $\pm\infty$).
+Calcolo di $f(x_-)$: con $s=\sqrt{11}$, $x_-^2-2x_-+3=(15+4s)+(4+2s)+3=22+6s$ e $x_-+2=-s$, quindi $f(x_-)=-\frac{22+6s}s=-6-2\sqrt{11}$.
+(f) Grafico: A10.19.}
+
+\sol{B5.28}{(a) $D=]-\infty,0]\cup]2,+\infty[$ (A11.22); $f\ge0$, $f=0$ in $x=-4$ e $x=0$.
+(b) $x\to2^+$: $\frac{x(x+4)^2}{x-2}\to\frac{72}{0^+}=+\infty$: asintoto verticale $x=2$ (da destra). Obliqui: $m=\lim\frac{f}{x}=\pm1$ per $x\to\pm\infty$ (per $x<0$, $x=-\sqrt{x^2}$); razionalizzando
+\[ q=\lim\Big(f(x)\mp x\Big)=\lim\frac{\frac{x(x+4)^2}{x-2}-x^2}{f(x)\pm x}=\lim\frac{\frac{10x^2+16x}{x-2}}{f(x)\pm x}=\pm5. \]
+Asintoti $\boxed{y=x+5\ \text{in}+\infty,\quad y=-x-5\ \text{in}-\infty}$.
+(c) Scrivo $g(x)=\frac{x(x+4)^2}{x-2}$, $f=\sqrt g$. $g'(x)=\frac{(x+4)(2x^2-6x-8)}{(x-2)^2}=\frac{2(x+4)(x-4)(x+1)}{(x-2)^2}$, e dove $g>0$: $f'=\frac{g'}{2\sqrt g}=\frac{(x+4)(x-4)(x+1)}{(x-2)^2\sqrt{g(x)}}$.
+Segno di $(x+4)(x-4)(x+1)$ nel dominio: $-$ su $]-\infty,-4[$, $+$ su $]-4,-1[$, $-$ su $]-1,0[$, $-$ su $]2,4[$, $+$ su $]4,+\infty[$.
+Punti speciali: in $x=-4$ si ha $f(x)=|x+4|\sqrt{\frac x{x-2}}$ con $\sqrt{\frac{-4}{-6}}=\sqrt{\frac23}$: $f'_\pm(-4)=\pm\sqrt{\frac23}$, \textbf{punto angoloso}. In $x=0$ (estremo del dominio) $f'_-(0)=-\infty$: tangente verticale.
+\textbf{Estremi}: minimi assoluti in $x=-4$ e $x=0$ ($f=0$, perché $f\ge0$); massimo relativo $f(-1)=\sqrt{\frac{-9}{-3}}=\sqrt3$; minimo relativo $f(4)=\sqrt{128}=8\sqrt2$.
+(d) A sinistra il grafico scende lungo $y=-x-5$ fino a $(-4,0)$ (spigolo), sale a $(-1,\sqrt3)$, scende a $(0,0)$ con tangente verticale; a destra scende da $+\infty$ (vicino a $x=2$) al minimo $(4,8\sqrt2)$ e risale lungo $y=x+5$.
+(La soluzione ufficiale non segnala lo spigolo in $-4$: se scrivi $f'$ con $\sqrt{(x+4)^2}=|x+4|$ lo vedi subito.)}
+
+\sol{B5.29}{(a) $D=\R$, $f$ continua. $f(2-x)$ e $f(x)$: con $t=x-1$, $f(1+t)=f(1-t)$: simmetria rispetto a $x=1$, ma non è pari né dispari. $f\ge0$, $f=0$ solo in $x=1$.
+(b) Niente asintoti verticali. $f\to+\infty$ in $\pm\infty$ e $\frac fx\to\pm\infty$ (perché $1+(x-1)^2$ cresce come $x^2$): \textbf{nessun asintoto}.
+(c) Per $x\ne1$: $f'(x)=4(x-1)\arctan|x-1|+2\big[1+(x-1)^2\big]\frac{\sgn(x-1)}{1+(x-1)^2}=4(x-1)\arctan|x-1|+2\sgn(x-1)$.
+$\lim_{x\to1^\pm}f'(x)=\pm2$: per il Teor.~5.21 $f'_\pm(1)=\pm2$, \textbf{punto angoloso} in $x=1$.
+(d) $(x-1)\arctan|x-1|$ ha il segno di $x-1$, come $\sgn(x-1)$: $f'>0$ per $x>1$, $f'<0$ per $x<1$. Decrescente su $]-\infty,1]$, crescente su $[1,+\infty[$; \textbf{minimo assoluto} $f(1)=0$; nessun massimo.
+(e) Grafico a ``V arrotondata'': spigolo in $(1,0)$ con pendenze $\pm2$, crescita quadratica ai lati ($f\sim\pi(x-1)^2$). (Non richiesto: $f''>0$ per $x\ne1$, $f$ è convessa.)}
+
+\sol{B5.30}{(a) Serve $\sin x\ne1$: $D=\R\setminus\{\frac\pi2+2k\pi\}$. Periodica di periodo $2\pi$; nessuna simmetria (pari/dispari).
+(b) $1-\sin x>0$ su $D$, quindi $f>0$; anzi $0<f\le\frac\pi2$. Per $x\to x_k=\frac\pi2+2k\pi$: $\frac1{1-\sin x}\to+\infty$ e $f\to\frac\pi2$.
+(c) $f$ è continua su $D$ (composta di continue) e si prolunga per continuità in $x_k$ ponendo $f(x_k)=\frac\pi2$.
+(d) Per $x\in D$: $f'(x)=\dfrac1{1+\frac1{(1-\sin x)^2}}\cdot\dfrac{\cos x}{(1-\sin x)^2}=\dfrac{\cos x}{(1-\sin x)^2+1}$. Poiché $\lim_{x\to x_k}f'(x)=\frac01=0$, la funzione prolungata è derivabile anche in $x_k$ con derivata $0$ (Teor.~5.21).
+(e) $f'\ge0\iff\cos x\ge0$: crescente su $[-\frac\pi2+2k\pi,\frac\pi2+2k\pi]$, decrescente su $[\frac\pi2+2k\pi,\frac32\pi+2k\pi]$. \textbf{Massimi assoluti} in $x_k$ ($f=\frac\pi2$), \textbf{minimi assoluti} in $y_k=-\frac\pi2+2k\pi$ ($f=\arctan\frac12$).
+(f) Onda periodica tra $\arctan\frac12\approx0{,}46$ e $\frac\pi2\approx1{,}57$, con tangente orizzontale nei massimi e nei minimi.}
+
+\sol{B5.31}{È l'esempio del Corso (e la soluzione ufficiale): ordine $\boxed{\alpha}$ se $\alpha<1$ ($f_\alpha\sim-x^\alpha$), $\boxed3$ se $\alpha=1$ ($f_1=20x^3+o(x^3)$), $\boxed1$ se $\alpha>1$ ($f_\alpha\sim x$).
+Per scritto, nel caso $\alpha<1$: $\sin(4x+x^\alpha)\sim4x+x^\alpha\sim x^\alpha$ e $5\sin x\sim5x=o(x^\alpha)$, quindi $f_\alpha=-x^\alpha+o(x^\alpha)$.}
+
+\sol{B5.32}{Corso, p.~\pageref{C-dim:leibniz}. \textbf{Griglia}: ipotesi ($f,g$ derivabili in $x_0$); rapporto incrementale del prodotto; aggiungere e togliere $f(x_0+h)g(x_0)$; \emph{citare} che $f$ è continua in $x_0$ perché derivabile (serve per $f(x_0+h)\to f(x_0)$); passaggio al limite con l'algebra dei limiti.}
+
+\sol{B5.33}{Corso, p.~\pageref{C-dim:rolle} e p.~\pageref{C-dim:lagrange}. \textbf{Griglia}: le tre ipotesi di Rolle (continua su $[a,b]$, derivabile su $]a,b[$, $f(a)=f(b)$); uso di Weierstrass; caso $M=m$; caso $M>m$ con un estremo interno e Fermat. Per Lagrange: funzione ausiliaria $g$ (differenza con la secante), verifica $g(a)=g(b)=0$, applicazione di Rolle.}
+
+\sol{B5.34}{Definizione: Corso, \S\ref{C-sec:B5}; Fermat: p.~\pageref{C-dim:fermat}. \textbf{Griglia}: ipotesi $x_0$ \emph{interno} ed estremo locale, $f$ derivabile in $x_0$; segno del rapporto incrementale a sinistra e a destra; permanenza del segno per i limiti laterali; conclusione $f'(x_0)=0$; controesempi ($2x$ su $[0,1]$; $x^3$).}
+
+\sol{B5.35}{Corso, p.~\pageref{C-dim:derivcontinua}, p.~\pageref{C-dim:catena}, p.~\pageref{C-dim:inversa}. $(\arctan y)'=\frac1{1+\tan^2(\arctan y)}=\frac1{1+y^2}$.}
+
+\sol{B5.36}{Corso, p.~\pageref{C-dim:limderivata}. \textbf{Applicazione}: $f$ è continua in $0$ ($x\ln|x|\to0$). Per $x\ne0$, $f'(x)=\ln|x|+1\to-\infty$. Per il teorema $f'_+(0)=f'_-(0)=-\infty$: la tangente in $0$ è la \textbf{retta verticale $x=0$} (flesso a tangente verticale).}

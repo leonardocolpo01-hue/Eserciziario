@@ -1,0 +1,19 @@
+\documentclass[11pt,a4paper]{article}
+\input{comune}
+\externaldocument[E-]{Esercizi}
+\externaldocument[S-]{Soluzioni}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Analisi 1 -- Corso}\lhead{\small\nouppercase{\leftmark}}\cfoot{\thepage}
+\renewcommand{\thesection}{A\arabic{section}}
+\newcommand{\vaiesercizi}[2]{%
+  Documento \emph{Esercizi}: esercizi \textbf{\ref{E-es:#1}}--\textbf{\ref{E-es:#2}}
+  (da p.~\pageref{E-es:#1}). Soluzioni passo passo nel documento \emph{Soluzioni} da p.~\pageref{S-sol:#1}.\par}
+\begin{document}
+\input{cap/front_corso}
+\tableofcontents
+\clearpage
+\part*{Parte A -- Le basi (algebra, funzioni elementari, trigonometria)}
+\addcontentsline{toc}{part}{Parte A -- Le basi}
+%%CAPITOLI_A
+%%PARTE_B
+%%CAPITOLI_B
+\end{document}

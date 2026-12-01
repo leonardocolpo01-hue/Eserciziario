@@ -1,0 +1,200 @@
+% ---------------- Soluzioni A1 ----------------
+\sol{A1.1}{Il minimo comune multiplo di $3,6,4$ è $12$. Riscrivo ogni frazione con denominatore $12$
+(moltiplico numeratore e denominatore per lo stesso numero, cosa lecita perché non cambia il valore):
+\[
+\frac23-\frac56+\frac14=\frac{8}{12}-\frac{10}{12}+\frac{3}{12}=\frac{8-10+3}{12}=\boxed{\frac1{12}}.
+\]
+Con il prodotto dei denominatori ($72$) avresti ottenuto $\frac{6}{72}$, che va poi semplificato: stesso risultato, più conti.}
+
+\sol{A1.2}{Le operazioni di moltiplicazione e divisione si eseguono da sinistra a destra. Semplifico in croce prima di moltiplicare:
+\[
+\frac34\cdot\frac89=\frac{3\cdot8}{4\cdot9}=\frac{\cancel{3}\cdot\cancel{8}^{\,2}}{\cancel{4}_{\,1}\cdot\cancel{9}_{\,3}}=\frac23,
+\qquad \frac23:\frac23=\frac23\cdot\frac32=\boxed{1}.
+\]}
+
+\sol{A1.3}{Uso $a^xa^y=a^{x+y}$ e $\frac{a^x}{a^y}=a^{x-y}$, con attenzione al segno dell'esponente al denominatore:
+\[
+\frac{2^5\cdot2^{-3}}{2^{-2}}=2^{5+(-3)-(-2)}=2^{5-3+2}=\boxed{2^4=16}.
+\]
+\textbf{Errore da evitare:} scrivere $2^{5-3-2}=2^0$. Il denominatore è $2^{-2}$: si sottrae $-2$, cioè si somma $2$.}
+
+\sol{A1.4}{L'esponente agisce solo su ciò che gli sta immediatamente a sinistra.
+\begin{itemize}
+\item $-3^2=-(3\cdot3)=-9$ (il meno non è elevato al quadrato);
+\item $(-3)^2=(-3)(-3)=9$;
+\item $-(-3)^2=-(9)=-9$;
+\item $(-3)^3=(-3)(-3)(-3)=-27$ (esponente dispari: il segno resta negativo);
+\item $3^{-2}=\dfrac1{3^2}=\dfrac19$;
+\item $(-3)^{-2}=\dfrac{1}{(-3)^2}=\dfrac19$.
+\end{itemize}
+Nota: un esponente negativo indica il reciproco, non cambia il segno.}
+
+\sol{A1.5}{Scrivo tutto in base $3$: $9=3^2$ e $27=3^3$. Allora
+\[
+\frac{9\cdot27}{3^{-1}}=\frac{3^2\cdot3^3}{3^{-1}}=3^{2+3-(-1)}=\boxed{3^6=729}.
+\]}
+
+\sol{A1.6}{Uso $a^{m/n}=(\sqrt[n]a)^m$ ed estraggo prima la radice (numeri più piccoli):
+\begin{itemize}
+\item $8^{2/3}=(\sqrt[3]8)^2=2^2=4$;
+\item $16^{-3/4}=\dfrac1{(\sqrt[4]{16})^3}=\dfrac1{2^3}=\dfrac18$;
+\item $27^{1/3}=\sqrt[3]{27}=3$;
+\item $\big(\tfrac49\big)^{-1/2}=\big(\tfrac94\big)^{1/2}=\sqrt{\tfrac94}=\tfrac32$ \ (esponente negativo: capovolgo la frazione).
+\end{itemize}}
+
+\sol{A1.7}{\textbf{Prima espressione.} Riduco numeratore e denominatore a una sola frazione:
+$\frac12-\frac13=\frac{3-2}{6}=\frac16$, \ $\frac14+\frac16=\frac{3+2}{12}=\frac5{12}$. Allora
+\[
+\frac{1/6}{5/12}=\frac16\cdot\frac{12}{5}=\boxed{\frac25}.
+\]
+\textbf{Seconda espressione.} Lavoro dall'interno verso l'esterno: $1+\frac12=\frac32$, quindi $\frac{1}{3/2}=\frac23$;
+poi $1-\frac23=\frac13$, infine $\frac{1/3}{2}=\frac13\cdot\frac12=\boxed{\frac16}$.}
+
+\sol{A1.8}{Osservo che $\frac23$, $\frac32$, $\frac49$ sono tutte potenze di $\frac32$:
+$\big(\frac23\big)^{-2}=\big(\frac32\big)^{2}$ e $\big(\frac49\big)^{-1}=\frac94=\big(\frac32\big)^2$. Quindi
+\[
+\frac{(3/2)^2\cdot(3/2)^3}{(3/2)^2}=\Big(\frac32\Big)^{2+3-2}=\Big(\frac32\Big)^3=\boxed{\frac{27}{8}}.
+\]
+Verifica con i numeri: $\frac94\cdot\frac{27}8=\frac{243}{32}$ e $\frac{243}{32}:\frac94=\frac{243}{32}\cdot\frac49=\frac{27}{8}$. \checkmark}
+
+\sol{A1.9}{Applico $(a^x)^y=a^{xy}$ a ogni fattore, poi sommo/sottraggo gli esponenti base per base:
+\[
+(a^3b^{-2})^2=a^6b^{-4},\qquad (a^{-1}b)^3=a^{-3}b^3.
+\]
+Numeratore: $a^{6-3}b^{-4+3}=a^3b^{-1}$. Divido per $a^2b^{-1}$:
+\[
+a^{3-2}\,b^{-1-(-1)}=a^1b^0=\boxed{a}.
+\]}
+
+\sol{A1.10}{\begin{itemize}
+\item $0{,}\overline3=\frac39=\frac13$ e $0{,}25=\frac14$, quindi la somma è $\frac{4+3}{12}=\frac7{12}$.
+\item $1{,}2\overline3$: numero senza virgola $123$, cifre prima del periodo $12$; periodo di $1$ cifra, antiperiodo di $1$ cifra, quindi denominatore $90$: $\frac{123-12}{90}=\frac{111}{90}=\frac{37}{30}$.
+\item $2{,}\overline{18}=\frac{218-2}{99}=\frac{216}{99}=\frac{24}{11}$.
+\end{itemize}
+Controllo: $37:30=1{,}2333\ldots$ e $24:11=2{,}1818\ldots$ \checkmark}
+
+\sol{A1.11}{Raccolgo la potenza più bassa comune al numeratore, $2^n$, usando $2^{n+2}=2^n\cdot2^2$:
+\[
+2^{n+2}-2^n=2^n(4-1)=3\cdot2^n .
+\]
+Al denominatore $2^{n-1}=2^n\cdot2^{-1}=\frac{2^n}{2}$. Quindi
+\[
+\frac{3\cdot2^n}{3\cdot\frac{2^n}{2}}=\boxed{2}.
+\]
+Il risultato non dipende da $n$: verifica con $n=1$: $\frac{8-2}{3\cdot1}=2$. \checkmark}
+
+\sol{A1.12}{Porto tutto in base $2$: $4^x=(2^2)^x=2^{2x}$ e $8^{x-1}=(2^3)^{x-1}=2^{3x-3}$. Allora
+\[
+\frac{2^{2x}\cdot2^{3x-3}}{2^{3x+1}}=2^{\,2x+3x-3-(3x+1)}=\boxed{2^{2x-4}}.
+\]
+Attenzione alla parentesi: si sottrae tutto l'esponente $3x+1$, quindi $-3x-1$.}
+
+\sol{A1.13}{\begin{enumerate}[label=(\alph*)]
+\item \textbf{Sempre vera}: sommare $-3$ a entrambi i membri non cambia il verso.
+\item \textbf{Sempre vera}: moltiplicare per $-1$ (negativo) inverte il verso: $a<b\Rightarrow -a>-b$.
+\item \textbf{Sempre vera}: moltiplicare per $2>0$ conserva il verso.
+\item \textbf{Non sempre}. Controesempio: $a=-3<b=2$ ma $a^2=9>4=b^2$. È vera se $0\le a<b$ (moltiplicando $a<b$ per $a\ge0$ e per $b>0$ si ottiene $a^2\le ab<b^2$). Se invece $a<b\le0$ vale il contrario: $a^2>b^2$.
+\item \textbf{Non sempre}. Controesempio: $a=-1<b=2$, ma $\frac1a=-1<\frac12=\frac1b$. È vera se $a,b$ hanno lo stesso segno (entrambi positivi o entrambi negativi): dividendo $a<b$ per $ab>0$ si ottiene $\frac1b<\frac1a$. Se $a=0$ o $b=0$ l'espressione non ha senso.
+\item \textbf{Sempre falsa}: moltiplicare per $-\frac15<0$ inverte il verso, quindi $-\frac a5>-\frac b5$.
+\end{enumerate}}
+
+\sol{A1.14}{\begin{enumerate}[label=(\alph*)]
+\item $-3x+2\le8\iff-3x\le6$. Divido per $-3<0$ e \textbf{inverto}: $\boxed{x\ge-2}$. Controllo $x=0$: $2\le8$ vero, e $0\ge-2$. \checkmark
+\item Moltiplico per $-4<0$ e inverto: $\frac{1-2x}{-4}>1\iff1-2x<-4\iff-2x<-5\iff \boxed{x>\frac52}$ (ho diviso per $-2$ e invertito di nuovo).
+Controllo $x=3$: $\frac{1-6}{-4}=\frac54>1$. \checkmark
+\item Moltiplico per $6>0$ (mcm), verso invariato: $2x-3(x-1)\ge6\iff 2x-3x+3\ge6\iff -x\ge3\iff\boxed{x\le-3}$.
+Controllo $x=-3$: $-1-\frac{-4}{2}=-1+2=1\ge1$. \checkmark\ \ Controllo $x=0$ (fuori): $0+\frac12\ge1$ falso. \checkmark
+\end{enumerate}
+Attenzione in (c) alla parentesi: $-3(x-1)=-3x+3$.}
+
+\sol{A1.15}{Raccolgo sempre la potenza più bassa che compare.
+\[
+\frac{3^{n+1}+3^n}{3^{n+2}-3^n}=\frac{3^n(3+1)}{3^n(9-1)}=\frac48=\boxed{\frac12},
+\qquad
+\frac{5^{n+1}-5^{n-1}}{5^n+5^{n-1}}=\frac{5^{n-1}(5^2-1)}{5^{n-1}(5+1)}=\frac{24}{6}=\boxed{4}.
+\]
+Nel secondo la potenza più bassa è $5^{n-1}$, e $5^{n+1}=5^{n-1}\cdot5^2$, $5^n=5^{n-1}\cdot5$.}
+
+\sol{A1.16}{\begin{enumerate}[label=(\alph*)]
+\item Sono due numeri positivi. La funzione $t\mapsto t^6$ è strettamente crescente su $[0,+\infty[$, quindi conserva l'ordine. Elevo alla $6$ (mcm degli indici $2$ e $3$): $(\sqrt5)^6=5^3=125$, $(3^{2/3})^6=3^4=81$. Poiché $125>81$, $\boxed{\sqrt5>3^{2/3}}$.
+\item $2^{100}=(2^{10})^{10}=1024^{10}>1000^{10}=(10^3)^{10}=10^{30}$. Quindi $\boxed{2^{100}>10^{30}}$.
+\item $2^{30}=(2^{10})^3=1024^3>1000^3=10^9$. Inoltre $3^{20}=(3^2)^{10}=9^{10}$ e $2^{30}=(2^3)^{10}=8^{10}$, e $9^{10}>8^{10}$. Quindi $\boxed{10^9<2^{30}<3^{20}}$.
+\end{enumerate}
+Idea generale: per confrontare potenze portale allo stesso esponente o alla stessa base.}
+
+\sol{A1.17}{Converto ogni radice in potenza: $\sqrt[n]{a^m}=a^{m/n}$.
+\[
+\sqrt[3]{a^2\sqrt a}=\big(a^2\cdot a^{1/2}\big)^{1/3}=\big(a^{5/2}\big)^{1/3}=\boxed{a^{5/6}}.
+\]
+\[
+\frac{\sqrt a\cdot\sqrt[4]{a^3}}{\sqrt[6]{a^{-3}}}=\frac{a^{1/2}\cdot a^{3/4}}{a^{-3/6}}=a^{\frac12+\frac34-(-\frac12)}=a^{\frac{2+3+2}{4}}=\boxed{a^{7/4}}.
+\]}
+
+\sol{A1.18}{Sia $0<a<1$.
+\begin{itemize}
+\item Moltiplico $a<1$ per $a>0$: $a^2<a$.
+\item Da $0<a<1$ segue $0<\sqrt a<1$ (la radice è crescente e $\sqrt1=1$). Moltiplico $\sqrt a<1$ per $\sqrt a>0$: $a<\sqrt a$.
+\item $a<1$ con $a>0$: per la regola dei reciproci (stesso segno) $\frac1a>1$.
+\end{itemize}
+Quindi $\boxed{a^2<a<\sqrt a<1<\frac1a}$. Esempio: $a=\frac14$ dà $\frac1{16}<\frac14<\frac12<1<4$.
+Se $a>1$ tutte le disuguaglianze si invertono: $\frac1a<1<\sqrt a<a<a^2$ (es.\ $a=4$: $\frac14<1<2<4<16$).
+
+Questo spiega un fatto che userai nei limiti: per numeri tra $0$ e $1$ elevare a potenza \emph{rimpicciolisce}, per numeri maggiori di $1$ \emph{ingrandisce}.}
+
+\sol{A1.19}{Riscrivo gli esponenti negativi come frazioni e riduco:
+\[
+a^{-1}+b^{-1}=\frac1a+\frac1b=\frac{a+b}{ab},\qquad a^{-2}-b^{-2}=\frac1{a^2}-\frac1{b^2}=\frac{b^2-a^2}{a^2b^2}=\frac{(b-a)(b+a)}{a^2b^2}.
+\]
+Divido moltiplicando per il reciproco:
+\[
+\frac{a+b}{ab}\cdot\frac{a^2b^2}{(b-a)(b+a)}=\boxed{\frac{ab}{b-a}}.
+\]
+Ho semplificato il \emph{fattore} $a+b$ (lecito perché $a\ne-b$) e $ab$ (lecito perché $a,b\ne0$).}
+
+\sol{A1.20}{$x=2^{1/2}=\sqrt2$, quindi $x^6=(2^{1/2})^6=2^3=8$ e $x^4=2^2=4$: $\ x^6-x^4=\boxed4$.
+\\ $y=4^{-1/2}=\frac1{\sqrt4}=\frac12$, quindi $y^{-3}=\big(\frac12\big)^{-3}=2^3=\boxed8$.}
+
+\sol{A1.21}{\begin{enumerate}[label=(\alph*)]
+\item La potenza dominante è $n^3$ sopra e sotto:
+\[
+\frac{n^3-2n^2+5}{4n^3+n}=\frac{n^3\big(1-\frac2n+\frac5{n^3}\big)}{n^3\big(4+\frac1{n^2}\big)}=\frac{1-\frac2n+\frac5{n^3}}{4+\frac1{n^2}}.
+\]
+Per $n=10$: $\frac{805}{4010}\approx0{,}2007$. Quando $n$ cresce, $\frac2n,\frac5{n^3},\frac1{n^2}$ diventano piccolissimi: l'espressione si avvicina a $\boxed{\frac14}$.
+\item Il termine dominante è $3^n$ (perché $3>2$). Uso $2^{n+1}=2\cdot2^n$, $3^{n+1}=3\cdot3^n$ e divido sopra e sotto per $3^n$:
+\[
+\frac{2\cdot2^n+3\cdot3^n}{2^n+3^n}=\frac{2\big(\frac23\big)^n+3}{\big(\frac23\big)^n+1}.
+\]
+Per $n=10$: $\big(\frac23\big)^{10}\approx0{,}017$, quindi l'espressione vale circa $\frac{3{,}035}{1{,}017}\approx2{,}98$. Poiché $0<\frac23<1$, le potenze $\big(\frac23\big)^n$ diventano piccolissime (vedi A1.18): il limite è $\boxed3$.
+\item Qui competono potenze ($n^2,n^3$) ed esponenziali ($5^n,4^n$). Gli esponenziali con base $>1$ dominano le potenze (gerarchia degli infiniti, cap.~B3). Raccolgo $5^n$ sopra e $4^n$ sotto:
+\[
+\frac{n^2+5^n}{n^3+4^n}=\frac{5^n\big(\frac{n^2}{5^n}+1\big)}{4^n\big(\frac{n^3}{4^n}+1\big)}=\Big(\frac54\Big)^n\cdot\frac{\frac{n^2}{5^n}+1}{\frac{n^3}{4^n}+1}.
+\]
+Per $n=10$: $\frac{100+9\,765\,625}{1000+1\,048\,576}\approx9{,}3$ e $\big(\frac54\big)^{10}\approx9{,}31$. Poiché $\frac54>1$, $\big(\frac54\big)^n$ cresce senza limite: l'espressione tende a $\boxed{+\infty}$.
+\end{enumerate}}
+
+\sol{A1.22}{\begin{enumerate}[label=(\alph*)]
+\item $\dfrac{n^\alpha}{n^2}=n^{\alpha-2}$ e $\dfrac{3n}{n^2}=3n^{1-2}=3n^{-1}=\dfrac3n$.
+\item L'esponente $\alpha-2$ è negativo per $\alpha<2$, nullo per $\alpha=2$, positivo per $\alpha>2$.
+\item Divido ogni termine per $n^2$ (lecito, $n^2\ne0$):
+\[
+\frac{n^\alpha+3n}{n^2+1}=\frac{\frac{n^\alpha}{n^2}+\frac{3n}{n^2}}{\frac{n^2}{n^2}+\frac1{n^2}}=\frac{n^{\alpha-2}+\frac3n}{1+\frac1{n^2}}.
+\]
+\end{enumerate}
+Questa riscrittura è tutto ciò che serve per l'esercizio del compitino: il denominatore si avvicina a $1$, $\frac3n$ si avvicina a $0$, e il comportamento è deciso da $n^{\alpha-2}$, cioè dal segno di $\alpha-2$ (punto (b)).}
+
+\sol{A1.23}{Per $n>0$ vale $n=\sqrt{n^2}$, quindi posso portare $n$ dentro la radice:
+\[
+\frac{\sqrt{n^2+3n}}{n}=\frac{\sqrt{n^2+3n}}{\sqrt{n^2}}=\sqrt{\frac{n^2+3n}{n^2}}=\boxed{\sqrt{1+\frac3n}}.
+\]
+Per $x<0$ invece $\sqrt{x^2}=|x|=-x$, cioè $x=-\sqrt{x^2}$:
+\[
+\frac{\sqrt{x^2+1}}{x}=\frac{\sqrt{x^2+1}}{-\sqrt{x^2}}=\boxed{-\sqrt{1+\frac1{x^2}}}.
+\]
+Controllo con $x=-1$: $\frac{\sqrt2}{-1}=-\sqrt2$ e $-\sqrt{1+1}=-\sqrt2$. \checkmark\ Dimenticare il segno meno è l'errore che porta ad asintoti sbagliati in $-\infty$.}
+
+\sol{A1.24}{Porto tutto a primo membro e faccio il denominatore comune $ab$:
+\[
+\frac ab+\frac ba-2=\frac{a^2+b^2-2ab}{ab}=\frac{(a-b)^2}{ab}.
+\]
+Il numeratore è un quadrato, quindi $\ge0$; il denominatore è $>0$ perché $a,b>0$. Una frazione con numeratore $\ge0$ e denominatore $>0$ è $\ge0$, dunque $\frac ab+\frac ba\ge2$.
+Vale l'uguaglianza se e solo se il numeratore è nullo, cioè $(a-b)^2=0\iff a=b$. \hfill$\square$}

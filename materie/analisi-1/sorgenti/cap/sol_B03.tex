@@ -1,0 +1,115 @@
+% ---------------- Soluzioni B3 ----------------
+\sol{B3.1}{\begin{enumerate}[label=(\alph*)]
+\item $\forall\eps>0,\ \exists N\in\N,\ \forall n\ge N,\ |a_n+5|<\eps$ \ (cioè $|a_n-(-5)|<\eps$).
+\item $\forall M>0,\ \exists N\in\N,\ \forall n\ge N,\ a_n<-M$.
+\item $\exists M>0,\ \forall n\ge n_0,\ |a_n|\le M$.
+\end{enumerate}}
+
+\sol{B3.2}{\begin{itemize}
+\item $(-1)^n$: $1,-1,1,-1,1$: limitata, irregolare (sottosuccessioni pari e dispari con limiti $1$ e $-1$).
+\item $n^2$: $0,1,4,9,16$: divergente a $+\infty$, non limitata.
+\item $\frac1n$ ($n\ge1$): $1,\frac12,\frac13,\frac14,\frac15$: convergente a $0$ (infinitesima), limitata.
+\item $\frac{(-1)^n}n$: $-1,\frac12,-\frac13,\frac14,-\frac15$: convergente a $0$ (infinitesima per limitata), limitata.
+\item $\cos(n\pi)=(-1)^n$: come la prima.
+\end{itemize}}
+
+\sol{B3.3}{È l'esempio del Corso. Sia $\eps>0$. $\big|\frac{3n-1}{n+2}-3\big|=\big|\frac{3n-1-3n-6}{n+2}\big|=\frac7{n+2}<\frac7n$. Scelgo $N\in\N$ con $N>\frac7\eps$ (proprietà archimedea). Per ogni $n\ge N$:
+\[ \Big|\frac{3n-1}{n+2}-3\Big|<\frac7n\le\frac7N<\eps. \]
+Quindi $\forall\eps>0,\ \exists N,\ \forall n\ge N,\ |a_n-3|<\eps$. \hfill$\square$}
+
+\sol{B3.4}{Raccolgo $n^2$: $\dfrac{2-\frac3n+\frac1{n^2}}{5+\frac4{n^2}}\to\boxed{\frac25}$ (algebra dei limiti, $\frac1n\to0$).}
+
+\sol{B3.5}{$\dfrac{n^3+1}{n^2-n}=\dfrac{n^3(1+\frac1{n^3})}{n^2(1-\frac1n)}=n\cdot\dfrac{1+\frac1{n^3}}{1-\frac1n}\to+\infty\cdot1=\boxed{+\infty}$.\\
+$\dfrac{4n+7}{n^2+1}=\dfrac1n\cdot\dfrac{4+\frac7n}{1+\frac1{n^2}}\to0\cdot4=\boxed0$.}
+
+\sol{B3.6}{Successioni geometriche: $\big(\frac23\big)^n\to0$ ($|q|<1$); $\big(-\frac12\big)^n\to0$ ($|q|<1$); $\big(\frac32\big)^n\to+\infty$ ($q>1$); $(-2)^n$ irregolare non limitata ($q<-1$).}
+
+\sol{B3.7}{$\frac{\sin n}n=\frac1n\cdot\sin n$: infinitesima per limitata ($|\sin n|\le1$), quindi $\to\boxed0$ (Corollario 3.24). Per esteso: $-\frac1n\le\frac{\sin n}n\le\frac1n$ e confronto.\\
+$\frac{n+\cos n}{2n-1}=\frac{1+\frac{\cos n}{n}}{2-\frac1n}\to\frac{1+0}{2}=\boxed{\frac12}$, perché $\frac{\cos n}n\to0$ per lo stesso motivo.}
+
+\sol{B3.8}{$\big|\frac{n^2+1}{2n^2}-\frac12\big|=\frac1{2n^2}\le\frac1n$ per $n\ge1$. Sia $\eps>0$ e $N\in\N$ con $N>\frac1\eps$. Per $n\ge N$: $\big|a_n-\frac12\big|\le\frac1n\le\frac1N<\eps$. \hfill$\square$
+(Stima dall'alto: $\frac1{2n^2}\le\frac1n$ perché $2n^2\ge n$.)}
+
+\sol{B3.9}{Per $n\ge6$: $3n\le\frac{n^2}2$ (equivale a $n\ge6$), quindi $a_n=-n^2+3n\le-\frac{n^2}2\le-\frac n2$ (perché $n^2\ge n$).
+Sia $M>0$ e scelgo $N\in\N$ con $N\ge6$ e $N>2M$. Per $n\ge N$: $a_n\le-\frac n2\le-\frac N2<-M$. Quindi $a_n\to-\infty$. \hfill$\square$
+(Per divergere a $-\infty$ serve una stima dall'alto di $a_n$ con qualcosa che va a $-\infty$.)}
+
+\sol{B3.10}{Razionalizzo (A3.21): $\frac{3n}{\sqrt{n^2+3n}+n}=\frac{3}{\sqrt{1+\frac3n}+1}\to\boxed{\frac32}$.}
+
+\sol{B3.11}{Divido per $3^n$: $\dfrac{1-\big(\frac23\big)^n}{1+\big(\frac13\big)^n}\to\dfrac{1-0}{1+0}=\boxed1$ (geometriche con $|q|<1$).}
+
+\sol{B3.12}{$a_{2k}=1-3=-2\to-2$ e $a_{2k+1}=1+3=4\to4$. Se $(a_n)$ avesse limite $L$, tutte le sottosuccessioni tenderebbero a $L$ (Teor.~3.19--3.20): impossibile perché $-2\ne4$. Quindi non è convergente né divergente: è \textbf{irregolare} (e limitata, $|a_n|\le4$).}
+
+\sol{B3.13}{Il termine dominante è $3^n$ (gerarchia: $n^3=o(3^n)$, $2^n=o(3^n)$). Divido per $3^n$:
+$\dfrac{\big(\frac23\big)^n+\frac{n^2}{3^n}}{1+\frac{n^3}{3^n}}\to\dfrac{0+0}{1+0}=\boxed0$.}
+
+\sol{B3.14}{$a_n=\frac{3^n}{n!}>0$: $\frac{a_{n+1}}{a_n}=\frac{3^{n+1}}{(n+1)!}\cdot\frac{n!}{3^n}=\frac3{n+1}\to0<1$, quindi $a_n\to\boxed0$.\\
+$a_n=\frac{n^2}{2^n}$: $\frac{a_{n+1}}{a_n}=\frac{(n+1)^2}{n^2}\cdot\frac12=\frac12\big(1+\frac1n\big)^2\to\frac12<1$, quindi $a_n\to\boxed0$.}
+
+\sol{B3.15}{Con $a_n=\frac1n\to0$: $\sin\frac1n\sim\frac1n$, quindi $n\sin\frac1n\sim n\cdot\frac1n=1$: limite $\boxed1$.
+$1-\cos\frac1n\sim\frac1{2n^2}$, quindi $n^2(1-\cos\frac1n)\sim\frac12$: limite $\boxed{\frac12}$.
+$\ln(1+\frac2n)\sim\frac2n$, quindi $n\ln(1+\frac2n)\sim2$: limite $\boxed2$. (Principio di sostituzione per prodotti.)}
+
+\sol{B3.16}{$3n^2+\ln n\sim3n^2$ ($\ln n=o(n^2)$); $\sqrt{n^2+5}\sim\sqrt{n^2}=n$ (potenza $\frac12$ di $n^2+5\sim n^2$); $n^3+2n+7\sim n^3$.
+Per il principio di sostituzione $a_n\sim\frac{3n^2\cdot n}{n^3}=3$: limite $\boxed3$.}
+
+\sol{B3.17}{$3^n\le2^n+3^n\le2\cdot3^n$. Prendo la radice $n$-esima (crescente): $3\le\sqrt[n]{2^n+3^n}\le3\sqrt[n]2$. Poiché $\sqrt[n]2\to1$, il membro destro tende a $3$; per il confronto il limite è $\boxed3$. (In generale $\sqrt[n]{a^n+b^n}\to\max\{a,b\}$.)}
+
+\sol{B3.18}{$\big(1+\frac2n\big)^n=e^{n\ln(1+\frac2n)}$ e $n\ln(1+\frac2n)\to2$ (B3.15): limite $\boxed{e^2}$ (continuità di $e^x$).\\
+$\big(1+\frac1n\big)^{n^2}=e^{n^2\ln(1+\frac1n)}$, e $n^2\ln(1+\frac1n)\sim n^2\cdot\frac1n=n\to+\infty$: limite $\boxed{+\infty}$. Attenzione: non è $e$! L'esponente $n^2$ cresce troppo.}
+
+\sol{B3.19}{$\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\frac{(n+1)\,n^n}{(n+1)^{n+1}}=\Big(\frac{n}{n+1}\Big)^n=\frac{1}{\big(1+\frac1n\big)^n}\to\frac1e<1$. Quindi $\frac{n!}{n^n}\to\boxed0$.}
+
+\sol{B3.20}{Numeratore: $n^5=o(2^n)$, quindi $n^5+2^n\sim2^n$. Denominatore: $3^n=o(n!)$, quindi $\sim n!$. Allora $a_n\sim\frac{2^n}{n!}\to0$ (rapporto $\frac2{n+1}\to0$). Limite $\boxed0$.}
+
+\sol{B3.21}{Gerarchia: $(\ln n)^3=o(n^{1/2})$, limite $\boxed0$. $n^{100}=o(1{,}01^n)$ (esponenziale con base $>1$ contro potenza), limite $\boxed0$, anche se per $n$ ``piccoli'' (fino a qualche migliaio) il numeratore è enormemente più grande.}
+
+\sol{B3.22}{$b_n=\sqrt{\frac{n^3}{n^2+2}}\sim\sqrt n\to+\infty$. Allora $a_{2k}=b_{2k}\to+\infty$ e $a_{2k+1}=-b_{2k+1}\to-\infty$: non è limitata né superiormente né inferiormente, e due sottosuccessioni hanno limiti diversi: \textbf{irregolare}.}
+
+\sol{B3.23}{\textbf{Limitatezza} (induzione): $a_1=1\in[1,2[$. Se $1\le a_n<2$, allora $3\le2+a_n<4$ e $a_{n+1}=\sqrt{2+a_n}\in[\sqrt3,2[\subset[1,2[$.
+\textbf{Crescenza}: $a_{n+1}>a_n\iff2+a_n>a_n^2$ (entrambi positivi) $\iff(a_n-2)(a_n+1)<0$, vera perché $-1<a_n<2$.
+Crescente e limitata superiormente: converge a $L=\sup a_n\in[1,2]$ (Teor.~3.15). Passando al limite in $a_{n+1}=\sqrt{2+a_n}$ ($(a_{n+1})$ è una sottosuccessione, quindi tende a $L$; la radice è continua): $L=\sqrt{2+L}$, $L^2-L-2=0$, $L=2$ o $L=-1$; poiché $L\ge1$, $\boxed{L=2}$.}
+
+\sol{B3.24}{Divido per $n$: $\dfrac{1+\frac{(-1)^n}{\sqrt n}}{1-\frac1{\sqrt n}}$. Poiché $\frac{(-1)^n}{\sqrt n}\to0$ (infinitesima per limitata), il limite è $\boxed1$.}
+
+\sol{B3.25}{Divido per $n^2$: $a_n=\dfrac{n^{\alpha-2}+\frac3n}{1+\frac1{n^2}}$. Il denominatore tende a $1$, $\frac3n\to0$.
+\begin{itemize}
+\item $\alpha<2$: $n^{\alpha-2}\to0$ (esponente negativo), $a_n\to\boxed0$.
+\item $\alpha=2$: $a_n=\frac{1+\frac3n}{1+\frac1{n^2}}\to\boxed1$.
+\item $\alpha>2$: $n^{\alpha-2}\to+\infty$, $a_n\to\boxed{+\infty}$.
+\end{itemize}
+Per scritto all'esame ogni caso va giustificato con la regola usata (Prop.~3.10 e algebra dei limiti).}
+
+\sol{B3.26}{Razionalizzo: $a_n=\dfrac{n^\alpha}{\sqrt{n^2+1}+n}=n^{\alpha-1}\cdot\dfrac{1}{\sqrt{1+\frac1{n^2}}+1}$, e la frazione tende a $\frac12$.
+\begin{itemize}
+\item $\alpha<1$: $a_n\to\boxed0$;\quad $\alpha=1$: $a_n\to\boxed{\frac12}$;\quad $\alpha>1$: $a_n\to\boxed{+\infty}$.
+\end{itemize}
+In alternativa con gli asintotici: $\sqrt{n^2+1}+n\sim2n$, quindi $a_n\sim\frac{n^{\alpha-1}}2$.}
+
+\sol{B3.27}{Denominatore: $2^n+n^2\sim2^n$. Numeratore secondo $\alpha$:
+\begin{itemize}
+\item $0<\alpha<1$: $\alpha^n\to0$, numeratore $\sim n$; $a_n\sim\frac n{2^n}\to\boxed0$. $\alpha=1$: numeratore $1+n\sim n$, stesso risultato $\boxed0$.
+\item $1<\alpha<2$: $n=o(\alpha^n)$, $a_n\sim\big(\frac\alpha2\big)^n\to\boxed0$ ($\frac\alpha2<1$).
+\item $\alpha=2$: $a_n\sim\frac{2^n}{2^n}=1$: $\boxed1$.
+\item $\alpha>2$: $a_n\sim\big(\frac\alpha2\big)^n\to\boxed{+\infty}$.
+\end{itemize}
+Riassunto: $0$ per $\alpha<2$, $1$ per $\alpha=2$, $+\infty$ per $\alpha>2$.}
+
+\sol{B3.28}{$1-\cos\frac1n\sim\frac1{2n^2}$, quindi $n^\alpha(1-\cos\frac1n)\sim\frac12n^{\alpha-2}$: limite $\boxed0$ per $\alpha<2$, $\boxed{\frac12}$ per $\alpha=2$, $\boxed{+\infty}$ per $\alpha>2$.\\
+$\ln(1+\frac1{n^2})\sim\frac1{n^2}$ e $\sin\frac1n\sim\frac1n$, quindi il prodotto è $\sim n^{\alpha-3}$: limite $\boxed0$ per $\alpha<3$, $\boxed1$ per $\alpha=3$, $\boxed{+\infty}$ per $\alpha>3$.}
+
+\sol{B3.29}{$a_n=\frac{\alpha^nn!}{n^n}>0$. $\dfrac{a_{n+1}}{a_n}=\alpha\Big(\dfrac n{n+1}\Big)^n=\dfrac{\alpha}{(1+\frac1n)^n}\to\dfrac\alpha e$ (B3.19).
+\begin{itemize}
+\item $\alpha<e$: rapporto $\to\frac\alpha e<1$, $a_n\to\boxed0$.
+\item $\alpha>e$: rapporto $\to\frac\alpha e>1$, $a_n\to\boxed{+\infty}$.
+\item $\alpha=e$: il criterio non decide (limite $1$). Stirling: $n!\sim\sqrt{2\pi n}\,n^ne^{-n}$, quindi $a_n\sim e^n\cdot\frac{\sqrt{2\pi n}\,n^ne^{-n}}{n^n}=\sqrt{2\pi n}\to\boxed{+\infty}$.
+\end{itemize}}
+
+\sol{B3.30}{Definizione: Corso, \S\ref{C-sec:B3}; dimostrazione: Corso, p.~\pageref{C-dim:unicita}.
+\textbf{Griglia (3 punti)}: definizione corretta con quantificatori nell'ordine $\forall\eps\ \exists N\ \forall n\ge N$ (1 punto); impostazione per assurdo con $\eps=\frac{|\ell_1-\ell_2|}2$ \emph{motivato} ($>0$ perché $\ell_1\ne\ell_2$), $N=\max\{N_1,N_2\}$ (1 punto); catena con la disuguaglianza triangolare \emph{citata} e contraddizione (1 punto). Errori che costano: dimenticare il $\forall$ davanti a $n\ge N$, usare un indice $n$ generico invece di $a_N$ senza dire che vale per entrambi.}
+
+\sol{B3.31}{Corso, p.~\pageref{C-dim:confronto} e p.~\pageref{C-dim:rapporto}.
+\textbf{Griglia}: ipotesi complete (``definitivamente'', limiti finiti e uguali; $a_n>0$ definitivamente nel rapporto); scelta di $\eps$ e $N=\max\{N_0,N_1,N_2\}$; nel rapporto, $\eps=\frac{1-\ell}2$ con verifica $\ell+\eps<1$, prodotto telescopico, confronto con la geometrica, caso $\ell>1$ con $b_n=\frac1{a_n}$; osservazione che per $\ell=1$ non si conclude, con esempio.}
+
+\sol{B3.32}{Corso, p.~\pageref{C-dim:prodotto}, p.~\pageref{C-dim:perm1}, p.~\pageref{C-dim:perm2}.
+\textbf{Griglia per il prodotto}: limitatezza di $(a_n)$ \emph{citando} il teorema ``convergente $\Rightarrow$ limitata'' e definendo $M$ con $|a_n|\le M$; scelta $\frac\eps{M+|b|}$; aggiungere e togliere $a_nb$; disuguaglianza triangolare. \textbf{Prima forma}: $\eps=a$. \textbf{Seconda forma}: per assurdo usando la prima forma su $a_n-b_n$; notare che le disuguaglianze strette non si conservano.}

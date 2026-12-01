@@ -1,0 +1,70 @@
+% =====================================================================
+\section{Equazioni e disequazioni irrazionali}\label{sec:A7}
+% =====================================================================
+Servono per il dominio e il segno di funzioni con radici, e allenano la regola più delicata
+dell'algebra: \emph{elevare al quadrato conserva l'ordine solo tra numeri non negativi}.
+
+\subsection{Perché servono le condizioni}
+\begin{teorema}[elevare al quadrato]
+Se $a,b\ge0$: \ $a=b\iff a^2=b^2$ \ e \ $a<b\iff a^2<b^2$.\\
+Se i segni non sono noti, elevando al quadrato si possono \emph{introdurre} soluzioni false:
+$-3\ne3$ ma $(-3)^2=3^2$.
+\end{teorema}
+Per gli indici dispari non ci sono problemi: $a=b\iff a^3=b^3$ e $a<b\iff a^3<b^3$ per ogni $a,b\in\R$.
+
+\subsection{Le forme standard}
+\begin{teorema}[radice quadrata]
+\[
+\sqrt A=B\iff\begin{cases}B\ge0\\A=B^2\end{cases}
+\qquad\qquad
+\sqrt A<B\iff\begin{cases}A\ge0\\B>0\\A<B^2\end{cases}
+\]
+\[
+\sqrt A>B\iff\begin{cases}B<0\\A\ge0\end{cases}\ \ \cup\ \ \begin{cases}B\ge0\\A>B^2\end{cases}
+\qquad\qquad
+\sqrt A<\sqrt B\iff 0\le A<B.
+\]
+(Nella prima, $A=B^2\ge0$ è automatica. Con $\le$, $\ge$ si adattano i simboli.)
+\end{teorema}
+\begin{semplice}
+\begin{itemize}
+\item $\sqrt A=B$: la radice è $\ge0$, quindi serve $B\ge0$; poi si eleva.
+\item $\sqrt A<B$: se $B\le0$ è impossibile (una radice non è minore di un numero $\le0$); con $B>0$ si eleva, ma il radicando deve esistere.
+\item $\sqrt A>B$: se $B<0$ è \emph{automaticamente} vera dove la radice esiste (un numero $\ge0$ è maggiore di un negativo); se $B\ge0$ si eleva. Il primo sistema è quello che tutti dimenticano.
+\end{itemize}
+\end{semplice}
+
+\begin{esempio}
+$\sqrt{2x-1}=x-2$. Serve $x-2\ge0$, cioè $x\ge2$. Elevo: $2x-1=x^2-4x+4\iff x^2-6x+5=0\iff x=1\vee x=5$.
+Solo $x=5$ soddisfa $x\ge2$. Verifica: $\sqrt9=3=5-2$. \checkmark\ ($x=1$ darebbe $1=-1$.)
+\end{esempio}
+\begin{esempio}
+$\sqrt{x+2}>x$. \textbf{Primo sistema}: $x<0$ e $x+2\ge0$: $-2\le x<0$. \textbf{Secondo sistema}: $x\ge0$ e
+$x+2>x^2\iff x^2-x-2<0\iff-1<x<2$, quindi $0\le x<2$. Unione: $[-2,2[$.
+\end{esempio}
+
+\subsection{Più radici e altri trucchi}
+\begin{metodo}[due radici]
+Isola una radice, imponi le condizioni di esistenza di \emph{tutte} le radici, eleva; se rimane una
+radice, isolala ed eleva ancora. Alla fine \textbf{verifica sempre} le soluzioni nell'equazione di
+partenza.
+\end{metodo}
+\begin{metodo}[monotonia, utile nelle disequazioni]
+Se il primo membro è una funzione \emph{crescente} (somma di radici crescenti, per esempio) basta
+risolvere l'equazione: la disequazione vale da una parte della soluzione. Esempio:
+$\sqrt{x+3}+\sqrt x$ è crescente su $[0,+\infty[$ e vale $3$ per $x=1$, quindi $\sqrt{x+3}+\sqrt x>3\iff x>1$.
+\end{metodo}
+
+\begin{errori}
+\begin{itemize}
+\item Elevare al quadrato senza imporre $B\ge0$ e senza verificare: si accettano soluzioni false.
+\item In $\sqrt A>B$ dimenticare il caso $B<0$ (si perdono soluzioni).
+\item In $\sqrt A<B$ dimenticare $A\ge0$ (si accettano punti dove la radice non esiste).
+\item $(a-b)^2=a^2-b^2$ nell'elevare: $(x-2)^2=x^2-4x+4$.
+\item Elevare una somma di radici come se fosse una radice sola: $(\sqrt a+\sqrt b)^2=a+b+2\sqrt{ab}$.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A7.1}{A7.20}
+\end{collegamento}

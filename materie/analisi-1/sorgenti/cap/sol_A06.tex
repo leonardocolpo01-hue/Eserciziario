@@ -1,0 +1,133 @@
+% ---------------- Soluzioni A6 ----------------
+\sol{A6.1}{Il valore assoluto lascia invariato un numero $\ge0$ e cambia segno a un numero $<0$.
+$|-5|=5$;\ $|3-7|=|-4|=4$;\ $\pi-4<0$, quindi $|\pi-4|=4-\pi$;\ $\sqrt2-1>0$, quindi $|\sqrt2-1|=\sqrt2-1$;\ $1-\sqrt3<0$, quindi $|1-\sqrt3|=\sqrt3-1$.}
+
+\sol{A6.2}{\begin{itemize}
+\item $|x-3|=5\iff x-3=5\ \vee\ x-3=-5\iff\boxed{x=8\ \vee\ x=-2}$.
+\item $|2x+1|=0\iff2x+1=0\iff\boxed{x=-\frac12}$.
+\item $|x+4|=-1$: un valore assoluto non può essere negativo. \textbf{Impossibile}.
+\end{itemize}}
+
+\sol{A6.3}{\begin{itemize}
+\item $|x|<3\iff\boxed{-3<x<3}$ (zona interna).
+\item $|x|\ge2\iff\boxed{x\le-2\ \vee\ x\ge2}$ (zona esterna).
+\item $|x-2|<3\iff-3<x-2<3\iff\boxed{-1<x<5}$. Controllo: $x=0$ dà $|-2|=2<3$ \checkmark. Nel test avevi preso la zona esterna.
+\end{itemize}}
+
+\sol{A6.4}{\begin{itemize}
+\item $|x-1|=x-1$ se $x\ge1$; $=1-x$ se $x<1$.
+\item $|2x+6|=2x+6$ se $x\ge-3$; $=-2x-6$ se $x<-3$.
+\item $|x|+x=x+x=2x$ se $x\ge0$; $=-x+x=0$ se $x<0$.
+\end{itemize}}
+
+\sol{A6.5}{$|x-1|\le4\iff-4\le x-1\le4\iff\boxed{-3\le x\le5}$.\\
+$|x+2|>1\iff x+2<-1\ \vee\ x+2>1\iff\boxed{x<-3\ \vee\ x>-1}$.}
+
+\sol{A6.6}{Per definizione $|x|=x$ esattamente quando $\boxed{x\ge0}$, e $|x|=-x$ quando $\boxed{x\le0}$ (in $x=0$ valgono entrambe).}
+
+\sol{A6.7}{$|2x-1|\le3\iff-3\le2x-1\le3$. Sommo $1$ ai tre membri: $-2\le2x\le4$. Divido per $2>0$: $\boxed{-1\le x\le2}$.
+Controllo: $x=0$: $1\le3$ \checkmark; $x=3$ (escluso): $5\le3$ falso \checkmark.}
+
+\sol{A6.8}{$|3-x|=|x-3|$. $|x-3|>2\iff x-3<-2\ \vee\ x-3>2\iff\boxed{x<1\ \vee\ x>5}$.}
+
+\sol{A6.9}{$|A|=|B|\iff A=B\vee A=-B$.
+$x-1=2x+3\iff x=-4$;\quad $x-1=-(2x+3)\iff3x=-2\iff x=-\frac23$. Soluzioni $\boxed{x=-4,\ x=-\frac23}$.
+Verifica: $|-5|=|-5|$ e $|-\frac53|=|\frac53|$. \checkmark}
+
+\sol{A6.10}{$x^2-4=5\iff x^2=9\iff x=\pm3$;\quad $x^2-4=-5\iff x^2=-1$, impossibile. Soluzioni $\boxed{x=\pm3}$.}
+
+\sol{A6.11}{$-4<x^2-5<4\iff1<x^2<9$. Sistema: $x^2>1\iff x<-1\vee x>1$; $x^2<9\iff-3<x<3$. Intersezione:
+$\boxed{]-3,-1[\,\cup\,]1,3[}$.}
+
+\sol{A6.12}{Per casi.
+\begin{itemize}
+\item $x\ge1$: $x-1=2x+1\iff x=-2$, ma $-2<1$: \textbf{non accettabile}.
+\item $x<1$: $-(x-1)=2x+1\iff-x+1=2x+1\iff x=0$; $0<1$: \textbf{accettabile}.
+\end{itemize}
+Soluzione $\boxed{x=0}$. Verifica: $|0-1|=1=2\cdot0+1$. \checkmark}
+
+\sol{A6.13}{È l'esempio del Corso. Punti critici $0$ e $2$.
+$x<0$: $-x-x+2=4\iff x=-1$ (accettabile);\ $0\le x<2$: $x-x+2=2\ne4$ (nessuna);\ $x\ge2$: $2x-2=4\iff x=3$ (accettabile).
+$\boxed{x=-1,\ x=3}$.}
+
+\sol{A6.14}{$|A|<B\iff-B<A<B$: $\ -2x<x+1<2x$. Sistema:
+$x+1<2x\iff x>1$;\ $-2x<x+1\iff-3x<1\iff x>-\frac13$ (diviso per $-3$, verso invertito). Intersezione $\boxed{x>1}$.
+Nota: la forma $-B<A<B$ incorpora automaticamente $B>0$ (se $B\le0$ la catena è impossibile).}
+
+\sol{A6.15}{Punti critici $-2$ e $1$.
+\begin{itemize}
+\item $x<-2$: $(1-x)+(-x-2)=-2x-1\ge5\iff x\le-3$; con $x<-2$: $x\le-3$.
+\item $-2\le x<1$: $(1-x)+(x+2)=3\ge5$: falso, nessuna soluzione.
+\item $x\ge1$: $(x-1)+(x+2)=2x+1\ge5\iff x\ge2$.
+\end{itemize}
+Unione: $\boxed{x\le-3\ \vee\ x\ge2}$. (Geometricamente: la somma delle distanze da $1$ e da $-2$ è almeno $5$.)}
+
+\sol{A6.16}{$-2x\le x^2-3x\le2x$.
+Destra: $x^2-5x\le0\iff0\le x\le5$. Sinistra: $x^2-x\ge0\iff x\le0\vee x\ge1$.
+Intersezione: $\boxed{\{0\}\cup[1,5]}$. Il punto isolato $x=0$ va scritto: $|0|\le0$ è vero.
+Controllo: $x=\frac12$: $|\frac14-\frac32|=\frac54\le1$ falso \checkmark.}
+
+\sol{A6.17}{Numeratore: $|x|-1\ge0\iff|x|\ge1\iff x\le-1\vee x\ge1$ (zeri in $\pm1$). Denominatore: $x-2>0\iff x>2$.
+\begin{center}
+\begin{tabular}{c|ccccccc}
+ & $x<-1$ & $-1$ & $]-1,1[$ & $1$ & $]1,2[$ & $2$ & $x>2$\\\hline
+$|x|-1$ & $+$ & $0$ & $-$ & $0$ & $+$ & $+$ & $+$\\
+$x-2$ & $-$ & $-$ & $-$ & $-$ & $-$ & $0$ & $+$\\\hline
+frazione & $-$ & $0$ & $+$ & $0$ & $-$ & $\nexists$ & $+$
+\end{tabular}
+\end{center}
+$\ge0$: $\boxed{[-1,1]\cup\,]2,+\infty[}$.}
+
+\sol{A6.18}{$\big||x-1|-2\big|=1\iff|x-1|-2=1\ \vee\ |x-1|-2=-1\iff|x-1|=3\ \vee\ |x-1|=1$.
+$|x-1|=3\iff x=4\vee x=-2$;\ $|x-1|=1\iff x=2\vee x=0$. Soluzioni $\boxed{x\in\{-2,0,2,4\}}$.}
+
+\sol{A6.19}{Punti critici $-1$ e $1$.
+\[
+f(x)=\begin{cases}(1-x)-(-x-1)=2 & x<-1\\ (1-x)-(x+1)=-2x & -1\le x<1\\ (x-1)-(x+1)=-2 & x\ge1\end{cases}
+\]
+Grafico: retta orizzontale $y=2$ per $x<-1$; segmento da $(-1,2)$ a $(1,-2)$; retta orizzontale $y=-2$ per $x\ge1$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-3.5,0)--(3.5,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.7) node[above]{$y$};
+\draw[very thick,teoria] (-3.3,2)--(-1,2)--(1,-2)--(3.3,-2);
+\draw[dashed] (-1,0)--(-1,2) (1,0)--(1,-2);
+\node[below] at (-1,0) {$-1$}; \node[above] at (1,0) {$1$};
+\node[left] at (0,2) {$2$}; \node[right] at (0,-2) {$-2$};
+\end{tikzpicture}
+\end{center}
+La funzione è dispari ($f(-x)=-f(x)$) e continua; ha due ``spigoli'' in $x=\pm1$ (punti angolosi, cap.~B5).}
+
+\sol{A6.20}{Scrivo $a=(a-b)+b$ e applico la disuguaglianza triangolare con $u=a-b$, $v=b$:
+\[ |a|=|(a-b)+b|\le|a-b|+|b|. \]
+Sottraggo $|b|$ a entrambi i membri: $|a|-|b|\le|a-b|$. \hfill$\square$}
+
+\sol{A6.21}{\textbf{A tratti}: per $x\ge1$, $|x-1|=x-1$ e il numeratore è $x^2+2x-2+1=x^2+2x-1$; per $x<1$, $|x-1|=1-x$ e il numeratore è $x^2-2x+2+1=x^2-2x+3$:
+\[ f(x)=\frac{x^2+2x-1}{x+2}\ (x\ge1),\qquad f(x)=\frac{x^2-2x+3}{x+2}\ (x<1,\ x\ne-2). \]
+\textbf{Dominio}: $x+2\ne0$, cioè $D=\R\setminus\{-2\}$.\\
+\textbf{Numeratore positivo}: $|x-1|\ge0$, quindi $x^2+2|x-1|+1\ge x^2+1\ge1>0$ per ogni $x$. (In alternativa: $x^2-2x+3$ ha $\Delta<0$, e per $x\ge1$ si ha $x^2+2x-1\ge1+2-1=2>0$.)\\
+\textbf{Segno}: $f$ ha il segno del denominatore: $\boxed{f<0\ \text{per}\ x<-2,\quad f>0\ \text{per}\ x>-2}$; $f$ non si annulla mai.\\
+\textbf{Simmetria}: il dominio non è simmetrico rispetto a $0$ ($2\in D$ ma $-2\notin D$), quindi $f$ non è né pari né dispari. È esattamente la soluzione della commissione.}
+
+\sol{A6.22}{Per $x>1$:
+\[ f(x)-x=\frac{x^2+2x-1-x(x+2)}{x+2}=\frac{-1}{x+2}. \]
+Per $x<1$, $x\ne-2$:
+\[ f(x)-x=\frac{x^2-2x+3-x(x+2)}{x+2}=\frac{-4x+3}{x+2}. \]
+Con $x=1000$: $\frac{-1}{1002}\approx-0{,}001$, che si avvicina a $0$. Con $x=-1000$: $\frac{4003}{-998}\approx-4{,}01$, che si avvicina a $-4$ (dividendo per $x$: $\frac{-4+3/x}{1+2/x}\to-4$).\\
+\textbf{Significato}: per $x$ grande positivo $f(x)\approx x$, per $x$ grande negativo $f(x)\approx x-4$. Il grafico si avvicina alla retta $y=x$ a destra e alla retta $y=x-4$ a sinistra: \textbf{due asintoti obliqui diversi}. Se non avessi spezzato il valore assoluto avresti trovato lo stesso asintoto da entrambe le parti, sbagliando.}
+
+\sol{A6.23}{Numeratore: $|x|-2\ge0\iff x\le-2\vee x\ge2$, zeri in $\pm2$. Denominatore: $x^2-1>0\iff x<-1\vee x>1$, zeri in $\pm1$.
+\begin{center}
+\begin{tabular}{c|ccccc}
+ & $x<-2$ & $]-2,-1[$ & $]-1,1[$ & $]1,2[$ & $x>2$\\\hline
+$|x|-2$ & $+$ & $-$ & $-$ & $-$ & $+$\\
+$x^2-1$ & $+$ & $+$ & $-$ & $+$ & $+$\\\hline
+$f$ & $+$ & $-$ & $+$ & $-$ & $+$
+\end{tabular}
+\end{center}
+$f>0$ su $]-\infty,-2[\,\cup\,]-1,1[\,\cup\,]2,+\infty[$; $f<0$ su $]-2,-1[\,\cup\,]1,2[$; zeri $x=\pm2$; non definita in $x=\pm1$.\\
+\textbf{Simmetria}: il dominio $\R\setminus\{\pm1\}$ è simmetrico e $f(-x)=\frac{|-x|-2}{(-x)^2-1}=\frac{|x|-2}{x^2-1}=f(x)$: $f$ è \textbf{pari}. Nella tabella si vede che la riga dei segni è speculare rispetto a $0$. Per una funzione pari basterebbe studiare $x\ge0$.}
+
+\sol{A6.24}{$|A|\le B\iff-B\le A\le B$: $\ -(x+1)\le x^2-1\le x+1$.
+Destra: $x^2-x-2\le0\iff(x-2)(x+1)\le0\iff-1\le x\le2$. Sinistra: $x^2+x\ge0\iff x\le-1\vee x\ge0$.
+Intersezione: $\boxed{\{-1\}\cup[0,2]}$. Controllo: $x=-\frac12$: $\frac34\le\frac12$ falso \checkmark; $x=1$: $0\le2$ \checkmark.}

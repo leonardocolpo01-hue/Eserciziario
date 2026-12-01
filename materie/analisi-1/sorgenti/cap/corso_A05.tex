@@ -1,0 +1,128 @@
+% =====================================================================
+\section{Disequazioni}\label{sec:A5}
+% =====================================================================
+È il capitolo più importante della Parte A per te. Nel test e nel compitino gli errori più frequenti
+sono stati tre: il verso non invertito dividendo per un negativo, la zona sbagliata letta nella
+tabella dei segni, e il dominio del logaritmo non risolto. Dominio e segno di una funzione,
+monotonia (segno della derivata), convessità (segno della derivata seconda), convergenza di serie e
+integrali al variare di un parametro: \emph{sono tutte disequazioni}.
+
+\subsection{Principi e scrittura delle soluzioni}
+Le regole sono quelle del \S\ref{sub:ordine}: sommare non cambia il verso; moltiplicare o dividere per
+un \textbf{positivo} lo conserva; per un \textbf{negativo} lo \textbf{inverte}.
+\begin{definizione}[intervalli]
+Per $a<b$:\quad $[a,b]=\{a\le x\le b\}$,\quad $]a,b[=\{a<x<b\}$,\quad $[a,b[$,\quad $]a,b]$,\quad
+$]-\infty,b]=\{x\le b\}$,\quad $]a,+\infty[=\{x>a\}$. All'infinito la parentesi è sempre aperta.
+Unione: $]-\infty,-2[\,\cup\,]1,+\infty[$ significa ``$x<-2$ \emph{oppure} $x>1$''.
+\end{definizione}
+
+\subsection{Disequazioni di secondo grado}
+\begin{metodo}[metodo della parabola]
+Per $ax^2+bx+c\gtrless0$: \textbf{(1)} rendi $a>0$ (se $a<0$ moltiplica per $-1$ e \emph{inverti il verso});
+\textbf{(2)} calcola $\Delta$ e le radici; \textbf{(3)} leggi il segno: con $a>0$ la parabola è
+\emph{positiva fuori} dalle radici e \emph{negativa tra} le radici.
+\begin{center}
+\begin{tabular}{l|c|c|c}
+\toprule
+($a>0$) & $\Delta>0$, radici $x_1<x_2$ & $\Delta=0$, radice $x_0$ & $\Delta<0$\\\midrule
+$>0$ & $x<x_1\ \vee\ x>x_2$ & $x\ne x_0$ & $\forall x\in\R$\\
+$\ge0$ & $x\le x_1\ \vee\ x\ge x_2$ & $\forall x\in\R$ & $\forall x\in\R$\\
+$<0$ & $x_1<x<x_2$ & nessuna & nessuna\\
+$\le0$ & $x_1\le x\le x_2$ & $x=x_0$ & nessuna\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{metodo}
+\begin{esempio}
+$x^2>4$. \textbf{Non} si scrive $x>\pm2$ (non ha senso). $x^2-4>0$, radici $\pm2$, segno $+$ fuori:
+$x<-2\ \vee\ x>2$. Equivalentemente $|x|>2$.
+\end{esempio}
+\begin{esempio}
+$-x^2+4x-3\ge0$. Moltiplico per $-1$ e inverto: $x^2-4x+3\le0$; radici $1$ e $3$; negativo (o nullo)
+tra le radici: $1\le x\le3$.
+\end{esempio}
+
+\subsection{Disequazioni prodotto e fratte: lo studio del segno}
+\begin{metodo}[tabella dei segni -- la procedura completa]
+\begin{enumerate}
+\item Porta tutto a primo membro: deve restare $\dfrac{N(x)}{D(x)}\gtrless0$ (o un prodotto $\gtrless0$). \textbf{Non moltiplicare mai per un denominatore di segno ignoto.}
+\item Scomponi $N$ e $D$ in fattori di primo e secondo grado.
+\item Per ogni fattore trova dove è \emph{positivo} (scrivi la disequazione ``fattore $>0$'') e dove è nullo.
+\item Disegna la tabella: in colonna i punti critici ordinati (zeri di $N$, zeri di $D$), in riga i fattori; applica la regola dei segni.
+\item \textbf{Leggi la tabella in base alla domanda}:
+\begin{itemize}
+\item $>0$: zone $+$; \quad $\ge0$: zone $+$ e zeri del \emph{numeratore};
+\item $<0$: zone $-$; \quad $\le0$: zone $-$ e zeri del \emph{numeratore};
+\item gli zeri del \emph{denominatore} sono \textbf{sempre esclusi}.
+\end{itemize}
+\item Controlla con un numero preso in una zona che hai scelto e uno in una zona che hai scartato.
+\end{enumerate}
+\end{metodo}
+
+\begin{esempio}[l'esercizio 2 del test, svolto bene]
+$\dfrac{x-1}{x+3}\le0$. Numeratore $>0\iff x>1$; denominatore $>0\iff x>-3$.
+\begin{center}
+\begin{tabular}{c|ccccc}
+ & $x<-3$ & $-3$ & $-3<x<1$ & $1$ & $x>1$\\\hline
+$x-1$ & $-$ & $-$ & $-$ & $0$ & $+$\\
+$x+3$ & $-$ & $0$ & $+$ & $+$ & $+$\\\hline
+frazione & $+$ & $\nexists$ & $-$ & $0$ & $+$
+\end{tabular}
+\end{center}
+La domanda chiede $\le0$: zone $-$ e zeri del numeratore. Soluzione $]-3,1]$. Controllo: $x=0$ dà
+$-\frac13\le0$ \checkmark; $x=2$ (scartato) dà $\frac15$, non $\le0$ \checkmark.
+\end{esempio}
+
+\begin{semplice}
+La tabella ti dice \emph{dove} l'espressione è positiva, negativa o nulla. \emph{Quale} zona scegliere
+lo decide il simbolo della domanda, non la tabella. Prima di scrivere la soluzione rileggi il
+simbolo ($>$, $\ge$, $<$, $\le$) e cerchia nella riga finale i segni che corrispondono.
+\end{semplice}
+
+\begin{esempio}[trappola: non moltiplicare per $x$]
+$\dfrac1x<1$. Se moltiplicassi per $x$ otterrei $1<x$, perdendo tutti gli $x<0$ (dove $\frac1x$ è
+negativo, quindi certamente $<1$). Corretto: $\frac1x-1<0\iff\frac{1-x}{x}<0$; tabella con punti $0$ e
+$1$: soluzione $x<0\ \vee\ x>1$.
+\end{esempio}
+
+\subsection{Sistemi di disequazioni}
+\begin{metodo}[sistema = intersezione]
+Risolvi ogni disequazione separatamente, poi prendi i valori che soddisfano \emph{tutte}. Disegna le
+soluzioni su righe parallele (linea continua dove è vera, cerchio pieno se l'estremo è incluso, vuoto se
+escluso) e prendi le zone dove tutte le righe sono continue.
+\end{metodo}
+\begin{semplice}
+Attenzione a non confondere \emph{sistema} (intersezione: ``e'') con \emph{tabella dei segni} (prodotto
+di fattori: si moltiplicano i segni). Nel test, per $|x-2|<3$, hai trovato bene $x<5$ e $x>-1$, ma poi
+hai letto le due righe come una tabella dei segni. Erano un sistema: la soluzione è dove valgono
+entrambe, $]-1,5[$.
+\end{semplice}
+
+\subsection{Domini: le disequazioni che userai di più}
+\begin{metodo}[dominio naturale]
+Scrivi \emph{tutte} le condizioni, una per ogni operazione ``delicata'', e mettile a sistema:
+denominatore $\ne0$; radice di indice pari: radicando $\ge0$; logaritmo: argomento $>0$;
+(poi, nel cap.~B2) $\arcsin,\arccos$: argomento in $[-1,1]$; base di una potenza reale $>0$.
+\end{metodo}
+\begin{esempio}[l'esercizio 8 del test]
+$\log\dfrac{x-1}{x+2}$: serve $\dfrac{x-1}{x+2}>0$. Tabella con punti $-2$ e $1$: positiva per $x<-2$ e
+per $x>1$. Dominio $]-\infty,-2[\,\cup\,]1,+\infty[$.
+\end{esempio}
+
+\begin{errori}
+\begin{itemize}
+\item Dividere per un negativo senza invertire: $-2x\le2\Rightarrow x\le-1$ \textbf{NO}, $x\ge-1$.
+\item Moltiplicare per il denominatore: $\frac{x+1}{x-2}\ge2\Rightarrow x+1\ge2(x-2)$ \textbf{NO} (non sai se $x-2$ è positivo). Porta a primo membro.
+\item Leggere la tabella al contrario (zone $+$ quando si chiede $\le0$).
+\item Includere gli zeri del denominatore quando c'è $\ge$ o $\le$.
+\item $x^2>4\Rightarrow x>\pm2$ \textbf{NO}; $x^2<4\Rightarrow x<\pm2$ \textbf{NO}. Corretto: $|x|>2$ e $|x|<2$.
+\item Trattare un sistema come una tabella dei segni, o viceversa.
+\item Scrivere $[-\infty,3]$: all'infinito la parentesi è sempre aperta.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A5.1}{A5.24}
+Se sbagli più di due esercizi di livello \livello{2}, rifai tutto il livello prima di proseguire:
+questo capitolo è la base di dominio, segno, monotonia e convessità.
+\end{collegamento}

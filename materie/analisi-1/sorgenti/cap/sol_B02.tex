@@ -1,0 +1,79 @@
+% ---------------- Soluzioni B2 ----------------
+\sol{B2.1}{$f(\R)=[0,+\infty[$ (ogni $y\ge0$ è $(\sqrt y)^2$). $f([-1,2])$: su $[-1,0]$ $x^2$ assume i valori di $[0,1]$, su $[0,2]$ quelli di $[0,4]$: $f([-1,2])=[0,4]$.
+$f^{-1}([1,4])=\{x:1\le x^2\le4\}=[-2,-1]\cup[1,2]$. $f^{-1}(\{-1\})=\emptyset$.}
+
+\sol{B2.2}{\begin{enumerate}[label=(\alph*)]
+\item $(f\circ g)(x)=(x+1)^2$, $(g\circ f)(x)=x^2+1$, entrambe con dominio $\R$ (e diverse).
+\item $(f\circ g)(x)=\sqrt{x-3}$, dominio $x\ge3$; $(g\circ f)(x)=\sqrt x-3$, dominio $x\ge0$.
+\end{enumerate}}
+
+\sol{B2.3}{$x^3$: iniettiva (strettamente crescente). $x^2$: no, $(-1)^2=1^2$. $e^x$: iniettiva (strettamente crescente). $\sin x$ su $\R$: no, $\sin0=\sin\pi$. $\sin x$ su $[0,\frac\pi2]$: iniettiva (strettamente crescente).}
+
+\sol{B2.4}{$\lfloor2{,}7\rfloor=2$;\ $\lfloor-2{,}7\rfloor=-3$ (il più grande intero $\le-2{,}7$; \emph{non} $-2$);\ $\lfloor-3\rfloor=-3$;\ mantissa di $-2{,}7$: $-2{,}7-(-3)=0{,}3$.}
+
+\sol{B2.5}{$y=2x+3\iff x=\frac{y-3}2$: $f^{-1}(y)=\frac{y-3}{2}$, $f$ biettiva da $\R$ a $\R$.\\
+$f(x)=\frac{x+1}{x-2}$: esempio del Corso, $f^{-1}(y)=\frac{2y+1}{y-1}$, con $\dom f=\R\setminus\{2\}$ e $\dom f^{-1}=f(\dom f)=\R\setminus\{1\}$.}
+
+\sol{B2.6}{\begin{itemize}
+\item $x_1<x_2\Rightarrow-2x_1>-2x_2\Rightarrow-2x_1+1>-2x_2+1$: strettamente decrescente.
+\item $x^2$ non è monotona su $\R$: $-1<0<1$ ma $f(-1)=1>f(0)=0<f(1)=1$. È strettamente decrescente su $]-\infty,0]$ e strettamente crescente su $[0,+\infty[$.
+\item Su $]0,+\infty[$: $0<x_1<x_2\Rightarrow\frac1{x_1}>\frac1{x_2}$ (reciproci di positivi): strettamente decrescente.
+\end{itemize}}
+
+\sol{B2.7}{$|f(x)|=\frac{|x|}{1+|x|}<1$ perché il numeratore è minore del denominatore positivo: $f$ è limitata.
+$f$ è dispari. Per $x\ge0$, $f(x)=\frac x{1+x}=1-\frac1{1+x}$, crescente, che si avvicina a $1$ senza raggiungerlo.
+Proprietà caratteristica: dato $\eps\in]0,1[$, $f(x)>1-\eps\iff\frac1{1+x}<\eps\iff x>\frac1\eps-1$: esiste. Quindi $\sup f=1$, non raggiunto (niente massimo); per disparità $\inf f=-1$, niente minimo.}
+
+\sol{B2.8}{Siano $x_1<x_2$. Allora $x_1^3<x_2^3$ ($x^3$ strettamente crescente) e $x_1<x_2$; sommando $x_1^3+x_1<x_2^3+x_2$. Quindi $f$ è strettamente crescente e, per il Teorema 2.11 (Corso p.~\pageref{C-dim:monotonainiettiva}), iniettiva.}
+
+\sol{B2.9}{\textbf{Iniettiva}: su $[0,+\infty[$ $x^2$ è strettamente crescente, quindi anche $x^2+1$. \textbf{Suriettiva}: dato $y\ge1$, $x=\sqrt{y-1}\ge0$ soddisfa $x^2+1=y$. Quindi biettiva e $f^{-1}(y)=\sqrt{y-1}$, $y\ge1$. (Si sceglie la radice positiva perché $x\ge0$.)}
+
+\sol{B2.10}{Dominio $\R$. $e^{2x-1}$ assume tutti i valori positivi: immagine $]0,+\infty[$. $y=e^{2x-1}\iff2x-1=\ln y\iff x=\frac{1+\ln y}2$. $f^{-1}(y)=\frac{1+\ln y}{2}$, $y>0$.}
+
+\sol{B2.11}{$f(x)=(x-2)^2-4$. Per $2\le x_1<x_2$: $0\le x_1-2<x_2-2$, quindi $(x_1-2)^2<(x_2-2)^2$: strettamente crescente, dunque iniettiva. Immagine: $[-4,+\infty[$.
+$y=(x-2)^2-4\iff(x-2)^2=y+4\iff x-2=\sqrt{y+4}$ (radice positiva perché $x\ge2$). $f^{-1}(y)=2+\sqrt{y+4}$, $y\ge-4$.}
+
+\sol{B2.12}{$(f\circ g)(x)=\ln(x^2-1)$: serve $x^2-1>0$, dominio $|x|>1$. $(g\circ f)(x)=(\ln x)^2-1$: dominio $x>0$.}
+
+\sol{B2.13}{Per ogni $x$, $\lfloor x+1\rfloor=\lfloor x\rfloor+1$ (se $k\le x<k+1$ allora $k+1\le x+1<k+2$). Quindi $m(x+1)=x+1-\lfloor x\rfloor-1=m(x)$: periodica di periodo $1$ (ed è il minimo periodo, perché su $[0,1[$ vale $m(x)=x$, iniettiva).
+Non è pari: $m(0{,}3)=0{,}3$ e $m(-0{,}3)=0{,}7$. È limitata: $0\le m(x)<1$.}
+
+\sol{B2.14}{$1+x^2\ge1$, quindi $0<f(x)\le1$ con $f(0)=1$: $\max f=\sup f=1$. Per $x$ grande $f(x)$ si avvicina a $0$: dato $\eps>0$, $f(x)<\eps\iff1+x^2>\frac1\eps$, possibile. Quindi $\inf f=0$, non raggiunto (niente minimo, perché $f>0$).}
+
+\sol{B2.15}{Siano $f,g$ crescenti e $x_1<x_2$. Allora $g(x_1)\le g(x_2)$ e, applicando $f$ crescente, $f(g(x_1))\le f(g(x_2))$.
+Se $f,g$ decrescenti: $g(x_1)\ge g(x_2)$ e $f$ decrescente inverte di nuovo: $f(g(x_1))\le f(g(x_2))$: crescente.
+Se $g$ crescente e $f$ decrescente: $g(x_1)\le g(x_2)\Rightarrow f(g(x_1))\ge f(g(x_2))$: decrescente (analogamente nell'altro ordine). È la ``regola dei segni'' delle monotonie.}
+
+\sol{B2.16}{$e^x$ è strettamente crescente; $e^{-x}$ è strettamente decrescente, quindi $-e^{-x}$ è strettamente crescente. La somma di due funzioni strettamente crescenti è strettamente crescente, e dividere per $2>0$ conserva la monotonia: $\sinh$ è strettamente crescente.
+$\sinh(-x)=\frac{e^{-x}-e^x}2=-\sinh x$: dispari.}
+
+\sol{B2.17}{\textbf{Iniettiva}: per $0\le x_1<x_2$, $\cosh x_2-\cosh x_1=\frac{(e^{x_2}-e^{x_1})(1-e^{-x_1-x_2})}{2}>0$ (verifica sviluppando; entrambi i fattori sono positivi perché $x_1+x_2>0$). \textbf{Suriettiva e formula}: dato $y\ge1$, $\cosh x=y\iff e^{2x}-2ye^x+1=0\iff z^2-2yz+1=0$ con $z=e^x$; $z=y\pm\sqrt{y^2-1}$, entrambe positive. Per $x\ge0$ serve $z=e^x\ge1$: poiché $(y+\sqrt{y^2-1})(y-\sqrt{y^2-1})=1$, la radice $\ge1$ è $y+\sqrt{y^2-1}$. Quindi $x=\ln(y+\sqrt{y^2-1})$, unico in $[0,+\infty[$. \hfill$\square$}
+
+\sol{B2.18}{$\tanh x=\frac{e^{2x}-1}{e^{2x}+1}=1-\frac{2}{e^{2x}+1}$. Poiché $e^{2x}+1>1$, $0<\frac2{e^{2x}+1}<2$, quindi $-1<\tanh x<1$.
+\textbf{Inversa}: dato $|y|<1$, $y=\frac{e^{2x}-1}{e^{2x}+1}\iff y(e^{2x}+1)=e^{2x}-1\iff e^{2x}(1-y)=1+y\iff e^{2x}=\frac{1+y}{1-y}$ (positivo perché $|y|<1$) $\iff x=\frac12\ln\frac{1+y}{1-y}$. Ogni $y\in]-1,1[$ ha un'unica controimmagine: $\tanh(\R)=]-1,1[$ e la formula vale. \hfill$\square$}
+
+\sol{B2.19}{$f(2)=f(\frac12)=\frac52$: non iniettiva su $]0,+\infty[$.
+Per $1\le x_1<x_2$: $f(x_2)-f(x_1)=(x_2-x_1)+\frac{x_1-x_2}{x_1x_2}=(x_2-x_1)\Big(1-\frac1{x_1x_2}\Big)>0$, perché $x_2-x_1>0$ e $x_1x_2>1$. Strettamente crescente, quindi iniettiva su $[1,+\infty[$.}
+
+\sol{B2.20}{È strettamente crescente (A11.20), quindi iniettiva. Suriettiva: dato $y\ge0$, $x=\sqrt y$ dà $x|x|=y$; dato $y<0$, $x=-\sqrt{-y}$ dà $x|x|=-\sqrt{-y}\sqrt{-y}=y$. Inversa:
+\[ f^{-1}(y)=\begin{cases}\sqrt y&y\ge0\\-\sqrt{-y}&y<0\end{cases}\ =\ \sgn(y)\sqrt{|y|}. \]}
+
+\sol{B2.21}{Definizioni e dimostrazione: Corso, \S\ref{C-sec:B2} e p.~\pageref{C-dim:monotonainiettiva}.
+\textbf{Viceversa falso}: $f(x)=\frac1x$ su $\R\setminus\{0\}$ è iniettiva ma non monotona ($-1<1$ e $f(-1)<f(1)$, mentre $1<2$ e $f(1)>f(2)$).
+\textbf{Griglia}: definizioni con i quantificatori; nella dimostrazione ``siano $x_1\ne x_2$, WLOG $x_1<x_2$''; conclusione $f(x_1)\ne f(x_2)$; caso decrescente citato; controesempio per il viceversa.}
+
+\sol{B2.22}{Corso, \S\ref{C-sec:B2}: definizioni, identità $(\cosh x-\sinh x)(\cosh x+\sinh x)=e^{-x}e^x=1$, e formula $\settsh y=\ln(y+\sqrt{y^2+1})$ (p.~\pageref{C-dim:settsh}).
+\textbf{Griglia}: moltiplicazione per $2e^x>0$; sostituzione $z=e^x$; calcolo di $\Delta$; scarto di $z_1<0$ motivato con $\sqrt{1+y^2}>|y|$; $z_2>0$; conclusione con il logaritmo.}
+
+\sol{B2.23}{Definizioni: Corso, \S\ref{C-sec:B2}. Esempi: $x^2$ pari, $x^3$ dispari, $\sin x$ periodica ($2\pi$), $\arctan x$ limitata.
+Se $f,g$ dispari: $(fg)(-x)=f(-x)g(-x)=(-f(x))(-g(x))=f(x)g(x)$: pari. Se $f$ pari e $g$ dispari: $(fg)(-x)=f(x)(-g(x))=-(fg)(x)$: dispari. (Il dominio comune è simmetrico.)}
+
+\sol{B2.24}{Dominio: $x\ne\frac\pi2+k\pi$. Periodo $\pi$ (quello di $\tan$). Per $x\in]-\frac\pi2,\frac\pi2[$ vale $\arctan(\tan x)=x$; su $]\frac\pi2,\frac32\pi[$ vale $x-\pi$, ecc. In generale $f(x)=x-k\pi$ per $x\in]-\frac\pi2+k\pi,\frac\pi2+k\pi[$.
+Il grafico è a ``dente di sega'': segmenti di pendenza $1$ da $(-\frac\pi2+k\pi,-\frac\pi2)$ a $(\frac\pi2+k\pi,\frac\pi2)$, estremi esclusi. Nei punti $\frac\pi2+k\pi$ la funzione non è definita; i limiti laterali sono $\frac\pi2$ (da sinistra) e $-\frac\pi2$ (da destra).}
+
+\sol{B2.25}{Dominio: $\sinh x\ne0\iff x\ne0$. $\coth=\frac1{\tanh}$ è dispari (reciproco di una dispari). Segno: quello di $x$. Poiché $\tanh x\in]0,1[$ per $x>0$, $\coth x=\frac1{\tanh x}\in]1,+\infty[$; per $x<0$, $\coth x\in]-\infty,-1[$. Immagine: $]-\infty,-1[\cup]1,+\infty[$.
+Grafico: per $x>0$ decresce da valori grandissimi (vicino a $0^+$) verso $1$; asintoti $x=0$ (verticale) e $y=\pm1$ (orizzontali); per $x<0$ si ottiene per simmetria rispetto all'origine.}
+
+\sol{B2.26}{$\sqrt{x^2+1}>\sqrt{x^2}=|x|\ge-x$, quindi $x+\sqrt{x^2+1}>0$ per ogni $x$: dominio $\R$.
+$f(-x)=\ln\big(-x+\sqrt{x^2+1}\big)$. Moltiplicando e dividendo per il coniugato: $-x+\sqrt{x^2+1}=\frac{(x^2+1)-x^2}{x+\sqrt{x^2+1}}=\frac1{x+\sqrt{x^2+1}}$. Quindi $f(-x)=\ln\frac1{x+\sqrt{x^2+1}}=-f(x)$: dispari.
+È $\settsh x$ (formula \Dm\ del Corso), coerente con il fatto che $\sinh$ è dispari.}

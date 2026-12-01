@@ -1,0 +1,134 @@
+% ---------------- Soluzioni A11 ----------------
+\sol{A11.1}{\begin{itemize}
+\item $\frac{x+1}{x^2-4}$: $x^2-4\ne0\iff\boxed{x\ne\pm2}$.
+\item $\sqrt{x-1}+\frac1x$: $x-1\ge0$ e $x\ne0$; la prima implica già la seconda: $\boxed{[1,+\infty[}$.
+\item $\ln(x+3)$: $x+3>0\iff\boxed{x>-3}$.
+\end{itemize}}
+
+\sol{A11.2}{\begin{itemize}
+\item $x^2-4\ge0\iff\boxed{x\le-2\ \vee\ x\ge2}$.
+\item $e^x\ne e\iff\boxed{x\ne1}$.
+\item $-1\le x-1\le1\iff\boxed{0\le x\le2}$.
+\end{itemize}}
+
+\sol{A11.3}{Tutti i domini sono $\R$, simmetrico.
+\begin{itemize}
+\item $(-x)^3-(-x)=-(x^3-x)$: \textbf{dispari}.
+\item $(-x)^2+\cos(-x)=x^2+\cos x$: \textbf{pari}.
+\item $f(x)=x+1$: $f(1)=2$, $f(-1)=0$. Non è pari ($0\ne2$) né dispari ($0\ne-2$): \textbf{nessuna}.
+\item $(-x)\sin(-x)=(-x)(-\sin x)=x\sin x$: \textbf{pari} (prodotto di due dispari).
+\item $e^{-1}\ne e$ e $e^{-1}\ne-e$: \textbf{nessuna}.
+\end{itemize}}
+
+\sol{A11.4}{$x^2+1$: traslata in su di $1$; $(x-2)^2$: traslata a destra di $2$ (vertice $(2,0)$); $-x^2$: ribaltata rispetto all'asse $x$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=7cm,height=5.5cm,xmin=-3,xmax=4.5,ymin=-4,ymax=5,samples=100,
+ legend style={font=\footnotesize,at={(1.05,1)},anchor=north west}]
+\addplot[very thick,teoria,domain=-2.2:2.2]{x^2}; \addlegendentry{$x^2$}
+\addplot[very thick,semplice,domain=-2:2]{x^2+1}; \addlegendentry{$x^2+1$}
+\addplot[very thick,esempio,domain=-0.2:4.2]{(x-2)^2}; \addlegendentry{$(x-2)^2$}
+\addplot[very thick,errore,domain=-2:2]{-x^2}; \addlegendentry{$-x^2$}
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+
+\sol{A11.5}{\begin{itemize}
+\item $\ln x$: dominio $]0,+\infty[$, asintoto verticale $x=0$, zero in $x=1$.
+\item $\ln(x+1)$: traslato a \emph{sinistra} di $1$; dominio $]-1,+\infty[$, asintoto $x=-1$, zero in $x=0$.
+\item $|\ln x|$: la parte per $0<x<1$ (negativa) si ribalta sopra; punto angoloso in $(1,0)$; asintoto $x=0$.
+\item $\ln|x|$: pari, dominio $\R\setminus\{0\}$; per $x>0$ coincide con $\ln x$, per $x<0$ è il simmetrico; asintoto $x=0$.
+\end{itemize}
+(Vedi la figura nel Corso, \S\ref{C-sec:A11}.)}
+
+\sol{A11.6}{\begin{itemize}
+\item $x^2\ge0$, quindi $x^2+1\ge1$, e ogni $y\ge1$ si ottiene con $x=\sqrt{y-1}$: $\boxed{[1,+\infty[}$.
+\item $e^x$ assume tutti i valori di $]0,+\infty[$, quindi $e^x-2$ quelli di $\boxed{]-2,+\infty[}$.
+\item $\boxed{[-3,3]}$.\quad $\arctan$: $\boxed{]-\frac\pi2,\frac\pi2[}$ (estremi esclusi: sono asintoti, mai raggiunti).
+\end{itemize}}
+
+\sol{A11.7}{Argomento $>0$: $\frac{2x+1}{x-3}>0$. $N>0\iff x>-\frac12$; $D>0\iff x>3$. Segno: $+$ per $x<-\frac12$, $-$ tra $-\frac12$ e $3$, $+$ per $x>3$.
+$\boxed{D=\left]-\infty,-\frac12\right[\cup\,]3,+\infty[}$.}
+
+\sol{A11.8}{$\frac{x^2-1}{x-2}\ge0$: punti $-1,1$ (zeri del numeratore) e $2$ (escluso).
+Segno: $x<-1$: $(+)/(-)=-$;\ $]-1,1[$: $(-)/(-)=+$;\ $]1,2[$: $(+)/(-)=-$;\ $x>2$: $+$.
+$\boxed{D=[-1,1]\cup\,]2,+\infty[}$.}
+
+\sol{A11.9}{Sistema: $x>0$ (log), $4-x\ge0\iff x\le4$ (radice), $x\ne1$ (denominatore).
+$\boxed{D=\,]0,1[\,\cup\,]1,4]}$.}
+
+\sol{A11.10}{$x+1>0$ (log) e $\ln(x+1)\ne0\iff x+1\ne1\iff x\ne0$. $\boxed{D=\,]-1,0[\,\cup\,]0,+\infty[}$.}
+
+\sol{A11.11}{\textbf{$|x^2-4|$}: la parabola $x^2-4$ è negativa tra $-2$ e $2$; quella parte si ribalta sopra (diventa $4-x^2$, con massimo $4$ in $0$). Punti angolosi in $\pm2$.\\
+\textbf{$x^2-4|x|$}: è $g(|x|)$ con $g(x)=x^2-4x$. Per $x\ge0$: parabola con zeri $0$ e $4$, vertice $(2,-4)$; poi si ribalta a sinistra (funzione pari): zeri $-4,0,4$, minimi in $\pm2$ di valore $-4$, punto angoloso in $0$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=6.5cm,height=5cm,xmin=-5,xmax=5,ymin=-5,ymax=6,samples=200,title={\footnotesize $|x^2-4|$}]
+\addplot[very thick,teoria,domain=-3.2:3.2]{abs(x^2-4)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,width=6.5cm,height=5cm,xmin=-5,xmax=5,ymin=-5,ymax=6,samples=200,title={\footnotesize $x^2-4|x|$}]
+\addplot[very thick,errore,domain=-4.9:4.9]{x^2-4*abs(x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+
+\sol{A11.12}{\begin{itemize}
+\item $e^{-x}$: simmetrico di $e^x$ rispetto all'asse $y$; passa per $(0,1)$, decrescente, asintoto $y=0$ per $x\to+\infty$.
+\item $2-e^x$: $e^x$ ribaltato ($-e^x$) e alzato di $2$; asintoto $y=2$ per $x\to-\infty$; passa per $(0,1)$; si annulla per $e^x=2$, cioè $x=\ln2$; decrescente.
+\item $e^{|x|}$: pari; per $x\ge0$ è $e^x$, poi si ribalta; minimo $1$ in $x=0$ con punto angoloso; nessun asintoto.
+\end{itemize}}
+
+\sol{A11.13}{È $\frac1x$ traslata a destra di $1$ e in su di $2$. Dominio $\R\setminus\{1\}$, immagine $\R\setminus\{2\}$ (perché $\frac1{x-1}$ assume tutti i valori tranne $0$), asintoti $\boxed{x=1,\ y=2}$. Intersezioni: con l'asse $y$ in $(0,1)$; con l'asse $x$: $\frac1{x-1}=-2\iff x=\frac12$.}
+
+\sol{A11.14}{Dominio: $\frac{1-x}{1+x}>0$, numeratore e denominatore concordi: $\boxed{-1<x<1}$, simmetrico.
+$f(-x)=\ln\frac{1+x}{1-x}=\ln\Big(\frac{1-x}{1+x}\Big)^{-1}=-\ln\frac{1-x}{1+x}=-f(x)$: $f$ è \textbf{dispari}.}
+
+\sol{A11.15}{Servono $x^2-3>0$ (log) e $\ln(x^2-3)\ge0\iff x^2-3\ge1\iff x^2\ge4$. La seconda implica la prima.
+$\boxed{D=\,]-\infty,-2]\cup[2,+\infty[}$.}
+
+\sol{A11.16}{Servono $x\ne-1$ e $-1\le\frac{x-1}{x+1}\le1$.
+\begin{itemize}
+\item $\frac{x-1}{x+1}\le1\iff\frac{x-1-(x+1)}{x+1}\le0\iff\frac{-2}{x+1}\le0\iff x+1>0\iff x>-1$ (numeratore negativo: serve denominatore positivo).
+\item $\frac{x-1}{x+1}\ge-1\iff\frac{2x}{x+1}\ge0\iff x<-1\ \vee\ x\ge0$.
+\end{itemize}
+Intersezione: $\boxed{D=[0,+\infty[}$.}
+
+\sol{A11.17}{Servono $x-3>0$, $\ln(x-3)\ge0\iff x\ge4$, e $x^2-25\ne0\iff x\ne\pm5$.
+$\boxed{D=[4,5[\,\cup\,]5,+\infty[}$.}
+
+\sol{A11.18}{\begin{itemize}
+\item $\sin^2x=\frac{1-\cos2x}2$ ha periodo $\boxed\pi$.
+\item $|\sin x|$: $|\sin(x+\pi)|=|-\sin x|=|\sin x|$, e nessun $T\in]0,\pi[$ funziona (in $]0,\pi[$ la funzione si annulla solo agli estremi): periodo $\boxed\pi$.
+\item $\cos x$ ha periodo $2\pi$, $\sin\frac x2$ ha periodo $4\pi$; il minimo comune multiplo è $\boxed{4\pi}$.
+\end{itemize}}
+
+\sol{A11.19}{$\cosh x$ è la media di $e^x$ ed $e^{-x}$: grafico a ``catenaria'', pari, minimo in $(0,1)$. $\sinh x$ è la semidifferenza: dispari, crescente, passa per l'origine, vicino a $\frac{e^x}2$ per $x$ grande e a $-\frac{e^{-x}}2$ per $x$ molto negativo.\\
+\textbf{$\cosh x\ge1$}: per A1.24 con $a=e^x$, $b=1$ si ha $e^x+\frac1{e^x}\ge2$, con uguaglianza solo se $e^x=1$, cioè $x=0$. Dividendo per $2$: $\cosh x\ge1$, con $\cosh x=1\iff x=0$. In alternativa: $e^x+e^{-x}-2=\big(e^{x/2}-e^{-x/2}\big)^2\ge0$.}
+
+\sol{A11.20}{$f(x)=x^2$ per $x\ge0$, $f(x)=-x^2$ per $x<0$. Il grafico è il ramo destro di $y=x^2$ unito al ramo sinistro di $y=-x^2$.
+\textbf{Dispari}: $f(-x)=(-x)|-x|=-x|x|=-f(x)$.
+\textbf{Strettamente crescente}: siano $x_1<x_2$.
+\begin{itemize}
+\item Se $0\le x_1<x_2$: $x_1^2<x_2^2$ (regola (6) del \S\ref{C-sub:ordine}), cioè $f(x_1)<f(x_2)$.
+\item Se $x_1<x_2\le0$: $|x_1|>|x_2|\ge0$, quindi $x_1^2>x_2^2$ e $-x_1^2<-x_2^2$.
+\item Se $x_1<0<x_2$: $f(x_1)<0<f(x_2)$.
+\end{itemize}
+In ogni caso $f(x_1)<f(x_2)$. \hfill$\square$}
+
+\sol{A11.21}{Condizioni: $|x|-2\ne0$ e $\frac{2|x|-2}{|x|-2}>0$. Pongo $t=|x|\ge0$: $\frac{2t-2}{t-2}>0$. $N>0\iff t>1$; $D>0\iff t>2$. La frazione è positiva per $t<1$ o $t>2$.
+Torno a $x$: $|x|<1$ oppure $|x|>2$:
+\[ \boxed{D=\,]-\infty,-2[\,\cup\,]-1,1[\,\cup\,]2,+\infty[}. \]
+\textbf{Simmetrie}: $D$ è simmetrico e $f$ dipende da $x$ solo attraverso $|x|$, quindi $f(-x)=f(x)$: $f$ è \textbf{pari}. (Soluzione ufficiale: $D=]-\infty,-2b[\cup]-b,b[\cup]2b,+\infty[$ con $b=1$.)}
+
+\sol{A11.22}{È l'esempio del Corso: $\frac{x(x+4)^2}{x-2}\ge0$. Il fattore $(x+4)^2\ge0$ si annulla in $-4$; altrove il segno è quello di $\frac{x}{x-2}$, che è $\ge0$ per $x\le0$ o $x>2$. Il punto $x=-4$ annulla la frazione ed è già incluso in $x\le0$.
+$\boxed{D=\,]-\infty,0]\cup\,]2,+\infty[}$.
+Attenzione: se il fattore al quadrato avesse annullato la frazione in un punto della zona negativa, quel punto isolato andava aggiunto.}
+
+\sol{A11.23}{\textbf{Dominio}: serve $\cosh(2x)+5|x|>0$. Poiché $\cosh t\ge1$ per ogni $t$ e $5|x|\ge0$, l'argomento è $\ge1>0$ per ogni $x$: $\boxed{D=\R}$.\\
+\textbf{Segno}: l'argomento è $\ge1$, quindi $f(x)=\log(\dots)\ge\log1=0$. Vale $f(x)=0$ se e solo se l'argomento vale $1$, cioè $\cosh2x=1$ e $|x|=0$: solo per $x=0$. Quindi $\boxed{f(0)=0,\ f>0\ \text{per}\ x\ne0}$.\\
+\textbf{Simmetrie}: $\cosh(-2x)=\cosh2x$ e $|-x|=|x|$, quindi $f$ è \textbf{pari}.}
+
+\sol{A11.24}{È l'esempio del Corso (e la soluzione ufficiale): $x\ne-3$ e $|x+2|\le|x+3|$; elevando al quadrato $x\ge-\frac52$.
+$\boxed{D=\left[-\frac52,+\infty\right[}$. Il dominio non è simmetrico: $f$ non è né pari né dispari.}

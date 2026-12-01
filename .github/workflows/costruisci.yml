@@ -1,0 +1,60 @@
+# Ogni volta che aggiungi o cambi i file di una materia (cartella materie/),
+# questo automatismo converte LaTeX e PDF nei dati dell'app e aggiorna il sito.
+name: Costruisci le materie
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'materie/**'
+      - 'tools/**'
+      - '.github/workflows/costruisci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: costruisci
+  cancel-in-progress: false
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Programmi per convertire (pandoc, LaTeX, PDF)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends pandoc poppler-utils \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended texlive-lang-italian lmodern > /dev/null
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: KaTeX per le formule
+        run: cd tools && npm install --no-audit --no-fund
+
+      - name: Converti le materie
+        run: python3 tools/build.py .
+
+      - name: Salva i dati generati
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A materie sw.js
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento nei dati."
+          else
+            git commit -m "Dati delle materie aggiornati"
+            git push
+          fi
+
+      - name: Aggiorna il sito
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages si aggiornerà da solo."

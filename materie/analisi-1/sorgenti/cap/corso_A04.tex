@@ -1,0 +1,114 @@
+% =====================================================================
+\section{Equazioni}\label{sec:A4}
+% =====================================================================
+Trovare gli zeri è il primo passo di quasi tutto: zeri di una funzione nello studio di funzione,
+punti stazionari ($f'(x)=0$), radici dell'equazione caratteristica nelle equazioni differenziali,
+soluzioni costanti delle equazioni a variabili separabili.
+
+\subsection{Principi di equivalenza}
+\begin{teorema}[cosa si può fare a un'equazione senza cambiarne le soluzioni]
+\begin{enumerate}[label=(\arabic*)]
+\item sommare a entrambi i membri la stessa quantità (anche un'espressione in $x$ definita ovunque);
+\item moltiplicare o dividere entrambi i membri per un numero \textbf{diverso da zero}.
+\end{enumerate}
+Operazioni \textbf{pericolose}:
+\begin{itemize}
+\item dividere per un'espressione che può valere $0$ (si \emph{perdono} soluzioni): da $x^2=x$ dividendo per $x$ si ottiene solo $x=1$ e si perde $x=0$;
+\item elevare al quadrato (si possono \emph{aggiungere} soluzioni false, cap.~A7);
+\item moltiplicare per un denominatore che contiene $x$ (si possono aggiungere soluzioni escluse dal dominio).
+\end{itemize}
+\end{teorema}
+
+\subsection{Primo e secondo grado}
+\begin{teorema}[equazione di primo grado $ax=b$]
+Se $a\ne0$: un'unica soluzione $x=\frac ba$. Se $a=0$ e $b=0$: \emph{indeterminata} (ogni $x$ è soluzione). Se $a=0$ e $b\ne0$: \emph{impossibile}.
+\end{teorema}
+\begin{teorema}[equazione di secondo grado $ax^2+bx+c=0$, $a\ne0$]
+Posto $\Delta=b^2-4ac$:
+\begin{itemize}
+\item $\Delta>0$: due soluzioni $\ x_{1,2}=\dfrac{-b\pm\sqrt\Delta}{2a}$;
+\item $\Delta=0$: una soluzione doppia $\ x=-\dfrac b{2a}$;
+\item $\Delta<0$: nessuna soluzione reale.
+\end{itemize}
+Se $b=2b'$ è pari conviene la \textbf{formula ridotta} $x_{1,2}=\dfrac{-b'\pm\sqrt{b'^2-ac}}{a}$.\\
+\textbf{Relazioni di Viète}: se $x_1,x_2$ sono le radici, $x_1+x_2=-\dfrac ba$ e $x_1x_2=\dfrac ca$.
+\end{teorema}
+\begin{metodo}[equazioni incomplete: non usare la formula]
+\begin{itemize}
+\item $ax^2+bx=0$ (\emph{spuria}): raccogli, $x(ax+b)=0$, quindi $x=0$ o $x=-\frac ba$.
+\item $ax^2+c=0$ (\emph{pura}): $x^2=-\frac ca$; se $-\frac ca>0$ allora $x=\pm\sqrt{-\frac ca}$ (\textbf{due} soluzioni), altrimenti nessuna.
+\end{itemize}
+\end{metodo}
+
+\subsection{Legge di annullamento del prodotto e grado superiore}
+\begin{teorema}[annullamento del prodotto]
+$A\cdot B=0\iff A=0\ \text{oppure}\ B=0$. Vale \emph{solo} con lo zero a secondo membro.
+\end{teorema}
+\begin{metodo}[equazioni di grado $\ge3$]
+Porta tutto a primo membro, \textbf{scomponi} (raccoglimenti, prodotti notevoli, Ruffini: cap.~A2) e
+applica l'annullamento del prodotto. Per le \textbf{biquadratiche} $ax^4+bx^2+c=0$ (e in generale per
+$ax^{2n}+bx^n+c=0$) poni $t=x^2$ (o $t=x^n$), risolvi in $t$ e torna a $x$.
+\end{metodo}
+\begin{esempio}
+$x^4-5x^2+4=0$: con $t=x^2$, $t^2-5t+4=0$, $t=1$ o $t=4$. Da $x^2=1$: $x=\pm1$; da $x^2=4$: $x=\pm2$. Quattro soluzioni.
+\end{esempio}
+
+\subsection{Equazioni fratte}
+\begin{metodo}[equazioni con l'incognita al denominatore]
+\begin{enumerate}
+\item Scomponi i denominatori e scrivi le \textbf{C.E.} (denominatori $\ne0$).
+\item Porta tutto allo stesso denominatore e moltiplica per esso (lecito \emph{solo} dentro le C.E.).
+\item Risolvi l'equazione intera ottenuta.
+\item \textbf{Scarta} le soluzioni che violano le C.E.
+\end{enumerate}
+\end{metodo}
+\begin{esempio}
+$\dfrac2{x-1}-\dfrac1{x+1}=\dfrac4{x^2-1}$. C.E.: $x\ne\pm1$. Moltiplico per $(x-1)(x+1)$:
+$2(x+1)-(x-1)=4$, cioè $x+3=4$, $x=1$. Ma $x=1$ viola le C.E.: l'equazione è \textbf{impossibile}.
+\end{esempio}
+
+\subsection{Sistemi lineari}
+\begin{metodo}[sostituzione e riduzione]
+\textbf{Sostituzione}: ricava un'incognita da un'equazione e sostituiscila nelle altre.
+\textbf{Riduzione}: somma o sottrai multipli delle equazioni per eliminare un'incognita.
+Un sistema lineare può essere \emph{determinato} (una soluzione), \emph{impossibile} (nessuna:
+ad esempio $x+y=3$ e $2x+2y=7$) o \emph{indeterminato} (infinite: le equazioni sono proporzionali).
+\end{metodo}
+\begin{esempio}
+$\begin{cases}2x+y=5\\ x-3y=-1\end{cases}$: dalla prima $y=5-2x$; nella seconda $x-15+6x=-1$, $x=2$, $y=1$.
+\end{esempio}
+Ti serviranno nei problemi di Cauchy per le equazioni del secondo ordine (cap.~B8): due condizioni
+iniziali danno un sistema $2\times2$ nelle costanti $c_1,c_2$.
+
+\subsection{Equazioni con parametro}
+\begin{metodo}[discutere al variare di un parametro]
+Tratta il parametro come un numero fissato e chiediti \emph{per quali valori} cambia la natura
+dell'equazione: coefficiente di grado massimo nullo, segno di $\Delta$, denominatori nulli.
+Esamina i casi separatamente e scrivi la risposta caso per caso.
+\end{metodo}
+\begin{esempio}
+$(k-1)x=k^2-1$. Se $k\ne1$ divido per $k-1\ne0$: $x=\frac{(k-1)(k+1)}{k-1}=k+1$. Se $k=1$ l'equazione è $0\cdot x=0$: indeterminata.
+\end{esempio}
+È lo stesso ragionamento per casi dell'esercizio del compitino con $\alpha$.
+
+\subsection{Cenno: radici complesse}
+Se $\Delta<0$ non ci sono radici reali. Introducendo il numero $i$ con $i^2=-1$ si scrive
+$\sqrt{\Delta}=i\sqrt{|\Delta|}$ e la formula risolutiva dà due radici \emph{complesse coniugate}:
+\[ \lambda^2+2\lambda+5=0:\quad \lambda=\frac{-2\pm\sqrt{-16}}{2}=\frac{-2\pm4i}{2}=-1\pm2i. \]
+Ti servirà solo nel cap.~B8 (equazioni differenziali lineari del secondo ordine), dove la parte reale
+$-1$ e la parte immaginaria $2$ danno le soluzioni $e^{-t}\cos2t$ ed $e^{-t}\sin2t$.
+
+\begin{errori}
+\begin{itemize}
+\item $x^2=9\Rightarrow x=3$ \textbf{NO}: $x=\pm3$.
+\item Dividere per $x$ (o per un'espressione in $x$) e perdere la soluzione che la annulla.
+\item $(x-2)(x-3)=2\Rightarrow x-2=2$ o $x-3=2$ \textbf{NO}: l'annullamento del prodotto vale solo con $0$. Sviluppa e risolvi.
+\item Non scartare le soluzioni escluse dalle C.E. nelle equazioni fratte.
+\item Sbagliare il segno di $-b$ nella formula: per $x^2-7x+10$ si ha $-b=+7$.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A4.1}{A4.24}
+Gli esercizi \ref{E-es:A4.21}--\ref{E-es:A4.23} vengono da passaggi dei temi d'esame (gennaio 2026): punti stazionari, equazione caratteristica, soluzioni costanti.
+\end{collegamento}

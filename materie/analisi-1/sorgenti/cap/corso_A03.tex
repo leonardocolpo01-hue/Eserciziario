@@ -1,0 +1,97 @@
+% =====================================================================
+\section{Radicali}\label{sec:A3}
+% =====================================================================
+Due errori del tuo test vengono da qui: il dominio di $\sqrt{x-4}$ (hai scritto $x\ne4$ invece di
+$x\ge4$) e $\sqrt{x^2}=x$ (è $|x|$). Il secondo è anche uno dei quattro errori ricorrenti nei temi
+d'esame del tuo corso: $\sqrt{x^2+\dots}\sim|x|=-x$ per $x\to-\infty$.
+
+\subsection{Definizione e condizioni di esistenza}
+\begin{definizione}[radice $n$-esima]
+\begin{itemize}
+\item $n$ \textbf{pari}: per $a\ge0$, $\sqrt[n]a$ è l'unico numero $b\ge0$ tale che $b^n=a$. Se $a<0$ la radice \emph{non esiste} in $\R$.
+\item $n$ \textbf{dispari}: per ogni $a\in\R$, $\sqrt[n]a$ è l'unico $b\in\R$ tale che $b^n=a$ (es.\ $\sqrt[3]{-8}=-2$).
+\end{itemize}
+\end{definizione}
+\begin{teorema}[condizioni di esistenza]
+\begin{itemize}
+\item $\sqrt[n]{A(x)}$ con $n$ pari esiste se e solo se $A(x)\ge0$ \quad (\textbf{maggiore o uguale}).
+\item $\sqrt[n]{A(x)}$ con $n$ dispari esiste ovunque esista $A(x)$.
+\item $\dfrac1{\sqrt{A(x)}}$ esiste se e solo se $A(x)>0$ \quad (radice al denominatore: $\ge0$ e $\ne0$).
+\end{itemize}
+\end{teorema}
+\begin{semplice}
+Le tre condizioni di dominio che userai sempre sono diverse e non vanno confuse:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+denominatore & $B(x)\ne0$ & (si esclude un punto)\\
+radice pari & $A(x)\ge0$ & (lo zero va bene: $\sqrt0=0$)\\
+logaritmo & $A(x)>0$ & (lo zero non va bene: $\log0$ non esiste)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{semplice}
+
+\subsection{La radice di un quadrato}
+\begin{teorema}[fondamentale]
+Per ogni $a\in\R$:\qquad $\sqrt{a^2}=|a|$, \quad e più in generale $\sqrt[n]{a^n}=|a|$ se $n$ pari, $\sqrt[n]{a^n}=a$ se $n$ dispari.\\
+Invece $(\sqrt a)^2=a$ \emph{solo} per $a\ge0$ (per $a<0$ il primo membro non esiste).
+\end{teorema}
+\begin{esempio}
+Con $a=-3$: $\sqrt{(-3)^2}=\sqrt9=3=|-3|$, non $-3$. Quindi $\sqrt{x^2}=x$ è vero solo per $x\ge0$, mentre per $x<0$ si ha $\sqrt{x^2}=-x$ (che è positivo).
+\end{esempio}
+
+\subsection{Proprietà}
+\begin{teorema}[per $a,b\ge0$ e $n,m\ge1$]
+\[
+\sqrt[n]{ab}=\sqrt[n]a\,\sqrt[n]b,\qquad \sqrt[n]{\frac ab}=\frac{\sqrt[n]a}{\sqrt[n]b}\ (b>0),\qquad
+\big(\sqrt[n]a\big)^m=\sqrt[n]{a^m},\qquad \sqrt[m]{\sqrt[n]a}=\sqrt[mn]a.
+\]
+\textbf{Non} esiste una regola per le somme: in generale $\sqrt{a+b}\ne\sqrt a+\sqrt b$ (es.\ $\sqrt{9+16}=5\ne7$).
+\end{teorema}
+
+\begin{metodo}[portare fuori e dentro il segno di radice]
+\textbf{Fuori}: $\sqrt{a^2b}=|a|\sqrt b$ (con $b\ge0$). Se sai che $a\ge0$ scrivi $a\sqrt b$, altrimenti tieni il valore assoluto.\\
+\textbf{Dentro}: si porta dentro solo un fattore \emph{positivo}: se $a\ge0$, $a\sqrt b=\sqrt{a^2b}$; se $a<0$, $a\sqrt b=-\sqrt{a^2b}$ (il segno meno resta fuori).
+\end{metodo}
+\begin{esempio}
+$\sqrt{18x^3}$ esiste per $x\ge0$; allora $\sqrt{9x^2\cdot2x}=3x\sqrt{2x}$ (senza valore assoluto perché $x\ge0$).
+Invece $\sqrt{x^2y}$ con $y\ge0$ e $x$ qualsiasi è $|x|\sqrt y$.
+\end{esempio}
+
+\subsection{Razionalizzazione}
+\begin{metodo}[togliere le radici dal denominatore]
+\begin{itemize}
+\item $\dfrac{a}{\sqrt b}=\dfrac{a\sqrt b}{b}$\qquad (moltiplico sopra e sotto per $\sqrt b$).
+\item $\dfrac{a}{\sqrt b\pm\sqrt c}=\dfrac{a(\sqrt b\mp\sqrt c)}{b-c}$\qquad (moltiplico per il \textbf{coniugato}, uso $(x+y)(x-y)=x^2-y^2$).
+\item $\dfrac{1}{\sqrt[3]b-1}$: si usa $x^3-1=(x-1)(x^2+x+1)$ con $x=\sqrt[3]b$.
+\end{itemize}
+\end{metodo}
+\begin{esempio}
+$\dfrac1{\sqrt5-2}=\dfrac{\sqrt5+2}{(\sqrt5-2)(\sqrt5+2)}=\dfrac{\sqrt5+2}{5-4}=\sqrt5+2$.
+\end{esempio}
+
+\begin{semplice}
+In Analisi il coniugato si usa \emph{al contrario}: si porta la differenza di radici al denominatore,
+perché lì diventa una \emph{somma}, che non dà più forme indeterminate. È esattamente l'esercizio F2
+del compitino:
+\[
+\sqrt{n^2+1}-n=\frac{(\sqrt{n^2+1}-n)(\sqrt{n^2+1}+n)}{\sqrt{n^2+1}+n}=\frac{n^2+1-n^2}{\sqrt{n^2+1}+n}=\frac{1}{\sqrt{n^2+1}+n}.
+\]
+A sinistra c'era ``$\infty-\infty$'' (forma indeterminata); a destra c'è $\frac{1}{\text{qualcosa di grande}}$.
+\end{semplice}
+
+\begin{errori}
+\begin{itemize}
+\item $\sqrt{x^2}=x$ \textbf{NO}: $\sqrt{x^2}=|x|$. Per $x<0$ vale $-x$.
+\item Dominio di $\sqrt{x-4}$: $x\ne4$ \textbf{NO}: $x-4\ge0$, cioè $x\ge4$. Il simbolo $\ne$ si usa per i denominatori.
+\item $\sqrt{a+b}=\sqrt a+\sqrt b$ \textbf{NO}. Anche $\sqrt{x^2+1}\ne x+1$.
+\item $-x\sqrt2=\sqrt{2x^2}$ per $x>0$ \textbf{NO}: un fattore negativo non entra sotto radice pari; $-x\sqrt2=-\sqrt{2x^2}$.
+\item Dimenticare che $\sqrt{\ \ }\ge0$: l'equazione $\sqrt{x+2}=-1$ non ha soluzioni, senza fare conti.
+\end{itemize}
+\end{errori}
+
+\begin{collegamento}
+\vaiesercizi{A3.1}{A3.24}
+Gli esercizi \ref{E-es:A3.21}--\ref{E-es:A3.23} sono esattamente i passaggi che servono per i limiti con radici (F2 del compitino) e per gli asintoti in $-\infty$.
+\end{collegamento}

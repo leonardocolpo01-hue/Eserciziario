@@ -1,0 +1,111 @@
+% ---------------- Soluzioni B1 ----------------
+\sol{B1.1}{$A\cup B=\{1,2,3,4,5\}$;\ $A\cap B=\{3,4\}$;\ $A\setminus B=\{1,2\}$;\ $B\setminus A=\{5\}$;
+\[ \{0,1\}\times\{a,b\}=\{(0,a),(0,b),(1,a),(1,b)\};\qquad \mathcal P(\{1,2\})=\{\emptyset,\{1\},\{2\},\{1,2\}\} \] ($2^2=4$ elementi; l'insieme vuoto e l'insieme stesso sono sempre presenti).}
+
+\sol{B1.2}{Si scambiano $\forall\leftrightarrow\exists$ (stesso ordine) e si nega la proprietà finale.
+\begin{enumerate}[label=(\alph*)]
+\item $\exists x\in\R,\ x^2<0$.
+\item $\forall n\in\N,\ n\le10$.
+\item $\exists\eps>0,\ \forall N\in\N,\ \exists n\ge N,\ |a_n-\ell|\ge\eps$. (La negazione di $<$ è $\ge$.)
+\end{enumerate}}
+
+\sol{B1.3}{\begin{enumerate}[label=(\alph*)]
+\item \textbf{Vera}: dato $x$, basta $y=x+1$.
+\item \textbf{Falsa}: la negazione $\forall y,\ \exists x,\ x\ge y$ è vera (basta $x=y$). Nessun numero è maggiore di tutti, in particolare di sé stesso.
+\item \textbf{Falsa}: per $n=0$ non esiste $m\in\N$ con $m<0$.
+\end{enumerate}}
+
+\sol{B1.4}{\begin{itemize}
+\item $[0,1[$: $\min=\inf=0$; $\sup=1$, non c'è massimo ($1\notin E$ e ogni $x<1$ di $E$ è superato da $\frac{x+1}2\in E$).
+\item $\{\frac1n:n\ge1\}=\{1,\frac12,\frac13,\dots\}$: $\max=\sup=1$; $\inf=0$, non c'è minimo ($0$ non è della forma $\frac1n$).
+\item $\N$: $\min=\inf=0$; non limitato superiormente, $\sup=+\infty$, niente massimo.
+\item $\{x^2<4\}=]-2,2[$: $\sup=2$, $\inf=-2$, né massimo né minimo.
+\end{itemize}}
+
+\sol{B1.5}{$1+4+9+16=30$;\ $1+2+4+8=15$ (anche $\frac{1-2^4}{1-2}=15$);\ $3+5+7+9=24$;\ somma di una costante con $100$ termini: $300$.}
+
+\sol{B1.6}{$5!=120$;\ $\frac{8!}{6!}=8\cdot7=56$;\ $\binom52=\frac{5\cdot4}{2}=10$;\ $\binom63=\frac{6\cdot5\cdot4}{3!}=20$;\ $\binom n1=n$;\ $\binom n{n-1}=\binom n1=n$.}
+
+\sol{B1.7}{\textbf{Controinversa}: ``se $n$ non è pari (è dispari) allora $n$ non è multiplo di $4$'': \textbf{vera}, perché equivalente all'originale, che è vera ($n=4k=2(2k)$).
+\textbf{Reciproca}: ``se $n$ è pari allora è multiplo di $4$'': \textbf{falsa}, controesempio $n=6$.}
+
+\sol{B1.8}{Basta un controesempio. Con $n=40$: $40^2+40+41=40\cdot41+41=41\cdot41=41^2$, che non è primo.
+(Anche $n=41$: $41^2+41+41=41\cdot43$.) Nota: l'affermazione è vera per $n=0,\dots,39$; provare tanti casi non dimostra niente.}
+
+\sol{B1.9}{Vedi l'esempio del Corso, \S\ref{C-sec:B1}. Riassunto: $a_n=\frac23-\frac{5}{3(3n+1)}$ è crescente, quindi \[ \boxed{\min E=\inf E=a_0=-1}. \]
+\textbf{Sup}: (i) $a_n<\frac23$ per ogni $n$; (ii) dato $\eps>0$,
+\[ a_n>\frac23-\eps\iff\frac5{3(3n+1)}<\eps\iff3n+1>\frac5{3\eps}, \]
+e un tale $n$ esiste per la proprietà archimedea. Quindi $\boxed{\sup E=\frac23}$ e, poiché $a_n<\frac23$ per ogni $n$, \textbf{non c'è massimo}.\\
+Verifica della scrittura: \[ \frac23-\frac5{3(3n+1)}=\frac{2(3n+1)-5}{3(3n+1)}=\frac{6n-3}{3(3n+1)}=\frac{2n-1}{3n+1}. \]}
+
+\sol{B1.10}{Separo indici pari e dispari.
+\begin{itemize}
+\item $n$ pari: $a_n=1+\frac1n$, decrescente: $a_2=\frac32$, $a_4=\frac54$, \dots, si avvicina a $1$ dall'alto.
+\item $n$ dispari: $a_n=-1+\frac1n$: $a_1=0$, $a_3=-\frac23$, $a_5=-\frac45$, \dots, decrescente verso $-1$.
+\end{itemize}
+Il più grande è $a_2=\frac32$: $\boxed{\max E=\sup E=\frac32}$. Tutti i termini sono $>-1$ e quelli dispari si avvicinano a $-1$:
+$\boxed{\inf E=-1}$, \textbf{non raggiunto} (niente minimo). Proprietà caratteristica: dato $\eps>0$, scelgo $n$ dispari con $\frac1n<\eps$: allora $a_n=-1+\frac1n<-1+\eps$.}
+
+\sol{B1.11}{$p(n):\ \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, $n_0=1$.
+\textbf{Base}: $1^2=1$ e $\frac{1\cdot2\cdot3}6=1$. \checkmark\\
+\textbf{Passo}: sia $n\ge1$ con $p(n)$ vera. Allora
+\[
+\begin{aligned}\sum_{k=1}^{n+1}k^2&=\sum_{k=1}^nk^2+(n+1)^2\overset{\text{ip.ind.}}=\frac{n(n+1)(2n+1)}6+(n+1)^2\\
+&=\frac{(n+1)\big[n(2n+1)+6(n+1)\big]}{6}=\frac{(n+1)(2n^2+7n+6)}6.\end{aligned}
+\]
+Poiché $2n^2+7n+6=(n+2)(2n+3)$, si ottiene $\dfrac{(n+1)(n+2)(2n+3)}6$, che è $p(n+1)$: infatti con $n+1$ al posto di $n$ la formula dà $(n+1)\big((n+1)+1\big)\big(2(n+1)+1\big)/6$. \hfill$\square$}
+
+\sol{B1.12}{\textbf{Induzione}: base $1=1^2$. Passo: $\sum_{k=1}^{n+1}(2k-1)=n^2+(2n+1)=(n+1)^2$. \checkmark\\
+\textbf{Senza induzione}: per linearità $\sum_{k=1}^n(2k-1)=2\sum_{k=1}^nk-\sum_{k=1}^n1=2\cdot\frac{n(n+1)}2-n=n^2$.}
+
+\sol{B1.13}{Progressione geometrica con $q=\frac12$, $n=10$: $\dfrac{1-(1/2)^{11}}{1-1/2}=2-\dfrac1{2^{10}}=\boxed{\dfrac{2047}{1024}}$.\\
+$\sum_{k=1}^n3^k=\sum_{k=0}^n3^k-1=\frac{3^{n+1}-1}{2}-1=\boxed{\frac{3^{n+1}-3}{2}}$. Controllo $n=1$: $3$. \checkmark}
+
+\sol{B1.14}{$(x+2)^4=\sum_{k=0}^4\binom4kx^{4-k}2^k=x^4+4\cdot2x^3+6\cdot4x^2+4\cdot8x+16=\boxed{x^4+8x^3+24x^2+32x+16}$.\\
+In $(2x-1)^5=\sum_k\binom5k(2x)^{5-k}(-1)^k$ il termine in $x^3$ ha $5-k=3$, cioè $k=2$: $\binom52\cdot8\cdot(-1)^2=\boxed{80}$.}
+
+\sol{B1.15}{\textbf{Lemma} ($n^2$ multiplo di $3\Rightarrow n$ multiplo di $3$), per controinversa: se $n$ non è multiplo di $3$, $n=3h+1$ o $n=3h+2$; allora $n^2=9h^2+6h+1=3(3h^2+2h)+1$ oppure $n^2=9h^2+12h+4=3(3h^2+4h+1)+1$: in entrambi i casi $n^2$ non è multiplo di $3$.\\
+\textbf{Teorema}, per assurdo: sia $\sqrt3=\frac mn$ con $m,n\ge1$ senza fattori comuni. Allora $m^2=3n^2$: $m^2$ multiplo di $3$, quindi $m=3k$; poi $9k^2=3n^2$, $n^2=3k^2$, quindi anche $n$ è multiplo di $3$. Fattore comune $3$: assurdo. \hfill$\square$}
+
+\sol{B1.16}{Per assurdo sia $r=\sqrt2+\sqrt3\in\Q$. Allora $r^2=2+2\sqrt6+3=5+2\sqrt6$, quindi $\sqrt6=\frac{r^2-5}2$. Il secondo membro è razionale (somme, prodotti e quozienti di razionali sono razionali), quindi $\sqrt6\in\Q$: assurdo. \hfill$\square$}
+
+\sol{B1.17}{$p(n):\ 2^n>n^2$, $n_0=5$. \textbf{Base}: $32>25$.
+\textbf{Passo}: sia $n\ge5$ con $2^n>n^2$. Allora $2^{n+1}=2\cdot2^n>2n^2$. Basta mostrare $2n^2\ge(n+1)^2$, cioè $n^2-2n-1\ge0$, vera per $n\ge3$ (radici $1\pm\sqrt2$, e $1+\sqrt2<3$). Quindi $2^{n+1}>(n+1)^2$. \hfill$\square$\\
+(Per $n=2,3,4$ la disuguaglianza è falsa: $4=4$, $8<9$, $16=16$. Per questo $n_0=5$.)}
+
+\sol{B1.18}{Base $n=1$: $1!=1\ge2^0=1$. Passo: se $n!\ge2^{n-1}$, allora $(n+1)!=(n+1)\,n!\ge(n+1)2^{n-1}\ge2\cdot2^{n-1}=2^n$, perché $n+1\ge2$. \hfill$\square$}
+
+\sol{B1.19}{(i) $\frac n{n+1}<1$ per ogni $n$ (numeratore minore del denominatore positivo): $1$ è maggiorante.
+(ii) Sia $\eps>0$. Cerco $n$ con $\frac n{n+1}>1-\eps\iff1-\frac1{n+1}>1-\eps\iff\frac1{n+1}<\eps\iff n+1>\frac1\eps$. Per la proprietà archimedea esiste $n\in\N$ con $n>\frac1\eps$, e allora anche $n+1>\frac1\eps$.
+Quindi $\sup E=1$. \textbf{Niente massimo}: $1\notin E$ perché $\frac n{n+1}=1$ è impossibile.}
+
+\sol{B1.20}{$x^2-3x+2<0\iff1<x<2$: $E=]1,2[$, $\boxed{\sup E=2,\ \inf E=1}$, né max né min.\\
+$F=\{x\in\Q:x^2<2\}=\Q\cap\,]-\sqrt2,\sqrt2[$: in $\R$, $\sup F=\sqrt2$ e $\inf F=-\sqrt2$, che \emph{non} appartengono a $F$ (sono irrazionali). Quindi $F$ non ha massimo né minimo. In $\Q$ il sup non esisterebbe: è l'esempio che mostra che $\Q$ non ha la proprietà dell'estremo superiore.}
+
+\sol{B1.21}{Per A6.20: $|x|-|y|\le|x-y|$. Scambiando i ruoli: $|y|-|x|\le|y-x|=|x-y|$, cioè $-(|x|-|y|)\le|x-y|$. Le due disuguaglianze insieme danno $-|x-y|\le|x|-|y|\le|x-y|$, cioè $\big||x|-|y|\big|\le|x-y|$. \hfill$\square$}
+
+\sol{B1.22}{$f(n)=\dfrac n2$ se $n$ è pari, $f(n)=-\dfrac{n+1}2$ se $n$ è dispari. Elenco: $f(0)=0$, $f(1)=-1$, $f(2)=1$, $f(3)=-2$, $f(4)=2$, \dots\\
+Iniettiva: i pari vanno nei $\ge0$, i dispari nei $<0$, e su ciascuna parte $f$ è iniettiva. Suriettiva: $m\ge0$ è $f(2m)$, $m<0$ è $f(-2m-1)$. Quindi biiettiva. \hfill$\square$}
+
+\sol{B1.23}{\textbf{Definizione}: se $E\ne\emptyset$ è limitato superiormente, $\sup E$ è il minimo dei maggioranti di $E$. \textbf{Proprietà caratteristica}: vedi Corso, \S\ref{C-sec:B1} (Teorema 1.9 della dispensa).\\
+\textbf{Calcolo}: $a_n=\frac{3n+2}{n+1}=3-\frac1{n+1}$, crescente. $\min E=\inf E=a_0=2$.
+Sup: (i) $a_n<3$; (ii) $a_n>3-\eps\iff\frac1{n+1}<\eps$, possibile per la proprietà archimedea. $\sup E=3$, non raggiunto, niente massimo.\\
+\textbf{Griglia di correzione}: definizione con ``minimo dei maggioranti'' e ipotesi ($E\ne\emptyset$, limitato); proprietà caratteristica con \emph{entrambe} le condizioni e i quantificatori nell'ordine giusto; nel calcolo, monotonia giustificata e verifica di (ii).}
+
+\sol{B1.24}{Enunciato e dimostrazione: Corso, p.~\pageref{C-dim:bernoulli}. \textbf{Applicazione}: con $x=\frac1n>-1$:
+$\left(1+\frac1n\right)^n\ge1+n\cdot\frac1n=2$. \hfill$\square$\\
+\textbf{Griglia}: quantificatori ($\forall n\in\N$, $\forall x>-1$); passo base; nel passo induttivo indicare che si moltiplica l'ipotesi induttiva per $1+x>0$ (qui si usa $x>-1$) e che $nx^2\ge0$.}
+
+\sol{B1.25}{Corso, p.~\pageref{C-dim:radice2}. \textbf{Griglia}: impostazione per assurdo; frazione \emph{ridotta ai minimi termini}; $m^2=2n^2$; giustificazione di ``$m^2$ pari $\Rightarrow m$ pari''; sostituzione $m=2k$; conclusione che anche $n$ è pari; contraddizione con l'ipotesi.}
+
+\sol{B1.26}{Enunciato e dimostrazione: Corso, p.~\pageref{C-dim:geom}. \textbf{Calcolo} con $q=-2$:
+\[ \sum_{k=2}^n(-2)^k=\sum_{k=0}^n(-2)^k-1-(-2)=\frac{1-(-2)^{n+1}}{3}+1=\boxed{\frac{4-(-2)^{n+1}}{3}}. \]
+Controllo $n=2$: $(-2)^2=4$ e $\frac{4+8}3=4$. \checkmark\ $n=3$: $4-8=-4$ e $\frac{4-16}3=-4$. \checkmark}
+
+\sol{B1.27}{Definizione: $A$ è numerabile se esiste una biiezione tra $\N$ e $A$. Dimostrazioni: Corso, p.~\pageref{C-dim:Qnum} e p.~\pageref{C-dim:Rnonnum}.
+\textbf{Griglia}: per $\Q$, i due passi (tabella con percorso diagonale ed eliminazione delle ripetizioni; poi alternanza $0,r_1,-r_1,\dots$); per $\R$, riduzione a $[0,1]$, ipotesi per assurdo di un elenco, costruzione di $r$ con cifra $n$-esima diversa da $a_{n,n}$, conclusione $r\ne r_n$ per ogni $n$.}
+
+\sol{B1.28}{\textbf{Telescopica}: $\frac1k-\frac1{k+1}=\frac{(k+1)-k}{k(k+1)}=\frac1{k(k+1)}$. Allora
+\[ \sum_{k=1}^n\Big(\frac1k-\frac1{k+1}\Big)=\Big(1-\frac12\Big)+\Big(\frac12-\frac13\Big)+\dots+\Big(\frac1n-\frac1{n+1}\Big)=1-\frac1{n+1}=\frac n{n+1}. \]
+\textbf{Induzione}: base $\frac12=\frac12$. Passo: $\frac n{n+1}+\frac1{(n+1)(n+2)}=\frac{n(n+2)+1}{(n+1)(n+2)}=\frac{(n+1)^2}{(n+1)(n+2)}=\frac{n+1}{n+2}$. \checkmark\\
+Nel cap.~B6: poiché $\frac n{n+1}\to1$, la serie $\sum_{k\ge1}\frac1{k(k+1)}$ converge e ha somma $1$ (serie di Mengoli).}

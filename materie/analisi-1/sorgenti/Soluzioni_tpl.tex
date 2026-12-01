@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\input{comune}
+\externaldocument[E-]{Esercizi}
+\externaldocument[C-]{Corso}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Analisi 1 -- Soluzioni}\lhead{\small\nouppercase{\leftmark}}\cfoot{\thepage}
+\renewcommand{\thesection}{A\arabic{section}}
+\makeatletter
+\long\def\deftesto#1#2#3{\expandafter\gdef\csname T@#1\endcsname{#3}\expandafter\gdef\csname L@#1\endcsname{#2}}
+\makeatother
+\renewcommand{\blocco}[1]{}
+\newcommand{\sol}[2]{%
+  \par\needspace{6\baselineskip}\medskip
+  \noindent\phantomsection{\large\bfseries Soluzione #1}\label{sol:#1}\ \ {\small\livello{\csname L@#1\endcsname}}%
+  \hfill{\small\color{link}testo: Esercizi p.~\pageref{E-es:#1}}\par\nopagebreak
+  \begin{tcolorbox}[colback=black!3,colframe=black!25,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,breakable]
+  \small\csname T@#1\endcsname\end{tcolorbox}
+  #2\par}
+\newcommand{\capitolo}[3]{\section{#2}\input{cap/testi_#3}\input{cap/sol_#3}}
+\begin{document}
+\input{cap/front_soluzioni}
+\tableofcontents
+\clearpage
+\part*{Parte A -- Le basi}
+\addcontentsline{toc}{part}{Parte A -- Le basi}
+%%CAPITOLI_A
+%%PARTE_B
+%%CAPITOLI_B
+\end{document}

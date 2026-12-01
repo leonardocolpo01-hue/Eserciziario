@@ -1,0 +1,77 @@
+% ---------------- Soluzioni B8 ----------------
+\sol{B8.1}{$y'+3y=-3e^{-3t}+3e^{-3t}=0$. \checkmark\quad $(\sin t)''+\sin t=-\sin t+\sin t=0$. \checkmark}
+
+\sol{B8.2}{Teor.~8.2 con $y'+a(t)y=0$, $y=Ce^{-A}$:
+$a=2$, $A=2t$: $y=Ce^{-2t}$. \quad $a=-t$, $A=-\frac{t^2}2$: $y=Ce^{t^2/2}$. \quad $a=\frac1t$, $A=\ln t$: $y=Ce^{-\ln t}=\frac Ct$.}
+
+\sol{B8.3}{$(ye^{2t})'=4e^{2t}$, $ye^{2t}=2e^{2t}+C$, $y=2+Ce^{-2t}$. (Oppure: $y_p=2$ costante.) Con $y(0)=0$: $C=-2$, $\boxed{y=2-2e^{-2t}}$.}
+
+\sol{B8.4}{$\lambda^2-5\lambda+6=0$: $\lambda=2,3$: $y=c_1e^{2t}+c_2e^{3t}$.
+$\lambda^2+4=0$: $\lambda=\pm2i$ ($\alpha=0$, $\beta=2$): $y=c_1\cos2t+c_2\sin2t$.
+$(\lambda-1)^2=0$: $y=(c_1+c_2t)e^t$.}
+
+\sol{B8.5}{$y'=2ty$: costante $y\equiv0$; per $y\ne0$, $\int\frac{dy}y=\int2t\,dt$, $\ln|y|=t^2+c$, $y=Ke^{t^2}$ ($K\ne0$); in tutto $y=Ce^{t^2}$, $C\in\R$.
+$y'=y^2$: costante $y\equiv0$; per $y\ne0$, $-\frac1y=t+c$, $y=-\frac1{t+c}$ (definita su $]-\infty,-c[$ o $]-c,+\infty[$).}
+
+\sol{B8.6}{$y(1-y)=0$: $y\equiv0$ e $y\equiv1$. $y^2-4=0$: $y\equiv2$ e $y\equiv-2$.}
+
+\sol{B8.7}{$A=\frac{t^2}2$: $(ye^{t^2/2})'=te^{t^2/2}$, $ye^{t^2/2}=e^{t^2/2}+C$, $y=1+Ce^{-t^2/2}$. Con $y(0)=2$: $C=1$, $\boxed{y=1+e^{-t^2/2}}$.}
+
+\sol{B8.8}{$A=\ln t$, $e^A=t$: $(ty)'=t$, $ty=\frac{t^2}2+C$, $\boxed{y=\frac t2+\frac Ct}$.}
+
+\sol{B8.9}{$y'-y=e^{2t}$: $(ye^{-t})'=e^t$, $ye^{-t}=e^t+C$, $y=e^{2t}+Ce^t$.
+$y'-y=e^t$: $(ye^{-t})'=1$, $ye^{-t}=t+C$, $y=(t+C)e^t$ (il termine noto è soluzione dell'omogenea: compare il fattore $t$).}
+
+\sol{B8.10}{Omogenea: $\lambda=1,2$. Particolare costante: $y_p=A$ dà $2A=4$, $A=2$. $\boxed{y=c_1e^t+c_2e^{2t}+2}$.}
+
+\sol{B8.11}{Omogenea: $\lambda^2+\lambda-2=(\lambda+2)(\lambda-1)$: $c_1e^t+c_2e^{-2t}$. Particolare $y_p=At+B$: $y_p''+y_p'-2y_p=A-2At-2B=2t$, quindi $-2A=2$, $A-2B=0$: $A=-1$, $B=-\frac12$.
+$\boxed{y=c_1e^t+c_2e^{-2t}-t-\frac12}$.}
+
+\sol{B8.12}{Omogenea: $\lambda=\pm2$. $\mu=2$ è radice semplice: $y_p=Ate^{2t}$, $y_p'=Ae^{2t}(1+2t)$, $y_p''=Ae^{2t}(4+4t)$. $y_p''-4y_p=4Ae^{2t}=e^{2t}$: $A=\frac14$.
+$\boxed{y=c_1e^{2t}+c_2e^{-2t}+\frac t4e^{2t}}$.}
+
+\sol{B8.13}{\[y=c_1\cos2t+c_2\sin2t,\qquad y'=-2c_1\sin2t+2c_2\cos2t.\]
+$y(0)=c_1=1$, $y'(0)=2c_2=2$: $\boxed{y=\cos2t+\sin2t}$.}
+
+\sol{B8.14}{Nessuna soluzione costante ($1+y^2>0$). $\int\frac{dy}{1+y^2}=\int dt$: $\arctan y=t+C$. Con $y(0)=0$: $C=0$, $y=\tan t$. L'intervallo massimale contenente $0$ è $\boxed{]-\frac\pi2,\frac\pi2[}$ (agli estremi la soluzione esplode).}
+
+\sol{B8.15}{$\lambda^2+2\lambda+5=0$: $\lambda=-1\pm2i$: $y=e^{-t}(c_1\cos2t+c_2\sin2t)$.
+$y(0)=c_1=0$; con $c_1=0$, $y'=e^{-t}(-c_2\sin2t+2c_2\cos2t)$, $y'(0)=2c_2=2$: $\boxed{y=e^{-t}\sin2t}$ (oscillazione smorzata).}
+
+\sol{B8.16}{$\pm i$ sono radici: risonanza, $y_p=t(A\cos t+B\sin t)$. Calcolando: $y_p''+y_p=2(-A\sin t+B\cos t)=\sin t$, quindi $B=0$, $A=-\frac12$: $y_p=-\frac t2\cos t$.
+Verifica: $y_p'=-\frac12\cos t+\frac t2\sin t$, $y_p''=\sin t+\frac t2\cos t$, $y_p''+y_p=\sin t$. \checkmark\\
+$\boxed{y=c_1\cos t+c_2\sin t-\frac t2\cos t}$.}
+
+\sol{B8.17}{$\lambda=1$ doppia; $\mu=1$ con molteplicità $2$: $y_p=t^2(At+B)e^t$. Trucco: posto $y=e^tu$, si ha $y''-2y'+y=e^tu''$, quindi $u''=t$, $u=\frac{t^3}6$ (a meno di termini dell'omogenea).
+$\boxed{y=(c_1+c_2t)e^t+\frac{t^3}6e^t}$.}
+
+\sol{B8.18}{$y\equiv0$ è soluzione. Anche $y=t^3$: $y'=3t^2$ e $3y^{2/3}=3(t^3)^{2/3}=3t^2$. \checkmark\ Due soluzioni distinte dello stesso problema. Non c'è contraddizione: $g(y)=3y^{2/3}$ è continua ma non derivabile in $y_0=0$, quindi l'ipotesi di regolarità ($C^1$) del teorema non vale.}
+
+\sol{B8.19}{Costanti $0$ e $1$; il dato $\frac12$ sta tra le due, quindi (unicità) $0<y<1$ sempre. $\frac1{y(1-y)}=\frac1y+\frac1{1-y}$: $\ln\frac{y}{1-y}=t+c$. Con $y(0)=\frac12$: $c=0$, $\frac y{1-y}=e^t$, $\boxed{y=\frac{e^t}{1+e^t}=\frac1{1+e^{-t}}}$.
+$\lim_{t\to+\infty}y=1$, $\lim_{t\to-\infty}y=0$: la soluzione tende alle soluzioni costanti.}
+
+\sol{B8.20}{$e^yy'=e^t$: $e^y=e^t+C$; con $y(0)=0$: $1=1+C$, $C=0$. $\boxed{y=t}$, su $\R$.}
+
+\sol{B8.21}{(a) $A=2t^3$: $y=Ce^{-2t^3}$. (b) $y_p=\frac12$ (costante: $6t^2\cdot\frac12=3t^2$): $y=\frac12+Ce^{-2t^3}$. (c) $y(0)=0\Rightarrow C=-\frac12$: $\boxed{y=\frac12\big(1-e^{-2t^3}\big)}$.
+$t\to+\infty$: $-2t^3\to-\infty$, $y\to\frac12$. $t\to-\infty$: $-2t^3\to+\infty$, $e^{-2t^3}\to+\infty$, $y\to-\infty$.}
+
+\sol{B8.22}{Omogenea: $(\lambda-2)^2$, $y_{om}=c_1e^{2t}+c_2te^{2t}$.
+(i) $\mu=1$ non è radice: $y_p=Ae^t$, $A-4A+4A=1$, $A=1$: $y=c_1e^{2t}+c_2te^{2t}+e^t$.
+(ii) Sovrapposizione: per $e^{2t}$ ($\mu=2$ radice doppia) $y_p=At^2e^{2t}$: $y_p''-4y_p'+4y_p=2Ae^{2t}$, quindi $A=\frac12$. $y=c_1e^{2t}+c_2te^{2t}+\frac12t^2e^{2t}+e^t$.
+(iii) $y=c_1e^{2t}+c_2te^{2t}+\frac12t^2e^{2t}$; $y(0)=c_1=0$; $y'(0)=2c_1+c_2=0$, quindi $c_2=0$: $\boxed{y=\frac12t^2e^{2t}}$.}
+
+\sol{B8.23}{È l'esempio del Corso: soluzioni costanti $y\equiv4$, $y\equiv-1$; le altre $y=\frac{4+Kx}{1-Kx}$, $K\ne0$, su intervalli contenuti in $x>0$ o $x<0$ dove $1-Kx\ne0$.
+$y(1)=4$ e $y(1)=-1$: per l'unicità sono le \textbf{soluzioni costanti}.
+$y(1)=0$: $0=\frac{4+K}{1-K}$, $K=-4$: $\boxed{y=\frac{4-4x}{1+4x}}$, definita su $]0,+\infty[$ (l'intervallo massimale contenente $1$ in cui $x\ne0$ e $1+4x\ne0$).}
+
+\sol{B8.24}{(a) $y\equiv c$ dovrebbe dare $0=te^{t^2-8c}$ per ogni $t$ di un intervallo: impossibile. \textbf{Nessuna soluzione costante}.
+(b) $e^{8y}y'=te^{t^2}$: $\frac{e^{8y}}8=\frac{e^{t^2}}2+c$, cioè $e^{8y}=4e^{t^2}+k$, $\boxed{y=\frac18\ln\big(4e^{t^2}+k\big)}$, $k\in\R$ (definita dove $4e^{t^2}+k>0$).
+(c) $y(0)=1$: $e^8=4+k$, $k=e^8-4$: $\boxed{y=\frac18\ln\big(4e^{t^2}+e^8-4\big)}$. Poiché $e^8-4>0$ e $4e^{t^2}>0$, l'argomento è positivo per ogni $t$: definita su $\R$.}
+
+\sol{B8.25}{Separabile con $y>0$ vicino al dato. $y^{-1/6}y'=\frac{12}5\frac x{1+x^4}$. Integrando (perché $\int\frac{2x}{1+x^4}dx=\arctan(x^2)$):
+\[\tfrac65y^{5/6}=\tfrac{12}5\cdot\tfrac12\arctan(x^2)+C,\]
+cioè $y^{5/6}=\arctan(x^2)+K$.
+Con $y(1)=(\frac\pi4)^{6/5}$: $\frac\pi4=\frac\pi4+K$, $K=0$. $\boxed{y=\big(\arctan(x^2)\big)^{6/5}}$.
+\textbf{Unicità}: $g(y)=y^{1/6}$ è di classe $C^1$ vicino a $y_0=(\frac\pi4)^{6/5}>0$ e $f(x)=\frac{12}5\frac x{1+x^4}$ è continua: per il Teor.~8.11 la soluzione è (localmente) unica.}
+
+\sol{B8.26}{Corso, p.~\pageref{C-dim:omogenea} e p.~\pageref{C-dim:cauchy1}, e la dimostrazione di $y_{om}+y_p$ nel \S\ref{C-sec:B8}. \textbf{Griglia}: funzione ausiliaria $z=ye^A$ e derivata nulla \emph{su un intervallo}; formula esplicita con $A(t_0)=0$; per l'unicità $w=e^A(z-y)$ con $w(t_0)=0$.}

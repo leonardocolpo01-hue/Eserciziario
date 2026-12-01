@@ -1,0 +1,157 @@
+% ---------------- Soluzioni A2 ----------------
+\sol{A2.1}{\begin{itemize}
+\item $(2x-3)^2=(2x)^2-2\cdot2x\cdot3+3^2=\boxed{4x^2-12x+9}$ (quadrato di binomio: il doppio prodotto va scritto).
+\item $(x+2y)(x-2y)=x^2-(2y)^2=\boxed{x^2-4y^2}$ (somma per differenza).
+\item $(a+1)^3=a^3+3a^2\cdot1+3a\cdot1^2+1^3=\boxed{a^3+3a^2+3a+1}$.
+\end{itemize}}
+
+\sol{A2.2}{\begin{itemize}
+\item Raccoglimento totale del massimo fattore comune $3x^2$: $6x^3-9x^2=\boxed{3x^2(2x-3)}$.
+\item Differenza di quadrati: $x^2-25=x^2-5^2=\boxed{(x-5)(x+5)}$.
+\item $4x^2=(2x)^2$, $9=3^2$ e $12x=2\cdot2x\cdot3$: è un quadrato di binomio, $\boxed{(2x+3)^2}$.
+\end{itemize}}
+
+\sol{A2.3}{\begin{itemize}
+\item $x^2-5x+6$: cerco due numeri con somma $-5$ e prodotto $6$: $-2$ e $-3$. Quindi $\boxed{(x-2)(x-3)}$.
+\item $x^2+x-12$: somma $1$, prodotto $-12$: $4$ e $-3$. Quindi $\boxed{(x+4)(x-3)}$.
+\item $x^2+4x+5$: $\Delta=16-20=-4<0$: \textbf{non si scompone} in $\R$. (È sempre positivo: $x^2+4x+5=(x+2)^2+1$.)
+\end{itemize}}
+
+\sol{A2.4}{Per il teorema del resto, il resto della divisione di $P(x)=x^3-2x+5$ per $x-r$ è $P(r)$.
+\begin{itemize}
+\item Divisore $x-2$, quindi $r=2$: $P(2)=8-4+5=\boxed9$.
+\item Divisore $x+1=x-(-1)$, quindi $r=-1$: $P(-1)=-1+2+5=\boxed6$.
+\end{itemize}
+Attenzione: $x+1$ corrisponde a $r=-1$, non a $r=1$.}
+
+\sol{A2.5}{\textbf{C.E.}: $x^2+3x=x(x+3)\neq0\iff x\neq0$ e $x\neq-3$. Scompongo e semplifico il fattore comune $x+3$:
+\[ \frac{x^2-9}{x^2+3x}=\frac{(x-3)(x+3)}{x(x+3)}=\boxed{\frac{x-3}{x}},\qquad x\ne0,\ x\ne-3. \]
+La condizione $x\ne-3$ va mantenuta anche se il fattore $x+3$ non compare più.}
+
+\sol{A2.6}{\begin{itemize}
+\item $ax+ay+bx+by=a(x+y)+b(x+y)=\boxed{(a+b)(x+y)}$.
+\item $x^3-2x^2+3x-6=x^2(x-2)+3(x-2)=\boxed{(x^2+3)(x-2)}$. Il fattore $x^2+3$ ha $\Delta<0$, quindi non si scompone ancora.
+\end{itemize}}
+
+\sol{A2.7}{Per ogni trinomio uso $ax^2+bx+c=a(x-x_1)(x-x_2)$.
+\begin{itemize}
+\item $2x^2-7x+3$: $\Delta=49-24=25$, $x_{1,2}=\frac{7\pm5}{4}\in\{3,\frac12\}$. Quindi $2(x-3)(x-\frac12)=\boxed{(x-3)(2x-1)}$.
+\item $3x^2+5x-2$: $\Delta=25+24=49$, $x_{1,2}=\frac{-5\pm7}{6}\in\{\frac13,-2\}$. Quindi $3(x-\frac13)(x+2)=\boxed{(3x-1)(x+2)}$.
+\item $-x^2+x+6$: raccolgo $-1$: $-(x^2-x-6)$; somma $1$, prodotto $-6$: $3$ e $-2$. Quindi $\boxed{-(x-3)(x+2)}$, o anche $(3-x)(x+2)$.
+\end{itemize}
+Controlla sempre sviluppando: $(3x-1)(x+2)=3x^2+6x-x-2=3x^2+5x-2$. \checkmark}
+
+\sol{A2.8}{\begin{itemize}
+\item Differenza di cubi con $a=x$, $b=2$: $x^3-8=\boxed{(x-2)(x^2+2x+4)}$. Il trinomio ha $\Delta=4-16<0$: non si scompone.
+\item Somma di cubi con $a=3x$, $b=1$: $27x^3+1=\boxed{(3x+1)(9x^2-3x+1)}$.
+\item Differenza di quadrati due volte: $x^4-16=(x^2-4)(x^2+4)=\boxed{(x-2)(x+2)(x^2+4)}$. $x^2+4$ non si scompone.
+\end{itemize}}
+
+\sol{A2.9}{Candidati radici: divisori di $6$. $P(1)=1-6+11-6=0$, quindi $x-1$ è un fattore. Ruffini:
+\[
+\begin{array}{c|cccc}
+ & 1 & -6 & 11 & -6\\
+1 &  & 1 & -5 & 6\\\hline
+ & 1 & -5 & 6 & \ 0
+\end{array}
+\]
+Quindi $P(x)=(x-1)(x^2-5x+6)$, e il trinomio ha radici $2$ e $3$: $\boxed{P(x)=(x-1)(x-2)(x-3)}$.}
+
+\sol{A2.10}{Passo 1: $2x^3:x^2=2x$. Sottraggo $2x(x^2+x-1)=2x^3+2x^2-2x$:
+\[ (2x^3+3x^2-5x+1)-(2x^3+2x^2-2x)=x^2-3x+1. \]
+Passo 2: $x^2:x^2=1$. Sottraggo $1\cdot(x^2+x-1)$: $(x^2-3x+1)-(x^2+x-1)=-4x+2$.
+Il grado del resto ($1$) è minore del grado del divisore ($2$): mi fermo. $Q(x)=2x+1$, $R(x)=-4x+2$:
+\[ \boxed{2x^3+3x^2-5x+1=(x^2+x-1)(2x+1)-4x+2}. \]
+\textbf{Verifica}: $(x^2+x-1)(2x+1)=2x^3+x^2+2x^2+x-2x-1=2x^3+3x^2-x-1$; aggiungendo $-4x+2$ si ottiene $2x^3+3x^2-5x+1$. \checkmark}
+
+\sol{A2.11}{\begin{enumerate}[label=(\alph*)]
+\item C.E. $x\ne\pm1$. Denominatore comune $(x-1)(x+1)$: $\dfrac{(x+1)-(x-1)}{(x-1)(x+1)}=\boxed{\dfrac{2}{x^2-1}}$.
+\item C.E. $x\ne\pm2$. Poiché $x^2-4=(x-2)(x+2)$, il denominatore comune è $x^2-4$:
+$\dfrac{2+(x-2)}{x^2-4}=\boxed{\dfrac{x}{x^2-4}}$.
+\item C.E. $x\ne0,\ x\ne2$. Denominatore comune $x(x-2)$:
+$\dfrac{x\cdot x-(x+2)(x-2)}{x(x-2)}=\dfrac{x^2-(x^2-4)}{x(x-2)}=\boxed{\dfrac{4}{x(x-2)}}$.
+Attenzione: il meno davanti alla seconda frazione si applica a tutto $(x+2)(x-2)$, quindi serve la parentesi.
+\end{enumerate}}
+
+\sol{A2.12}{Aggiungo e tolgo il quadrato della metà del coefficiente di $x$ (dopo aver raccolto il coefficiente di $x^2$).
+\begin{itemize}
+\item $x^2+6x+13=(x^2+6x+9)-9+13=\boxed{(x+3)^2+4}$.
+\item $2x^2-4x+5=2(x^2-2x)+5=2[(x-1)^2-1]+5=\boxed{2(x-1)^2+3}$.
+\item $-x^2+4x=-(x^2-4x)=-[(x-2)^2-4]=\boxed{-(x-2)^2+4}$.
+\item $x^2+x+1=\big(x+\frac12\big)^2-\frac14+1=\boxed{\big(x+\frac12\big)^2+\frac34}$.
+\end{itemize}
+Dalla forma completata si legge il vertice della parabola: ad esempio $y=-x^2+4x$ ha vertice $(2,4)$.}
+
+\sol{A2.13}{\begin{itemize}
+\item C.E.: $x^2-1\ne0\iff x\ne\pm1$. Scompongo: $\dfrac{(x-1)(x^2+x+1)}{(x-1)(x+1)}=\boxed{\dfrac{x^2+x+1}{x+1}}$, con $x\ne\pm1$.
+\item C.E.: $x\ne\pm2$. $\dfrac{(x-2)^2}{(x-2)(x+2)}=\boxed{\dfrac{x-2}{x+2}}$, con $x\ne\pm2$.
+\end{itemize}}
+
+\sol{A2.14}{\begin{itemize}
+\item $x^2+4x+5=(x+2)^2+1$. Un quadrato è $\ge0$, quindi la somma è $\ge1>0$: \textbf{sempre positivo}.
+\item $-2x^2+x-1$: $\Delta=1-8=-7<0$, quindi non ha radici reali e ha sempre il segno del coefficiente di $x^2$, cioè $-2<0$: \textbf{sempre negativo}. Con il completamento: $-2\big(x-\frac14\big)^2-\frac78<0$.
+\end{itemize}
+Regola: se $\Delta<0$, il trinomio $ax^2+bx+c$ ha sempre il segno di $a$ (la parabola non tocca l'asse $x$).}
+
+\sol{A2.15}{\begin{itemize}
+\item Pongo $t=x^2$: $t^2-5t+4=(t-1)(t-4)$. Torno a $x$: \[ (x^2-1)(x^2-4)=\boxed{(x-1)(x+1)(x-2)(x+2)}. \]
+\item Differenza di quadrati, poi di cubi: \[ x^6-1=(x^3-1)(x^3+1)=\boxed{(x-1)(x^2+x+1)(x+1)(x^2-x+1)}. \] I due trinomi hanno $\Delta=-3<0$.
+\end{itemize}}
+
+\sol{A2.16}{Possibili radici razionali $\frac pq$: $p\mid2$, $q\mid2$, quindi $\pm1,\pm2,\pm\frac12$.
+$P(1)=2-3-3+2=-2\ne0$; $P(-1)=-2-3+3+2=0$. Ruffini con $r=-1$:
+\[
+\begin{array}{c|cccc}
+ & 2 & -3 & -3 & 2\\
+-1 &  & -2 & 5 & -2\\\hline
+ & 2 & -5 & 2 & \ 0
+\end{array}
+\]
+$P(x)=(x+1)(2x^2-5x+2)$; $\Delta=25-16=9$, radici $\frac{5\pm3}{4}\in\{2,\frac12\}$. Quindi
+\[ \boxed{P(x)=(x+1)(x-2)(2x-1)}. \]}
+
+\sol{A2.17}{C.E.: $x\ne\pm1$ (denominatori delle frazioni interne) e il divisore $\frac{4x}{x^2-1}\ne0$, cioè $x\ne0$.
+Parentesi: denominatore comune $(x-1)(x+1)=x^2-1$:
+\[ \frac{(x+1)^2-(x-1)^2}{x^2-1}=\frac{(x^2+2x+1)-(x^2-2x+1)}{x^2-1}=\frac{4x}{x^2-1}. \]
+Divido: $\dfrac{4x}{x^2-1}\cdot\dfrac{x^2-1}{4x}=\boxed{1}$, per $x\ne0,\pm1$.}
+
+\sol{A2.18}{$P$ è divisibile per $x+2=x-(-2)$ se e solo se $P(-2)=0$:
+\[ P(-2)=-8+4k+2+2=4k-4=0\iff\boxed{k=1}. \]
+Con $k=1$, Ruffini con $r=-2$ su $1,\ 1,\ -1,\ 2$: si ottiene $1,\ -1,\ 1$ con resto $0$, quindi
+$P(x)=\boxed{(x+2)(x^2-x+1)}$. Il trinomio ha $\Delta=1-4<0$ e non si scompone.}
+
+\sol{A2.19}{Sviluppo il cubo: $(a+b)^3=a^3+3a^2b+3ab^2+b^3=a^3+b^3+3ab(a+b)$. Portando $3ab(a+b)$ a sinistra:
+$a^3+b^3=(a+b)^3-3ab(a+b)$. \hfill$\square$\\
+Con $a+b=3$ e $ab=1$: $a^3+b^3=27-3\cdot1\cdot3=\boxed{18}$.}
+
+\sol{A2.20}{$x^4+4=x^4+4x^2+4-4x^2=(x^2+2)^2-(2x)^2$. È una differenza di quadrati:
+\[ \boxed{x^4+4=(x^2+2-2x)(x^2+2+2x)=(x^2-2x+2)(x^2+2x+2)}. \]
+Entrambi i trinomi hanno $\Delta=4-8<0$. Controllo sviluppando: $(x^2+2)^2-4x^2=x^4+4x^2+4-4x^2$. \checkmark}
+
+\sol{A2.21}{\textbf{Primo.} $x^2+4x+3=(x+1)(x+3)$. Pongo $\frac{1}{(x+1)(x+3)}=\frac A{x+1}+\frac B{x+3}$ e moltiplico per $(x+1)(x+3)$:
+$1=A(x+3)+B(x+1)$. Con $x=-1$: $1=2A$; con $x=-3$: $1=-2B$. Quindi
+\[ \boxed{\frac1{x^2+4x+3}=\frac{1/2}{x+1}-\frac{1/2}{x+3}}. \]
+\textbf{Secondo.} $x^2+6x+5=(x+1)(x+5)$: $1=A(x+5)+B(x+1)$. Con $x=-1$: $A=\frac14$; con $x=-5$: $B=-\frac14$:
+\[ \boxed{\frac1{x^2+6x+5}=\frac14\Big(\frac1{x+1}-\frac1{x+5}\Big)}. \]
+Controllo: $\frac14\cdot\frac{(x+5)-(x+1)}{(x+1)(x+5)}=\frac14\cdot\frac{4}{x^2+6x+5}$. \checkmark\ Questa decomposizione è il primo passo per calcolare $\int_0^{+\infty}\frac{dx}{x^2+6x+5}$ (tema di luglio 2025, cap.~B7).}
+
+\sol{A2.22}{$x^2-x-2=(x-2)(x+1)$. Pongo $\frac{2x+1}{(x-2)(x+1)}=\frac A{x-2}+\frac B{x+1}$, quindi $2x+1=A(x+1)+B(x-2)$.
+Con $x=2$: $5=3A$, $A=\frac53$. Con $x=-1$: $-1=-3B$, $B=\frac13$.
+\[ \boxed{\frac{2x+1}{x^2-x-2}=\frac{5/3}{x-2}+\frac{1/3}{x+1}}. \]
+Controllo: $\frac53(x+1)+\frac13(x-2)=\frac{5x+5+x-2}{3}=\frac{6x+3}3=2x+1$. \checkmark}
+
+\sol{A2.23}{\textbf{Prima.} $x^3+2x^2+0x+3$ diviso $x^2+1$: $x^3:x^2=x$, sottraggo $x^3+x$ e resta $2x^2-x+3$; $2x^2:x^2=2$, sottraggo $2x^2+2$ e resta $-x+1$.
+\[ \frac{x^3+2x^2+3}{x^2+1}=\boxed{x+2+\frac{1-x}{x^2+1}}. \]
+Per $x$ molto grande la frazione $\frac{1-x}{x^2+1}$ è molto piccola (il denominatore cresce più del numeratore), quindi la funzione ``assomiglia'' alla retta $\boxed{y=x+2}$: è il suo asintoto obliquo.
+
+\textbf{Seconda.} $x^2-4=(x-1)(x+1)-3$ (infatti $(x-1)(x+1)=x^2-1$). Quindi
+\[ \frac{x^2-4}{x-1}=\boxed{x+1-\frac{3}{x-1}}, \]
+e la funzione si avvicina alla retta $\boxed{y=x+1}$.}
+
+\sol{A2.24}{\textbf{Dominio}: $x^2-4\ne0\iff x\ne\pm2$, cioè $D=\R\setminus\{-2,2\}$.\\
+\textbf{Semplificazione}: $f(x)=\dfrac{(x-2)^2}{(x-2)(x+2)}=\dfrac{x-2}{x+2}$ per $x\in D$.
+\begin{itemize}
+\item In $x=2$ l'espressione semplificata vale $\frac{0}{4}=0$: un valore finito. Il punto $x=2$ è escluso solo per un fattore che si semplifica: sarà una \emph{discontinuità eliminabile}, e ponendo $f(2)=0$ si \emph{prolunga $f$ per continuità}.
+\item Vicino a $-2$: $f(-1{,}9)=\frac{-3{,}9}{0{,}1}=-39$ e $f(-2{,}1)=\frac{-4{,}1}{-0{,}1}=41$. Il denominatore va a $0$ mentre il numeratore resta vicino a $-4$: i valori diventano enormi in valore assoluto, con segni opposti ai due lati. Qui c'è un \emph{asintoto verticale} $x=-2$ e nessun prolungamento è possibile.
+\end{itemize}
+La differenza: in $x=2$ si annullano sia numeratore sia denominatore (forma $\frac00$, che si risolve semplificando); in $x=-2$ si annulla solo il denominatore (forma $\frac{-4}{0}$, che dà un infinito).}

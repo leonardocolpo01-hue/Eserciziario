@@ -1,0 +1,101 @@
+% =====================================================================
+%  comune.tex -- preambolo condiviso dai tre documenti
+%  Corso.pdf  /  Esercizi.pdf  /  Soluzioni.pdf
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*]{babel}
+\babelprovide[import,main]{italian}
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{needspace}
+\usepackage{cancel}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{2.9em}\setlength{\cftsubsecindent}{2.9em}\setlength{\cftsubsecnumwidth}{3.6em}\renewcommand{\cftpartfont}{\large\bfseries}
+\usepackage{array,booktabs,tabularx}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xr-hyper}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+% ---------- numeri e simboli ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\settsh}{\operatorname{SettSh}}
+\newcommand{\settch}{\operatorname{SettCh}}
+\newcommand{\settth}{\operatorname{SettTh}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\aint}[2]{\left]#1,#2\right[}   % intervallo aperto ]a,b[
+\newcommand{\cint}[2]{\left[#1,#2\right]}   % intervallo chiuso [a,b]
+\newcommand{\lint}[2]{\left[#1,#2\right[}   % [a,b[
+\newcommand{\rint}[2]{\left]#1,#2\right]}   % ]a,b]
+
+% ---------- colori ----------
+\definecolor{teoria}{RGB}{20,70,140}
+\definecolor{semplice}{RGB}{0,120,80}
+\definecolor{errore}{RGB}{185,30,30}
+\definecolor{esempio}{RGB}{110,70,10}
+\definecolor{link}{RGB}{90,40,140}
+\definecolor{grigio}{RGB}{100,100,100}
+
+% ---------- riquadri del corso ----------
+\newtcolorbox{definizione}[1][]{enhanced,breakable,colback=teoria!4,colframe=teoria,
+  fonttitle=\bfseries,title={Definizione\ifx&#1&\else\ (#1)\fi},left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{teorema}[1][]{enhanced,breakable,colback=teoria!8,colframe=teoria!80!black,
+  fonttitle=\bfseries,title={Teorema / Proprietà\ifx&#1&\else\ (#1)\fi},left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{semplice}{enhanced,breakable,colback=semplice!5,colframe=semplice,
+  fonttitle=\bfseries,title={In parole semplici},left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{errori}{enhanced,breakable,colback=errore!4,colframe=errore,
+  fonttitle=\bfseries,title={Errori tipici (molti sono i tuoi: leggili due volte)},left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{metodo}[1][]{enhanced,breakable,colback=esempio!5,colframe=esempio,
+  fonttitle=\bfseries,title={Metodo\ifx&#1&\else: #1\fi},left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{collegamento}{enhanced,breakable,colback=link!5,colframe=link,
+  fonttitle=\bfseries,title={Ora allenati},left=5pt,right=5pt,top=3pt,bottom=3pt}
+
+% esempio svolto nel corso
+\newcounter{esempio}[section]
+\renewcommand{\theesempio}{\thesection.\arabic{esempio}}
+\newenvironment{esempio}[1][]{\par\needspace{4\baselineskip}\refstepcounter{esempio}%
+  \noindent{\color{esempio}\bfseries Esempio \theesempio\ifx&#1&\else\ (#1)\fi.}\ }{\par\smallskip}
+\newcommand{\soluz}{\par\noindent\textit{Svolgimento.}\ }
+
+% ---------- livelli di difficoltà ----------
+% 1 = base, 2 = intermedio, 3 = avanzato, 4 = livello esame
+\newcommand{\livello}[1]{%
+  \ifcase#1\or{\color{semplice}$\bullet$\ \textsf{base}}%
+  \or{\color{teoria}$\bullet\bullet$\ \textsf{intermedio}}%
+  \or{\color{esempio}$\bullet\bullet\bullet$\ \textsf{avanzato}}%
+  \or{\color{errore}$\bigstar$\ \textsf{livello esame}}\fi}
+
+% intestazione di un blocco di livello dentro il documento esercizi
+\newcommand{\blocco}[1]{\par\needspace{5\baselineskip}\medskip
+  \noindent{\large\bfseries\livello{#1}}\par\nopagebreak\smallskip}
+
+\titleformat{\section}{\Large\bfseries\color{teoria}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+
+% ---------- dimostrazioni ----------
+\newenvironment{dimo}[1][]{\par\smallskip\noindent{\bfseries Dimostrazione\ifx&#1&\else\ #1\fi.}\ }{\hfill$\square$\par\smallskip}
+\newcommand{\Dm}{\textcolor{errore}{\textbf{(D)}}}
+\newcommand{\uscita}{\textcolor{errore}{$\bigstar$}}
