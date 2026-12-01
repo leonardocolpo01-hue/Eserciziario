@@ -13,3 +13,5 @@ Il lavoro resta salvato sull'iPad; dall'indice puoi salvare e ricaricare un back
 ## Crediti
 - [perfect-freehand](https://github.com/steveruizok/perfect-freehand) (MIT) per i pennelli
 - [KaTeX](https://katex.org) (MIT) per le formule
+
+https://leonardocolpo01-hue.github.io/Eserciziario/
