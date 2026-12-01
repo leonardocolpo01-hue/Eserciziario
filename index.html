@@ -74,6 +74,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .sz{border-radius:50%;background:#141a24}
 #brushes{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);display:none;gap:6px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:8px;box-shadow:0 10px 30px #14468c33;z-index:4;max-width:calc(100% - 16px);overflow-x:auto}
 #brushes.on{display:flex}
+#settings{position:absolute;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);display:none;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #14468c33;z-index:4;width:min(360px,calc(100% - 24px));font-size:14px}
+#settings.on{display:grid;gap:10px}
+#settings .lab{font-weight:700;font-size:13px;color:#5b6576;margin-bottom:4px}
+#settings .seg{display:flex;gap:4px;background:#eef1f6;border-radius:10px;padding:3px}
+#settings .seg button{flex:1;height:38px;border-radius:8px;font-weight:600;font-size:14px}
+#settings .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0002}
+#settings .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #0003;vertical-align:-2px;margin-right:5px}
+#settings .hint{font-size:12.5px;color:#5b6576;line-height:1.35}
 #brushes button{display:grid;justify-items:center;gap:2px;padding:6px 8px;border-radius:12px;font-size:13px;font-weight:600;min-width:96px}
 #brushes button[aria-checked=true]{background:#e3eaf6}
 #brushes canvas{width:90px;height:34px}
@@ -200,6 +208,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · tocco con tre dita: ripeti</div></div>
         <div id="sbar"></div>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
+        <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
@@ -217,8 +226,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
           <button class="tb" id="tRedo" aria-label="Ripeti" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 00-6 6"/></svg></button>
           <button class="tb" id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
           <span class="sep"></span>
-          <button class="tb" id="tFinger" aria-label="Il dito scorre o scrive"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1a1.5 1.5 0 013 0v1.5m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4.5 15a1.5 1.5 0 012.4-1.8L9 15"/></svg></button>
-          <button class="tb" id="tPaper" aria-label="Tipo di carta"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg></button>
+          <button class="tb" id="tSet" aria-label="Impostazioni del foglio" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
         </div>
       </div>
     </section>
@@ -321,7 +329,7 @@ const BR = {   // pennelli costruiti con perfect-freehand (MIT, Steve Ruiz)
 const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k]));
 function encode(strokes) {
   return JSON.stringify(strokes.map(s => {
-    const o = [s.c, s.w, BR[s.t].code + (s.sp ? 10 : 0)]; let lx = 0, ly = 0;
+    const o = [s.c, s.w, BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0)]; let lx = 0, ly = 0;
     for (let i = 0; i < s.p.length; i += 3) {
       const x = Math.round(s.p[i] * 2), y = Math.round(s.p[i + 1] * 2);
       o.push(x - lx, y - ly, Math.round(s.p[i + 2] * 99)); lx = x; ly = y;
@@ -332,7 +340,7 @@ function encode(strokes) {
 function decode(str) {
   try {
     return JSON.parse(str).map(o => {
-      const s = {c: o[0], w: o[1], t: BCODE[o[2] % 10] || 'pen', sp: o[2] >= 10, p: []}; let x = 0, y = 0;
+      const s = {c: o[0], w: o[1], t: BCODE[o[2] % 10] || 'pen', sp: (o[2] % 20) >= 10, sn: o[2] >= 20, p: []}; let x = 0, y = 0;
       for (let i = 3; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / 2, y / 2, o[i + 2] / 99); }
       bbox(s); return s;
     });
@@ -347,7 +355,7 @@ function bbox(s) {
 function pathOf(s, last) {
   const B = BR[s.t], size = bw(s), pts = [];
   for (let i = 0; i < s.p.length; i += 3) pts.push([s.p[i], s.p[i + 1], s.p[i + 2]]);
-  const o = {size, thinning: B.thinning, smoothing: B.smoothing, streamline: B.streamline, simulatePressure: !!s.sp && B.thinning > 0, last};
+  const o = {size, thinning: B.thinning, smoothing: B.smoothing, streamline: s.sn ? 0 : B.streamline, simulatePressure: !!s.sp && B.thinning > 0, last};
   if (B.taper) { o.start = {taper: size * 2.5, cap: true}; o.end = {taper: size * 3.5, cap: true}; }
   const out = window.PF ? PF.getStroke(pts, o) : [];
   const P = new Path2D();
@@ -362,10 +370,17 @@ const sheet = $('#sheet'), cv = $('#cv'), ov = $('#ov');
 const ctx = cv.getContext('2d'), octx = ov.getContext('2d');
 let strokes = [], undoS = [], redoS = [];
 let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
-let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid');
+let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), shapesOn = ls.get('shapes', true);
 if (!BR[brush] || brush === 'hl') brush = 'pen';
 const SIZES = [2.0, 3.0, 4.4];
 const PAPERS = ['grid', 'lines', 'blank'];
+const THEMES = {
+  white:  {bg: '#ffffff', grid: '#dbe4f3', line: '#d3ddef', margin: '#f0b6b6', out: '#e6eaf1', hint: '#9aa6ba', ink: {}},
+  yellow: {bg: '#fdf3b8', grid: '#e9da8c', line: '#9fc2e6', margin: '#e39b9b', out: '#e6dfb4', hint: '#a39a6a', ink: {}},
+  black:  {bg: '#15171c', grid: '#272d39', line: '#2d3747', margin: '#5e3535', out: '#0b0c0f', hint: '#6b7487', dark: true,
+           ink: {'#1a1a1a': '#f2f2f2', '#1f4fd1': '#86abff', '#d0312d': '#ff7d74', '#138a52': '#52dda0'}},
+};
+let TH = THEMES[sheetTheme] || THEMES.white;
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -385,30 +400,30 @@ function clampScroll() {
 function drawPaper(g, top, bot) {
   g.lineWidth = Math.max(1 / scale, 0.6);
   if (paper === 'grid') {
-    const st = 25; g.strokeStyle = '#dbe4f3'; g.beginPath();
+    const st = 25; g.strokeStyle = TH.grid; g.beginPath();
     for (let y = Math.floor(top / st) * st; y < bot; y += st) { g.moveTo(0, y); g.lineTo(1000, y); }
     for (let x = st; x < 1000; x += st) { g.moveTo(x, top); g.lineTo(x, bot); }
     g.stroke();
   } else if (paper === 'lines') {
-    const st = 34; g.strokeStyle = '#d3ddef'; g.beginPath();
+    const st = 34; g.strokeStyle = TH.line; g.beginPath();
     for (let y = Math.floor(top / st) * st + st; y < bot; y += st) { g.moveTo(0, y); g.lineTo(1000, y); }
-    g.stroke(); g.strokeStyle = '#f0b6b6'; g.beginPath(); g.moveTo(60, top); g.lineTo(60, bot); g.stroke();
+    g.stroke(); g.strokeStyle = TH.margin; g.beginPath(); g.moveTo(60, top); g.lineTo(60, bot); g.stroke();
   }
 }
-function drawStroke(g, s, live) {
-  const B = BR[s.t];
+function drawStroke(g, s, live, plain) {
+  const B = BR[s.t], dark = !plain && TH.dark;
   if (live || !s.path) s.path = pathOf(s, !live);
-  g.globalAlpha = B.a; if (s.t === 'hl') g.globalCompositeOperation = 'multiply';
-  g.fillStyle = s.c; g.fill(s.path);
+  g.globalAlpha = dark && s.t === 'hl' ? 0.5 : B.a; if (s.t === 'hl') g.globalCompositeOperation = dark ? 'screen' : 'multiply';
+  g.fillStyle = plain ? s.c : (TH.ink[s.c] || s.c); g.fill(s.path);
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
 }
 function setT(g) { const k = scale * dpr; g.setTransform(k, 0, 0, k, -scrollX * k, -scrollY * k); }
 function render() {
   if (!viewW) return;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = scale * 1000 < viewW ? '#e6eaf1' : '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = scale * 1000 < viewW ? TH.out : TH.bg; ctx.fillRect(0, 0, cv.width, cv.height);
   setT(ctx);
   const top = scrollY, bot = scrollY + viewH / scale;
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, top, 1000, bot - top);
+  ctx.fillStyle = TH.bg; ctx.fillRect(0, top, 1000, bot - top);
   drawPaper(ctx, top, bot);
   for (const s of strokes) if (s.b[3] >= top && s.b[1] <= bot) drawStroke(ctx, s);
   $('#empty').style.display = strokes.length ? 'none' : '';
@@ -422,6 +437,150 @@ function sbar() {
   el.style.height = h + 'px'; el.style.top = (scrollY / (total - viewH / scale)) * (viewH - h) + 'px';
 }
 function flashBar() { const el = $('#sbar'); el.classList.add('on'); clearTimeout(sbarT); sbarT = setTimeout(() => el.classList.remove('on'), 500); }
+
+// ---------- forme automatiche: tieni fermo il pennino alla fine del tratto ----------
+function ptsOf(p) { const a = []; for (let i = 0; i < p.length; i += 3) a.push([p[i], p[i + 1], p[i + 2]]); return a; }
+function plen(a) { let L = 0; for (let i = 1; i < a.length; i++) L += Math.hypot(a[i][0] - a[i-1][0], a[i][1] - a[i-1][1]); return L; }
+function resample(a, n) {
+  const L = plen(a); if (L === 0 || a.length < 2) return a.slice();
+  const step = L / (n - 1), out = [a[0].slice()]; let acc = 0;
+  for (let i = 1; i < a.length; i++) {
+    let p0 = a[i-1], p1 = a[i], d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    while (acc + d >= step && d > 0) {
+      const t = (step - acc) / d, q = [p0[0] + t * (p1[0] - p0[0]), p0[1] + t * (p1[1] - p0[1]), p0[2] + t * ((p1[2] ?? .5) - (p0[2] ?? .5))];
+      out.push(q); p0 = q; d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); acc = 0;
+    }
+    acc += d;
+  }
+  while (out.length < n) out.push(a[a.length - 1].slice());
+  return out.slice(0, n);
+}
+function segDist(p, a, b) { return distSeg(p[0], p[1], a[0], a[1], b[0], b[1]); }
+function rdp(a, eps) {
+  if (a.length < 3) return a.slice();
+  let md = 0, mi = 0;
+  for (let i = 1; i < a.length - 1; i++) { const d = segDist(a[i], a[0], a[a.length - 1]); if (d > md) { md = d; mi = i; } }
+  if (md <= eps) return [a[0], a[a.length - 1]];
+  const l = rdp(a.slice(0, mi + 1), eps), r = rdp(a.slice(mi), eps);
+  return l.slice(0, -1).concat(r);
+}
+function densify(verts, pr = 0.5, step = 2) {  // polilinea -> punti fitti per il pennello
+  const out = [];
+  for (let i = 0; i < verts.length - 1; i++) {
+    const a = verts[i], b = verts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+    for (let k = 0; k < n; k++) out.push(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, pr);
+  }
+  const z = verts[verts.length - 1]; out.push(z[0], z[1], pr); return out;
+}
+function snapAngle(x0, y0, x1, y1) {
+  const L = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0), st = Math.PI / 4;
+  const r = Math.round(ang / st) * st;
+  if (Math.abs(ang - r) < 0.12) return [x0 + L * Math.cos(r), y0 + L * Math.sin(r)];
+  return [x1, y1];
+}
+function bezier(p0, p1, p2, p3, n) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t;
+  o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; }
+function recognize(p) {
+  const a = ptsOf(p); if (a.length < 6) return null;
+  const L = plen(a); if (L < 18) return null;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const q of a) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+  const w = x1 - x0, h = y1 - y0, diag = Math.hypot(w, h) || 1;
+  const r = resample(a, 96), s = r[0], e = r[r.length - 1];
+  const chord = Math.hypot(e[0] - s[0], e[1] - s[1]);
+  // 1) linea retta
+  let md = 0; for (const q of r) md = Math.max(md, segDist(q, s, e));
+  if (chord > 0.85 * L && md < Math.max(4, 0.06 * chord)) {
+    const [ex, ey] = snapAngle(s[0], s[1], e[0], e[1]);
+    return {name: 'Linea retta', kind: 'line', p: densify([[s[0], s[1]], [ex, ey]])};
+  }
+  const gap = Math.hypot(e[0] - s[0], e[1] - s[1]);
+  // 2) forme chiuse
+  if (gap < Math.max(14, 0.22 * diag) && L > 1.6 * diag) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = Math.max(w / 2, 1), ry = Math.max(h / 2, 1);
+    let err = 0; for (const q of r) err += Math.abs(Math.hypot((q[0] - cx) / rx, (q[1] - cy) / ry) - 1); err /= r.length;
+    const poly = rdp(r, 0.09 * diag); let nv = poly.length - 1;
+    if (nv >= 3 && Math.hypot(poly[0][0] - poly[nv][0], poly[0][1] - poly[nv][1]) > 0.2 * diag) nv++;
+    if (nv === 3 && err > 0.07) { const v = poly.slice(0, 3); return {name: 'Triangolo', kind: 'poly', p: densify([...v, v[0]])}; }
+    if (nv === 4 && err > 0.07) {
+      const v = poly.slice(0, 4);
+      let axis = true; for (let i = 0; i < 4; i++) { const A = v[i], B = v[(i + 1) % 4], an = Math.abs(Math.atan2(B[1] - A[1], B[0] - A[0])) % (Math.PI / 2); if (Math.min(an, Math.PI / 2 - an) > 0.2) axis = false; }
+      const q = axis ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : v;
+      return {name: axis ? 'Rettangolo' : 'Quadrilatero', kind: 'poly', p: densify([...q, q[0]])};
+    }
+    if (err < 0.2) {
+      let RX = rx, RY = ry, nm = 'Ellisse';
+      if (Math.abs(rx - ry) < 0.15 * Math.max(rx, ry)) { RX = RY = (rx + ry) / 2; nm = 'Cerchio'; }
+      const v = []; const a0 = Math.atan2(s[1] - cy, s[0] - cx);
+      for (let i = 0; i <= 72; i++) { const t = a0 + i / 72 * Math.PI * 2; v.push([cx + RX * Math.cos(t), cy + RY * Math.sin(t)]); }
+      return {name: nm, kind: 'poly', p: densify(v)};
+    }
+  }
+  // 3) integrale: tratto alto e stretto, da in alto a destra a in basso a sinistra (o viceversa)
+  const top = s[1] < e[1] ? s : e, bot = s[1] < e[1] ? e : s;
+  if (h > 2.2 * w && gap > 0.6 * h && top[1] < y0 + 0.3 * h && bot[1] > y1 - 0.3 * h && top[0] > bot[0] - 0.1 * w) {
+    const W = Math.max(w, h * 0.32), X = (x0 + x1) / 2 - W / 2, P = (u, v) => [X + u * W, y0 + v * h];
+    const v = [...bezier(P(0.98, 0.09), P(0.9, -0.02), P(0.62, -0.02), P(0.56, 0.16), 14),
+               ...bezier(P(0.56, 0.16), P(0.52, 0.4), P(0.48, 0.6), P(0.44, 0.84), 16).slice(1),
+               ...bezier(P(0.44, 0.84), P(0.38, 1.02), P(0.1, 1.02), P(0.02, 0.91), 14).slice(1)];
+    const out = []; v.forEach((q, i) => { const t = i / (v.length - 1); out.push(q); });
+    const pts = densify(out, 0.5, 1.5);
+    for (let i = 2; i < pts.length; i += 3) { const t = (i / 3) / (pts.length / 3); pts[i] = 0.3 + 0.6 * Math.sin(Math.PI * t); }
+    return {name: 'Integrale', kind: 'curve', p: pts};
+  }
+  // 4) radice quadrata: giù corto, su lungo, poi orizzontale verso destra
+  const pl = rdp(r, 0.07 * diag);
+  if (pl.length >= 4 && pl.length <= 6) {
+    const n = pl.length, A = pl[n - 4], B = pl[n - 3], C = pl[n - 2], D = pl[n - 1];
+    const down = B[1] - A[1] > 0 && B[0] >= A[0] - 0.05 * w, up = C[1] < B[1] - 0.5 * h && C[0] > B[0], bar = D[0] - C[0] > 0.25 * w && Math.abs(D[1] - C[1]) < 0.3 * (D[0] - C[0]);
+    if (down && up && bar) {
+      const v = pl.slice(0, n - 1).map(q => [q[0], q[1]]); v.push([D[0], C[1]]);
+      return {name: 'Radice', kind: 'poly', p: densify(v)};
+    }
+  }
+  // 5) spezzata (assi, frecce, grafici a tratti)
+  const sharp = poly => poly.slice(1, -1).every(v => {
+    let k = 0, m = 1e9; r.forEach((q, i) => { const d = Math.hypot(q[0] - v[0], q[1] - v[1]); if (d < m) { m = d; k = i; } });
+    const A = r[Math.max(0, k - 5)], B = r[k], C = r[Math.min(r.length - 1, k + 5)];
+    let t = Math.abs(Math.atan2(C[1] - B[1], C[0] - B[0]) - Math.atan2(B[1] - A[1], B[0] - A[0])); if (t > Math.PI) t = 2 * Math.PI - t;
+    return t > 0.7; });
+  if (pl.length <= 5 && sharp(pl)) {
+    let ok = true; for (const q of r) { let m = 1e9; for (let i = 1; i < pl.length; i++) m = Math.min(m, segDist(q, pl[i-1], pl[i])); if (m > 0.05 * diag + 2) { ok = false; break; } }
+    if (ok && pl.length > 2) return {name: 'Linee spezzate', kind: 'poly', p: densify(pl.map(q => [q[0], q[1]]))};
+  }
+  // 6) curva: la rendo morbida
+  const n = Math.max(10, Math.min(90, Math.round(L / 9)));
+  let sm = resample(a, n);
+  for (let it = 0; it < 8; it++) { const o = sm.map(q => q.slice()); for (let i = 1; i < sm.length - 1; i++) { o[i][0] = (sm[i-1][0] + 2 * sm[i][0] + sm[i+1][0]) / 4; o[i][1] = (sm[i-1][1] + 2 * sm[i][1] + sm[i+1][1]) / 4; } sm = o; }
+  const fine = [];  // Catmull-Rom per una curva morbida e fitta
+  for (let i = 0; i < sm.length - 1; i++) {
+    const p0 = sm[Math.max(0, i - 1)], p1 = sm[i], p2 = sm[i + 1], p3 = sm[Math.min(sm.length - 1, i + 2)];
+    for (let k = 0; k < 6; k++) { const t = k / 6, t2 = t * t, t3 = t2 * t;
+      const f = (a0, a1, a2, a3) => 0.5 * (2 * a1 + (-a0 + a2) * t + (2 * a0 - 5 * a1 + 4 * a2 - a3) * t2 + (-a0 + 3 * a1 - 3 * a2 + a3) * t3);
+      fine.push(f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1]), (p1[2] ?? .5) * (1 - t) + (p2[2] ?? .5) * t); }
+  }
+  const z = sm[sm.length - 1]; fine.push(z[0], z[1], z[2] ?? .5);
+  const pts = fine;
+  return {name: 'Curva', kind: 'curve', p: pts};
+}
+let holdT = 0, holdAt = null;
+function holdCheck(x, y) {
+  if (!shapesOn || !drawing || drawing.t === 'hl' || drawing.snap) return;
+  if (holdAt && Math.hypot(x - holdAt[0], y - holdAt[1]) < 3) return;
+  holdAt = [x, y]; clearTimeout(holdT);
+  holdT = setTimeout(() => {
+    if (!drawing || drawing.snap) return;
+    const res = recognize(drawing.p); if (!res) return;
+    drawing.snap = res.kind; drawing.sn = true; drawing.sp = false; drawing.p = res.p;
+    if (res.kind === 'line') drawing.anchor = [res.p[0], res.p[1]];
+    liveDraw(); toast(res.name);
+  }, 520);
+}
+function snappedMove(x, y) {   // dopo il raddrizzamento: la linea segue il pennino, le altre forme restano ferme
+  if (drawing.snap !== 'line') return;
+  const [ex, ey] = snapAngle(drawing.anchor[0], drawing.anchor[1], x, y);
+  drawing.p = densify([drawing.anchor, [ex, ey]]); liveDraw();
+}
 
 // --- input: il pennino (e il mouse) scrive con i Pointer Events, le dita fanno i gesti con i Touch Events ---
 let drawing = null, pid = null, erasing = false, erased = null, drawTouch = false;
@@ -443,9 +602,9 @@ function startGesture() {
           lx: (cx - r.left) / scale + scrollX, ly: (cy - r.top) / scale + scrollY};
   wasPinch = true;
 }
-function cancelDrawing() { drawing = null; pid = null; drawTouch = false; clearOv(); }
+function cancelDrawing() { clearTimeout(holdT); drawing = null; pid = null; drawTouch = false; clearOv(); }
 const isFinger = t => t.touchType !== 'stylus';
-const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes');
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 
@@ -485,7 +644,7 @@ sheet.addEventListener('touchmove', e => {
   if (!changed || !gest) return;
   if (gest.mode === 'pinch') {
     const v = [...touches.values()], a = v[0], b = v[1], r = sheet.getBoundingClientRect();
-    setZoom(gest.z0 * Math.hypot(a.x - b.x, a.y - b.y) / gest.d0);
+    if (!zoomLock) setZoom(gest.z0 * Math.hypot(a.x - b.x, a.y - b.y) / gest.d0);
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
     scrollX = gest.lx - (cx - r.left) / scale; scrollY = gest.ly - (cy - r.top) / scale;
   }
@@ -510,7 +669,7 @@ function touchEnd(e) {
     return;
   }
   ls.set('zoom', zoom);
-  if (wasPinch && Math.abs(zoom - 1) > 0.02) toast('Zoom ' + Math.round(zoom * 100) + '%', () => { setZoom(1); ls.set('zoom', 1); clampScroll(); render(); });
+  if (wasPinch && !zoomLock && Math.abs(zoom - 1) > 0.02) toast('Zoom ' + Math.round(zoom * 100) + '%', () => { setZoom(1); ls.set('zoom', 1); clampScroll(); render(); });
   wasPinch = false;
   if (wasPan && Math.abs(wasPan.v) > 0.05 && now - wasPan.t < 80) {
     let v = wasPan.v, last = performance.now();
@@ -543,6 +702,7 @@ function beginStroke(e) {
   const [x, y] = toLogical(e);
   drawing = {c: tool === 'hl' ? '#ffd400' : color, w: SIZES[sizeI], t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen',
              p: [x, y, e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5]};
+  holdAt = null; clearTimeout(holdT); holdCheck(x, y);
   liveDraw();
 }
 sheet.addEventListener('pointermove', e => {
@@ -552,11 +712,12 @@ sheet.addEventListener('pointermove', e => {
     const [x, y] = toLogical(ev);
     if (erasing) { eraseAt(x, y); continue; }
     if (!drawing) continue;
+    if (drawing.snap) { snappedMove(x, y); continue; }
     const p = drawing.p, lx = p[p.length - 3], ly = p[p.length - 2];
     if (Math.hypot(x - lx, y - ly) < 0.5) continue;
     p.push(x, y, ev.pointerType === 'pen' ? (ev.pressure || 0.5) : 0.5);
   }
-  if (drawing) liveDraw();
+  if (drawing && !drawing.snap) { liveDraw(); holdCheck(...toLogical(e)); }
   if (erasing) eraserCursor(...toLogical(e));
 });
 function endPointer(e) {
@@ -565,7 +726,7 @@ function endPointer(e) {
   if (erasing) { erasing = false; clearOv();
     if (erased.length) { pushUndo({t: 'del', list: erased}); changed(); } erased = null; return; }
   if (drawing) {
-    const s = drawing; drawing = null; s.path = null;
+    const s = drawing; drawing = null; s.path = null; clearTimeout(holdT); delete s.snap; delete s.anchor;
     bbox(s); strokes.push(s); clearOv();
     setT(ctx); drawStroke(ctx, s);
     $('#empty').style.display = 'none';
@@ -576,7 +737,8 @@ sheet.addEventListener('pointerup', endPointer);
 sheet.addEventListener('pointercancel', endPointer);
 sheet.addEventListener('wheel', e => {
   e.preventDefault();
-  if (e.ctrlKey) {  // pizzico sul trackpad del PC
+  if (e.ctrlKey && zoomLock) { /* zoom bloccato */ }
+  else if (e.ctrlKey) {  // pizzico sul trackpad del PC
     const r = sheet.getBoundingClientRect(), lx = (e.clientX - r.left) / scale + scrollX, ly = (e.clientY - r.top) / scale + scrollY;
     setZoom(zoom * Math.exp(-e.deltaY / 200)); scrollX = lx - (e.clientX - r.left) / scale; scrollY = ly - (e.clientY - r.top) / scale; ls.set('zoom', zoom);
   } else { scrollY += e.deltaY / scale; scrollX += e.deltaX / scale; }
@@ -627,7 +789,7 @@ function brushSample(g, t, W, H, k, col) {
   // disegna un tratto di prova del pennello su un canvas piccolo
   const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40; pts.push(8 + u * (W - 16), H / 2 + Math.sin(u * 6.3) * H * 0.22, 0.25 + 0.75 * Math.sin(u * Math.PI)); }
   const s = {c: col, w: SIZES[sizeI] * k, t, sp: false, p: pts};
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); drawStroke(g, s);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); drawStroke(g, s, false, true);
 }
 function brushMenu() {
   const m = $('#brushes');
@@ -637,18 +799,16 @@ function brushMenu() {
     btn.onclick = () => { brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); closeBrushes(); toolUI(); toast(BR[brush].name); };
   });
 }
-function closeBrushes() { $('#brushes').classList.remove('on'); }
-$('#tBrush').onclick = () => { const m = $('#brushes'); if (m.classList.contains('on')) { closeBrushes(); return; } brushMenu(); m.classList.add('on'); };
+function closeBrushes() { $('#brushes').classList.remove('on'); const st = $('#settings'); if (st) st.classList.remove('on'); }
+$('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = $('#brushes'); if (m.classList.contains('on')) { closeBrushes(); return; } brushMenu(); m.classList.add('on'); };
 function toolUI() {
   { const c = $('#brIcon'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,88,88);
     const pts = [18, 70, .4, 30, 52, .7, 44, 40, .9, 58, 30, .8, 72, 18, .5];
-    g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? '#ffd400' : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, p: pts}); g.restore(); }
+    g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? '#ffd400' : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, p: pts}, false, true); g.restore(); }
   $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
   document.querySelectorAll('.pen').forEach(b => b.setAttribute('aria-pressed', tool === 'pen' && b.dataset.c === color));
   $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser');
   const d = [5, 8, 12][sizeI]; $('#szDot').style.width = $('#szDot').style.height = d + 'px';
-  $('#tFinger').setAttribute('aria-pressed', finger === 'draw');
-  $('#tFinger').setAttribute('aria-label', finger === 'draw' ? 'Il dito scrive (tocca per farlo scorrere)' : 'Il dito scorre (tocca per farlo scrivere)');
 }
 document.querySelectorAll('.pen').forEach(b => b.onclick = () => { tool = 'pen'; color = b.dataset.c; ls.set('color', color); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); });
 $('#tSize').onclick = () => { sizeI = (sizeI + 1) % 3; ls.set('size', sizeI); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); toast('Spessore: ' + ['fine', 'medio', 'grosso'][sizeI]); };
@@ -656,8 +816,34 @@ $('#tHl').onclick = () => { tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
 $('#tEr').onclick = () => { tool = tool === 'eraser' ? 'pen' : 'eraser'; toolUI(); };
 $('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
 $('#tClr').onclick = () => { if (!strokes.length) return; const all = strokes.slice(); strokes = []; pushUndo({t: 'clear', all}); scrollY = 0; render(); changed(); toast('Foglio cancellato', undo); };
-$('#tFinger').onclick = () => { finger = finger === 'draw' ? 'scroll' : 'draw'; ls.set('finger', finger); toolUI(); toast(finger === 'draw' ? 'Ora il dito scrive' : 'Ora il dito scorre il foglio'); };
-$('#tPaper').onclick = () => { paper = PAPERS[(PAPERS.indexOf(paper) + 1) % 3]; ls.set('paper', paper); render(); toast({grid: 'Quadretti', lines: 'Righe', blank: 'Foglio bianco'}[paper]); };
+function applyTheme() {
+  TH = THEMES[sheetTheme] || THEMES.white;
+  sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
+  render();
+}
+function seg(key, opts, cur) { return `<div class="seg">${opts.map(([v, l]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join('')}</div>`; }
+function settingsUI() {
+  $('#settings').innerHTML = `
+    <div><div class="lab">Colore del foglio</div>${seg('theme', [['white', '<span class="sw" style="background:#fff"></span>Bianco'], ['yellow', '<span class="sw" style="background:#fdf3b8"></span>Giallo'], ['black', '<span class="sw" style="background:#15171c"></span>Nero']], sheetTheme)}
+      <div class="hint" style="margin-top:4px">Sul foglio nero l'inchiostro nero diventa bianco, e gli altri colori si schiariscono.</div></div>
+    <div><div class="lab">Righe</div>${seg('paper', [['grid', 'Quadretti'], ['lines', 'Righe'], ['blank', 'Vuoto']], paper)}</div>
+    <div><div class="lab">Zoom con due dita</div>${seg('zoomLock', [[false, 'Libero'], [true, 'Bloccato']], zoomLock)}</div>
+    <div><div class="lab">Forme automatiche</div>${seg('shapes', [[true, 'Attive'], [false, 'Spente']], shapesOn)}
+      <div class="hint" style="margin-top:4px">Finisci il tratto e <b>tieni fermo il pennino</b> mezzo secondo: linee, cerchi, rettangoli, triangoli, radici, integrali e curve vengono raddrizzati. La linea poi segue il pennino finché non lo alzi.</div></div>
+    <div><div class="lab">Un dito</div>${seg('finger', [['scroll', 'Scorre il foglio'], ['draw', 'Scrive']], finger)}</div>`;
+}
+$('#settings').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const k = b.dataset.k, v = b.dataset.v, val = v === 'true' ? true : v === 'false' ? false : v;
+  if (k === 'theme') { sheetTheme = val; ls.set('theme', val); applyTheme(); }
+  if (k === 'paper') { paper = val; ls.set('paper', val); render(); }
+  if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); if (val && Math.abs(zoom - 1) > 0.01) { setZoom(1); ls.set('zoom', 1); clampScroll(); render(); } }
+  if (k === 'shapes') { shapesOn = val; ls.set('shapes', val); }
+  if (k === 'finger') { finger = val; ls.set('finger', val); }
+  settingsUI();
+});
+$('#tSet').onclick = () => { const m = $('#settings'); closeBrushes(); if (m.classList.toggle('on')) settingsUI(); };
+applyTheme();
 let toastT;
 function toast(t, act) {
   const el = $('#toast'); $('#toastT').textContent = t; $('#toastB').style.display = act ? '' : 'none'; $('#toastB').textContent = /^Zoom/.test(t) ? 'Torna al 100%' : 'Annulla';
@@ -833,7 +1019,7 @@ function sheetImage() {
   const H = maxY - minY; let k = 1.3; if (H * k > 3600) k = 3600 / H;
   const c = document.createElement('canvas'); c.width = Math.round(1000 * k); c.height = Math.round(H * k);
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-  g.setTransform(k, 0, 0, k, 0, -minY * k); for (const s of strokes) drawStroke(g, s);
+  g.setTransform(k, 0, 0, k, 0, -minY * k); for (const s of strokes) drawStroke(g, s, false, true);
   return new Promise(res => c.toBlob(b => res(b), 'image/png'));
 }
 function aiChat() { return chats[cur] || (chats[cur] = []); }
