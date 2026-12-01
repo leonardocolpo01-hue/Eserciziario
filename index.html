@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Quaderno di Analisi 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#14468c">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Analisi 1">
+<style>
+/* VOICE: quaderno di lavoro, calmo e preciso, niente fronzoli: lo strumento è la pagina.
+   IDEA: il quaderno a quadretti dello studente, con la copertina blu del Corso.
+   PICTURE: il foglio a quadretti su cui scrivi con il pennino occupa quasi tutto lo schermo.
+   COLOUR and TYPE: blu "teoria" del Corso (#14468c) dominante, carta bianca, accento rosso correzione; Figtree.
+   LAYOUT: barra in alto, testo dell'esercizio sopra il foglio, pannello teoria/soluzione/Claude a destra (sotto in verticale). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef1f6,#0d1420);--card:light-dark(#ffffff,#162033);--ink:light-dark(#141a24,#e7ecf4);
+  --mute:light-dark(#5b6576,#9aa6ba);--line:light-dark(#d9dfe9,#26324a);--blue:#14468c;--blue2:light-dark(#14468c,#7fa8ec);
+  --red:#c8322b;--green:light-dark(#0b7a4f,#4fd39a);--amber:light-dark(#b8630b,#f2a54a);
+  --bar:#14468c;--barink:#fff;--soft:light-dark(#e3eaf6,#1d2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow:hidden;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}
+/* barra */
+#bar{background:var(--bar);color:var(--barink);display:flex;align-items:center;gap:6px;padding:6px 10px;
+  padding-top:max(6px,env(safe-area-inset-top));min-height:56px}
+.bb{height:44px;min-width:44px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:15px}
+.bb:hover{background:#ffffff1f}.bb[aria-pressed=true]{background:#fff;color:var(--blue)}
+.bb svg{width:20px;height:20px;flex:none}
+#ttl{display:flex;flex-direction:column;line-height:1.15;padding:0 6px;overflow:hidden}
+#ttl b{font-size:20px;font-weight:800;white-space:nowrap}
+#ttl span{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow{flex:1}
+#sync{font-size:12px;opacity:.8;padding:0 6px;white-space:nowrap}
+/* area principale */
+#main{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+#main.split{grid-template-columns:minmax(0,1fr) min(46vw,600px)}
+@media (orientation:portrait),(max-width:760px){#main.split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 48%}}
+#work{position:relative;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+#stmt{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px 10px;position:relative}
+#stmtBody{max-height:30vh;overflow:auto;font-size:17px;padding-right:44px}
+#stmt.closed #stmtBody{max-height:2.9em;overflow:hidden;-webkit-mask:linear-gradient(#000 40%,transparent)}
+#stmtTog{position:absolute;right:8px;top:6px}
+.stmtFoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.pill{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.pill[aria-pressed=true].ok{background:var(--green);border-color:var(--green);color:#fff}
+.pill[aria-pressed=true].rev{background:var(--amber);border-color:var(--amber);color:#fff}
+/* foglio */
+#sheet{position:relative;overflow:hidden;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cv,#ov{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#sbar{position:absolute;right:3px;width:5px;border-radius:3px;background:#14468c55;opacity:0;transition:opacity .4s;pointer-events:none}
+#sbar.on{opacity:1;transition:none}
+#tools{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;align-items:center;
+  background:#ffffffee;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:5px;box-shadow:0 6px 24px #14468c26;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+.tb{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none}
+.tb svg{width:22px;height:22px}
+.tb[aria-pressed=true]{background:#e3eaf6}
+.tb:disabled{opacity:.3}
+.dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #0002}
+.tb[aria-pressed=true] .dot{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px currentColor}
+.sep{width:1px;height:28px;background:#d9dfe9;flex:none;margin:0 2px}
+.sz{border-radius:50%;background:#141a24}
+#brushes{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);display:none;gap:6px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:8px;box-shadow:0 10px 30px #14468c33;z-index:4;max-width:calc(100% - 16px);overflow-x:auto}
+#brushes.on{display:flex}
+#brushes button{display:grid;justify-items:center;gap:2px;padding:6px 8px;border-radius:12px;font-size:13px;font-weight:600;min-width:96px}
+#brushes button[aria-checked=true]{background:#e3eaf6}
+#brushes canvas{width:90px;height:34px}
+#toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#141a24;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;font-size:14px;z-index:5}
+#toast.on{display:flex}#toast button{color:#9cc1ff;font-weight:700;padding:6px 10px}
+#empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#9aa6ba;font-size:15px;text-align:center;padding:20px}
+/* pannello */
+#panel{display:none;background:var(--card);border-left:1px solid var(--line);grid-template-rows:auto 1fr;overflow:hidden}
+#main.split #panel{display:grid}
+@media (orientation:portrait),(max-width:760px){#panel{border-left:0;border-top:1px solid var(--line)}}
+#ptabs{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.pt{height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--mute)}
+.pt[aria-selected=true]{background:var(--soft);color:var(--ink)}
+#pbody{overflow:auto;padding:16px 18px 40px;-webkit-overflow-scrolling:touch;font-size:16px}
+.ptoc{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin:-4px 0 6px;scrollbar-width:thin}
+.ptoc button{flex:none;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--soft);font-weight:500;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bigbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin:8px 0}
+.bigbtn.sec{background:var(--soft);color:var(--ink)}
+.bigbtn:disabled{opacity:.45}
+.note{color:var(--mute);font-size:14px}
+.res{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.res>div{border:2px solid var(--blue2);border-radius:10px;padding:8px 12px;background:var(--soft);overflow-x:auto;max-width:100%}
+/* contenuti matematici */
+.cnt h1{font-size:26px;line-height:1.1;margin:4px 0 12px;color:var(--blue2)}
+.cnt h2{font-size:20px;margin:26px 0 8px;color:var(--blue2);scroll-margin-top:12px}
+.cnt h3{font-size:17px;margin:18px 0 6px}
+.cnt p{margin:6px 0}
+.cnt ul,.cnt ol{padding-left:22px;margin:6px 0}
+.cnt li{margin:3px 0}.cnt li>p{margin:2px 0}
+.cnt li.lb{list-style:none;margin-left:-18px}.cnt b.lab{margin-right:4px}
+.cnt .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0}
+.cnt .katex{font-size:1.08em}
+.cnt table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto}
+.cnt td,.cnt th{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+.cnt figure.tz{margin:10px auto;background:#fff;border-radius:10px;padding:8px;width:fit-content;max-width:100%;overflow-x:auto}
+.cnt figure.tz svg{display:block;max-width:100%;height:auto}
+.box{border:1.5px solid var(--bc);background:color-mix(in srgb,var(--bc) 7%,transparent);border-radius:10px;padding:0 12px 8px;margin:12px 0;scroll-margin-top:12px}
+.box .bt{background:var(--bc);color:#fff;font-weight:700;font-size:14px;margin:0 -12px 6px;padding:5px 12px;border-radius:8px 8px 0 0}
+.box .bt .katex{color:#fff}
+.b-definizione{--bc:#14468c}.b-teorema{--bc:#103a73}.b-semplice{--bc:#007850}.b-errori{--bc:#b91e1e}
+.b-metodo{--bc:#6e460a}.b-collegamento{--bc:#5a288c}.b-esempio{--bc:#6e460a}.b-dimo{--bc:#5b6576}
+:root:not([data-theme=light]) .b-definizione,:root:not([data-theme=light]) .b-teorema{--bc:#4f7fd0}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .b-definizione{--bc:#14468c}:root:not([data-theme=dark]) .b-teorema{--bc:#103a73}}
+:root[data-theme=dark] .b-definizione,:root[data-theme=dark] .b-teorema{--bc:#4f7fd0}
+.b-esempio{border-style:dashed}
+a.go{color:var(--blue2);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.lv{font-size:13px;font-weight:700;white-space:nowrap}
+.lv1{color:var(--green)}.lv2{color:var(--blue2)}.lv3{color:#8a5a12}.lv4{color:var(--red)}
+.dm{color:var(--red);font-weight:800}.star{color:var(--red)}
+/* chat con Claude */
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
+.msg.me{background:var(--soft);margin-left:18%}
+.msg.ai{border:1px solid var(--line)}
+.msg.ai p{margin:4px 0}.msg .katex-display{overflow-x:auto;margin:6px 0}
+.msg img{max-width:100%;border-radius:8px;border:1px solid var(--line);margin-top:6px}
+.ask{display:flex;gap:6px;margin-top:10px}
+.ask input{flex:1;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* indice */
+#scrim{position:fixed;inset:0;background:#0008;display:none;z-index:20}
+#drawer{position:fixed;left:0;top:0;bottom:0;width:min(440px,92vw);background:var(--card);z-index:21;transform:translateX(-102%);transition:transform .22s ease;
+  display:grid;grid-template-rows:auto auto 1fr;box-shadow:8px 0 30px #0003}
+body.idx #drawer{transform:none}body.idx #scrim{display:block}
+@media (prefers-reduced-motion:reduce){#drawer{transition:none}}
+.dhead{display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));background:var(--bar);color:#fff}
+.dhead h2{margin:0;font-size:20px;font-weight:800;flex:1}
+.dtools{padding:10px 14px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.dtools input{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button{height:34px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600}
+.flt button[aria-pressed=true]{background:var(--blue);color:#fff}
+#dlist{overflow:auto;padding:4px 0 30px;-webkit-overflow-scrolling:touch}
+.ch{border-bottom:1px solid var(--line)}
+.chh{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;text-align:left}
+.chh .cid{font-weight:800;color:var(--blue2);width:34px;flex:none}
+.chh .ctt{flex:1;font-weight:600;font-size:15px}
+.chh .cpr{font-size:13px;color:var(--mute);white-space:nowrap}
+.meter{height:4px;border-radius:2px;background:var(--line);margin:0 14px 0 58px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green)}
+.chb{padding:6px 14px 14px 58px;display:none}
+.ch.open .chb{display:block}
+.lvrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.lvrow .lv{width:100%;font-size:12px}
+.chip{width:44px;height:40px;border-radius:9px;border:1.5px solid var(--line);font-weight:700;font-size:14px;position:relative}
+.chip.ink{border-color:var(--blue2)}
+.chip.ok{background:var(--green);border-color:var(--green);color:#fff}
+.chip.rev{background:var(--amber);border-color:var(--amber);color:#fff}
+.chip.cur{outline:2.5px solid var(--ink);outline-offset:1px}
+.thlink{font-size:14px;font-weight:600;color:var(--blue2);padding:6px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--line)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;font-weight:600;color:var(--mute)}
+@media (max-width:1000px){#sync{display:none}}
+@media (max-width:600px){.hide-s{display:none}#ttl b{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="loading">Apro il quaderno…</div>
+<div id="app">
+  <header id="bar">
+    <button class="bb" id="bIdx" aria-label="Indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hide-s">Indice</span></button>
+    <button class="bb" id="bPrev" aria-label="Esercizio precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="ttl"><b id="tId">—</b><span id="tSub"></span></div>
+    <button class="bb" id="bNext" aria-label="Esercizio successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="grow"></div>
+    <span id="sync" class="hide-s"></span>
+    <button class="bb" id="bTh" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg><span class="hide-s">Teoria</span></button>
+    <button class="bb" id="bSol" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="hide-s">Soluzione</span></button>
+    <button class="bb" id="bAi" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="hide-s">Claude</span></button>
+  </header>
+  <div id="main">
+    <section id="work">
+      <div id="stmt">
+        <div id="stmtBody" class="cnt"></div>
+        <button class="tb" id="stmtTog" aria-label="Riduci il testo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+        <div class="stmtFoot"><span>Esito:</span>
+          <button class="pill ok" id="sOk" aria-pressed="false">Giusto</button>
+          <button class="pill rev" id="sRev" aria-pressed="false">Da rivedere</button>
+          <span class="grow"></span><span id="lvTag"></span>
+        </div>
+      </div>
+      <div id="sheet">
+        <canvas id="cv"></canvas><canvas id="ov"></canvas>
+        <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · tocco con tre dita: ripeti</div></div>
+        <div id="sbar"></div>
+        <div id="brushes" role="menu" aria-label="Pennelli"></div>
+        <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
+        <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
+          <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
+          <span class="sep"></span>
+          <button class="tb pen" data-c="#1a1a1a" aria-label="Penna nera" aria-pressed="true" style="color:#1a1a1a"><span class="dot" style="background:#1a1a1a"></span></button>
+          <button class="tb pen" data-c="#1f4fd1" aria-label="Penna blu" style="color:#1f4fd1"><span class="dot" style="background:#1f4fd1"></span></button>
+          <button class="tb pen" data-c="#d0312d" aria-label="Penna rossa" style="color:#d0312d"><span class="dot" style="background:#d0312d"></span></button>
+          <button class="tb pen" data-c="#138a52" aria-label="Penna verde" style="color:#138a52"><span class="dot" style="background:#138a52"></span></button>
+          <button class="tb" id="tSize" aria-label="Spessore"><span class="sz" id="szDot" style="width:7px;height:7px"></span></button>
+          <span class="sep"></span>
+          <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
+          <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
+          <span class="sep"></span>
+          <button class="tb" id="tUndo" aria-label="Annulla" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button>
+          <button class="tb" id="tRedo" aria-label="Ripeti" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 00-6 6"/></svg></button>
+          <button class="tb" id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
+          <span class="sep"></span>
+          <button class="tb" id="tFinger" aria-label="Il dito scorre o scrive"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1a1.5 1.5 0 013 0v1.5m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4.5 15a1.5 1.5 0 012.4-1.8L9 15"/></svg></button>
+          <button class="tb" id="tPaper" aria-label="Tipo di carta"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <aside id="panel">
+      <div id="ptabs" role="tablist">
+        <button class="pt" data-p="th" role="tab">Teoria</button>
+        <button class="pt" data-p="sol" role="tab">Soluzione</button>
+        <button class="pt" data-p="ai" role="tab">Claude</button>
+        <span class="grow"></span>
+        <button class="tb" id="pClose" aria-label="Chiudi il pannello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div id="pbody"></div>
+    </aside>
+  </div>
+</div>
+<div id="scrim"></div>
+<nav id="drawer" aria-label="Indice degli esercizi">
+  <div class="dhead"><h2>Analisi 1</h2><button class="bb" id="dClose" aria-label="Chiudi l'indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dtools">
+    <input id="dSearch" placeholder="Vai a un esercizio, es. B5.12" inputmode="text" autocomplete="off" autocapitalize="characters">
+    <div class="flt" id="dFlt">
+      <button data-f="all" aria-pressed="true">Tutti</button>
+      <button data-f="todo" aria-pressed="false">Da fare</button>
+      <button data-f="rev" aria-pressed="false">Da rivedere</button>
+      <button id="dIntro">Come usare il corso</button>
+      <button id="dExp" class="solo">Salva backup</button>
+      <button id="dImp" class="solo">Carica backup</button><input type="file" id="impFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="legend"><span><i></i>da fare</span><span><i style="border-color:var(--blue2)"></i>iniziato</span><span><i style="background:var(--green);border-color:var(--green)"></i>giusto</span><span><i style="background:var(--amber);border-color:var(--amber)"></i>da rivedere</span></div>
+  </div>
+  <div id="dlist"></div>
+</nav>
+<script src="freehand.js"></script>
+<script>
+{
+// ---------- utilità ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LVN = {1:'base',2:'intermedio',3:'avanzato',4:'livello esame'}, LVD = {1:'●',2:'●●',3:'●●●',4:'★'};
+const lvHtml = n => `<span class="lv lv${n}">${LVD[n]} ${LVN[n]}</span>`;
+const ls = {get(k,d){try{const v=localStorage.getItem('aq:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+            set(k,v){try{localStorage.setItem('aq:'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- IndexedDB (copia locale) ----------
+const idb = (() => {
+  let p;
+  try { p = new Promise((res, rej) => { const r = indexedDB.open('quaderno-analisi', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+  catch (e) { p = Promise.reject(e); }
+  p.catch(() => {});
+  return {
+    get: k => p.then(db => new Promise(res => { try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } })).catch(() => undefined),
+    all: () => p.then(db => new Promise(res => { try { const out = {}; const q = db.transaction('kv').objectStore('kv').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { out[c.key] = c.value; c.continue(); } else res(out); }; q.onerror = () => res(out); } catch (e) { res({}); } })).catch(() => ({})),
+    set: (k, v) => p.then(db => new Promise(res => { try { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = () => res(false); } catch (e) { res(false); } })).catch(() => false),
+  };
+})();
+
+// ---------- dati ----------
+let INDEX = null; const CAPS = {}; const FLAT = [];
+const capOf = id => id.split('.')[0];
+async function loadCap(c) {
+  if (CAPS[c]) return CAPS[c];
+  const r = await fetch('data/' + c + '.json'); if (!r.ok) throw new Error('capitolo ' + c);
+  return CAPS[c] = await r.json();
+}
+
+// ---------- stato ----------
+let cur = null;                // id esercizio corrente
+let prog = {s: {}, k: {}};     // s: esito, k: esercizi con inchiostro
+let panel = null;              // 'th' | 'sol' | 'ai' | null
+let thCap = null, thAnc = null;
+let reveal = {box: false, full: false};
+const chats = {};
+
+// ---------- cloud (db di claude.ai) ----------
+let RDB = null, UID = null, cloudState = 'local';
+function setSync(t) { $('#sync').textContent = t; }
+function syncLabel() { setSync(cloudState === 'cloud' ? 'Salvato sul tuo account' : 'Salvato su questo dispositivo'); }
+const writeQ = {};  // una scrittura alla volta per documento
+function rset(key, data) {
+  if (!RDB) return Promise.resolve(false);
+  const prev = writeQ[key] || Promise.resolve();
+  const next = prev.then(() => RDB.collection('data/users/' + UID).doc(key).set(data)).then(() => true, e => { console.warn('db', e); return false; });
+  writeQ[key] = next; return next;
+}
+async function rget(key) {
+  if (!RDB) return null;
+  try { const s = await RDB.collection('data/users/' + UID).doc(key).get(); return s.exists ? s.data() : null; } catch (e) { return null; }
+}
+
+// ---------- inchiostro: codifica compatta ----------
+// tratto: {c, w, t:pennello, sp:pressione simulata, p:[x,y,pr,...], b:bbox, path}  (unità logiche: larghezza foglio = 1000)
+const BR = {   // pennelli costruiti con perfect-freehand (MIT, Steve Ruiz)
+  pen:      {code: 0, k: 1.0, thinning: 0.55, smoothing: 0.5,  streamline: 0.45, a: 1,    name: 'Penna'},
+  hl:       {code: 1, k: 5.5, thinning: 0,    smoothing: 0.6,  streamline: 0.6,  a: 0.38, name: 'Evidenziatore'},
+  marker:   {code: 2, k: 1.9, thinning: 0.08, smoothing: 0.65, streamline: 0.55, a: 1,    name: 'Pennarello'},
+  fountain: {code: 3, k: 1.5, thinning: 0.82, smoothing: 0.55, streamline: 0.5,  a: 1,    name: 'Stilografica', taper: true},
+  pencil:   {code: 4, k: 0.8, thinning: 0.35, smoothing: 0.35, streamline: 0.3,  a: 0.72, name: 'Matita'},
+};
+const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k]));
+function encode(strokes) {
+  return JSON.stringify(strokes.map(s => {
+    const o = [s.c, s.w, BR[s.t].code + (s.sp ? 10 : 0)]; let lx = 0, ly = 0;
+    for (let i = 0; i < s.p.length; i += 3) {
+      const x = Math.round(s.p[i] * 2), y = Math.round(s.p[i + 1] * 2);
+      o.push(x - lx, y - ly, Math.round(s.p[i + 2] * 99)); lx = x; ly = y;
+    }
+    return o;
+  }));
+}
+function decode(str) {
+  try {
+    return JSON.parse(str).map(o => {
+      const s = {c: o[0], w: o[1], t: BCODE[o[2] % 10] || 'pen', sp: o[2] >= 10, p: []}; let x = 0, y = 0;
+      for (let i = 3; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / 2, y / 2, o[i + 2] / 99); }
+      bbox(s); return s;
+    });
+  } catch (e) { return []; }
+}
+function bw(s) { return s.w * BR[s.t].k; }
+function bbox(s) {
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (let i = 0; i < s.p.length; i += 3) { const x = s.p[i], y = s.p[i + 1]; if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; }
+  const m = bw(s) * 1.2 + 1; s.b = [a - m, b - m, c + m, d + m];
+}
+function pathOf(s, last) {
+  const B = BR[s.t], size = bw(s), pts = [];
+  for (let i = 0; i < s.p.length; i += 3) pts.push([s.p[i], s.p[i + 1], s.p[i + 2]]);
+  const o = {size, thinning: B.thinning, smoothing: B.smoothing, streamline: B.streamline, simulatePressure: !!s.sp && B.thinning > 0, last};
+  if (B.taper) { o.start = {taper: size * 2.5, cap: true}; o.end = {taper: size * 3.5, cap: true}; }
+  const out = window.PF ? PF.getStroke(pts, o) : [];
+  const P = new Path2D();
+  if (out.length < 3) { P.arc(pts[0][0], pts[0][1], size / 2, 0, 7); return P; }
+  P.moveTo(out[0][0], out[0][1]);
+  for (let i = 0; i < out.length; i++) { const a = out[i], b = out[(i + 1) % out.length]; P.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+  P.closePath(); return P;
+}
+
+// ---------- foglio ----------
+const sheet = $('#sheet'), cv = $('#cv'), ov = $('#ov');
+const ctx = cv.getContext('2d'), octx = ov.getContext('2d');
+let strokes = [], undoS = [], redoS = [];
+let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
+let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeI = ls.get('size', 1), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid');
+if (!BR[brush] || brush === 'hl') brush = 'pen';
+const SIZES = [2.0, 3.0, 4.4];
+const PAPERS = ['grid', 'lines', 'blank'];
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 3);
+  viewW = sheet.clientWidth; viewH = sheet.clientHeight;
+  for (const c of [cv, ov]) { c.width = Math.round(viewW * dpr); c.height = Math.round(viewH * dpr); }
+  base = Math.max(viewW, Math.min(window.innerWidth, 1400)) / 1000; scale = base * zoom; clampScroll(); render();
+}
+new ResizeObserver(resize).observe(sheet);
+
+function contentBottom() { let m = 0; for (const s of strokes) if (s.b[3] > m) m = s.b[3]; return m; }
+function maxScroll() { return Math.max(0, contentBottom() + 700 - viewH / scale); }
+function clampScroll() {
+  scrollY = Math.max(0, Math.min(scrollY, maxScroll()));
+  const vw = viewW / scale; scrollX = vw >= 1000 ? (1000 - vw) / 2 : Math.max(0, Math.min(scrollX, 1000 - vw));
+}
+
+function drawPaper(g, top, bot) {
+  g.lineWidth = Math.max(1 / scale, 0.6);
+  if (paper === 'grid') {
+    const st = 25; g.strokeStyle = '#dbe4f3'; g.beginPath();
+    for (let y = Math.floor(top / st) * st; y < bot; y += st) { g.moveTo(0, y); g.lineTo(1000, y); }
+    for (let x = st; x < 1000; x += st) { g.moveTo(x, top); g.lineTo(x, bot); }
+    g.stroke();
+  } else if (paper === 'lines') {
+    const st = 34; g.strokeStyle = '#d3ddef'; g.beginPath();
+    for (let y = Math.floor(top / st) * st + st; y < bot; y += st) { g.moveTo(0, y); g.lineTo(1000, y); }
+    g.stroke(); g.strokeStyle = '#f0b6b6'; g.beginPath(); g.moveTo(60, top); g.lineTo(60, bot); g.stroke();
+  }
+}
+function drawStroke(g, s, live) {
+  const B = BR[s.t];
+  if (live || !s.path) s.path = pathOf(s, !live);
+  g.globalAlpha = B.a; if (s.t === 'hl') g.globalCompositeOperation = 'multiply';
+  g.fillStyle = s.c; g.fill(s.path);
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+function setT(g) { const k = scale * dpr; g.setTransform(k, 0, 0, k, -scrollX * k, -scrollY * k); }
+function render() {
+  if (!viewW) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = scale * 1000 < viewW ? '#e6eaf1' : '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  setT(ctx);
+  const top = scrollY, bot = scrollY + viewH / scale;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, top, 1000, bot - top);
+  drawPaper(ctx, top, bot);
+  for (const s of strokes) if (s.b[3] >= top && s.b[1] <= bot) drawStroke(ctx, s);
+  $('#empty').style.display = strokes.length ? 'none' : '';
+  sbar();
+}
+let sbarT;
+function sbar() {
+  const total = Math.max(contentBottom() + 700, viewH / scale), el = $('#sbar');
+  if (total <= viewH / scale + 1) { el.style.display = 'none'; return; }
+  el.style.display = ''; const h = Math.max(30, viewH * (viewH / scale) / total);
+  el.style.height = h + 'px'; el.style.top = (scrollY / (total - viewH / scale)) * (viewH - h) + 'px';
+}
+function flashBar() { const el = $('#sbar'); el.classList.add('on'); clearTimeout(sbarT); sbarT = setTimeout(() => el.classList.remove('on'), 500); }
+
+// --- input: il pennino (e il mouse) scrive con i Pointer Events, le dita fanno i gesti con i Touch Events ---
+let drawing = null, pid = null, erasing = false, erased = null, drawTouch = false;
+let inertia = 0;
+const touches = new Map();     // dita usate per il gesto: id -> {x,y,x0,y0}
+const ignored = new Set();     // dita da ignorare (palmo appoggiato mentre si scrive)
+let gest = null, tapCand = null, lastTwoTap = 0, wasPinch = false;
+function toLogical(e) { const r = sheet.getBoundingClientRect(); return [(e.clientX - r.left) / scale + scrollX, (e.clientY - r.top) / scale + scrollY]; }
+function stopInertia() { cancelAnimationFrame(inertia); inertia = 0; }
+function clearOv() { octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, ov.width, ov.height); }
+function setZoom(z) { zoom = Math.max(0.5, Math.min(3, z)); scale = base * zoom; }
+function startGesture() {
+  const t = [...touches.values()];
+  if (!t.length) { gest = null; return; }
+  if (t.length === 1) { gest = {mode: 'pan', t: performance.now(), v: 0}; return; }
+  const r = sheet.getBoundingClientRect(), a = t[0], b = t[1];
+  const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+  gest = {mode: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom,
+          lx: (cx - r.left) / scale + scrollX, ly: (cy - r.top) / scale + scrollY};
+  wasPinch = true;
+}
+function cancelDrawing() { drawing = null; pid = null; drawTouch = false; clearOv(); }
+const isFinger = t => t.touchType !== 'stylus';
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes');
+// Safari: blocca lo zoom della pagina
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
+
+sheet.addEventListener('touchstart', e => {
+  if (onUi(e)) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (pid !== null && !drawTouch) { for (const t of e.changedTouches) if (isFinger(t)) ignored.add(t.identifier); return; }
+  const fs = [...e.touches].filter(t => isFinger(t) && !ignored.has(t.identifier));
+  if (!fs.length) return;
+  closeBrushes();
+  if (drawTouch) { if (fs.length < 2) return; cancelDrawing(); }
+  else if (finger === 'draw' && fs.length === 1) return;     // un dito scrive (lo gestisce il pointerdown)
+  stopInertia();
+  const wasEmpty = touches.size === 0;
+  touches.clear(); for (const t of fs) touches.set(t.identifier, {x: t.clientX, y: t.clientY, x0: t.clientX, y0: t.clientY});
+  if (wasEmpty && (!tapCand || tapCand.done || now - tapCand.t > 260)) tapCand = {n: fs.length, t: now, moved: false};
+  else if (tapCand && now - tapCand.t < 260) tapCand.n = Math.max(tapCand.n, fs.length);
+  else if (tapCand) tapCand.moved = true;
+  startGesture();
+}, {passive: false});
+sheet.addEventListener('touchmove', e => {
+  if (onUi(e)) return;
+  e.preventDefault();
+  if (!touches.size) return;
+  let changed = false;
+  for (const t of e.touches) {
+    const o = touches.get(t.identifier); if (!o) continue;
+    const px = o.x, py = o.y; o.x = t.clientX; o.y = t.clientY; changed = true;
+    if (tapCand && Math.hypot(o.x - o.x0, o.y - o.y0) > 14) tapCand.moved = true;
+    if (gest && gest.mode === 'pan') {
+      const now = performance.now(), dy = o.y - py;
+      scrollX -= (o.x - px) / scale; scrollY -= dy / scale;
+      gest.v = -dy / scale / Math.max(1, now - gest.t); gest.t = now;
+    }
+  }
+  if (!changed || !gest) return;
+  if (gest.mode === 'pinch') {
+    const v = [...touches.values()], a = v[0], b = v[1], r = sheet.getBoundingClientRect();
+    setZoom(gest.z0 * Math.hypot(a.x - b.x, a.y - b.y) / gest.d0);
+    const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    scrollX = gest.lx - (cx - r.left) / scale; scrollY = gest.ly - (cy - r.top) / scale;
+  }
+  clampScroll(); render(); flashBar();
+}, {passive: false});
+function touchEnd(e) {
+  for (const t of e.changedTouches) ignored.delete(t.identifier);
+  let had = false;
+  for (const t of e.changedTouches) if (touches.delete(t.identifier)) had = true;
+  if (!had) return;
+  if (onUi(e) === null || !onUi(e)) e.preventDefault();
+  const wasPan = gest && gest.mode === 'pan' ? gest : null;
+  if (touches.size) { startGesture(); return; }   // resta un dito: continua a scorrere
+  gest = null;
+  const now = performance.now();
+  if (tapCand && !tapCand.moved && now - tapCand.t < 400 && tapCand.n >= 2) {
+    tapCand.done = true; wasPinch = false;
+    if (tapCand.n === 2) {
+      if (now - lastTwoTap < 500) { lastTwoTap = 0; if (undoS.length) { undo(); toast('Annullato l\'ultimo segno'); } else toast('Niente da annullare'); }
+      else lastTwoTap = now;
+    } else if (redoS.length) { redo(); toast('Ripristinato'); }
+    return;
+  }
+  ls.set('zoom', zoom);
+  if (wasPinch && Math.abs(zoom - 1) > 0.02) toast('Zoom ' + Math.round(zoom * 100) + '%', () => { setZoom(1); ls.set('zoom', 1); clampScroll(); render(); });
+  wasPinch = false;
+  if (wasPan && Math.abs(wasPan.v) > 0.05 && now - wasPan.t < 80) {
+    let v = wasPan.v, last = performance.now();
+    const step = t => { const dt = t - last; last = t; scrollY += v * dt; const ms = maxScroll(); if (scrollY < 0 || scrollY > ms) { clampScroll(); v = 0; }
+      v *= Math.pow(0.995, dt); render(); flashBar(); if (Math.abs(v) > 0.01) inertia = requestAnimationFrame(step); };
+    inertia = requestAnimationFrame(step);
+  }
+}
+sheet.addEventListener('touchend', touchEnd, {passive: false});
+sheet.addEventListener('touchcancel', touchEnd, {passive: false});
+
+sheet.addEventListener('pointerdown', e => {
+  if (onUi(e)) return;
+  if (e.pointerType === 'touch') {
+    // le dita scrivono solo se attivato, e solo il primo dito
+    if (finger !== 'draw' || !e.isPrimary || pid !== null || touches.size) return;
+    e.preventDefault(); sheet.setPointerCapture(e.pointerId); stopInertia(); closeBrushes();
+    pid = e.pointerId; drawTouch = true; beginStroke(e); return;
+  }
+  if (pid !== null && !drawTouch) return;
+  if (drawTouch) cancelDrawing();
+  e.preventDefault(); sheet.setPointerCapture(e.pointerId); closeBrushes();
+  for (const id of touches.keys()) ignored.add(id);          // palmo già appoggiato
+  touches.clear(); gest = null; tapCand = null;
+  stopInertia(); pid = e.pointerId; drawTouch = false;
+  if (tool === 'eraser' || (e.buttons & 32)) { erasing = true; erased = []; eraseAt(...toLogical(e)); return; }
+  beginStroke(e);
+});
+function beginStroke(e) {
+  const [x, y] = toLogical(e);
+  drawing = {c: tool === 'hl' ? '#ffd400' : color, w: SIZES[sizeI], t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen',
+             p: [x, y, e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5]};
+  liveDraw();
+}
+sheet.addEventListener('pointermove', e => {
+  if (e.pointerId !== pid) return;
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  for (const ev of (evs.length ? evs : [e])) {
+    const [x, y] = toLogical(ev);
+    if (erasing) { eraseAt(x, y); continue; }
+    if (!drawing) continue;
+    const p = drawing.p, lx = p[p.length - 3], ly = p[p.length - 2];
+    if (Math.hypot(x - lx, y - ly) < 0.5) continue;
+    p.push(x, y, ev.pointerType === 'pen' ? (ev.pressure || 0.5) : 0.5);
+  }
+  if (drawing) liveDraw();
+  if (erasing) eraserCursor(...toLogical(e));
+});
+function endPointer(e) {
+  if (e.pointerId !== pid) return;
+  pid = null; drawTouch = false;
+  if (erasing) { erasing = false; clearOv();
+    if (erased.length) { pushUndo({t: 'del', list: erased}); changed(); } erased = null; return; }
+  if (drawing) {
+    const s = drawing; drawing = null; s.path = null;
+    bbox(s); strokes.push(s); clearOv();
+    setT(ctx); drawStroke(ctx, s);
+    $('#empty').style.display = 'none';
+    pushUndo({t: 'add', s}); changed();
+  }
+}
+sheet.addEventListener('pointerup', endPointer);
+sheet.addEventListener('pointercancel', endPointer);
+sheet.addEventListener('wheel', e => {
+  e.preventDefault();
+  if (e.ctrlKey) {  // pizzico sul trackpad del PC
+    const r = sheet.getBoundingClientRect(), lx = (e.clientX - r.left) / scale + scrollX, ly = (e.clientY - r.top) / scale + scrollY;
+    setZoom(zoom * Math.exp(-e.deltaY / 200)); scrollX = lx - (e.clientX - r.left) / scale; scrollY = ly - (e.clientY - r.top) / scale; ls.set('zoom', zoom);
+  } else { scrollY += e.deltaY / scale; scrollX += e.deltaX / scale; }
+  clampScroll(); render(); flashBar();
+}, {passive: false});
+let liveRaf = 0;
+function liveDraw() {
+  if (liveRaf) return;
+  liveRaf = requestAnimationFrame(() => { liveRaf = 0; if (!drawing) return;
+    clearOv(); setT(octx); drawStroke(octx, drawing, true); });
+}
+function eraserCursor(x, y) {
+  clearOv(); setT(octx);
+  octx.strokeStyle = '#888'; octx.lineWidth = 1 / scale; octx.beginPath(); octx.arc(x, y, 12, 0, 7); octx.stroke();
+}
+function distSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy; let t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0;
+  t = Math.max(0, Math.min(1, t)); return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+function eraseAt(x, y) {
+  const r = 12; let hit = false;
+  for (let i = strokes.length - 1; i >= 0; i--) {
+    const s = strokes[i], b = s.b;
+    if (x < b[0] - r || x > b[2] + r || y < b[1] - r || y > b[3] + r) continue;
+    const p = s.p, n = p.length / 3, rr = r + bw(s) / 2;
+    let h = n === 1 && Math.hypot(p[0] - x, p[1] - y) < rr;
+    for (let j = 1; j < n && !h; j++) if (distSeg(x, y, p[j*3-3], p[j*3-2], p[j*3], p[j*3+1]) < rr) h = true;
+    if (h) { erased.push([i, s]); strokes.splice(i, 1); hit = true; }
+  }
+  if (hit) render();
+  eraserCursor(x, y);
+}
+function pushUndo(op) { undoS.push(op); if (undoS.length > 300) undoS.shift(); redoS = []; undoBtns(); }
+function undoBtns() { $('#tUndo').disabled = !undoS.length; $('#tRedo').disabled = !redoS.length; }
+function applyOp(op, inverse) {
+  if (op.t === 'add') { if (inverse) { const i = strokes.lastIndexOf(op.s); if (i >= 0) strokes.splice(i, 1); } else strokes.push(op.s); }
+  else if (op.t === 'del') {
+    if (inverse) { for (let k = op.list.length - 1; k >= 0; k--) strokes.splice(op.list[k][0], 0, op.list[k][1]); }
+    else for (const [i, s] of op.list) { const j = strokes.indexOf(s); if (j >= 0) strokes.splice(j, 1); }
+  } else if (op.t === 'clear') { strokes = inverse ? op.all.slice() : []; }
+}
+function undo() { const op = undoS.pop(); if (!op) return; applyOp(op, true); redoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
+function redo() { const op = redoS.pop(); if (!op) return; applyOp(op, false); undoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
+
+// --- strumenti ---
+const BRUSH_LIST = ['pen', 'marker', 'fountain', 'pencil'];
+function brushSample(g, t, W, H, k, col) {
+  // disegna un tratto di prova del pennello su un canvas piccolo
+  const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40; pts.push(8 + u * (W - 16), H / 2 + Math.sin(u * 6.3) * H * 0.22, 0.25 + 0.75 * Math.sin(u * Math.PI)); }
+  const s = {c: col, w: SIZES[sizeI] * k, t, sp: false, p: pts};
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); drawStroke(g, s);
+}
+function brushMenu() {
+  const m = $('#brushes');
+  m.innerHTML = BRUSH_LIST.map(b => `<button role="menuitemradio" aria-checked="${b === brush && tool === 'pen'}" data-b="${b}"><canvas width="180" height="68"></canvas>${BR[b].name}</button>`).join('');
+  m.querySelectorAll('button').forEach(btn => {
+    const c = btn.querySelector('canvas'), g = c.getContext('2d'); g.scale(2, 2); brushSample(g, btn.dataset.b, 90, 34, 1.6, color);
+    btn.onclick = () => { brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); closeBrushes(); toolUI(); toast(BR[brush].name); };
+  });
+}
+function closeBrushes() { $('#brushes').classList.remove('on'); }
+$('#tBrush').onclick = () => { const m = $('#brushes'); if (m.classList.contains('on')) { closeBrushes(); return; } brushMenu(); m.classList.add('on'); };
+function toolUI() {
+  { const c = $('#brIcon'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,88,88);
+    const pts = [18, 70, .4, 30, 52, .7, 44, 40, .9, 58, 30, .8, 72, 18, .5];
+    g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? '#ffd400' : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, p: pts}); g.restore(); }
+  $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
+  document.querySelectorAll('.pen').forEach(b => b.setAttribute('aria-pressed', tool === 'pen' && b.dataset.c === color));
+  $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser');
+  const d = [5, 8, 12][sizeI]; $('#szDot').style.width = $('#szDot').style.height = d + 'px';
+  $('#tFinger').setAttribute('aria-pressed', finger === 'draw');
+  $('#tFinger').setAttribute('aria-label', finger === 'draw' ? 'Il dito scrive (tocca per farlo scorrere)' : 'Il dito scorre (tocca per farlo scrivere)');
+}
+document.querySelectorAll('.pen').forEach(b => b.onclick = () => { tool = 'pen'; color = b.dataset.c; ls.set('color', color); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); });
+$('#tSize').onclick = () => { sizeI = (sizeI + 1) % 3; ls.set('size', sizeI); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); toast('Spessore: ' + ['fine', 'medio', 'grosso'][sizeI]); };
+$('#tHl').onclick = () => { tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
+$('#tEr').onclick = () => { tool = tool === 'eraser' ? 'pen' : 'eraser'; toolUI(); };
+$('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
+$('#tClr').onclick = () => { if (!strokes.length) return; const all = strokes.slice(); strokes = []; pushUndo({t: 'clear', all}); scrollY = 0; render(); changed(); toast('Foglio cancellato', undo); };
+$('#tFinger').onclick = () => { finger = finger === 'draw' ? 'scroll' : 'draw'; ls.set('finger', finger); toolUI(); toast(finger === 'draw' ? 'Ora il dito scrive' : 'Ora il dito scorre il foglio'); };
+$('#tPaper').onclick = () => { paper = PAPERS[(PAPERS.indexOf(paper) + 1) % 3]; ls.set('paper', paper); render(); toast({grid: 'Quadretti', lines: 'Righe', blank: 'Foglio bianco'}[paper]); };
+let toastT;
+function toast(t, act) {
+  const el = $('#toast'); $('#toastT').textContent = t; $('#toastB').style.display = act ? '' : 'none'; $('#toastB').textContent = /^Zoom/.test(t) ? 'Torna al 100%' : 'Annulla';
+  $('#toastB').onclick = () => { el.classList.remove('on'); act && act(); };
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), act ? 4500 : 1600);
+}
+
+// --- salvataggio ---
+let saveT = null, dirty = false, loadTok = 0;
+function changed() { dirty = true; setSync('Salvataggio…'); clearTimeout(saveT); saveT = setTimeout(save, 1200); }
+async function save() {
+  clearTimeout(saveT); if (!dirty || !cur) return; dirty = false;
+  const id = cur, enc = encode(strokes), u = Date.now();
+  await idb.set('ink:' + id, {v: enc, u});
+  const had = !!prog.k[id], has = strokes.length > 0;
+  if (had !== has) { if (has) prog.k[id] = 1; else delete prog.k[id]; saveProg(); renderIndex(); }
+  if (RDB) {
+    const parts = []; for (let i = 0; i < enc.length; i += 200000) parts.push(enc.slice(i, i + 200000));
+    if (!parts.length) parts.push('[]');
+    const ok = await rset('ink_' + id, {v: parts[0], n: parts.length, u});
+    for (let i = 1; i < parts.length; i++) await rset('ink_' + id + '~' + i, {v: parts[i]});
+    if (!ok) { setSync('Non salvato sul tuo account: riprovo'); dirty = true; saveT = setTimeout(save, 8000); return; }
+  }
+  if (!dirty) syncLabel();
+}
+async function loadInk(id) {
+  const tok = ++loadTok;
+  strokes = []; undoS = []; redoS = []; undoBtns(); scrollY = 0; render();
+  let best = await idb.get('ink:' + id);
+  if (tok !== loadTok) return;
+  if (best) { strokes = decode(best.v); render(); }
+  if (RDB) {
+    const r = await rget('ink_' + id);
+    if (tok !== loadTok || !r) return;
+    if (!best || r.u > best.u) {
+      let v = r.v;
+      for (let i = 1; i < (r.n || 1); i++) { const q = await rget('ink_' + id + '~' + i); v += q ? q.v : ''; }
+      if (tok !== loadTok || dirty) return;
+      strokes = decode(v); idb.set('ink:' + id, {v, u: r.u}); clampScroll(); render();
+    }
+  }
+}
+let progT = null;
+function saveProg() { prog.u = Date.now(); ls.set('prog', prog); idb.set('prog', prog); clearTimeout(progT); progT = setTimeout(() => rset('progress', prog), 800); }
+async function loadProg() {
+  const l = (await idb.get('prog')) || ls.get('prog', null);
+  if (l && l.s) prog = l;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+// ---------- navigazione esercizi ----------
+async function openEx(id, opts = {}) {
+  if (!FLAT.includes(id)) return;
+  if (cur && cur !== id) await save();
+  cur = id; ls.set('cur', id);
+  try { history.replaceState(null, '', '#es-' + id.replace('.', '-')); } catch (e) {}
+  const c = capOf(id), info = INDEX.caps.find(x => x.id === c), lv = info.ex.find(e => e[0] === id)[1];
+  $('#tId').textContent = 'Esercizio ' + id;
+  $('#tSub').textContent = c + ' · ' + info.title;
+  $('#lvTag').innerHTML = lvHtml(lv);
+  statusUI();
+  reveal = {box: false, full: false};
+  $('#stmtBody').innerHTML = '<p class="note">Carico il testo…</p>';
+  loadInk(id);
+  try {
+    const d = await loadCap(c); if (cur !== id) return;
+    $('#stmtBody').innerHTML = d.ex[id].t; $('#stmtBody').scrollTop = 0;
+  } catch (e) { $('#stmtBody').innerHTML = '<p class="note">Non riesco a caricare il testo. Controlla la connessione e riapri l\'esercizio.</p>'; }
+  if (panel === 'th' && thCap !== c) { thCap = c; thAnc = null; }
+  if (panel) renderPanel();
+  renderIndex();
+}
+function step(d) { const i = FLAT.indexOf(cur); const j = i + d; if (j >= 0 && j < FLAT.length) openEx(FLAT[j]); }
+$('#bPrev').onclick = () => step(-1); $('#bNext').onclick = () => step(1);
+function statusUI() { const s = prog.s[cur]; $('#sOk').setAttribute('aria-pressed', s === 'ok'); $('#sRev').setAttribute('aria-pressed', s === 'rev'); }
+function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else prog.s[cur] = v; statusUI(); saveProg(); renderIndex(); }
+$('#sOk').onclick = () => setStatus('ok'); $('#sRev').onclick = () => setStatus('rev');
+$('#stmtTog').onclick = () => { const cl = $('#stmt').classList.toggle('closed'); $('#stmtTog').style.transform = cl ? 'rotate(180deg)' : ''; $('#stmtTog').setAttribute('aria-label', cl ? 'Mostra tutto il testo' : 'Riduci il testo'); };
+$('#stmtBody').addEventListener('click', linkClick);
+
+// ---------- pannello ----------
+function openPanel(p) {
+  if (panel === p) { panel = null; } else { panel = p; if (p === 'th') { thCap = capOf(cur); thAnc = null; } }
+  $('#main').classList.toggle('split', !!panel);
+  for (const [b, k] of [['#bTh', 'th'], ['#bSol', 'sol'], ['#bAi', 'ai']]) $(b).setAttribute('aria-pressed', panel === k);
+  document.querySelectorAll('.pt').forEach(t => t.setAttribute('aria-selected', t.dataset.p === panel));
+  if (panel) renderPanel();
+}
+$('#bTh').onclick = () => openPanel('th'); $('#bSol').onclick = () => openPanel('sol'); $('#bAi').onclick = () => openPanel('ai');
+$('#pClose').onclick = () => openPanel(panel);
+document.querySelectorAll('.pt').forEach(t => t.onclick = () => { if (panel !== t.dataset.p) openPanel(t.dataset.p); });
+const pbody = $('#pbody');
+pbody.addEventListener('click', linkClick);
+function linkClick(e) {
+  const a = e.target.closest('a.go'); if (!a) return; e.preventDefault();
+  if (a.dataset.ex) { openEx(a.dataset.ex); return; }
+  if (a.dataset.th) { showTheory(a.dataset.th, a.dataset.anc); }
+}
+function showTheory(c, anc) {
+  thCap = c; thAnc = anc || null;
+  if (panel !== 'th') openPanel('th'); else renderPanel();
+}
+async function renderPanel() {
+  if (panel === 'th') {
+    const c = thCap || capOf(cur);
+    pbody.innerHTML = '<p class="note">Carico la teoria…</p>';
+    let d; try { d = await loadCap(c); } catch (e) { pbody.innerHTML = '<p class="note">Non riesco a caricare la teoria.</p>'; return; }
+    if (panel !== 'th') return;
+    const toc = (d.toc || []).map(([id, t]) => `<button data-anc="${esc(id)}">${esc(t)}</button>`).join('');
+    const back = c !== capOf(cur) ? `<button class="bigbtn sec" id="thBack">Torna alla teoria di ${esc(capOf(cur))}</button>` : '';
+    pbody.innerHTML = back + (toc ? `<div class="ptoc">${toc}</div>` : '') + `<div class="cnt">${d.th}</div>`;
+    pbody.querySelectorAll('.ptoc button').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.anc); el && el.scrollIntoView({block: 'start'}); });
+    const bk = $('#thBack'); if (bk) bk.onclick = () => showTheory(capOf(cur));
+    if (thAnc) { const el = document.getElementById(thAnc); if (el) el.scrollIntoView({block: 'start'}); } else pbody.scrollTop = 0;
+  } else if (panel === 'sol') {
+    const id = cur; let d; try { d = await loadCap(capOf(id)); } catch (e) { pbody.innerHTML = '<p class="note">Non riesco a caricare la soluzione.</p>'; return; }
+    if (panel !== 'sol' || cur !== id) return;
+    const e = d.ex[id];
+    let h = `<h2 style="margin:0 0 4px;font-size:20px">Soluzione ${esc(id)}</h2><p class="note">Prova davvero prima di guardare. Puoi vedere prima solo il risultato, poi lo svolgimento.</p>`;
+    if (e.box.length) {
+      h += reveal.box ? `<div class="res cnt">${e.box.map(b => `<div>${b}</div>`).join('')}</div>`
+                      : `<button class="bigbtn sec" id="rvBox">Mostra solo il risultato</button>`;
+    } else h += `<p class="note">Questa soluzione non ha un risultato riquadrato: apri lo svolgimento.</p>`;
+    h += reveal.full ? `<div class="cnt">${e.s || '<p class="note">Soluzione non disponibile.</p>'}</div>`
+                     : `<button class="bigbtn" id="rvFull">Mostra lo svolgimento completo</button>`;
+    pbody.innerHTML = h;
+    const b1 = $('#rvBox'); if (b1) b1.onclick = () => { reveal.box = true; renderPanel(); };
+    const b2 = $('#rvFull'); if (b2) b2.onclick = () => { reveal.full = true; renderPanel(); };
+  } else if (panel === 'ai') renderAi();
+}
+
+// ---------- Claude ----------
+let sample = null, imgOk = false, kx = null;
+function loadKatex() {
+  if (kx) return kx;
+  return kx = new Promise(res => { const s = document.createElement('script'); s.src = 'katex.min.js'; s.onload = () => res(window.katex); s.onerror = () => res(null); document.head.appendChild(s); });
+}
+function richText(el, text) {
+  // testo di Claude: mai markup; formule $..$ / $$..$$ con KaTeX, **grassetto**, righe
+  el.textContent = '';
+  const K = window.katex;
+  for (const para of String(text).split(/\n{2,}/)) {
+    const p = document.createElement('p');
+    const parts = para.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g);
+    for (const part of parts) {
+      if (!part) continue;
+      const m = part.match(/^\$\$([\s\S]+)\$\$$/) || part.match(/^\\\[([\s\S]+)\\\]$/);
+      const mi = !m && (part.match(/^\$([^$]+)\$$/) || part.match(/^\\\(([\s\S]+)\\\)$/));
+      if ((m || mi) && K) {
+        const sp = document.createElement('span');
+        try { K.render((m || mi)[1], sp, {displayMode: !!m, throwOnError: false, macros: {'\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}', '\\eps': '\\varepsilon', '\\ds': '\\displaystyle'}}); } catch (e) { sp.textContent = part; }
+        p.appendChild(sp); continue;
+      }
+      const bits = part.split(/(\*\*[^*]+\*\*)/g);
+      for (const b of bits) {
+        if (!b) continue;
+        const lines = (b.startsWith('**') && b.endsWith('**') ? b.slice(2, -2) : b).split('\n');
+        lines.forEach((ln, i) => {
+          if (i) p.appendChild(document.createElement('br'));
+          if (b.startsWith('**') && b.endsWith('**')) { const s = document.createElement('strong'); s.textContent = ln; p.appendChild(s); }
+          else p.appendChild(document.createTextNode(ln.replace(/^#{1,4}\s*/, '')));
+        });
+      }
+    }
+    el.appendChild(p);
+  }
+}
+function sheetImage() {
+  // foglio intero (fino all'ultimo tratto) su sfondo bianco, ridotto se molto lungo
+  if (!strokes.length) return Promise.resolve(null);
+  let minY = 1e9, maxY = 0; for (const s of strokes) { minY = Math.min(minY, s.b[1]); maxY = Math.max(maxY, s.b[3]); }
+  minY = Math.max(0, minY - 20); maxY += 20;
+  const H = maxY - minY; let k = 1.3; if (H * k > 3600) k = 3600 / H;
+  const c = document.createElement('canvas'); c.width = Math.round(1000 * k); c.height = Math.round(H * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.setTransform(k, 0, 0, k, 0, -minY * k); for (const s of strokes) drawStroke(g, s);
+  return new Promise(res => c.toBlob(b => res(b), 'image/png'));
+}
+function aiChat() { return chats[cur] || (chats[cur] = []); }
+function renderAi() {
+  const id = cur;
+  if (!sample) {
+    pbody.innerHTML = `<h2 style="margin:0 0 6px;font-size:20px">Fai controllare a Claude</h2>
+      <p class="note">Mando il tuo foglio all'app Claude: si apre il menu Condividi dell'iPad, scegli <b>Claude</b>. Il testo della richiesta (esercizio e soluzione) viene copiato: incollalo nel messaggio.</p>
+      <div class="row2"><button class="bigbtn" id="shCheck">Controlla i passaggi</button><button class="bigbtn sec" id="shHint">Chiedi un indizio</button></div>
+      <p class="note" id="shNote"></p>`;
+    $('#shCheck').disabled = !strokes.length;
+    $('#shCheck').onclick = () => shareToClaude('check');
+    $('#shHint').onclick = () => shareToClaude('hint');
+    return;
+  }
+  const msgs = aiChat();
+  pbody.innerHTML = `<h2 style="margin:0 0 4px;font-size:20px">Claude · esercizio ${esc(id)}</h2>
+    <p class="note">Mando a Claude una foto del tuo foglio, il testo e la soluzione ufficiale. Ti dice dove hai sbagliato senza svelarti tutto.</p>
+    <div class="row2"><button class="bigbtn" id="aiCheck">Controlla i passaggi</button><button class="bigbtn sec" id="aiHint">Dammi un indizio</button></div>
+    <div id="aiLog"></div>
+    <form class="ask" id="aiForm"><input id="aiIn" placeholder="Fai una domanda su questo esercizio" autocomplete="off"><button class="bigbtn" style="width:auto;margin:0;padding:0 16px">Invia</button></form>`;
+  const log = $('#aiLog');
+  for (const m of msgs) log.appendChild(msgEl(m));
+  $('#aiCheck').disabled = !strokes.length;
+  if (!strokes.length) $('#aiCheck').title = 'Scrivi prima qualcosa sul foglio';
+  $('#aiCheck').onclick = () => askAi('check');
+  $('#aiHint').onclick = () => askAi('hint');
+  $('#aiForm').onsubmit = e => { e.preventDefault(); const v = $('#aiIn').value.trim(); if (v) { $('#aiIn').value = ''; askAi('q', v); } };
+}
+function msgEl(m) {
+  const d = document.createElement('div'); d.className = 'msg ' + (m.role === 'user' ? 'me' : 'ai');
+  if (m.role === 'user') { d.textContent = m.show; if (m.img) { const i = document.createElement('img'); i.src = m.img; i.alt = 'Il tuo foglio'; d.appendChild(i); } }
+  else richText(d, m.text || '…');
+  return d;
+}
+let aiBusy = false;
+async function askAi(kind, q) {
+  if (aiBusy || !sample) return; aiBusy = true;
+  await save();
+  const id = cur, d = await loadCap(capOf(id)), e = d.ex[id];
+  await loadKatex();
+  const blob = (kind !== 'hint' || strokes.length) && imgOk ? await sheetImage() : null;
+  const msgs = aiChat();
+  const show = kind === 'check' ? 'Controlla i miei passaggi.' : kind === 'hint' ? 'Dammi un indizio.' : q;
+  const um = {role: 'user', show, img: blob ? URL.createObjectURL(blob) : null};
+  msgs.push(um); const am = {role: 'assistant', text: ''}; msgs.push(am);
+  if (panel === 'ai' && cur === id) renderAi();
+  const ctxText = `Sei il tutor di Analisi Matematica 1 di Leonardo, studente lavoratore di Ingegneria Meccatronica (Università di Padova, sede di Vicenza). Lavora su un eserciziario con questo esercizio.
+
+ESERCIZIO ${id} (testo in LaTeX):
+${e.raw}
+
+SOLUZIONE UFFICIALE (LaTeX, solo per te: non copiarla, non svelarla tutta):
+${e.solraw || '(non disponibile)'}
+
+${blob ? 'In allegato c\'è la foto del foglio su cui Leonardo ha scritto a mano con il pennino.' : 'Leonardo non ha allegato il foglio.'}
+
+Regole: rispondi in italiano, breve e concreto. Scrivi le formule tra $...$ (in linea) o $$...$$ (a parte). Niente titoli markdown; usa **grassetto** solo per i punti chiave.`;
+  const task = kind === 'check'
+    ? `Controlla il lavoro sul foglio. 1) In una riga riassumi cosa ha fatto (se una parte è illeggibile, dillo). 2) Controlla i passaggi in ordine: indica il PRIMO errore, la regola violata e perché è sbagliato. 3) Se è tutto giusto, confermalo e segnala le giustificazioni che all'esame mancherebbero. 4) Se ha sbagliato, NON dare lo svolgimento corretto completo: dai un suggerimento per correggersi da solo. Chiudi con una riga "Esito: giusto", "Esito: quasi (piccolo errore)" o "Esito: da rivedere".`
+    : kind === 'hint'
+    ? `Dai a Leonardo UN indizio per andare avanti (il prossimo passo o la regola da usare), senza risolvere l'esercizio. ${blob ? 'Guarda il foglio per capire dove si è fermato.' : ''}`
+    : `Rispondi alla domanda di Leonardo su questo esercizio: "${q}". Se chiede la soluzione completa, puoi darla.`;
+  const history = [];
+  for (const m of msgs.slice(0, -2)) if (m.role === 'user') history.push({role: 'user', content: m.ask || m.show}); else if (m.text) history.push({role: 'assistant', content: m.text});
+  um.ask = task;
+  const input = history.length ? [{role: 'user', content: ctxText + '\n\n(Inizio conversazione)'}, {role: 'assistant', content: 'Va bene.'}, ...history, {role: 'user', content: task}]
+                               : ctxText + '\n\nRICHIESTA: ' + task;
+  const paint = () => { if (panel === 'ai' && cur === id) { const log = $('#aiLog'); if (log && log.lastChild) { const n = msgEl(am); log.replaceChild(n, log.lastChild); } } };
+  try {
+    const r = await sample(input, {images: blob ? [blob] : undefined, modelTier: kind === 'check' ? 'complex' : 'default', cache: false,
+      onText: ({text}) => { am.text = text; paint(); }});
+    am.text = r.text || am.text; paint();
+    if (kind === 'check' && cur === id && !prog.s[id]) {
+      if (/Esito:\s*giusto/i.test(am.text)) setStatus('ok'); else if (/Esito:\s*(da rivedere|quasi)/i.test(am.text)) setStatus('rev');
+    }
+  } catch (err) {
+    am.text = err && err.code === 'not_granted' ? 'Non hai dato il permesso di usare Claude da questa pagina.' :
+              err && err.code === 'rate_limited' ? 'Troppe richieste ravvicinate: riprova tra un minuto.' : 'Non sono riuscito a rispondere. Riprova tra poco.';
+    paint();
+  }
+  aiBusy = false;
+}
+
+// ---------- fuori da claude.ai: condivisione, backup, offline ----------
+const STANDALONE = !(window.claude && window.claude.use);
+async function promptFor(kind) {
+  const id = cur, d = await loadCap(capOf(id)), e = d.ex[id];
+  return `Sono Leonardo, studio Analisi 1 (Ingegneria Meccatronica, UniPD Vicenza). Nella foto c'è il mio foglio scritto a mano per l'esercizio ${id}.\n\nTesto (LaTeX):\n${e.raw}\n\nSoluzione ufficiale (LaTeX, solo per te: non svelarla tutta):\n${e.solraw || '(non disponibile)'}\n\n` +
+    (kind === 'check' ? 'Controlla i miei passaggi: dimmi qual è il PRIMO errore e quale regola ho violato. Se è tutto giusto, dimmi quali giustificazioni mancherebbero all\'esame. Se ho sbagliato non darmi la soluzione completa, solo un suggerimento.'
+                      : 'Dammi UN indizio per andare avanti, senza risolvere l\'esercizio.');
+}
+async function shareToClaude(kind) {
+  await save();
+  const text = await promptFor(kind), blob = await sheetImage(), note = $('#shNote');
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+  const file = blob ? new File([blob], 'foglio-' + cur.replace('.', '-') + '.png', {type: 'image/png'}) : null;
+  const data = file ? {files: [file], text} : {text};
+  try {
+    if (navigator.canShare && navigator.canShare(data)) { await navigator.share(data); if (note) note.textContent = 'Fatto. Se il testo non è arrivato, incollalo nel messaggio: è già copiato.'; return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); }
+  if (note) note.textContent = 'Ho scaricato l\'immagine del foglio e copiato la richiesta: allegale in una chat con Claude.';
+}
+async function exportBackup() {
+  await save();
+  const all = await idb.all(), out = {app: 'quaderno-analisi', v: 1, date: new Date().toISOString(), data: all};
+  const blob = new Blob([JSON.stringify(out)], {type: 'application/json'});
+  const name = 'quaderno-analisi-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  const file = new File([blob], name, {type: 'application/json'});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+}
+async function importBackup(f) {
+  try {
+    const j = JSON.parse(await f.text()); if (j.app !== 'quaderno-analisi' || !j.data) throw 0;
+    let n = 0;
+    for (const [k, v] of Object.entries(j.data)) {
+      if (k === 'prog') { prog = {s: {...prog.s, ...(v.s || {})}, k: {...prog.k, ...(v.k || {})}, u: Date.now()}; continue; }
+      const curV = await idb.get(k);
+      if (!curV || (v.u || 0) > (curV.u || 0)) { await idb.set(k, v); n++; }
+    }
+    saveProg(); if (cur) loadInk(cur); renderIndex(); toast('Backup caricato: ' + n + ' fogli');
+  } catch (e) { toast('Questo file non è un backup del quaderno'); }
+}
+$('#dExp').onclick = exportBackup;
+$('#dImp').onclick = () => $('#impFile').click();
+$('#impFile').onchange = e => { const f = e.target.files[0]; if (f) importBackup(f); e.target.value = ''; };
+if (!STANDALONE) document.querySelectorAll('.solo').forEach(b => b.style.display = 'none');
+if (STANDALONE) {
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+// ---------- indice ----------
+let filt = 'all';
+function chipCls(id) { return 'chip' + (prog.s[id] === 'ok' ? ' ok' : prog.s[id] === 'rev' ? ' rev' : prog.k[id] ? ' ink' : '') + (id === cur ? ' cur' : ''); }
+const openCaps = new Set();
+function renderIndex() {
+  if (!INDEX || !document.body.classList.contains('idx')) return;
+  const list = $('#dlist'); let h = '';
+  for (const c of INDEX.caps) {
+    const ids = c.ex.map(e => e[0]); const done = ids.filter(i => prog.s[i] === 'ok').length;
+    const show = ex => filt === 'all' || (filt === 'rev' ? prog.s[ex[0]] === 'rev' : !prog.s[ex[0]]);
+    const vis = c.ex.filter(show); if (!vis.length && filt !== 'all') continue;
+    const open = openCaps.has(c.id) || filt !== 'all';
+    let body = `<button class="thlink" data-th="${c.id}">Teoria del capitolo ${c.id}</button>`;
+    for (const lv of [1, 2, 3, 4]) {
+      const row = vis.filter(e => e[1] === lv); if (!row.length) continue;
+      body += `<div class="lvrow">${lvHtml(lv)}${row.map(e => `<button class="${chipCls(e[0])}" data-ex="${e[0]}" aria-label="Esercizio ${e[0]}">${e[0].split('.')[1]}</button>`).join('')}</div>`;
+    }
+    h += `<div class="ch${open ? ' open' : ''}" data-c="${c.id}"><button class="chh" aria-expanded="${open}"><span class="cid">${c.id}</span><span class="ctt">${esc(c.title)}</span><span class="cpr">${done}/${ids.length}</span></button>
+      <div class="meter"><i style="width:${ids.length ? done / ids.length * 100 : 0}%"></i></div><div class="chb">${body}</div></div>`;
+  }
+  list.innerHTML = h || '<p class="note" style="padding:14px">Nessun esercizio con questo filtro.</p>';
+}
+$('#dlist').addEventListener('click', e => {
+  const ch = e.target.closest('.chh');
+  if (ch) { const id = ch.parentNode.dataset.c; openCaps.has(id) ? openCaps.delete(id) : openCaps.add(id); renderIndex(); return; }
+  const x = e.target.closest('[data-ex]'); if (x) { closeIdx(); openEx(x.dataset.ex); return; }
+  const t = e.target.closest('[data-th]'); if (t) { closeIdx(); showTheory(t.dataset.th); }
+});
+function openIdx() { document.body.classList.add('idx'); openCaps.add(capOf(cur)); renderIndex(); setTimeout(() => { const c = $('#dlist .chip.cur'); c && c.scrollIntoView({block: 'center'}); }, 30); }
+function closeIdx() { document.body.classList.remove('idx'); }
+$('#bIdx').onclick = openIdx; $('#dClose').onclick = closeIdx; $('#scrim').onclick = closeIdx;
+$('#dFlt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filt = b.dataset.f;
+  document.querySelectorAll('#dFlt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderIndex(); });
+$('#dIntro').onclick = () => { closeIdx(); showTheory('INTRO'); };
+$('#dSearch').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  let v = e.target.value.trim().toUpperCase().replace(',', '.').replace(/\s/g, '');
+  if (/^[AB]\d+$/.test(v)) { openCaps.add(v); renderIndex(); return; }
+  if (FLAT.includes(v)) { e.target.value = ''; closeIdx(); openEx(v); } else toast('Esercizio ' + v + ' non trovato');
+});
+
+// ---------- tastiera (PC) ----------
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if (e.key === 'ArrowRight' && e.altKey) step(1); else if (e.key === 'ArrowLeft' && e.altKey) step(-1);
+  else if (e.key === 'Escape') { closeIdx(); }
+});
+
+// ---------- avvio ----------
+(async () => {
+  toolUI(); syncLabel();
+  try { const r = await fetch('data/index.json'); INDEX = await r.json(); }
+  catch (e) { $('#loading').textContent = 'Non riesco a caricare gli esercizi. Ricarica la pagina.'; return; }
+  for (const c of INDEX.caps) for (const e of c.ex) FLAT.push(e[0]);
+  await loadProg();
+  const h = (location.hash.match(/^#es-([AB]\d+)-(\d+)$/) || []);
+  const start = h[1] ? h[1] + '.' + h[2] : ls.get('cur', FLAT[0]);
+  $('#loading').style.display = 'none';
+  openEx(FLAT.includes(start) ? start : FLAT[0]);
+  window.addEventListener('hashchange', () => { const m = location.hash.match(/^#es-([AB]\d+)-(\d+)$/); if (m && m[1] + '.' + m[2] !== cur) openEx(m[1] + '.' + m[2]); });
+  // capacità di claude.ai (assenti fuori da claude.ai)
+  if (window.claude && window.claude.use) {
+    claude.use('sample').then(async s => { if (!s) return; sample = s; try { imgOk = !!(await s.limits()).images; } catch (e) { imgOk = false; } if (panel === 'ai') renderAi(); }).catch(() => {});
+    Promise.all([claude.use('db'), claude.use('user')]).then(async ([db, u]) => {
+      if (!db || !u) return; const id = await u.id(); if (!id) return;
+      RDB = db; UID = id; cloudState = 'cloud'; syncLabel();
+      const r = await rget('progress');
+      if (r && r.s && (!prog.u || (r.u || 0) > prog.u)) { prog = {s: r.s || {}, k: r.k || {}, u: r.u}; ls.set('prog', prog); idb.set('prog', prog); statusUI(); renderIndex(); }
+      else if (prog.u && (!r || (r.u || 0) < prog.u)) rset('progress', prog);
+      if (cur && !dirty) loadInk(cur);
+    }).catch(() => {});
+  }
+})();
+}
+</script>
+</body>
+</html>
