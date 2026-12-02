@@ -416,10 +416,10 @@ async function rget(key) {
 // ---------- inchiostro: codifica compatta ----------
 // tratto: {c, w, t:pennello, sp:pressione simulata, p:[x,y,pr,...], b:bbox, path}  (unità logiche: larghezza foglio = 1000)
 const BR = {   // pennelli costruiti con perfect-freehand (MIT, Steve Ruiz)
-  pen:      {code: 0, k: 1.0, thinning: 0.55, smoothing: 0.62, streamline: 0.2,  a: 1,    name: 'Penna'},
+  pen:      {code: 0, k: 1.0, thinning: 0.55, smoothing: 0.62, streamline: 0.12, a: 1,    name: 'Penna'},
   hl:       {code: 1, k: 5.5, thinning: 0,    smoothing: 0.6,  streamline: 0.35, a: 0.38, name: 'Evidenziatore'},
-  marker:   {code: 2, k: 1.9, thinning: 0.08, smoothing: 0.65, streamline: 0.25, a: 1,    name: 'Pennarello'},
-  fountain: {code: 3, k: 1.5, thinning: 0.82, smoothing: 0.62, streamline: 0.25, a: 1,    name: 'Stilografica', taper: true},
+  marker:   {code: 2, k: 1.9, thinning: 0.08, smoothing: 0.7,  streamline: 0.15, a: 1,    name: 'Pennarello'},
+  fountain: {code: 3, k: 1.5, thinning: 0.82, smoothing: 0.62, streamline: 0.15, a: 1,    name: 'Stilografica', taper: true},
   pencil:   {code: 4, k: 0.8, thinning: 0.35, smoothing: 0.5,  streamline: 0.15, a: 0.72, name: 'Matita'},
 };
 const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k]));
@@ -455,7 +455,7 @@ function pathOf(s, last) {
   const B = BR[s.t], size = bw(s), pts = [];
   // punti troppo fitti o piccoli passi indietro fanno "strozzare" il contorno (righe bianche nel tratto):
   // tengo solo punti distanti almeno una frazione dello spessore e rendo la pressione regolare
-  const minD = s.sn ? 0 : Math.max(0.35, size * 0.3), n = s.p.length / 3;
+  const minD = s.sn ? 0 : Math.max(0.3, size * 0.12), n = s.p.length / 3;
   for (let i = 0; i < n; i++) {
     const x = s.p[i*3], y = s.p[i*3+1], pr = Math.max(0.18, s.p[i*3+2]);
     const lp = pts[pts.length - 1];
@@ -467,6 +467,18 @@ function pathOf(s, last) {
     pts.push([x, y, pr]);
   }
   for (let i = 1; i < pts.length - 1; i++) pts[i][2] = (pts[i-1][2] + 2 * pts[i][2] + pts[i+1][2]) / 4;
+  if (!s.sn && pts.length > 2) {   // curva morbida tra i punti (niente spigoli nelle curve veloci)
+    const up = [pts[0]], step = Math.max(0.8, size * 0.18);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const k = Math.min(12, Math.floor(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+      for (let j = 1; j <= k; j++) { const t = j / (k + 1), t2 = t * t, t3 = t2 * t;
+        const f = (a0, a1, a2, a3) => 0.5 * (2 * a1 + (-a0 + a2) * t + (2 * a0 - 5 * a1 + 4 * a2 - a3) * t2 + (-a0 + 3 * a1 - 3 * a2 + a3) * t3);
+        up.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1]), p1[2] + (p2[2] - p1[2]) * t]); }
+      up.push(p2);
+    }
+    pts.length = 0; pts.push(...up);
+  }
   const o = {size, thinning: B.thinning, smoothing: B.smoothing, streamline: s.sn ? 0 : B.streamline, simulatePressure: !!s.sp && B.thinning > 0, last};
   if (B.taper) { o.start = {taper: size * 2.5, cap: true}; o.end = {taper: size * 3.5, cap: true}; }
   const out = window.PF ? PF.getStroke(pts, o) : [];
@@ -483,7 +495,19 @@ const ctx = cv.getContext('2d'), octx = ov.getContext('2d', {desynchronized: tru
 let strokes = [], undoS = [], redoS = [];
 let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
 let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeMM = ls.get('sizeMM', [0.45, 0.65, 0.95][ls.get('size', 1)] || 0.65), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1);
-const STAB = [1, 0.55, 0.3, 0.16];   // quanto il tratto segue subito il pennino (1 = nessuna stabilizzazione)
+const STAB = [1, 0.55, 0.3, 0.16];   // usato solo per capire se la stabilizzazione è attiva
+// filtro "One Euro": a velocità bassa leviga molto (via il tremolio), a velocità alta quasi niente (niente ritardo)
+const EURO = [null, {min: 6, beta: 0.05}, {min: 3, beta: 0.025}, {min: 1.4, beta: 0.012}];
+function euro(d, x, y, t) {
+  const P = EURO[stab]; if (!P) { d.sx = x; d.sy = y; return; }
+  if (!d.et) { d.et = t; d.sx = x; d.sy = y; d.dx = 0; d.dy = 0; return; }
+  const dt = Math.max(0.001, Math.min(0.1, (t - d.et) / 1000)); d.et = t;
+  const al = fc => 1 / (1 + 1 / (2 * Math.PI * fc * dt));
+  const ad = al(1.2), vx = (x - d.sx) / dt, vy = (y - d.sy) / dt;
+  d.dx += (vx - d.dx) * ad; d.dy += (vy - d.dy) * ad;
+  const a = al(P.min + P.beta * Math.hypot(d.dx, d.dy));
+  d.sx += (x - d.sx) * a; d.sy += (y - d.sy) * a;
+}
 if (!BR[brush] || brush === 'hl') brush = 'pen';
 const MM = 1000 / 210;                       // unità logiche per mm (foglio largo come un A4)
 const mmW = mm => mm * MM;
@@ -500,7 +524,8 @@ let TH = THEMES[sheetTheme] || THEMES.white;
 function resize() {
   dpr = Math.min((window.devicePixelRatio || 1) * 1.5, 3.5);   // sopra la risoluzione dello schermo: bordi più lisci
   viewW = sheet.clientWidth; viewH = sheet.clientHeight;
-  for (const c of [cv, ov]) { c.width = Math.round(viewW * dpr); c.height = Math.round(viewH * dpr); }
+  dprO = Math.min(window.devicePixelRatio || 1, 2);   // il tratto in corso: risoluzione dello schermo, più veloce
+  cv.width = Math.round(viewW * dpr); cv.height = Math.round(viewH * dpr); ov.width = Math.round(viewW * dprO); ov.height = Math.round(viewH * dprO);
   base = Math.max(viewW, Math.min(window.innerWidth, 1400)) / 1000; scale = base * zoom; clampScroll(); render();
 }
 new ResizeObserver(resize).observe(sheet);
@@ -532,7 +557,8 @@ function drawStroke(g, s, live, plain) {
   g.fillStyle = plain ? s.c : (TH.ink[s.c] || s.c); g.fill(s.path);
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
 }
-function setT(g) { const k = scale * dpr; g.setTransform(k, 0, 0, k, -scrollX * k, -scrollY * k); }
+let dprO = 1;
+function setT(g) { const k = scale * (g === octx ? dprO : dpr); g.setTransform(k, 0, 0, k, -scrollX * k, -scrollY * k); }
 function render() {
   if (!viewW) return;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = scale * 1000 < viewW ? TH.out : TH.bg; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -916,7 +942,18 @@ const ignored = new Set();     // dita da ignorare (palmo appoggiato mentre si s
 let gest = null, tapCand = null, lastTwoTap = 0, wasPinch = false;
 function toLogical(e) { const r = sheet.getBoundingClientRect(); return [(e.clientX - r.left) / scale + scrollX, (e.clientY - r.top) / scale + scrollY]; }
 function stopInertia() { cancelAnimationFrame(inertia); inertia = 0; }
-function clearOv() { octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, ov.width, ov.height); }
+let ovDirty = null;
+function clearOv(full) {
+  octx.setTransform(1, 0, 0, 1, 0, 0);
+  if (ovDirty && !full) { const [a, b, c, d] = ovDirty; octx.clearRect(a, b, c - a, d - b); } else octx.clearRect(0, 0, ov.width, ov.height);
+  ovDirty = null;
+}
+function markOv(s) {   // area occupata dal tratto in corso, in pixel dell'overlay
+  const k = scale * dprO, m = (bw(s) * 1.5 + 4) * k; let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (let i = 0; i < s.p.length; i += 3) { const x = s.p[i], y = s.p[i + 1]; if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; }
+  if (s.pred) for (const q of s.pred) { a = Math.min(a, q[0]); c = Math.max(c, q[0]); b = Math.min(b, q[1]); d = Math.max(d, q[1]); }
+  ovDirty = [Math.max(0, (a - scrollX) * k - m), Math.max(0, (b - scrollY) * k - m), Math.min(ov.width, (c - scrollX) * k + m), Math.min(ov.height, (d - scrollY) * k + m)];
+}
 function setZoom(z) { zoom = Math.max(0.5, Math.min(3, z)); scale = base * zoom; zoomUI(); }
 const LOCK_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 const LOCK_O = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 017.6-1.7"/></svg>';
@@ -1079,8 +1116,8 @@ sheet.addEventListener('pointermove', e => {
     if (!drawing) continue;
     if (drawing.snap) { snappedMove(x, y); continue; }
     // stabilizzatore: il punto disegnato insegue il pennino (più è alto, più il tratto è morbido)
-    const a = STAB[stab] || 1, d = drawing;
-    d.rx = x; d.ry = y; d.sx += (x - d.sx) * a; d.sy += (y - d.sy) * a;
+    const d = drawing;
+    d.rx = x; d.ry = y; euro(d, x, y, ev.timeStamp || performance.now());
     // su Safari gli eventi intermedi a volte non dicono che sono del pennino né la pressione: uso quelli dell'evento principale
     const isPen = e.pointerType === 'pen' || ev.pointerType === 'pen';
     let rp = isPen ? (ev.pressure > 0 && ev.pressure !== 0.5 ? ev.pressure : (e.pressure > 0 ? e.pressure : d.spr)) : 0.5; if (rp < d.spr * 0.45) rp = d.spr * 0.8;   // cali improvvisi = errore del sensore
@@ -1105,7 +1142,7 @@ function endPointer(e) {
   if (drawing) {
     const s = drawing; drawing = null; s.path = null; clearTimeout(holdT);
     if (!s.snap && (STAB[stab] || 1) < 1) { const n = 4; for (let k = 1; k <= n; k++) s.p.push(s.sx + (s.rx - s.sx) * k / n, s.sy + (s.ry - s.sy) * k / n, s.spr); }
-    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred', 'lt']) delete s[k];
+    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred', 'lt', 'et', 'dx', 'dy']) delete s[k];
     bbox(s); strokes.push(s); clearOv();
     setT(ctx); drawStroke(ctx, s);
     $('#empty').style.display = 'none';
@@ -1131,7 +1168,8 @@ function liveDraw() {
     if (drawing.pred && !drawing.snap) {   // punti previsti: il tratto arriva prima sotto la punta
       const p0 = drawing.p, pr = drawing.spr || 0.5; drawing.p = p0.concat(...drawing.pred.map(q => [q[0], q[1], pr]));
       drawStroke(octx, drawing, true); drawing.p = p0;
-    } else drawStroke(octx, drawing, true); });
+    } else drawStroke(octx, drawing, true);
+    markOv(drawing); });
 }
 function eraserCursor(x, y) {
   clearOv(); setT(octx);
