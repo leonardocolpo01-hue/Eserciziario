@@ -1,6 +1,6 @@
 // Quaderno — funziona offline dopo la prima apertura.
 // L'app è in cache con una versione; i dati delle materie si aggiornano in sottofondo.
-const VERSION = '6dd46efa';
+const VERSION = '938ff0a4';
 const CORE = 'quaderno-core-' + VERSION;
 const DATA = 'quaderno-data';
 const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];

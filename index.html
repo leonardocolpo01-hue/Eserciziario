@@ -460,6 +460,10 @@ function pathOf(s, last) {
     const x = s.p[i*3], y = s.p[i*3+1], pr = Math.max(0.18, s.p[i*3+2]);
     const lp = pts[pts.length - 1];
     if (lp && i < n - 1 && Math.hypot(x - lp[0], y - lp[1]) < minD) { lp[2] = Math.max(lp[2], pr * 0.5 + lp[2] * 0.5); continue; }
+    if (!s.sn && pts.length >= 2 && i < n - 1) {   // piccolo passo indietro (zig-zag): lo scarto
+      const a = pts[pts.length - 2], ax = lp[0] - a[0], ay = lp[1] - a[1], bx = x - lp[0], by = y - lp[1], lb = Math.hypot(bx, by);
+      if (ax * bx + ay * by < -0.5 * Math.hypot(ax, ay) * lb && lb < size * 2) continue;
+    }
     pts.push([x, y, pr]);
   }
   for (let i = 1; i < pts.length - 1; i++) pts[i][2] = (pts[i-1][2] + 2 * pts[i][2] + pts[i+1][2]) / 4;
@@ -1048,7 +1052,10 @@ sheet.addEventListener('pointerdown', e => {
   if (tool === 'select') { selDown(...toLogical(e)); return; }
   beginStroke(e);
 });
+let diag = {}, lastDiag = null;
 function beginStroke(e) {
+  if (diag.moves) lastDiag = diag;
+  diag = {type: e.pointerType, moves: 0, co: 0, order: 0, dup: 0, notpen: 0, p0: 0, p5: 0, pmin: 9, pmax: 0, dpr: window.devicePixelRatio, ua: navigator.userAgent.match(/(iPad|iPhone|Mac OS X [\d_]+|Version\/[\d.]+|Chrome\/\d+)/g)};
   const [x, y] = toLogical(e);
   const pr = e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5;
   drawing = {c: tool === 'hl' ? '#ffd400' : color, w: penW(), t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen',
@@ -1059,8 +1066,14 @@ function beginStroke(e) {
 sheet.addEventListener('pointermove', e => {
   if (e.pointerId !== pid) return;
   if (tool === 'select' && (lasso || selDrag)) { const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) selMove(...toLogical(ev)); return; }
-  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-  for (const ev of (evs.length ? evs : [e])) {
+  let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!evs.length) evs = [e];
+  if (drawing && !drawing.snap) { const D = diag; D.moves++; D.co += evs.length;
+    for (let k = 1; k < evs.length; k++) if (evs[k].timeStamp < evs[k-1].timeStamp) D.order++;
+    for (const ev of evs) { if (ev.timeStamp && ev.timeStamp <= (drawing.lt || 0)) D.dup++; if (ev.pointerType !== 'pen') D.notpen++; if (!(ev.pressure > 0)) D.p0++; else if (ev.pressure === 0.5) D.p5++; D.pmin = Math.min(D.pmin, ev.pressure || 0); D.pmax = Math.max(D.pmax, ev.pressure || 0); } }
+  evs = evs.slice().sort((a, b) => a.timeStamp - b.timeStamp);   // Safari a volte li manda ripetuti o fuori ordine
+  for (const ev of evs) {
+    if (drawing && ev.timeStamp && ev.timeStamp <= (drawing.lt || 0)) continue;
+    if (drawing && ev.timeStamp) drawing.lt = ev.timeStamp;
     const [x, y] = toLogical(ev);
     if (erasing) { eraseAt(x, y); continue; }
     if (!drawing) continue;
@@ -1092,7 +1105,7 @@ function endPointer(e) {
   if (drawing) {
     const s = drawing; drawing = null; s.path = null; clearTimeout(holdT);
     if (!s.snap && (STAB[stab] || 1) < 1) { const n = 4; for (let k = 1; k <= n; k++) s.p.push(s.sx + (s.rx - s.sx) * k / n, s.sy + (s.ry - s.sy) * k / n, s.spr); }
-    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred']) delete s[k];
+    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred', 'lt']) delete s[k];
     bbox(s); strokes.push(s); clearOv();
     setT(ctx); drawStroke(ctx, s);
     $('#empty').style.display = 'none';
@@ -1253,6 +1266,8 @@ function settingsUI() {
       <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
       <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto è morbido e dritto, ma insegue la punta con un leggero ritardo.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
+      <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
+        <p class="hint" style="font-family:ui-monospace,monospace;font-size:11.5px;white-space:pre-wrap;margin-top:6px">${esc(JSON.stringify(diag.moves ? diag : (lastDiag || {nota: 'scrivi un tratto e riapri'}), null, 0))}</p></details>
       <h4>Zoom</h4>
       <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
       <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
