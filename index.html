@@ -287,7 +287,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
       </div>
       <div id="sheet">
         <canvas id="cv"></canvas><canvas id="ov"></canvas>
-        <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · tocco con tre dita: ripeti</div></div>
+        <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · ↷ nella barra: ripeti</div></div>
         <div id="sbar"></div>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
@@ -1056,7 +1056,7 @@ function touchEnd(e) {
     if (tapCand.n === 2) {
       if (now - lastTwoTap < 500) { lastTwoTap = 0; if (undoS.length) { undo(); toast('Annullato l\'ultimo segno'); } else toast('Niente da annullare'); }
       else lastTwoTap = now;
-    } else if (redoS.length) { redo(); toast('Ripristinato'); }
+    } else lastTwoTap = 0;   // tre o più dita (spesso il palmo): nessuna azione
     return;
   }
   ls.set('zoom', zoom);

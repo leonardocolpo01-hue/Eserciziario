@@ -8,7 +8,7 @@ Più materie: ognuna è una cartella in `materie/`. Come aggiungerne una: **[FOR
 
 ## Gesti
 - pennino: scrive · un dito: scorre · due dita: zoom (lucchetto per bloccarlo)
-- doppio tocco con due dita: annulla · tocco con tre dita: ripristina
+- doppio tocco con due dita: annulla · freccia ↷ nella barra: ripristina
 - tieni fermo il pennino a fine tratto: forme automatiche (linee, cerchi, radici, integrali, Σ, parentesi…)
 
 ## Crediti
