@@ -453,7 +453,16 @@ function bbox(s) {
 }
 function pathOf(s, last) {
   const B = BR[s.t], size = bw(s), pts = [];
-  for (let i = 0; i < s.p.length; i += 3) pts.push([s.p[i], s.p[i + 1], s.p[i + 2]]);
+  // punti troppo fitti o piccoli passi indietro fanno "strozzare" il contorno (righe bianche nel tratto):
+  // tengo solo punti distanti almeno una frazione dello spessore e rendo la pressione regolare
+  const minD = s.sn ? 0 : Math.max(0.35, size * 0.3), n = s.p.length / 3;
+  for (let i = 0; i < n; i++) {
+    const x = s.p[i*3], y = s.p[i*3+1], pr = Math.max(0.18, s.p[i*3+2]);
+    const lp = pts[pts.length - 1];
+    if (lp && i < n - 1 && Math.hypot(x - lp[0], y - lp[1]) < minD) { lp[2] = Math.max(lp[2], pr * 0.5 + lp[2] * 0.5); continue; }
+    pts.push([x, y, pr]);
+  }
+  for (let i = 1; i < pts.length - 1; i++) pts[i][2] = (pts[i-1][2] + 2 * pts[i][2] + pts[i+1][2]) / 4;
   const o = {size, thinning: B.thinning, smoothing: B.smoothing, streamline: s.sn ? 0 : B.streamline, simulatePressure: !!s.sp && B.thinning > 0, last};
   if (B.taper) { o.start = {taper: size * 2.5, cap: true}; o.end = {taper: size * 3.5, cap: true}; }
   const out = window.PF ? PF.getStroke(pts, o) : [];
@@ -1059,7 +1068,10 @@ sheet.addEventListener('pointermove', e => {
     // stabilizzatore: il punto disegnato insegue il pennino (più è alto, più il tratto è morbido)
     const a = STAB[stab] || 1, d = drawing;
     d.rx = x; d.ry = y; d.sx += (x - d.sx) * a; d.sy += (y - d.sy) * a;
-    const rp = ev.pointerType === 'pen' ? (ev.pressure || d.spr) : 0.5; d.spr += (rp - d.spr) * 0.4;   // pressione senza scatti
+    // su Safari gli eventi intermedi a volte non dicono che sono del pennino né la pressione: uso quelli dell'evento principale
+    const isPen = e.pointerType === 'pen' || ev.pointerType === 'pen';
+    let rp = isPen ? (ev.pressure > 0 && ev.pressure !== 0.5 ? ev.pressure : (e.pressure > 0 ? e.pressure : d.spr)) : 0.5; if (rp < d.spr * 0.45) rp = d.spr * 0.8;   // cali improvvisi = errore del sensore
+    d.spr += (rp - d.spr) * 0.4;   // pressione senza scatti
     const p = d.p, lx = p[p.length - 3], ly = p[p.length - 2];
     if (Math.hypot(d.sx - lx, d.sy - ly) < 0.15) continue;
     p.push(d.sx, d.sy, d.spr);
