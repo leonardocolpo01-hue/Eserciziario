@@ -1246,6 +1246,13 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
+async function forceUpdate() {
+  try { await save(); } catch (e) {}
+  toast('Aggiorno l\'app…');
+  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('quaderno-core')).map(k => caches.delete(k))); } catch (e) {}
+  try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } catch (e) {}
+  location.reload();
+}
 function tg(key, on) { return `<button class="tg" role="switch" data-k="${key}" data-v="${!on}" aria-pressed="${on}" aria-checked="${on}"></button>`; }
 function settingsUI() {
   const ink = {white: '#1a1a1a', yellow: '#1a1a1a', black: '#f2f2f2'};
@@ -1266,6 +1273,8 @@ function settingsUI() {
       <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
       <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto è morbido e dritto, ma insegue la punta con un leggero ritardo.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
+      <h4>App</h4>
+      <div class="row"><div class="tx"><b>Aggiorna l'app</b><p class="hint">Scarica subito l'ultima versione dal sito. I tuoi fogli restano salvati.</p></div><button class="mcbtn" id="forceUpd" style="flex:none">Aggiorna</button></div>
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
         <p class="hint" style="font-family:ui-monospace,monospace;font-size:11.5px;white-space:pre-wrap;margin-top:6px">${esc(JSON.stringify(diag.moves ? diag : (lastDiag || {nota: 'scrivi un tratto e riapri'}), null, 0))}</p></details>
       <h4>Zoom</h4>
@@ -1274,6 +1283,7 @@ function settingsUI() {
     </div>`;
 }
 $('#settings').addEventListener('click', e => {
+  if (e.target.closest('#forceUpd')) { forceUpdate(); return; }
   if (e.target.closest('[data-close]')) { $('#settings').classList.remove('on'); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k, v = b.dataset.v, val = v === 'true' ? true : v === 'false' ? false : v;
@@ -1700,7 +1710,7 @@ if (STANDALONE) {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
     const hadCtrl = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl) toast('È pronta una nuova versione', async () => { await save(); location.reload(); }, 'Ricarica', 60000); });
-    navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
+    navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => { r.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
   }
 }
 

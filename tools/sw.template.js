@@ -6,7 +6,8 @@ const DATA = 'quaderno-data';
 const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CORE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' = scarica sempre i file nuovi dal sito, mai una copia vecchia rimasta nel browser
+  e.waitUntil(caches.open(CORE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('quaderno-') && k !== CORE && k !== DATA && k !== 'quaderno-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
