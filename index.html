@@ -98,6 +98,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #sizes .szh{display:flex;align-items:baseline;gap:8px}#sizes .szh b{flex:1;font-size:15px}#sizes .szh span{font-weight:800;color:#14468c;font-variant-numeric:tabular-nums}
 #sizes canvas{width:280px;height:45px;align-self:center;background:#f6f8fb;border-radius:10px}
 #sizes input[type=range]{width:100%;height:36px;accent-color:#14468c;touch-action:pan-x}
+#sizes .erm{display:flex;gap:6px}#sizes .erm button{flex:1;text-align:left;padding:8px 10px;border-radius:10px;background:#eef1f6;border:2px solid transparent;display:flex;flex-direction:column;gap:2px}#sizes .erm button[aria-checked=true]{border-color:#14468c;background:#e6eefb}#sizes .erm small{font-size:11.5px;color:#5b6475;line-height:1.25}#sizes .erhl{display:flex;align-items:center;gap:8px;font-size:14px}#sizes .erhl input{width:20px;height:20px;accent-color:#14468c}
 #sizes .szq{display:flex;gap:4px}#sizes .szq button{flex:1;height:34px;border-radius:8px;background:#eef1f6;font-weight:700;font-size:13px}
 #settings{position:fixed;right:12px;top:calc(max(6px,env(safe-area-inset-top)) + 62px);display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0b1e4033;z-index:30;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;font-size:15px}
 #settings.on{display:flex}
@@ -532,7 +533,14 @@ function euro(d, x, y, t) {
 if (!BR[brush] || brush === 'hl') brush = 'pen';
 const MM = 1000 / 210;                       // unità logiche per mm (foglio largo come un A4)
 const mmW = mm => mm * MM;
-const penW = () => tool === 'hl' ? mmW(Math.max(0.8, Math.min(1.6, sizeMM))) : mmW(sizeMM);
+// spessore per pennello, in mm di inchiostro VISIBILE (quello che vedi è quello che scegli)
+const curB = () => tool === 'hl' ? 'hl' : brush;
+let sizes = ls.get('sizes', null);
+if (!sizes) { sizes = {}; for (const b in BR) sizes[b] = Math.round((b === 'hl' ? Math.max(0.8, Math.min(1.6, sizeMM)) : sizeMM) * BR[b].k * 20) / 20; }
+const getSize = (b = curB()) => sizes[b] || 1;
+function setSize(v, b = curB()) { sizes[b] = v; sizeMM = v; ls.set('sizes', sizes); }
+const penW = () => mmW(getSize()) / BR[curB()].k;
+let erR = ls.get('erR', 2.5), erMode = ls.get('erMode', 'stroke'), erHl = ls.get('erHl', false);   // gomma: raggio in mm, modalità, solo evidenziatore
 const PAPERS = ['grid', 'lines', 'blank'];
 const THEMES = {
   white:  {bg: '#ffffff', grid: '#dbe4f3', line: '#d3ddef', margin: '#f0b6b6', out: '#e6eaf1', hint: '#9aa6ba', ink: {}},
@@ -1106,7 +1114,7 @@ sheet.addEventListener('pointerdown', e => {
   for (const id of touches.keys()) ignored.add(id);          // palmo già appoggiato
   touches.clear(); gest = null; tapCand = null;
   stopInertia(); pid = e.pointerId; drawTouch = false;
-  if (tool === 'eraser' || (e.buttons & 32)) { erasing = true; erased = []; eraseAt(...toLogical(e)); return; }
+  if (tool === 'eraser' || (e.buttons & 32)) { erasing = true; erased = []; erBefore = strokes.slice(); erLast = null; eraseAt(...toLogical(e)); return; }
   if (tool === 'select') { selDown(...toLogical(e)); return; }
   beginStroke(e);
 });
@@ -1160,7 +1168,7 @@ function endPointer(e) {
   pid = null; drawTouch = false;
   if (lasso || selDrag) { selUp(...toLogical(e)); return; }
   if (erasing) { erasing = false; clearOv();
-    if (erased.length) { pushUndo({t: 'del', list: erased}); changed(); } erased = null; return; }
+    if (erased.length) { pushUndo({t: 'snap', before: erBefore, after: strokes.slice()}); changed(); } erased = null; erBefore = null; return; }
   if (drawing) {
     const s = drawing; drawing = null; s.path = null; clearTimeout(holdT);
     if (!s.snap && s.raw) rebuildLive(s, true);   // levigo anche l'ultimo pezzo: il tratto finisce esattamente dove hai alzato il pennino
@@ -1193,26 +1201,96 @@ function liveDraw() {
     } else drawStroke(octx, drawing, true);
     markOv(drawing); });
 }
+let erBefore = null, erLast = null;
+const erRad = () => erR * MM / 1;   // raggio in unità logiche
 function eraserCursor(x, y) {
   clearOv(); setT(octx);
-  octx.strokeStyle = '#888'; octx.lineWidth = 1 / scale; octx.beginPath(); octx.arc(x, y, 12, 0, 7); octx.stroke();
+  const r = erRad();
+  octx.fillStyle = erMode === 'part' ? 'rgba(220,60,60,.10)' : 'rgba(120,130,150,.12)'; octx.strokeStyle = '#7a8394'; octx.lineWidth = 1.2 / scale;
+  octx.beginPath(); octx.arc(x, y, r, 0, 7); octx.fill(); octx.stroke();
 }
 function distSeg(px, py, ax, ay, bx, by) {
   const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy; let t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0;
   t = Math.max(0, Math.min(1, t)); return Math.hypot(px - ax - t * dx, py - ay - t * dy);
 }
+// intervallo [t1,t2] del segmento a→b che sta dentro il cerchio (x,y,R), oppure null
+function segIn(ax, ay, bx, by, x, y, R) {
+  const dx = bx - ax, dy = by - ay, fx = ax - x, fy = ay - y, A = dx * dx + dy * dy;
+  if (!A) return fx * fx + fy * fy < R * R ? [0, 1] : null;
+  const B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - R * R, D = B * B - 4 * A * C;
+  if (D <= 0) return null;
+  const q = Math.sqrt(D), t1 = (-B - q) / (2 * A), t2 = (-B + q) / (2 * A);
+  if (t2 < 0 || t1 > 1) return null;
+  return [Math.max(0, t1), Math.min(1, t2)];
+}
+// gomma precisa: taglia il tratto lungo il cerchio e tiene i pezzi fuori
+function cutStroke(s, x, y, R) {
+  const p = s.p, n = p.length / 3, runs = []; let run = [];
+  const lerp = (j, t) => [p[j*3] + (p[j*3+3] - p[j*3]) * t, p[j*3+1] + (p[j*3+4] - p[j*3+1]) * t, p[j*3+2] + (p[j*3+5] - p[j*3+2]) * t];
+  const close = () => { if (run.length >= 6) runs.push(run); run = []; };
+  if (n === 1) return Math.hypot(p[0] - x, p[1] - y) < R ? [] : null;
+  let cut = false;
+  if (Math.hypot(p[0] - x, p[1] - y) >= R) run.push(p[0], p[1], p[2]); else cut = true;
+  for (let j = 0; j < n - 1; j++) {
+    const iv = segIn(p[j*3], p[j*3+1], p[j*3+3], p[j*3+4], x, y, R);
+    if (!iv) { run.push(p[j*3+3], p[j*3+4], p[j*3+5]); continue; }
+    cut = true;
+    if (iv[0] > 0) run.push(...lerp(j, iv[0]));
+    close();
+    if (iv[1] < 1) { run.push(...lerp(j, iv[1])); run.push(p[j*3+3], p[j*3+4], p[j*3+5]); }
+  }
+  close();
+  if (!cut) return null;
+  return runs.map(r => { const o = {c: s.c, w: s.w, t: s.t, sp: s.sp, p: r}; if (s.sn) o.sn = s.sn; bbox(o); return o; });
+}
 function eraseAt(x, y) {
-  const r = 12; let hit = false;
-  for (let i = strokes.length - 1; i >= 0; i--) {
+  // interpolo tra l'ultima posizione e questa: un movimento veloce non salta i tratti
+  const pts = [];
+  if (erLast) { const d = Math.hypot(x - erLast[0], y - erLast[1]), st = Math.max(1, Math.ceil(d / (erRad() * 0.5))); for (let k = 1; k <= st; k++) pts.push([erLast[0] + (x - erLast[0]) * k / st, erLast[1] + (y - erLast[1]) * k / st]); }
+  else pts.push([x, y]);
+  erLast = [x, y];
+  const r = erRad(); let hit = false;
+  for (const [ex, ey] of pts) for (let i = strokes.length - 1; i >= 0; i--) {
     const s = strokes[i], b = s.b;
-    if (x < b[0] - r || x > b[2] + r || y < b[1] - r || y > b[3] + r) continue;
-    const p = s.p, n = p.length / 3, rr = r + bw(s) / 2;
-    let h = n === 1 && Math.hypot(p[0] - x, p[1] - y) < rr;
-    for (let j = 1; j < n && !h; j++) if (distSeg(x, y, p[j*3-3], p[j*3-2], p[j*3], p[j*3+1]) < rr) h = true;
-    if (h) { erased.push([i, s]); strokes.splice(i, 1); hit = true; }
+    if (erHl && s.t !== 'hl') continue;
+    const rr = r + bw(s) / 2;
+    if (ex < b[0] - rr || ex > b[2] + rr || ey < b[1] - rr || ey > b[3] + rr) continue;
+    if (erMode === 'part') {
+      const pieces = cutStroke(s, ex, ey, rr);
+      if (pieces) { strokes.splice(i, 1, ...pieces); erased.push(1); hit = true; }
+      continue;
+    }
+    const p = s.p, n = p.length / 3;
+    let h = n === 1 && Math.hypot(p[0] - ex, p[1] - ey) < rr;
+    for (let j = 1; j < n && !h; j++) if (distSeg(ex, ey, p[j*3-3], p[j*3-2], p[j*3], p[j*3+1]) < rr) h = true;
+    if (h) { erased.push(1); strokes.splice(i, 1); hit = true; }
   }
   if (hit) render();
   eraserCursor(x, y);
+}
+window.__qdbg = {st: () => strokes, sizes: () => sizes, setSize, undo, redo, setEr: (m, r) => { erMode = m; erR = r; }, setTool: t => { tool = t; toolUI(); }};   // per i test automatici
+function eraserPanel() {
+  const m = $('#sizes'); m.dataset.sel = ''; m.dataset.er = '1';
+  const E_MIN = 0.5, E_MAX = 15, toS = v => Math.round(Math.log(v / E_MIN) / Math.log(E_MAX / E_MIN) * 1000), fromS = v => Math.round(E_MIN * Math.pow(E_MAX / E_MIN, v / 1000) * 10) / 10;
+  m.innerHTML = `<div class="szh"><b>Gomma</b><span id="szVal">${fmtMM(erR * 2)}</span></div>
+    <div class="erm" role="radiogroup" aria-label="Modalità">
+      <button data-m="stroke" aria-checked="${erMode === 'stroke'}" role="radio"><b>Tratto intero</b><small>cancella tutto il segno che tocchi</small></button>
+      <button data-m="part" aria-checked="${erMode === 'part'}" role="radio"><b>Precisa</b><small>cancella solo dove passi</small></button>
+    </div>
+    <canvas id="szPrev" width="560" height="90"></canvas>
+    <input type="range" id="szRange" min="0" max="1000" value="${toS(erR * 2)}" aria-label="Grandezza della gomma">
+    <div class="szq">${[1, 2, 4, 6, 10, 15].map(v => `<button data-v="${v}">${v}</button>`).join('')}</div>
+    <label class="erhl"><input type="checkbox" id="erHl" ${erHl ? 'checked' : ''}> Cancella solo l'evidenziatore</label>`;
+  const prev = () => { const c = $('#szPrev'), g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 280, 45);
+    const px = erRad() * scale;   // raggio com'è sullo schermo
+    g.fillStyle = 'rgba(120,130,150,.15)'; g.strokeStyle = '#7a8394'; g.lineWidth = 1; g.beginPath(); g.arc(140, 22.5, Math.min(21, Math.max(1.5, px)), 0, 7); g.fill(); g.stroke();
+    $('#szVal').textContent = fmtMM(erR * 2); };
+  const apply = v => { erR = v / 2; ls.set('erR', erR); toolUI(); prev(); };
+  $('#szRange').oninput = () => apply(fromS(+$('#szRange').value));
+  m.querySelectorAll('.szq button').forEach(b => b.onclick = () => { $('#szRange').value = toS(+b.dataset.v); apply(+b.dataset.v); });
+  m.querySelectorAll('.erm button').forEach(b => b.onclick = () => { erMode = b.dataset.m; ls.set('erMode', erMode); m.querySelectorAll('.erm button').forEach(x => x.setAttribute('aria-checked', x === b)); });
+  $('#erHl').onchange = e => { erHl = e.target.checked; ls.set('erHl', erHl); };
+  m.classList.add('on'); prev();
 }
 function pushUndo(op) { undoS.push(op); if (undoS.length > 300) undoS.shift(); redoS = []; undoBtns(); }
 function undoBtns() { $('#tUndo').disabled = !undoS.length; $('#tRedo').disabled = !redoS.length; }
@@ -1223,6 +1301,7 @@ function applyOp(op, inverse) {
     else for (const [i, s] of op.list) { const j = strokes.indexOf(s); if (j >= 0) strokes.splice(j, 1); }
   } else if (op.t === 'clear') { strokes = inverse ? op.all.slice() : []; }
   else if (op.t === 'xf') { for (const [s, before, after] of op.items) restore(s, inverse ? before : after); }
+  else if (op.t === 'snap') { strokes = (inverse ? op.before : op.after).slice(); }
   else if (op.t === 'addm') { if (inverse) strokes = strokes.filter(s => !op.list.includes(s)); else strokes.push(...op.list); }
 }
 function undo() { const op = undoS.pop(); if (!op) return; sel = null; lasso = null; drawSel(); applyOp(op, true); redoS.push(op); undoBtns(); clampScroll(); render(); changed(); }
@@ -1233,7 +1312,7 @@ const BRUSH_LIST = ['pen', 'marker', 'fountain', 'pencil'];
 function brushSample(g, t, W, H, k, col) {
   // disegna un tratto di prova del pennello su un canvas piccolo
   const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40; pts.push(8 + u * (W - 16), H / 2 + Math.sin(u * 6.3) * H * 0.22, 0.25 + 0.75 * Math.sin(u * Math.PI)); }
-  const s = {c: col, w: Math.min(mmW(sizeMM), 7) * k, t, sp: false, p: pts};
+  const s = {c: col, w: Math.min(mmW(getSize(t)) / BR[t].k, 7) * k, t, sp: false, p: pts};
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); drawStroke(g, s, false, true);
 }
 function brushMenu() {
@@ -1253,26 +1332,27 @@ function toolUI() {
   $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
   document.querySelectorAll('.pen').forEach(b => b.setAttribute('aria-pressed', tool === 'pen' && b.dataset.c === color));
   $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser'); $('#tSel').setAttribute('aria-pressed', tool === 'select');
-  const d = Math.round(4 + Math.min(16, sizeMM * 3)); $('#szDot').style.width = $('#szDot').style.height = d + 'px';
-  $('#tSize').setAttribute('aria-label', 'Spessore ' + fmtMM(sizeMM));
+  const vz = tool === 'eraser' ? erR * 2 : getSize(); const d = Math.round(4 + Math.min(16, vz * 2.2)); $('#szDot').style.width = $('#szDot').style.height = d + 'px';
+  $('#szDot').style.background = tool === 'eraser' ? 'transparent' : ''; $('#szDot').style.boxShadow = tool === 'eraser' ? 'inset 0 0 0 2px #8a93a3' : '';
+  $('#tSize').setAttribute('aria-label', tool === 'eraser' ? 'Gomma ' + fmtMM(erR * 2) : 'Spessore ' + fmtMM(getSize()));
 }
-document.querySelectorAll('.pen').forEach(b => b.onclick = () => { clearSel(); tool = 'pen'; color = b.dataset.c; ls.set('color', color); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); });
+document.querySelectorAll('.pen').forEach(b => b.onclick = () => { clearSel(); if ($('#sizes').dataset.er) $('#sizes').classList.remove('on'); tool = 'pen'; color = b.dataset.c; ls.set('color', color); toolUI(); if ($('#brushes').classList.contains('on')) brushMenu(); });
 const fmtMM = v => v.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 2}) + ' mm';
 // cursore dello spessore: scala non lineare, più precisione sui tratti sottili
-const S_MIN = 0.3, S_MAX = 6, toSlider = mm => Math.round(Math.log(mm / S_MIN) / Math.log(S_MAX / S_MIN) * 1000), fromSlider = v => Math.round(S_MIN * Math.pow(S_MAX / S_MIN, v / 1000) * 20) / 20;
+const S_MIN = 0.1, S_MAX = 8, toSlider = mm => Math.round(Math.log(mm / S_MIN) / Math.log(S_MAX / S_MIN) * 1000), fromSlider = v => Math.round(S_MIN * Math.pow(S_MAX / S_MIN, v / 1000) * 20) / 20;
 function sizePanel(target) {   // target: null = penna, oppure la selezione
-  const m = $('#sizes'), cur = target ? target[0].w / MM : sizeMM;
-  m.innerHTML = `<div class="szh"><b>${target ? 'Spessore della selezione' : 'Spessore del tratto'}</b><span id="szVal">${fmtMM(cur)}</span></div>
+  const m = $('#sizes'), cur = target ? Math.round(bw(target[0]) / MM * 20) / 20 : getSize();
+  m.innerHTML = `<div class="szh"><b>${target ? 'Spessore della selezione' : 'Spessore · ' + BR[curB()].name}</b><span id="szVal">${fmtMM(cur)}</span></div>
     <canvas id="szPrev" width="560" height="90"></canvas>
     <input type="range" id="szRange" min="0" max="1000" value="${toSlider(cur)}" aria-label="Spessore">
-    <div class="szq">${[0.3, 0.5, 0.8, 1.2, 2, 3.5, 6].map(v => `<button data-v="${v}">${String(v).replace('.', ',')}</button>`).join('')}</div>`;
+    <div class="szq">${[0.2, 0.4, 0.6, 1, 1.6, 2.5, 4].map(v => `<button data-v="${v}">${String(v).replace('.', ',')}</button>`).join('')}</div>`;
   const prev = () => { const c = $('#szPrev'), g = c.getContext('2d'), v = fromSlider(+$('#szRange').value); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 280, 45);
     const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40; pts.push(14 + u * 252, 22 + Math.sin(u * 6.3) * 8, 0.3 + 0.6 * Math.sin(Math.PI * u)); }
-    drawStroke(g, {c: target ? target[0].c : (tool === 'hl' ? '#ffd400' : color), w: mmW(v) * (target ? 1 : 1), t: target ? target[0].t : (tool === 'hl' ? 'hl' : brush), sp: false, p: pts}, false, true); $('#szVal').textContent = fmtMM(v); };
+    drawStroke(g, {c: target ? target[0].c : (tool === 'hl' ? '#ffd400' : color), w: mmW(v) / BR[target ? target[0].t : curB()].k, t: target ? target[0].t : curB(), sp: false, p: pts}, false, true); $('#szVal').textContent = fmtMM(v); };
   let before = target ? target.map(snapshot) : null;
   const apply = v => {
-    if (!target) { sizeMM = v; ls.set('sizeMM', v); toolUI(); }
-    else { for (const st of target) { st.w = mmW(v); st.path = null; bbox(st); } selBox(); render(); }
+    if (!target) { setSize(v); toolUI(); }
+    else { for (const st of target) { st.w = mmW(v) / BR[st.t].k; st.path = null; bbox(st); } selBox(); render(); }
     prev();
   };
   $('#szRange').oninput = () => apply(fromSlider(+$('#szRange').value));
@@ -1281,9 +1361,9 @@ function sizePanel(target) {   // target: null = penna, oppure la selezione
   m.querySelectorAll('.szq button').forEach(b => b.onclick = () => { $('#szRange').value = toSlider(+b.dataset.v); apply(+b.dataset.v); commit(); });
   m.classList.add('on'); prev();
 }
-$('#tSize').onclick = () => { const m = $('#sizes'); if (m.classList.contains('on') && !m.dataset.sel) { m.classList.remove('on'); return; } closeBrushes(); m.dataset.sel = ''; sizePanel(null); };
+$('#tSize').onclick = () => { const m = $('#sizes'); if (m.classList.contains('on') && !m.dataset.sel) { m.classList.remove('on'); return; } closeBrushes(); m.dataset.sel = ''; if (tool === 'eraser') { eraserPanel(); return; } m.dataset.er = ''; sizePanel(null); };
 $('#tHl').onclick = () => { clearSel(); tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
-$('#tEr').onclick = () => { tool = tool === 'eraser' ? 'pen' : 'eraser'; clearSel(); toolUI(); };
+$('#tEr').onclick = () => { clearSel(); if (tool === 'eraser') { const m = $('#sizes'); if (m.classList.contains('on') && m.dataset.er) { m.classList.remove('on'); return; } closeBrushes(); eraserPanel(); return; } tool = 'eraser'; $('#sizes').classList.remove('on'); toolUI(); toast('Gomma · toccala di nuovo per grandezza e modalità'); };
 $('#tSel').onclick = () => { tool = tool === 'select' ? 'pen' : 'select'; clearSel(); toolUI(); if (tool === 'select') toast('Disegna un lazo attorno a ciò che vuoi spostare, o tocca un segno'); };
 $('#sbSize').onclick = () => { if (sel) { sel.mode = sel.mode === 'resize' ? (single() ? 'edit' : 'move') : 'resize'; drawSel(); } };
 $('#sbPts').onclick = () => { if (sel) { sel.mode = sel.mode === 'edit' ? 'move' : 'edit'; drawSel(); } };
@@ -1297,7 +1377,7 @@ $('#sbPts').onclick = () => { if (sel) { sel.mode = sel.mode === 'edit' ? 'move'
     pushUndo({t: 'xf', items}); render(); changed();
   });
 }
-$('#sbW').onclick = () => { if (!sel) return; $('#sizes').dataset.sel = '1'; sizePanel(sel.list); };
+$('#sbW').onclick = () => { if (!sel) return; $('#sizes').dataset.sel = '1'; $('#sizes').dataset.er = ''; sizePanel(sel.list); };
 $('#sbDel').onclick = selDelete; $('#sbDup').onclick = selDuplicate; $('#sbOk').onclick = clearSel;
 $('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
 $('#tClr').onclick = () => { if (!strokes.length) return; const all = strokes.slice(); strokes = []; pushUndo({t: 'clear', all}); scrollY = 0; render(); changed(); toast('Foglio cancellato', undo); };
@@ -1328,7 +1408,7 @@ function diagText() {
     'pressione assente: ' + D.p0 + ' (' + pc(D.p0) + ')',
     'pressione esattamente 0,5: ' + D.p5 + ' (' + pc(D.p5) + ')',
     'pressione min/max: ' + (+D.pmin).toFixed(3) + ' / ' + (+D.pmax).toFixed(3),
-    'stabilizzazione: ' + ['nessuna', 'bassa', 'media', 'alta'][stab] + ' · spessore ' + fmtMM(sizeMM) + ' · pennello ' + brush,
+    'stabilizzazione: ' + ['nessuna', 'bassa', 'media', 'alta'][stab] + ' · spessore ' + fmtMM(getSize()) + ' · pennello ' + brush + ' · gomma ' + erMode + ' ' + fmtMM(erR * 2),
     'schermo: dpr ' + D.dpr + ' · ' + (D.ua || []).join(' ')
   ].join('\n');
 }
