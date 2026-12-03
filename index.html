@@ -497,6 +497,27 @@ let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0
 let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeMM = ls.get('sizeMM', [0.45, 0.65, 0.95][ls.get('size', 1)] || 0.65), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1);
 const STAB = [1, 0.55, 0.3, 0.16];   // usato solo per capire se la stabilizzazione è attiva
 // filtro "One Euro": a velocità bassa leviga molto (via il tremolio), a velocità alta quasi niente (niente ritardo)
+// stabilizzazione a "coda veloce": sotto la punta il tratto è quello vero (latenza zero),
+// mentre la parte già scritta viene levigata con una media centrata (senza ritardo né curve tagliate).
+const SIGMA = [0, 0.45, 0.8, 1.25].map(mm => mm * 1000 / 210);   // ampiezza della levigatura per livello (in unità del foglio)
+function smoothAt(raw, cum, i, sg) {   // media gaussiana lungo il tratto attorno al punto i
+  if (!sg) return [raw[i*3], raw[i*3+1], raw[i*3+2]];
+  const n = raw.length / 3, R = sg * 2.5, c = cum[i];
+  const w0 = Math.min(R, c, cum[n - 1] - c);   // vicino agli estremi la finestra si stringe: inizio e fine restano dove li hai messi
+  if (w0 <= 0) return [raw[i*3], raw[i*3+1], raw[i*3+2]];
+  const sgi = Math.max(0.0001, sg * w0 / R);
+  let sx = 0, sy = 0, sp = 0, sw = 0;
+  for (let j = i; j >= 0 && c - cum[j] <= w0; j--) { const d = c - cum[j], w = Math.exp(-d * d / (2 * sgi * sgi)); sx += raw[j*3] * w; sy += raw[j*3+1] * w; sp += raw[j*3+2] * w; sw += w; }
+  for (let j = i + 1; j < n && cum[j] - c <= w0; j++) { const d = cum[j] - c, w = Math.exp(-d * d / (2 * sgi * sgi)); sx += raw[j*3] * w; sy += raw[j*3+1] * w; sp += raw[j*3+2] * w; sw += w; }
+  return [sx / sw, sy / sw, sp / sw];
+}
+function rebuildLive(d, final) {   // punti da disegnare = parte levigata (stabile) + coda vera fino alla punta
+  const raw = d.raw, n = raw.length / 3, sg = SIGMA[stab] || 0, R = sg * 2.5;
+  if (!sg) { d.p = raw.slice(); return; }
+  const cum = d.cum;
+  while (d.fin < n && (final || cum[n - 1] - cum[d.fin] > R)) { const q = smoothAt(raw, cum, d.fin, sg); d.sm.push(q[0], q[1], q[2]); d.fin++; }
+  d.p = d.sm.concat(raw.slice(d.fin * 3));
+}
 const EURO = [null, {min: 6, beta: 0.05}, {min: 3, beta: 0.025}, {min: 1.4, beta: 0.012}];
 function euro(d, x, y, t) {
   const P = EURO[stab]; if (!P) { d.sx = x; d.sy = y; return; }
@@ -1096,7 +1117,7 @@ function beginStroke(e) {
   const [x, y] = toLogical(e);
   const pr = e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5;
   drawing = {c: tool === 'hl' ? '#ffd400' : color, w: penW(), t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen',
-             p: [x, y, pr], sx: x, sy: y, spr: pr, rx: x, ry: y, pred: null};
+             p: [x, y, pr], raw: [x, y, pr], cum: [0], sm: [], fin: 0, sx: x, sy: y, spr: pr, rx: x, ry: y, pred: null};
   holdAt = null; clearTimeout(holdT); holdCheck(x, y);
   liveDraw();
 }
@@ -1117,18 +1138,19 @@ sheet.addEventListener('pointermove', e => {
     if (drawing.snap) { snappedMove(x, y); continue; }
     // stabilizzatore: il punto disegnato insegue il pennino (più è alto, più il tratto è morbido)
     const d = drawing;
-    d.rx = x; d.ry = y; euro(d, x, y, ev.timeStamp || performance.now());
+    d.rx = x; d.ry = y;
     // su Safari gli eventi intermedi a volte non dicono che sono del pennino né la pressione: uso quelli dell'evento principale
     const isPen = e.pointerType === 'pen' || ev.pointerType === 'pen';
     let rp = isPen ? (ev.pressure > 0 && ev.pressure !== 0.5 ? ev.pressure : (e.pressure > 0 ? e.pressure : d.spr)) : 0.5; if (rp < d.spr * 0.45) rp = d.spr * 0.8;   // cali improvvisi = errore del sensore
     d.spr += (rp - d.spr) * 0.4;   // pressione senza scatti
-    const p = d.p, lx = p[p.length - 3], ly = p[p.length - 2];
-    if (Math.hypot(d.sx - lx, d.sy - ly) < 0.15) continue;
-    p.push(d.sx, d.sy, d.spr);
+    const r = d.raw, lx = r[r.length - 3], ly = r[r.length - 2], dd = Math.hypot(x - lx, y - ly);
+    if (dd < 0.15) continue;
+    r.push(x, y, d.spr); d.cum.push(d.cum[d.cum.length - 1] + dd);
   }
+  if (drawing && !drawing.snap && drawing.raw) rebuildLive(drawing);
   if (drawing && !drawing.snap) {
     drawing.pred = null;
-    if (stab <= 1 && e.getPredictedEvents) { const pe = e.getPredictedEvents(); if (pe.length) drawing.pred = pe.slice(0, 2).map(ev => toLogical(ev)); }
+    if (e.getPredictedEvents) { const pe = e.getPredictedEvents(); if (pe.length) drawing.pred = pe.slice(0, 2).map(ev => toLogical(ev)); }
     liveDraw(); holdCheck(...toLogical(e));
   }
   if (erasing) eraserCursor(...toLogical(e));
@@ -1141,8 +1163,8 @@ function endPointer(e) {
     if (erased.length) { pushUndo({t: 'del', list: erased}); changed(); } erased = null; return; }
   if (drawing) {
     const s = drawing; drawing = null; s.path = null; clearTimeout(holdT);
-    if (!s.snap && (STAB[stab] || 1) < 1) { const n = 4; for (let k = 1; k <= n; k++) s.p.push(s.sx + (s.rx - s.sx) * k / n, s.sy + (s.ry - s.sy) * k / n, s.spr); }
-    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred', 'lt', 'et', 'dx', 'dy']) delete s[k];
+    if (!s.snap && s.raw) rebuildLive(s, true);   // levigo anche l'ultimo pezzo: il tratto finisce esattamente dove hai alzato il pennino
+    for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred', 'lt', 'et', 'dx', 'dy', 'raw', 'cum', 'sm', 'fin']) delete s[k];
     bbox(s); strokes.push(s); clearOv();
     setT(ctx); drawStroke(ctx, s);
     $('#empty').style.display = 'none';
@@ -1291,6 +1313,25 @@ async function forceUpdate() {
   try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } catch (e) {}
   location.reload();
 }
+function diagText() {
+  const D = diag.moves ? diag : lastDiag;
+  if (!D) return 'Scrivi un tratto, poi riapri questa sezione.';
+  const pc = v => D.co ? Math.round(v / D.co * 100) + '%' : '-';
+  return [
+    'Quaderno · diagnostica pennino',
+    'tipo di puntatore: ' + D.type,
+    'eventi di movimento: ' + D.moves,
+    'punti ricevuti (coalescenti): ' + D.co + ' (' + (D.moves ? (D.co / D.moves).toFixed(1) : 0) + ' per evento)',
+    'punti fuori ordine: ' + D.order,
+    'punti doppi: ' + D.dup,
+    'punti non marcati come pennino: ' + D.notpen + ' (' + pc(D.notpen) + ')',
+    'pressione assente: ' + D.p0 + ' (' + pc(D.p0) + ')',
+    'pressione esattamente 0,5: ' + D.p5 + ' (' + pc(D.p5) + ')',
+    'pressione min/max: ' + (+D.pmin).toFixed(3) + ' / ' + (+D.pmax).toFixed(3),
+    'stabilizzazione: ' + ['nessuna', 'bassa', 'media', 'alta'][stab] + ' · spessore ' + fmtMM(sizeMM) + ' · pennello ' + brush,
+    'schermo: dpr ' + D.dpr + ' · ' + (D.ua || []).join(' ')
+  ].join('\n');
+}
 function tg(key, on) { return `<button class="tg" role="switch" data-k="${key}" data-v="${!on}" aria-pressed="${on}" aria-checked="${on}"></button>`; }
 function settingsUI() {
   const ink = {white: '#1a1a1a', yellow: '#1a1a1a', black: '#f2f2f2'};
@@ -1309,12 +1350,13 @@ function settingsUI() {
       <h4>Scrittura</h4>
       <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati.</p></div>${tg('shapes', shapesOn)}</div>
       <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
-      <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto è morbido e dritto, ma insegue la punta con un leggero ritardo.</p></div>
+      <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto viene morbido. Sotto la punta il tratto resta quello vero, quindi non c'è ritardo: la levigatura si applica alla parte appena scritta.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
       <h4>App</h4>
       <div class="row"><div class="tx"><b>Aggiorna l'app</b><p class="hint">Scarica subito l'ultima versione dal sito. I tuoi fogli restano salvati.</p></div><button class="mcbtn" id="forceUpd" style="flex:none">Aggiorna</button></div>
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
-        <p class="hint" style="font-family:ui-monospace,monospace;font-size:11.5px;white-space:pre-wrap;margin-top:6px">${esc(JSON.stringify(diag.moves ? diag : (lastDiag || {nota: 'scrivi un tratto e riapri'}), null, 0))}</p></details>
+        <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
+        <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
       <h4>Zoom</h4>
       <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
       <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
@@ -1322,6 +1364,7 @@ function settingsUI() {
 }
 $('#settings').addEventListener('click', e => {
   if (e.target.closest('#forceUpd')) { forceUpdate(); return; }
+  if (e.target.closest('#diagCopy')) { const t = diagText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copiato: incollalo in chat'), () => { const r = document.createRange(); r.selectNodeContents($('#diagTxt')); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); toast('Testo selezionato: tocca Copia'); }); return; }
   if (e.target.closest('[data-close]')) { $('#settings').classList.remove('on'); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k, v = b.dataset.v, val = v === 'true' ? true : v === 'false' ? false : v;
