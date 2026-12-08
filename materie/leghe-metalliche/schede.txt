@@ -1,0 +1,571 @@
+# Schede di studio · Leghe Metalliche per la Meccatronica
+# Formato: "## ID Titolo" apre un mazzo (ID = capitolo delle dispense a cui rimanda).
+# Ogni scheda: D: domanda · R: risposta · M: richiamo mnemonico (facoltativo). Riga vuota tra le schede.
+# Nelle risposte: **grassetto**, a capo con riga nuova, formule tra $...$ (LaTeX).
+
+## D1 Prove meccaniche: trazione, durezza, resilienza
+
+D: Come si definiscono tensione e deformazione ingegneristiche?
+R: $\sigma = F/A_0$ (forza sull'area **iniziale**)
+$\varepsilon = \Delta L / L_0$ (allungamento sulla lunghezza **iniziale**)
+M: "Ingegneristico" = tutto riferito allo stato **0**, quello del disegno.
+
+D: Cosa dice la legge di Hooke?
+R: In campo elastico tensione e deformazione sono proporzionali: $\sigma = E\,\varepsilon$. E è il modulo elastico (rigidezza), in GPa.
+M: E come "Elastico": la pendenza della retta iniziale.
+
+D: Differenza tra deformazione elastica e plastica?
+R: **Elastica**: reversibile, sparisce togliendo il carico.
+**Plastica**: permanente, scorrimento dei piani atomici (moto delle dislocazioni); inizia oltre lo snervamento.
+
+D: Come si sceglie la lunghezza del tratto utile del provino di trazione (ISO 6892-1)?
+R: $L_0 = k\sqrt{A_0}$ con k = 5,65 (provini lunghi, proporzionali) oppure 5 (corti).
+
+D: Elenca in ordine le zone della curva σ-ε di un metallo duttile.
+R: 1) zona elastica lineare → 2) snervamento → 3) incrudimento (il materiale si rinforza) → 4) tensione massima σᵤ → 5) strizione (sezione che si riduce localmente) → 6) rottura.
+M: "**E**lena **S**i **I**ncazza, **M**a **S**orride **R**ara": Elastica, Snervamento, Incrudimento, Massimo, Strizione, Rottura.
+
+D: Cosa rappresentano σᵧ e σᵤ?
+R: **σᵧ (snervamento)**: tensione oltre cui la deformazione diventa plastica.
+**σᵤ (tensione ultima / di rottura a trazione)**: valore massimo della tensione nominale, raggiunto prima della strizione.
+M: y = yield (cedere), u = ultimate (ultima).
+
+D: Formule di allungamento percentuale e strizione percentuale.
+R: $A\% = \dfrac{L_f - L_0}{L_0}\cdot 100$
+$Z\% = \dfrac{A_0 - A_f}{A_0}\cdot 100$
+M: A come Allungamento (lunghezze), Z come "Zona ristretta" (aree). Entrambe misurano la duttilità.
+
+D: Come si calcola la resilienza (energia elastica per unità di volume) dalla curva di trazione?
+R: È l'area sotto la parte elastica: $U_r = \dfrac{\sigma_y^2}{2E}$
+
+D: Cos'è la durezza e perché è una proprietà "locale"?
+R: È la resistenza alla penetrazione di un indentatore duro. Misura il materiale solo nel punto dell'impronta (superficie), non è una proprietà intrinseca come quelle della trazione.
+
+D: Prova Brinell: indentatore, cosa si misura, norma.
+R: Sfera di acciaio duro (o metallo duro) di diametro D, carico F; si misura il **diametro d** dell'impronta.
+$HB = \dfrac{2F}{\pi D\,(D - \sqrt{D^2 - d^2})}$
+ISO 6506, 500–3000 kgf per 10–15 s.
+M: **B**rinell = **B**alla (sfera).
+
+D: Prova Vickers: indentatore, cosa si misura, formula.
+R: Piramide di diamante a base quadrata con angolo al vertice di **136°**; si misurano le **diagonali** d dell'impronta quadrata.
+$HV = 1{,}854\,F/d^2$ — ISO 6507, 1–100 kgf.
+M: Brinell misura un **diametro** (sfera), Vickers due **diagonali** (piramide), Rockwell una **profondità**.
+
+D: Prova Rockwell: come funziona e perché è la più usata in produzione?
+R: Indentatore (cono di diamante o sfera) applicato in due stadi: precarico 10 kgf + carico aggiuntivo; la durezza si legge dalla **profondità** di penetrazione. Scala C: cono di diamante, 150 kgf, acciai temprati. $HRC = 100 - h/0{,}002$
+Vantaggi: velocissima, automatica, economica, portatile.
+M: **R**ockwell = **R**apida, legge la p**R**ofondità.
+
+D: Cosa misura la prova Charpy e come?
+R: L'energia assorbita a rottura (resilienza a impatto) da un provino intagliato colpito da un pendolo:
+$E = m\,g\,(h_1 - h_2)$ in joule.
+Provino 10×10×55 mm, intaglio a V profondo 2 mm (ISO 148-1).
+
+D: Differenza tra resilienza e fragilità?
+R: **Resilienza**: capacità di assorbire energia (elastica) e restituirla.
+**Fragilità**: rompersi con piccole deformazioni plastiche.
+
+D: Descrivi la curva di transizione duttile-fragile.
+R: Curva a **S** energia–temperatura: plateau alto (duttile) a T alte, crollo nella zona di transizione, plateau basso (fragile) a T basse.
+**T₅₀**: temperatura a cui l'energia è a metà tra i due plateau.
+M: Il Titanic: acciaio a bassa T nell'acqua gelida → lato fragile della S.
+
+D: Quali reticoli presentano transizione duttile-fragile marcata?
+R: I metalli **CCC** (es. acciai ferritici). I CFC (Al, Cu, acciai austenitici) restano duttili anche a bassa temperatura.
+M: CFC = "Ci Fa Coraggio" anche al freddo.
+
+## D2 Stato solido, reticoli e difetti
+
+D: Cos'è la cella elementare?
+R: La più piccola unità di un reticolo cristallino che, ripetuta nello spazio, genera tutto il reticolo.
+
+D: CCC (cubico a corpo centrato): atomi per cella, coordinazione, esempi.
+R: 8 atomi ai vertici + 1 al centro → **2 atomi/cella**; numero di coordinazione **8**.
+Esempi: Fe-α (ferrite), Cr, Mo, W.
+M: CCC: "un Centro e basta" → 1 + 8·⅛ = 2.
+
+D: CFC (cubico a facce centrate): atomi per cella, coordinazione, esempi.
+R: 8 vertici + 6 facce → **4 atomi/cella**; coordinazione **12**.
+Esempi: Fe-γ (austenite), Cu, Al, Ni, Ag, Au.
+M: 8·⅛ + 6·½ = 1 + 3 = 4. "Rame, Alluminio, Nichel, Oro e Argento: i metalli gentili e duttili sono CFC."
+
+D: Esagonale compatta (EC/HCP): coordinazione, fattore di compattamento, esempi.
+R: Coordinazione **12**, fattore di compattamento **74%** (come il CFC).
+Esempi: Mg, Zn, Ti, Be, Cd.
+M: "**M**agno **Z**itto **Ti** **Be**ve" → Mg, Zn, Ti, Be.
+
+D: Cos'è l'allotropia? Le forme del ferro con temperature.
+R: Capacità di un elemento di avere strutture cristalline diverse a temperature diverse.
+**Fe-α** (ferrite) CCC fino a 912 °C — **Fe-γ** (austenite) CFC 912–1394 °C — **Fe-δ** CCC 1394–1538 °C (fusione).
+M: α-γ-δ = CCC-CFC-CCC: "il ferro fa il panino", CFC in mezzo. Numeri: 912 ≈ "9-1-2", 1394, 1538.
+
+D: Costanti reticolari a 20 °C di Fe-α, Fe-γ, Cu, Al.
+R: Fe-α 2,87 Å · Fe-γ 3,65 Å · Cu 3,61 Å · Al 4,05 Å.
+
+D: Siti ottaedrici e tetraedrici: da quanti atomi sono circondati?
+R: **Ottaedrico**: 6 atomi ai vertici di un ottaedro. **Tetraedrico**: 4 atomi ai vertici di un tetraedro.
+M: "otta" → 6 vertici (un ottaedro ha 8 FACCE ma 6 VERTICI); "tetra" → 4.
+
+D: Quanti siti interstiziali per cella nel CCC e nel CFC?
+R: **CCC**: 6 ottaedrici + 12 tetraedrici.
+**CFC**: 4 ottaedrici + 8 tetraedrici.
+M: CCC "6-12", CFC "4-8": nel CFC sono i numeri pari più piccoli. CFC: tanti ottaedrici quanti atomi (4), tetraedrici il doppio (8).
+
+D: Raggi utili dei siti interstiziali (in funzione di a₀).
+R: CCC: ottaedrico **0,067 a₀** (distorto) · tetraedrico **0,127 a₀**
+CFC: ottaedrico **0,147 a₀** · tetraedrico **0,08 a₀**
+M: Nel CFC vince l'ottaedrico (0,147, il più grande di tutti); nel CCC vince il tetraedrico. "Il CCC fa il contrario."
+
+D: Nel Fe-α il sito tetraedrico è più grande: perché il carbonio sta nell'ottaedrico?
+R: Il sito ottaedrico del CCC è distorto: per allargarlo basta spostare 2 atomi lungo un asse (distorsione **anisotropa**), che costa meno energia elastica della distorsione isotropa del tetraedrico.
+
+D: Solubilità massima del carbonio nella ferrite e nell'austenite.
+R: Ferrite (Fe-α, CCC): **0,02%** a 727 °C.
+Austenite (Fe-γ, CFC): **2,11%** a 1148 °C.
+M: γ ospita ~100 volte di più. È la base di tutti i trattamenti termici.
+
+D: Condizione dimensionale di Hume-Rothery per le soluzioni interstiziali.
+R: $0{,}41 \le r_{soluto}/r_{solvente} \le 0{,}59$
+
+D: Raggi degli atomi interstiziali tipici.
+R: H 0,46 Å · O 0,66 · N 0,71 · C 0,77 · B 0,88.
+Tutti più grandi dei siti del Fe (0,19–0,36 Å in Fe-α) → distorcono sempre il reticolo → rafforzamento.
+M: "**H**o **O**ggi **N**uovi **C**alzini **B**lu" = H, O, N, C, B dal più piccolo al più grande.
+
+D: Classifica i difetti cristallini per dimensionalità.
+R: **0-D puntiformi**: lacune, interstiziali, sostituzionali.
+**1-D lineari**: dislocazioni a spigolo (edge) e a vite (screw).
+**2-D planari**: bordi di grano, difetti di impilaggio.
+M: Punto (0), linea (1), piano (2).
+
+D: Concentrazione di equilibrio delle lacune.
+R: $n_v/N = \exp(-E_v / k_B T)$: cresce esponenzialmente con la temperatura.
+
+D: Dislocazione a spigolo vs a vite: relazione col vettore di Burgers.
+R: **Spigolo (edge)**: semipiano atomico in più; linea **perpendicolare** a b.
+**Vite (screw)**: linea **parallela** a b; deforma il cristallo a spirale.
+M: "La **v**ite va **p**arallela" (come una vite avanza lungo il suo asse).
+
+D: Cos'è il vettore di Burgers?
+R: Il vettore che caratterizza una dislocazione: lo spostamento atomico prodotto dal suo passaggio (chiusura del circuito di Burgers).
+
+D: Effetti dei bordi di grano.
+R: Ostacolano le dislocazioni (↑ resistenza), sono vie rapide di diffusione, riducono conducibilità termica ed elettrica, influenzano la corrosione.
+
+D: Cos'è un difetto di impilaggio e dove conta?
+R: Un'interruzione della sequenza regolare di impilaggio dei piani atomici (es. ABCABC → ABCAB|ABC). Importante nella deformazione plastica dei CFC e degli esagonali.
+
+## D3 Soluzioni solide e diffusione
+
+D: Cos'è una soluzione solida? Chi è il solvente?
+R: Una fase in cui un componente (**solvente**) conserva il proprio reticolo e gli altri (**soluti**) vi si inseriscono senza cambiarlo.
+
+D: Sostituzionale vs interstiziale: differenza ed esempi.
+R: **Sostituzionale**: il soluto prende il posto di un atomo del solvente (Cu-Ni).
+**Interstiziale**: il soluto si mette nei vuoti tra gli atomi (C nel Fe).
+
+D: Le 4 regole di Hume-Rothery per la solubilità sostituzionale illimitata.
+R: 1) **Cristallografica**: stesso reticolo.
+2) **Dimensionale**: diametri atomici entro il 15%.
+3) **Valenza**: stessa valenza / stesso gruppo.
+4) **Elettrochimica**: elettronegatività simili.
+Esempio che le soddisfa tutte: Cu-Ni.
+M: "**C**on **D**ue **V**ere **E**ccezioni": Cristallo, Dimensione, Valenza, Elettronegatività. Il 15% = "quindici per cento come una mancia".
+
+D: Perché i soluti rafforzano il metallo?
+R: Distorcono elasticamente il reticolo (soluto più grande → espansione, più piccolo → contrazione); i campi di tensione ostacolano il moto delle dislocazioni.
+
+D: Cos'è il limite di solubilità?
+R: La massima quantità di soluto che si scioglie nel solvente a una data temperatura; oltre, compare una seconda fase. In genere cresce con T.
+
+D: Perché c'è diffusione allo stato solido anche se gli atomi sono "fissi"?
+R: Per le vibrazioni termiche: con fluttuazioni di energia sufficienti un atomo salta in una posizione vicina. È un moto casuale (random walk) che cresce esponenzialmente con T.
+
+D: Tre percorsi di diffusione nei cristalli reali, dal più veloce.
+R: **Superficiale** > **bordo di grano** > **volumetrica**.
+M: Più spazio intorno = più facile: superficie (nessun vicino da un lato) > bordo grano (disordine) > volume (reticolo perfetto).
+
+D: Meccanismi di diffusione volumetrica.
+R: Per **vacanze**, **interstiziale**, autointerstiziale, scambio e anello.
+
+D: Diffusione interstiziale vs per vacanze.
+R: **Interstiziale** (H, C, N, O, B): salti tra interstizi equivalenti, veloce, bassa energia di attivazione.
+**Per vacanze** (atomi sostituzionali): l'atomo salta in una lacuna vicina; dipende dalla concentrazione di lacune e da T, più lenta.
+M: I piccoli corrono negli spazi liberi; i grandi aspettano che si liberi un posto (la lacuna).
+
+D: Prima legge di Fick.
+R: $J = -D\,\dfrac{\partial c}{\partial x}$ — regime **stazionario** (profilo che non cambia nel tempo). Il segno meno: il flusso va dalle concentrazioni alte alle basse.
+M: Prima legge = **pendenza** (derivata prima); seconda legge = **curvatura** (derivata seconda).
+
+D: Seconda legge di Fick.
+R: $\dfrac{\partial c}{\partial t} = D\,\dfrac{\partial^2 c}{\partial x^2}$ — regime **non stazionario**. Si ricava dalla prima legge + conservazione della massa. Le soluzioni usano la funzione erf.
+
+D: Come dipende il coefficiente di diffusione dalla temperatura?
+R: Legge di Arrhenius: $D = D_0\,\exp(-Q/RT)$
+Q = energia di attivazione [J/mol], R = 8,314 J/(mol·K), T in kelvin.
+M: In scala log D contro 1/T è una retta di pendenza −Q/R.
+
+D: Secondo le dispense, perché il carbonio diffonde più facilmente nell'austenite che nella ferrite?
+R: Nel CFC i siti ottaedrici sono più grandi e regolari, quindi il salto è facilitato; nel CCC sono piccoli e distorti. Lega sempre la risposta alla dimensione dei siti.
+
+D: Applicazioni industriali della diffusione.
+R: Trattamenti termici, **cementazione** (C), **nitrurazione** (N), sinterizzazione, saldatura, brasatura, omogeneizzazione.
+
+D: Formula della solubilità del C nel Fe-α in funzione di T.
+R: $C(\%at) = 12\,\exp(-9700/RT)$ con R = 1,987 kcal/(kmol·K).
+
+## D4 Solidificazione e rafforzamento
+
+D: Ordine atomico nel liquido e nel solido.
+R: **Liquido**: ordine a corto raggio, disordine a lungo raggio.
+**Solido**: ordine a corto e a lungo raggio.
+
+D: Le due fasi della solidificazione.
+R: **Nucleazione** (si formano piccoli nuclei cristallini) e **accrescimento** (altri atomi si aggiungono ai nuclei).
+
+D: Nucleazione omogenea vs eterogenea.
+R: **Omogenea**: spontanea dentro il liquido, richiede forte sottoraffreddamento, rara in pratica.
+**Eterogenea**: su superfici esistenti (pareti dello stampo, inclusioni, frammenti, inoculanti). È quella reale.
+M: Etero = "su qualcos'altro".
+
+D: Accrescimento planare vs dendritico.
+R: **Planare**: fronte liquido-solido piano; il liquido è più caldo di Tf e il calore latente esce attraverso il solido.
+**Dendritico**: il liquido è sottoraffreddato; il calore latente va nel liquido; crescono "alberelli" con bracci primari, secondari, terziari.
+M: Dendron = albero in greco.
+
+D: Relazione di Chvorinov.
+R: $t_s = B\,(V/A)^2$: tempo di solidificazione proporzionale al quadrato del modulo V/A. B dipende dallo stampo.
+M: Pezzi "tozzi" (tanto volume, poca superficie) solidificano lenti; pezzi sottili veloci. Per questo la materozza è grossa.
+
+D: Cos'è lo SDAS e perché conta?
+R: Secondary Dendrite Arm Spacing, distanza tra i bracci secondari: $SDAS = k\,t_s^{\,n}$. SDAS piccolo (raffreddamento veloce) → più resistenza e più duttilità. Parametro chiave di qualità nei getti.
+
+D: Le tre zone di un lingotto, dall'esterno all'interno.
+R: 1) **Zona fredda (chill)**: grani fini equiassici a contatto con lo stampo (molta nucleazione).
+2) **Zona colonnare**: grani allungati contro il flusso di calore, anisotropi.
+3) **Zona equiassica** centrale: grani orientati a caso, isotropa.
+M: "**F**uori **C**olonne, **E**quilibrio al centro": Fredda, Colonnare, Equiassica.
+
+D: Il ritiro di solidificazione: chi si contrae e chi si espande?
+R: Quasi tutti i metalli si contraggono (Al −7%, Cu −5,1%, Mg −4%, Zn −3,7%, Fe −3,4%, Pb −2,7%). Si espandono Ga (+3,2%) e H₂O (+8,3%).
+M: L'alluminio è il "più ritirato" (−7%).
+
+D: Cosa si intende per rafforzamento di un metallo?
+R: L'innalzamento del limite elastico, ottenuto creando ostacoli al moto delle dislocazioni.
+
+D: I quattro meccanismi di rafforzamento.
+R: 1) Affinamento del **grano** 2) **Soluzione solida** 3) **Precipitati** / seconde fasi 4) **Incrudimento** (più dislocazioni).
+M: "**G**ino **S**pinge **P**iano **I**l carrello": Grano, Soluzione, Precipitazione, Incrudimento.
+
+D: Legge di Hall-Petch.
+R: $\sigma_s = \sigma_i + k\,d^{-1/2}$: più piccolo è il grano d, più alto lo snervamento.
+M: "Grano fine, metallo forte": più bordi = più barriere.
+
+D: Cos'è l'atmosfera di Cottrell?
+R: La nube di atomi di soluto che si raccoglie attorno a una dislocazione (interstiziali e sostituzionali grandi nella zona dilatata, piccoli nella zona compressa), ancorandola. Serve più forza per farla muovere.
+
+D: Fase coerente, semi-coerente, incoerente.
+R: **Coerente**: reticolo continuo con la matrice (zone GP), massimo rafforzamento.
+**Semi-coerente**: continuità parziale, dislocazioni di accomodamento.
+**Incoerente**: interfaccia netta, nessuna continuità; rafforzamento minore (raffreddamenti lenti, sovrainvecchiamento).
+
+D: Meccanismo di Friedel vs Orowan.
+R: **Friedel**: la dislocazione **taglia** particelle coerenti e piccole.
+**Orowan**: la dislocazione si **piega e aggira** particelle incoerenti (o coerenti grandi), lasciando un anello attorno a ognuna.
+M: **F**riedel = **F**etta (taglia); **O**rowan = **O** (l'anello che resta attorno).
+
+D: Curve S, C, L di deformazione con seconda fase.
+R: **S** = solubilizzato (riferimento) · **C** = seconda fase coerente (snervamento più alto, Friedel) · **L** = seconda fase incoerente (forte incrudimento, Orowan).
+
+D: Le tre fasi del trattamento di indurimento per precipitazione.
+R: 1) **Solubilizzazione**: sopra la solvus, si scioglie la seconda fase.
+2) **Tempra**: raffreddamento rapido → soluzione sovrassatura metastabile.
+3) **Invecchiamento** (naturale a T ambiente o artificiale 100–200 °C): precipita la fase coerente fine.
+M: "**S**ciogli, **T**ieni (congela), **I**nvecchia" = S-T-I.
+
+D: Invecchiamento naturale vs artificiale.
+R: **Naturale**: a temperatura ambiente, giorni/settimane (Al-Cu, 2024).
+**Artificiale**: 100–200 °C, ore, più controllo (Al-Mg-Si, 6061).
+
+D: Sequenza di precipitazione nelle leghe Al-Cu.
+R: Soluzione sovrassatura → zone **GP** (coerenti) → **θ''** → **θ'** (semi-coerente) → **θ = CuAl₂** (incoerente, sovrainvecchiamento).
+M: Più primi (apostrofi) = più giovane e coerente; senza apostrofi = "vecchio" e incoerente.
+
+D: Cos'è il sovrainvecchiamento?
+R: Invecchiando troppo a lungo (o troppo caldo) il precipitato passa da coerente a incoerente e ingrossa: la durezza, dopo il picco, cala.
+
+D: Incrudimento: cos'è e relazione con la densità di dislocazioni.
+R: Rafforzamento per deformazione plastica a freddo: le dislocazioni si moltiplicano (sorgenti di Frank-Read) e si ostacolano tra loro.
+$\tau_s = \tau_0 + \alpha\,G\,b\,\sqrt{\rho}$. Oltre 10¹²–10¹³ cm/cm³ il metallo diventa fragile.
+
+D: Ricristallizzazione: a che temperatura e cosa produce?
+R: A circa **0,4 Tf** (temperatura assoluta di fusione), con la ricottura: nuovi grani senza deformazione, meno dislocazioni, torna la duttilità, cala la resistenza.
+M: "Quattro decimi": 0,4·Tf in **kelvin**.
+
+## D5 Diagrammi di stato e diagramma Fe-C
+
+D: Cosa permette di sapere un diagramma di stato?
+R: Date T e composizione: **quali** fasi, **quante**, la **composizione** di ciascuna e la **quantità** di ciascuna.
+M: Le 4 domande: Quali? Quante? Di che composizione? Quanto?
+
+D: Regola delle fasi di Gibbs e casi a pressione costante.
+R: $V = n - f + 2$ (V varianza, n componenti, f fasi).
+A P costante: metallo puro $V = 2 - f$, sistema binario $V = 3 - f$.
+M: "**V**ino = **n**uovo − **f**resco + 2". Al punto eutettico binario: 3 fasi → V = 0, punto invariante.
+
+D: Linee liquidus, solidus, solvus.
+R: **Liquidus**: sopra solo liquido. **Solidus**: sotto solo solido. **Solvus**: limite di solubilità allo stato solido.
+
+D: Sistema a miscibilità completa: esempio e regioni.
+R: Cu-Ni (soddisfa Hume-Rothery). Sopra liquidus L, tra liquidus e solidus L+α, sotto solidus α. Due sole curve a "lente".
+
+D: Cos'è la trasformazione eutettica?
+R: Un liquido che a temperatura costante TE si trasforma contemporaneamente in due solidi: $L \to \alpha + \beta$. Esempio Pb-Sn: 61,9% Sn.
+
+D: Eutettico vs eutettoide: la differenza.
+R: **Eutettico**: liquido → due solidi. **Eutettoide**: solido → due solidi.
+M: "-oide" = "simile all'eutettico" ma tutto allo stato solido.
+
+D: Microstruttura di leghe ipoeutettiche, eutettiche, ipereutettiche.
+R: **Ipo**: α primario + eutettico · **Eutettica**: solo eutettico lamellare · **Iper**: β primario + eutettico.
+M: Ipo = sotto (meno soluto) → prima solidifica il componente "di sinistra" (α).
+
+D: Regola della leva.
+R: In un campo bifasico α+β con composizione nominale C₀:
+$\%\alpha = \dfrac{C_\beta - C_0}{C_\beta - C_\alpha}\cdot 100$ e $\%\beta = \dfrac{C_0 - C_\alpha}{C_\beta - C_\alpha}\cdot 100$
+M: Come un'altalena: la fase più **vicina** a C₀ è la più **abbondante**; al numeratore va il braccio **opposto**.
+
+D: Acciai e ghise: intervalli di carbonio.
+R: Acciai 0–2,11% C · Ghise 2,11–6,67% C (6,67% = cementite).
+M: "2-11" come "2 novembre"; 6,67 = cementite pura.
+
+D: Punti invarianti del diagramma Fe-Fe₃C.
+R: **Eutettoide**: 0,77% C, 723 (727) °C: γ → α + Fe₃C (perlite).
+**Eutettico**: 4,3% C, 1147 °C: L → γ + Fe₃C (ledeburite).
+**Peritettico**: 0,18% C, 1493 °C.
+M: "Sette-sette a sette-due-tre": 0,77 a 723. "Quattro e tre a undici-quarantasette".
+
+D: Ferrite: struttura e proprietà.
+R: Fe-α, **CCC**, max 0,02% C (723 °C), **magnetica** fino a 768 °C (Curie), tenera e duttile, stabile a T ambiente.
+
+D: Austenite: struttura e proprietà.
+R: Fe-γ, **CFC**, max 2,11% C (1147 °C), **non magnetica**, duttile e formabile.
+M: La calamita non attacca l'inox austenitico (304): è CFC.
+
+D: Cementite: cos'è?
+R: Fe₃C, composto intermetallico al **6,67% C**, ortorombica, metastabile, durissima e fragile.
+
+D: Perlite: composizione e struttura.
+R: Costituente (non fase!) eutettoidico allo 0,77% C: lamelle alternate di ferrite (~88%) e cementite (~12%). Buon compromesso resistenza/duttilità.
+M: Si chiama così per la lucentezza "madreperla" delle lamelle al microscopio.
+
+D: Ledeburite.
+R: Eutettico delle ghise (4,3% C, 1147 °C): austenite + cementite; raffreddando l'austenite diventa perlite → ledeburite trasformata.
+
+D: Acciaio ipoeutettoidico: esempio e microstruttura.
+R: %C < 0,77 (es. C45): prima **ferrite proeutettoide** ai bordi grano, poi a 723 °C il resto diventa **perlite**. Ferrite + perlite. Sono i più comuni.
+
+D: Acciaio ipereutettoidico: microstruttura.
+R: %C > 0,77: prima **cementite secondaria** a rete ai bordi grano, poi perlite. Duri e fragili: utensili.
+
+D: Effetto dell'aumento di carbonio sulle proprietà.
+R: ↑ σᵤ, σᵧ, durezza, T₅₀ di transizione · ↓ allungamento, strizione, resilienza.
+M: "Più carbonio: più duro, meno duttile." C20 per lamiere, C90 per molle e utensili.
+
+D: Elementi gammageni e alfageni: esempi.
+R: **Gammageni** (allargano il campo dell'austenite): Ni, Mn, Co (illimitato); C, N, Cu (limitato).
+**Alfageni** (chiudono il campo γ): Cr, Si, Mo, Al, Ti, V, W...
+M: "**Ni**na e **Man**uela amano la **Gamma**" — Ni, Mn gammageni. "**Cr**is e **Si**lvia **Al**fa": Cr, Si, Al alfageni.
+
+D: Nichel equivalente e cromo equivalente.
+R: $Ni_{eq} = Ni + 30\,C + 0{,}5\,Mn + \dots$
+$Cr_{eq} = Cr + Mo + 1{,}5\,Si + 0{,}5\,Nb + \dots$
+(Si usano nel diagramma di Schaeffler per gli inox.)
+
+D: Ghise ipoeutettiche, eutettiche, ipereutettiche: microstrutture.
+R: **Ipo** (2,11–4,3% C): perlite + ledeburite + cementite secondaria.
+**Eutettica** (4,3%): 100% ledeburite, fusione minima del sistema.
+**Iper** (4,3–6,67%): cementite primaria + ledeburite.
+
+## D6 Trasformazioni degli acciai e trattamenti termici
+
+D: TTT vs CCT.
+R: **TTT** (curve di Bain): trasformazione **isoterma**, a T costante.
+**CCT**: raffreddamento **continuo** (anisotermo), quello reale. Le CCT sono spostate a destra e in basso.
+M: TTT = Tempo-Temperatura-Trasformazione "Tenendo la Temperatura". CCT = "Cala Continuamente".
+
+D: Costituenti ottenuti per trasformazione isoterma al calare della temperatura.
+R: 723–650 °C perlite grossolana → 650–550 °C perlite fine → 550–450 °C bainite superiore (piumata) → 450–200 °C bainite inferiore (aciculare) → sotto Ms martensite.
+M: "**P**rima **P**erlite, **B**asso **B**ainite, **M**olto sotto **M**artensite."
+
+D: Perché la perlite fine è più dura della grossolana?
+R: Si forma a T più basse, con meno diffusione: lamelle più sottili e ravvicinate = più interfacce che ostacolano le dislocazioni.
+
+D: Cos'è la bainite?
+R: Costituente aciculare di ferrite + fini particelle di cementite, formato tra ~550 e 200 °C con diffusione del C limitata. Buon compromesso resistenza-tenacità.
+
+D: Cos'è la martensite e come si forma?
+R: Soluzione solida **sovrassatura** di C nel ferro con reticolo **tetragonale a corpo centrato (TCC)**. Si forma senza diffusione (**adiffusiva**), per taglio, quasi istantaneamente, sotto Ms. È il costituente più duro e più fragile.
+M: Il C non fa in tempo a uscire: resta "intrappolato" e stira la cella cubica in tetragonale.
+
+D: Ms e Mf: cosa sono e come variano col carbonio?
+R: Inizio e fine della trasformazione martensitica. Scendono all'aumentare di %C; oltre ~0,6% C Mf è sotto T ambiente → resta **austenite residua**.
+
+D: Velocità critica di raffreddamento.
+R: La minima velocità che dà **100% martensite** (velocità critica superiore). Quella critica inferiore è la massima che dà ancora solo perlite.
+
+D: Cosa sono i trattamenti termici?
+R: Cicli controllati di riscaldamento, mantenimento e raffreddamento che cambiano microstruttura e proprietà **senza cambiare la composizione** chimica.
+
+D: Ricottura completa: come si fa e cosa si ottiene.
+R: Sopra A3 (ipo) o A1 (iper), raffreddamento **lento in forno**. Microstruttura di equilibrio (ferrite + perlite grossolana): durezza minima, massima duttilità, niente tensioni, buona lavorabilità.
+
+D: Tipi di ricottura.
+R: Completa, incompleta (tra A1 e A3), di omogeneizzazione, di ricristallizzazione (~0,4 Tf), di distensione (sotto A1), di globulizzazione (cementite sferoidale).
+
+D: Normalizzazione: come e perché.
+R: Sopra A3 (o Acm) e raffreddamento in **aria calma**. Grano più fine, perlite fine: proprietà migliori della ricottura, tempi più brevi. Spesso trattamento preliminare.
+M: Ricottura = forno (lento); Normalizzazione = aria (medio); Tempra = acqua/olio (veloce).
+
+D: Tempra: come si fa e cosa si ottiene.
+R: Austenitizzazione sopra A3 e raffreddamento rapidissimo (acqua, olio...) oltre la velocità critica → **martensite**. Durezza massima, fragilità e tensioni interne elevatissime: serve sempre il rinvenimento.
+
+D: Mezzi di tempra in ordine di severità.
+R: Acqua > olio > aria forzata > sali fusi > aria calma (acciai autotempranti).
+
+D: Da cosa dipende la temprabilità?
+R: Composizione (gli elementi di lega la aumentano), geometria/sezione del pezzo, mezzo di tempra, velocità critica.
+
+D: Rinvenimento: come si fa e a cosa serve.
+R: Dopo la tempra, riscaldamento **sotto A1** (150–650 °C). Riduce fragilità e tensioni, aumenta la tenacità, abbassa un po' la durezza in modo regolabile con la temperatura.
+
+D: Stadi del rinvenimento.
+R: 1) 100–250 °C: carburi ε, cala la tetragonalità · 2) 200–300 °C: si trasforma l'austenite residua · 3) 250–400 °C: cementite, troostite · 4) 400–650 °C: sorbite, coalescenza della cementite.
+
+D: Cos'è la bonifica?
+R: **Tempra + rinvenimento** (ad alta temperatura): miglior compromesso resistenza-tenacità. Struttura finale: sorbite. Il trattamento più usato negli acciai da costruzione.
+M: Bonifica = "bonificare" la martensite rendendola tenace.
+
+D: Cementazione.
+R: Arricchimento superficiale di **carbonio** (0,8–1%) su acciai a basso C (C20) a 850–950 °C (in austenite), poi tempra e rinvenimento basso. Superficie dura, cuore tenace: ingranaggi, alberi.
+M: **C**ementazione = **C**arbonio, e serve l'austenite (CFC scioglie molto C).
+
+D: Nitrurazione.
+R: Arricchimento superficiale di **azoto** su acciai legati (Al, Cr, Mo) a 500–550 °C (sotto A1). Nessuna tempra dopo, distorsioni minime.
+M: **N**itrurazione = **N**itrogen, a "bassa" temperatura e **N**iente tempra.
+
+D: Carbonitrurazione.
+R: Arricchimento simultaneo di C e N a 700–900 °C: unisce i vantaggi di cementazione e nitrurazione.
+
+## D7 Leghe di rame e di alluminio
+
+D: Proprietà chiave del rame.
+R: CFC, conducibilità elettrica 100% IACS (seconda solo all'argento), termica 401 W/mK, densità 8,96 g/cm³, fusione 1083 °C, molto duttile, resistente alla corrosione.
+
+D: Classificazione delle leghe di rame (nomi ed elementi).
+R: Ottoni Cu-**Zn** · Bronzi Cu-**Sn** · Cupralluminio Cu-**Al** · Cupronichel Cu-**Ni** · Bronzi al berillio Cu-**Be** · Alpacche Cu-**Ni-Zn**.
+M: "**O**ttone = **Z**inco" ("OZ"), "**B**ronzo = **S**tagno" ("BS"). Bronzo è più antico: l'Età del Bronzo usava lo stagno.
+
+D: Tipi di rame puro.
+R: Cu-OF (senza ossigeno), Cu-ETP (con ossigeno, elettrolitico), Cu-DHP / Cu-DLP (disossidati al fosforo alto/basso), Cu-FRHC (raffinato a fuoco).
+
+D: Cos'è la malattia da idrogeno del rame?
+R: Nel rame con ossigeno (Cu₂O), in atmosfera riducente o in saldatura l'H reagisce con l'ossido formando vapore acqueo che crea cricche e fragilità. Si evita con rame OF o disossidato.
+
+D: Ottoni monofasici α vs bifasici α+β.
+R: **α** (4–33% Zn, CFC): deformabili a **freddo**, resistenti a corrosione (imbutitura, trafilatura).
+**α+β** (34–46% Zn, β CCC): deformabili a **caldo**, più soggetti a corrosione; da fonderia, navali.
+M: β è CCC → meno sistemi di scorrimento a freddo, ma a caldo va bene.
+
+D: Ottoni per torneria.
+R: Con 1,5–4% di **piombo**: il truciolo si spezza facilmente, ottima lavorabilità all'utensile (viteria, raccordi).
+
+D: Bronzi: tenore di Sn e lavorazione.
+R: Sn 3–35%. Sn ≤ 9% → deformazione plastica; Sn > 9% → colata (getti). Fasi: α (lavorabile), δ (dura e fragile). Cuscinetti, molle, navale.
+
+D: Cupralluminio: composizione e impieghi.
+R: Cu + 6–12% Al: resistenza a corrosione marina ed erosione, colore dorato. Eliche navali, valvole, monete.
+
+D: Cupronichel: composizione e impieghi.
+R: Cu + 2–44% Ni (+1–2% Fe, Mn contro l'erosione). Acqua di mare: scambiatori, condensatori; al 25% Ni monete.
+
+D: Bronzi al berillio: perché speciali?
+R: Si induriscono per **invecchiamento**: fino a 1400 MPa, la lega di rame più resistente; buona conducibilità, non magnetici, **non scintillanti** (utensili antiscintilla, molle e contatti).
+
+D: Alpacche.
+R: Cu-Ni-Zn (Cu 50–60%, Zn 15–30%, Ni 10–30%): colore argenteo, plastiche e resistenti a corrosione. Posate, vasellame.
+
+D: Copper Clad Steel vs Copper Clad Aluminum.
+R: **CCS**: anima di acciaio rivestita di rame: 10% più leggero, 10× più resistente a fatica (linee aeree, cavi telefonici).
+**CCA**: anima di alluminio: 63% più leggero, 5× fatica, flessibile (cablaggi automotive).
+
+D: Fasi della produzione del rame.
+R: Estrazione → macinazione → flottazione → concentrazione → arrostimento → fusione e conversione → raffinazione termica (pinaggio) → raffinazione elettrolitica (99,99%) → colata.
+M: L'ultima tappa importante è l'**elettrolisi**: anodi impuri, catodi di rame puro.
+
+D: Proprietà chiave dell'alluminio.
+R: CFC, densità 2,70 g/cm³ (⅓ dell'acciaio), fusione 660 °C, 60% IACS, E = 70 GPa, passivato da Al₂O₃, riciclabile al 100%, non magnetico.
+M: "2,7 e 660": il "metallo leggero del diavolo" (6-6-0).
+
+D: Leghe di Al trattabili e non trattabili termicamente.
+R: **Trattabili** (precipitazione): serie 2xxx, 6xxx, 7xxx.
+**Non trattabili** (incrudimento): 1xxx, 3xxx, 5xxx.
+M: "**2-6-7** si cuociono" (trattamento termico); "1-3-5 dispari si martellano" (incrudimento). 4xxx a parte (brasatura).
+
+D: Serie 1xxx, 2xxx, 3xxx, 4xxx.
+R: **1xxx**: Al ≥ 99%, conduttori, packaging.
+**2xxx**: Al-**Cu** (duralluminio), fino a 500 MPa, poco resistente a corrosione, aeronautica.
+**3xxx**: Al-**Mn**, lattine.
+**4xxx**: Al-**Si**, brasatura e fili d'apporto.
+
+D: Serie 5xxx, 6xxx, 7xxx, 8xxx.
+R: **5xxx**: Al-**Mg**, ambiente marino, saldabili.
+**6xxx**: Al-**Mg-Si** (Anticorodal), estrudibili, precipitazione di Mg₂Si.
+**7xxx**: Al-**Zn-Mg** (Ergal), 500–700 MPa, massima resistenza, aerospazio, sensibili a corrosione sotto sforzo.
+**8xxx**: altre (Al-**Li**).
+M: 2 Cu · 3 Mn · 4 Si · 5 Mg · 6 = **5+4 insieme** (Mg+Si) · 7 Zn. "**C**he **M**angi? **S**ì, **M**olto... poi **Z**itto."  
+
+D: Designazioni degli stati F, O, H, T4, T6, T7.
+R: **F** grezzo · **O** ricotto (più tenero) · **H** incrudito · **T4** solubilizzato + tempra (invecchiamento naturale) · **T6** solubilizzazione + tempra + invecchiamento artificiale (**massima resistenza**) · **T7** sovrainvecchiato (stabilità).
+M: **O** = zer**O** durezza; **T6** = il "top".
+
+D: Ciclo T6 delle leghe di alluminio.
+R: Solubilizzazione 500–540 °C → tempra in acqua → invecchiamento artificiale 150–200 °C (precipitati coerenti).
+
+D: Leghe di Al da fonderia più diffuse e perché.
+R: **Al-Si** (5–12% Si): eutettico a 12,6% Si e 577 °C → ottima colabilità, poco ritiro. Con Cu (testate) o Mg (ruote, T6). Designazione EN AC-xxxxx.
+
+D: Cos'è la modificazione delle leghe Al-Si?
+R: Aggiunta di **Sr o Na** che trasforma l'eutettico Si da aciculare grossolano a fine e fibroso: molta più duttilità.
+
+D: Pressofusione (HPDC).
+R: Metallo iniettato ad alta velocità e pressione in stampo d'acciaio: cicli di secondi, ottima finitura, microstruttura fine. Componenti automotive in grande serie.
+
+D: Rame vs alluminio per i conduttori.
+R: Cu: 100% IACS, 8,96 g/cm³, costoso. Al: 60% IACS, 2,70 g/cm³, economico, leggero. A parità di **massa** l'alluminio conduce di più; a parità di **sezione** il rame.
+
+## D9 Curve CCT (approfondimento)
+
+D: Cosa riportano le curve CCT oltre a inizio e fine delle trasformazioni?
+R: Punti critici di equilibrio, un fascio di curve di raffreddamento con le velocità, % trasformata alle intersezioni, % di austenite residua, durezza finale (HRC/HV).
+
+D: Perché nell'industria si usano più le CCT delle TTT?
+R: È più pratico ed economico raffreddare in modo continuo che portare velocemente il pezzo a una T e tenerla a lungo.
+
+D: CCT di un acciaio eutettoidico: curva lenta e curva rapida.
+R: **Lenta**: incrocia Ps e Pf → 100% perlite.
+**Rapida**: evita il naso perlitico, incrocia Ms e Mf → 100% martensite.
+
+D: Velocità critica superiore e inferiore.
+R: **Superiore**: minima per avere SOLO martensite (decide la temprabilità).
+**Inferiore**: massima per avere SOLO perlite. In mezzo: strutture miste.
+
+D: Perché spesso al posto di Mf si scrive M90?
+R: Le impurezze abbassano le temperature: il 100% di martensite si avrebbe sotto T ambiente, quindi si indica la % raggiunta (es. 90%).
+
+D: Differenze della CCT di un ipoeutettoidico rispetto all'eutettoidico.
+R: Due temperature critiche (A1 e **A3**), zona austenite → **ferrite** che precede la perlite, zona bainitica.
+
+D: Nell'ipereutettoidico quale temperatura sostituisce A3?
+R: **Acm**: equilibrio austenite → cementite secondaria. La prima trasformazione è la cementite secondaria, non la ferrite.

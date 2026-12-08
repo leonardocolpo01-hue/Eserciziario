@@ -96,3 +96,20 @@ allegando il programma o le dispense.
 2. **Add file → Create new file**, scrivi come nome `fisica-1/materia.json` (lo slash crea la cartella), incolla il contenuto e salva.
 3. Entra nella nuova cartella → **Add file → Upload files** e scegli i PDF o lo zip dall'app File.
 4. Dopo qualche minuto la materia compare nell'app (Indice → tocca il nome della materia in alto).
+
+## Schede di studio (facoltative)
+
+Nella cartella della materia puoi mettere un file `schede.txt`: l'app lo mostra nella sezione **Studio → Schede** (ripasso a intervalli) e **Studio → Richiami**. Non serve ricostruire la materia: basta caricarlo su GitHub.
+
+```
+## D1 Titolo del mazzo          ← l'ID (D1, B5...) collega il mazzo al capitolo della teoria
+D: Domanda
+R: Risposta (può andare a capo
+   su più righe)
+M: Richiamo mnemonico, facoltativo
+
+D: Domanda successiva (riga vuota tra una scheda e l'altra)
+R: ...
+```
+
+Nel testo puoi usare `**grassetto**` e formule LaTeX tra `$...$` o `$$...$$`. Le righe che iniziano con un solo `#` sono commenti.

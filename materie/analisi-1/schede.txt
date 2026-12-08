@@ -1,0 +1,386 @@
+# Schede di studio · Analisi Matematica 1
+# Formato: "## ID Titolo" apre un mazzo (ID = capitolo della teoria). D: domanda · R: risposta · M: richiamo (facoltativo).
+# Formule tra $...$ oppure $$...$$ (LaTeX, come nella teoria).
+
+## A1 Numeri, frazioni, potenze
+
+D: Gli insiemi numerici in ordine di inclusione.
+R: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$. Gli irrazionali ($\sqrt2$, $\pi$, $e$) sono $\mathbb{R}\setminus\mathbb{Q}$.
+
+D: Cosa succede a una disuguaglianza se moltiplichi per un numero negativo? E se passi ai reciproci?
+R: Moltiplicando per $c<0$ il verso si **inverte**. Passando ai reciproci di due numeri **dello stesso segno** il verso si inverte: $0<a<b \Rightarrow \frac1a > \frac1b$.
+M: L'errore classico del test: dividere per una quantità di cui non conosci il segno.
+
+D: Proprietà delle potenze.
+R: $a^m a^n = a^{m+n}$, $\dfrac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^{-n} = \dfrac1{a^n}$, $a^{m/n} = \sqrt[n]{a^m}$, $a^0 = 1$ ($a\ne0$).
+M: $(a+b)^2 \ne a^2+b^2$: le potenze NON si distribuiscono sulla somma.
+
+D: Come si confrontano $2^{100}$ e $10^{30}$ senza calcolatrice?
+R: $2^{10} = 1024 > 10^3$, quindi $2^{100} = (2^{10})^{10} > (10^3)^{10} = 10^{30}$.
+M: "$2^{10} \approx 10^3$" è il trucco da tenere in tasca.
+
+D: Raccogliere il termine dominante: come si stima $\dfrac{3x^2 - x}{5x^2 + 7}$ per $x$ grande?
+R: Raccogli la potenza più alta sopra e sotto: $\dfrac{x^2(3 - 1/x)}{x^2(5 + 7/x^2)} \to \dfrac35$.
+
+## A2 Calcolo letterale e polinomi
+
+D: Prodotti notevoli fondamentali.
+R: $(a\pm b)^2 = a^2 \pm 2ab + b^2$
+$(a+b)(a-b) = a^2 - b^2$
+$(a\pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$
+$a^3 \pm b^3 = (a\pm b)(a^2 \mp ab + b^2)$
+M: Somma/differenza di cubi: "segno uguale, segno opposto, sempre più" (SOAP).
+
+D: Teorema (regola) di Ruffini.
+R: $P(x)$ è divisibile per $(x-a)$ se e solo se $P(a) = 0$. Le radici razionali $p/q$ hanno $p$ divisore del termine noto e $q$ del coefficiente direttore.
+
+D: Completamento del quadrato di $ax^2+bx+c$.
+R: $ax^2 + bx + c = a\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{\Delta}{4a}$, con $\Delta = b^2 - 4ac$.
+M: Serve per integrali del tipo $\int \frac{dx}{x^2+px+q}$ con $\Delta<0$ → arcotangente.
+
+D: Fratti semplici: come si scompone $\dfrac{1}{(x-1)(x+2)}$?
+R: $\dfrac{A}{x-1} + \dfrac{B}{x+2}$; moltiplicando e ponendo $x=1$: $A = \frac13$; $x=-2$: $B = -\frac13$.
+
+## A3 Radicali
+
+D: Condizioni di esistenza dei radicali in $\mathbb{R}$.
+R: $\sqrt[n]{f}$ con $n$ **pari**: serve $f \ge 0$. Con $n$ **dispari**: sempre definito.
+
+D: Quanto vale $\sqrt{x^2}$?
+R: $\sqrt{x^2} = |x|$, NON $x$.
+M: Errore più frequente in assoluto con le radici.
+
+D: Come si razionalizza $\dfrac{1}{\sqrt a - \sqrt b}$?
+R: Si moltiplica per il coniugato: $\dfrac{\sqrt a + \sqrt b}{a - b}$.
+
+## A4 Equazioni
+
+D: Formula risolutiva di secondo grado e ruolo di Δ.
+R: $x = \dfrac{-b \pm \sqrt{\Delta}}{2a}$, $\Delta = b^2-4ac$. $\Delta>0$ due radici reali, $=0$ una doppia, $<0$ nessuna reale (due complesse coniugate).
+M: Con $b$ pari: $x = \dfrac{-b/2 \pm \sqrt{\Delta/4}}{a}$.
+
+D: Somma e prodotto delle radici di $ax^2+bx+c$.
+R: $x_1 + x_2 = -\dfrac ba$, $x_1 x_2 = \dfrac ca$.
+
+D: Equazioni fratte: il passo che non si deve saltare.
+R: Porre le condizioni di esistenza (denominatori $\ne 0$) PRIMA, e scartare le soluzioni che le violano.
+
+D: Legge di annullamento del prodotto.
+R: $A\cdot B = 0 \iff A = 0$ oppure $B = 0$. Mai dividere per un fattore che può annullarsi: lo raccogli.
+
+## A5 Disequazioni
+
+D: Segno di $ax^2+bx+c$ con $\Delta>0$ e $a>0$.
+R: Positivo **esternamente** alle radici, negativo **tra** le radici.
+M: "Concorde fuori": stesso segno di $a$ fuori dalle radici.
+
+D: Disequazioni fratte: metodo.
+R: Portare tutto a $\dfrac{N}{D} \gtrless 0$ (mai moltiplicare per $D$ di segno ignoto), studiare il segno di N e D separatamente, tabella dei segni, escludere gli zeri di D.
+
+D: Domini da ricordare.
+R: $\sqrt[2k]{f}$: $f\ge0$ · $\log f$: $f>0$ · $\frac1f$: $f\ne0$ · $f^g$ con esponente reale: $f>0$ · $\arcsin f, \arccos f$: $-1\le f\le1$.
+
+## A6 Valore assoluto
+
+D: Definizione di valore assoluto.
+R: $|x| = x$ se $x\ge0$, $-x$ se $x<0$. Distanza di $x$ da $0$; $|x-a|$ è la distanza da $a$.
+
+D: Le due disequazioni fondamentali con il modulo ($k>0$).
+R: $|f| < k \iff -k < f < k$ (sistema, "dentro")
+$|f| > k \iff f < -k \ \lor\ f > k$ ("fuori")
+M: Minore = **dentro** (intersezione), maggiore = **fuori** (unione).
+
+D: Disuguaglianza triangolare.
+R: $|a+b| \le |a| + |b|$ e $\big||a|-|b|\big| \le |a-b|$.
+
+## A7 Equazioni e disequazioni irrazionali
+
+D: $\sqrt{f} = g$: come si risolve.
+R: $\begin{cases} g \ge 0 \\ f = g^2 \end{cases}$ (la condizione $f\ge0$ è automatica).
+
+D: $\sqrt{f} < g$.
+R: $\begin{cases} f \ge 0 \\ g > 0 \\ f < g^2 \end{cases}$
+
+D: $\sqrt{f} > g$.
+R: Unione di due sistemi: $\begin{cases} g < 0 \\ f \ge 0\end{cases} \ \cup\ \begin{cases} g \ge 0 \\ f > g^2 \end{cases}$
+M: Se $g$ è negativo la disuguaglianza è vera "gratis" (dove la radice esiste).
+
+## A8 Esponenziali e logaritmi
+
+D: Definizione di logaritmo e condizioni.
+R: $\log_a b = c \iff a^c = b$, con $a>0$, $a\ne1$, $b>0$.
+
+D: Proprietà dei logaritmi.
+R: $\log(xy) = \log x + \log y$, $\log\frac xy = \log x - \log y$, $\log x^k = k\log x$, cambio di base $\log_a x = \dfrac{\ln x}{\ln a}$.
+M: $\log(x+y)$ NON si spezza.
+
+D: Disequazioni esponenziali/logaritmiche: quando si inverte il verso?
+R: Se la base è $0<a<1$ (funzione decrescente). Con $a>1$ il verso si conserva. Per i log: prima il dominio (argomenti $>0$).
+
+D: Seno e coseno iperbolici.
+R: $\sinh x = \dfrac{e^x - e^{-x}}{2}$, $\cosh x = \dfrac{e^x + e^{-x}}{2}$, $\cosh^2 x - \sinh^2 x = 1$.
+M: Come seno/coseno ma con il **meno**: $\cosh^2 - \sinh^2 = 1$.
+
+## A9 Trigonometria
+
+D: Valori notevoli di seno e coseno.
+R: $\sin 0 = 0$, $\sin\frac\pi6 = \frac12$, $\sin\frac\pi4 = \frac{\sqrt2}{2}$, $\sin\frac\pi3 = \frac{\sqrt3}{2}$, $\sin\frac\pi2 = 1$. Il coseno ha gli stessi valori in ordine inverso.
+M: Seno a 0, 30, 45, 60, 90: $\frac{\sqrt0}{2}, \frac{\sqrt1}{2}, \frac{\sqrt2}{2}, \frac{\sqrt3}{2}, \frac{\sqrt4}{2}$.
+
+D: Relazione fondamentale e definizione di tangente.
+R: $\sin^2 x + \cos^2 x = 1$; $\tan x = \dfrac{\sin x}{\cos x}$ ($x \ne \frac\pi2 + k\pi$).
+
+D: Formule di duplicazione.
+R: $\sin 2x = 2\sin x\cos x$
+$\cos 2x = \cos^2 x - \sin^2 x = 1 - 2\sin^2 x = 2\cos^2 x - 1$
+
+D: Formule di addizione.
+R: $\sin(a\pm b) = \sin a\cos b \pm \cos a\sin b$
+$\cos(a\pm b) = \cos a\cos b \mp \sin a\sin b$
+M: "Seno: **s**eno-**c**oseno, segno uguale. Coseno: coseno-coseno, seno-seno, segno **opposto**."
+
+D: Disuguaglianza fondamentale del seno.
+R: $|\sin x| \le |x|$ per ogni $x$ (uguaglianza solo in 0). Base del limite notevole $\frac{\sin x}{x}\to1$.
+
+D: Domini e immagini di arcsin, arccos, arctan.
+R: $\arcsin: [-1,1]\to[-\frac\pi2,\frac\pi2]$ · $\arccos: [-1,1]\to[0,\pi]$ · $\arctan: \mathbb{R}\to(-\frac\pi2,\frac\pi2)$.
+
+## A10 Geometria analitica
+
+D: Distanza tra punti e punto medio.
+R: $d = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$, $M = \left(\frac{x_1+x_2}2, \frac{y_1+y_2}2\right)$.
+
+D: Retta per un punto con pendenza m; rette parallele e perpendicolari.
+R: $y - y_0 = m(x - x_0)$. Parallele: $m_1 = m_2$. Perpendicolari: $m_1 m_2 = -1$.
+
+D: Vertice della parabola $y = ax^2+bx+c$.
+R: $V = \left(-\dfrac b{2a},\ -\dfrac\Delta{4a}\right)$. Concavità verso l'alto se $a>0$.
+
+D: Equazione della circonferenza.
+R: $(x-x_0)^2 + (y-y_0)^2 = r^2$.
+
+D: Funzione omografica $y = \dfrac{ax+b}{cx+d}$.
+R: Iperbole equilatera con asintoti $x = -\dfrac dc$ e $y = \dfrac ac$.
+
+## A11 Funzioni elementari e grafici
+
+D: Trasformazioni del grafico di $f$.
+R: $f(x)+k$: su/giù · $f(x-h)$: destra di $h$ · $-f(x)$: simmetria rispetto all'asse x · $f(-x)$: rispetto all'asse y · $|f(x)|$: ribalta in su le parti negative · $f(|x|)$: copia la parte $x\ge0$ a sinistra.
+M: Le modifiche "dentro" all'argomento vanno al contrario: $f(x-2)$ va a **destra**.
+
+D: Funzione pari e dispari.
+R: Pari: $f(-x) = f(x)$ (simmetrica rispetto all'asse y, es. $\cos$, $x^2$). Dispari: $f(-x) = -f(x)$ (simmetrica rispetto all'origine, es. $\sin$, $x^3$).
+
+D: Procedura per il dominio naturale.
+R: Elenca tutte le "operazioni pericolose" (radici pari, log, denominatori, arcsin/arccos, potenze reali), scrivi una condizione per ciascuna, metti tutto a sistema.
+
+## B1 Insiemi e numeri
+
+D: Definizione di estremo superiore.
+R: $\sup A$ è il **minimo dei maggioranti**: (1) $a \le \sup A$ per ogni $a\in A$; (2) per ogni $\varepsilon>0$ esiste $a\in A$ con $a > \sup A - \varepsilon$.
+M: (1) è un maggiorante, (2) non puoi abbassarlo neanche di poco.
+
+D: Assioma di completezza (di continuità) di $\mathbb{R}$.
+R: Ogni sottoinsieme non vuoto e superiormente limitato di $\mathbb{R}$ ha estremo superiore in $\mathbb{R}$. In $\mathbb{Q}$ è falso ($\{x: x^2<2\}$).
+
+D: Sup vs massimo.
+R: Il massimo è un sup che **appartiene** all'insieme. $A = [0,1)$: $\sup A = 1$, ma il massimo non esiste.
+
+D: Proprietà archimedea.
+R: Per ogni $a, b > 0$ esiste $n\in\mathbb{N}$ con $na > b$. Conseguenza: $\inf\{1/n\} = 0$.
+
+D: Principio di induzione.
+R: Se $P(n_0)$ è vera (base) e $P(n) \Rightarrow P(n+1)$ per ogni $n \ge n_0$ (passo), allora $P(n)$ è vera per ogni $n\ge n_0$.
+M: Il domino: cade il primo, e ognuno fa cadere il successivo.
+
+D: Binomio di Newton e coefficiente binomiale.
+R: $(a+b)^n = \sum_{k=0}^n \binom nk a^{n-k}b^k$, $\binom nk = \dfrac{n!}{k!(n-k)!}$.
+
+D: Somme notevoli.
+R: $\sum_{k=1}^n k = \dfrac{n(n+1)}{2}$ · $\sum_{k=0}^n q^k = \dfrac{1-q^{n+1}}{1-q}$ ($q\ne1$).
+M: Gauss bambino: $1+100$, $2+99$, ... 50 coppie da 101.
+
+D: Insieme numerabile: definizione ed esempi.
+R: In biiezione con $\mathbb{N}$. $\mathbb{Z}$ e $\mathbb{Q}$ sono numerabili, $\mathbb{R}$ no (diagonale di Cantor).
+
+## B2 Funzioni
+
+D: Iniettiva, suriettiva, biiettiva.
+R: **Iniettiva**: $f(x_1) = f(x_2) \Rightarrow x_1 = x_2$. **Suriettiva**: immagine = codominio. **Biiettiva**: entrambe → invertibile.
+M: Test della retta orizzontale: ogni retta $y=k$ taglia il grafico al massimo una volta (iniettiva).
+
+D: Una funzione strettamente monotona è...?
+R: Iniettiva, quindi invertibile sulla sua immagine. L'inversa ha la stessa monotonia; il grafico è il simmetrico rispetto a $y = x$.
+
+D: Composizione: dominio di $g\circ f$.
+R: $(g\circ f)(x) = g(f(x))$, definita dove $x \in \mathrm{dom} f$ e $f(x)\in \mathrm{dom}\, g$. In generale $g\circ f \ne f\circ g$.
+
+D: Inverse delle funzioni iperboliche.
+R: $\mathrm{settsinh}\,x = \ln\left(x + \sqrt{x^2+1}\right)$, $\mathrm{settcosh}\,x = \ln\left(x + \sqrt{x^2-1}\right)$ per $x\ge1$.
+
+## B3 Successioni e limiti
+
+D: Definizione di $\lim_{n\to\infty} a_n = L$.
+R: $\forall\varepsilon>0\ \exists N: \forall n > N,\ |a_n - L| < \varepsilon$.
+M: "Per quanto stretta tu faccia la fascia, da un certo punto in poi la successione ci sta dentro."
+
+D: Teorema dei carabinieri.
+R: Se $a_n \le b_n \le c_n$ definitivamente e $a_n, c_n \to L$, allora $b_n \to L$.
+
+D: Teorema delle successioni monotone.
+R: Ogni successione monotona ha limite: se crescente e limitata converge al $\sup$, se illimitata diverge a $+\infty$.
+
+D: Il numero $e$ come limite.
+R: $\left(1 + \frac1n\right)^n \to e$, e più in generale $\left(1 + \frac an\right)^n \to e^a$.
+
+D: Gerarchia degli infiniti per $n\to\infty$.
+R: $\log n \ll n^\alpha \ll a^n \ll n! \ll n^n$ ($\alpha>0$, $a>1$).
+M: "**L**a **P**rof **E**siste **F**orse **N**on": Log, Potenze, Esponenziali, Fattoriale, $n^n$.
+
+D: Forme indeterminate.
+R: $\frac00$, $\frac\infty\infty$, $0\cdot\infty$, $\infty - \infty$, $1^\infty$, $0^0$, $\infty^0$.
+M: Le ultime tre si trattano scrivendo $f^g = e^{g\ln f}$.
+
+D: Criterio del rapporto per successioni.
+R: Se $\dfrac{a_{n+1}}{a_n} \to \ell < 1$ (con $a_n>0$) allora $a_n \to 0$; se $\ell > 1$ allora $a_n\to+\infty$. Con $\ell = 1$ non dice nulla.
+
+D: Teorema di Bolzano-Weierstrass (successioni).
+R: Ogni successione limitata ha una sottosuccessione convergente.
+
+## B4 Limiti di funzioni e continuità
+
+D: Definizione di continuità in $x_0$.
+R: $\lim_{x\to x_0} f(x) = f(x_0)$ (il limite esiste, è finito e coincide col valore).
+
+D: Limiti notevoli fondamentali ($x\to0$).
+R: $\dfrac{\sin x}{x}\to1$ · $\dfrac{1-\cos x}{x^2}\to\dfrac12$ · $\dfrac{e^x-1}{x}\to1$ · $\dfrac{\ln(1+x)}{x}\to1$ · $\dfrac{(1+x)^\alpha - 1}{x}\to\alpha$ · $\dfrac{\tan x}{x}\to1$.
+M: Tutti dicono "vicino a 0, la funzione si comporta come $x$" (tranne $1-\cos x \sim x^2/2$).
+
+D: Classificazione delle discontinuità.
+R: **Eliminabile**: il limite esiste finito ma $\ne f(x_0)$ (o $f$ non definita). **Salto** (1ª specie): limiti destro e sinistro finiti e diversi. **2ª specie**: almeno un limite laterale infinito o inesistente.
+
+D: Teorema degli zeri (Bolzano).
+R: $f$ continua su $[a,b]$ con $f(a)f(b)<0$ ⇒ esiste $c\in(a,b)$ con $f(c)=0$.
+
+D: Teorema di Weierstrass.
+R: $f$ continua su un intervallo **chiuso e limitato** $[a,b]$ ⇒ ha massimo e minimo assoluti.
+M: Servono TUTTE le ipotesi: su $(0,1)$ la $1/x$ non ha massimo.
+
+D: Teorema dei valori intermedi.
+R: Una funzione continua su un intervallo assume tutti i valori compresi tra il suo inf e il suo sup.
+
+D: Asintoto obliquo: come si trova.
+R: $m = \lim_{x\to\infty}\dfrac{f(x)}x$ (finito, $\ne0$), $q = \lim_{x\to\infty}(f(x) - mx)$ (finito). Allora $y = mx + q$.
+
+D: Cosa significa $f \sim g$ per $x\to x_0$?
+R: $\lim \dfrac fg = 1$. In prodotti e quozienti si può sostituire $f$ con $g$; nelle **somme** no (rischio di cancellazioni).
+
+## B5 Derivate e studio di funzione
+
+D: Definizione di derivata e significato geometrico.
+R: $f'(x_0) = \lim_{h\to0}\dfrac{f(x_0+h) - f(x_0)}{h}$: pendenza della retta tangente $y = f(x_0) + f'(x_0)(x - x_0)$.
+
+D: Derivabile ⇒ continua? E il viceversa?
+R: Derivabile ⇒ continua, sì. Il viceversa è falso: $|x|$ è continua ma non derivabile in 0 (punto angoloso).
+
+D: Derivate fondamentali.
+R: $(x^\alpha)' = \alpha x^{\alpha-1}$, $(e^x)' = e^x$, $(\ln x)' = \frac1x$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, $(\tan x)' = 1 + \tan^2 x$, $(\arctan x)' = \frac1{1+x^2}$, $(\arcsin x)' = \frac1{\sqrt{1-x^2}}$.
+
+D: Regole di derivazione.
+R: $(fg)' = f'g + fg'$ · $\left(\frac fg\right)' = \dfrac{f'g - fg'}{g^2}$ · $(g\circ f)' = g'(f(x))\,f'(x)$.
+M: Quoziente: "derivata del sopra per il sotto, **meno** sopra per derivata del sotto, tutto fratto il sotto al quadrato".
+
+D: Teorema di Fermat.
+R: Se $x_0$ è un estremo locale **interno** e $f$ è derivabile in $x_0$, allora $f'(x_0) = 0$. Il viceversa è falso ($x^3$ in 0).
+
+D: Teorema di Rolle.
+R: $f$ continua su $[a,b]$, derivabile su $(a,b)$, $f(a) = f(b)$ ⇒ esiste $c\in(a,b)$ con $f'(c) = 0$.
+
+D: Teorema di Lagrange (valor medio).
+R: $f$ continua su $[a,b]$, derivabile su $(a,b)$ ⇒ esiste $c$ con $f'(c) = \dfrac{f(b)-f(a)}{b-a}$.
+M: C'è un punto in cui la tangente è parallela alla corda. Conseguenza: $f'>0$ su un intervallo ⇒ $f$ crescente.
+
+D: Teorema di de l'Hôpital.
+R: Per forme $\frac00$ o $\frac\infty\infty$, se esiste $\lim\dfrac{f'}{g'}$ allora $\lim\dfrac fg$ è uguale. ($g'\ne0$ vicino al punto.)
+M: Si derivano numeratore e denominatore **separatamente**, non come quoziente.
+
+D: Convessità e flessi tramite derivata seconda.
+R: $f''>0$ su un intervallo ⇒ convessa (∪); $f''<0$ ⇒ concava (∩). Flesso: punto in cui cambia la concavità ($f''$ cambia segno).
+
+D: Scaletta dello studio di funzione.
+R: 1) dominio 2) simmetrie/periodicità 3) segno e intersezioni 4) limiti agli estremi, asintoti 5) $f'$: monotonia, max/min 6) $f''$: concavità, flessi 7) grafico.
+
+D: Formula di Taylor con resto di Peano.
+R: $f(x) = \sum_{k=0}^n \dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k + o\big((x-x_0)^n\big)$.
+
+D: Sviluppi di Maclaurin fondamentali.
+R: $e^x = 1 + x + \frac{x^2}2 + \frac{x^3}6 + o(x^3)$
+$\sin x = x - \frac{x^3}6 + o(x^4)$
+$\cos x = 1 - \frac{x^2}2 + \frac{x^4}{24} + o(x^5)$
+$\ln(1+x) = x - \frac{x^2}2 + \frac{x^3}3 + o(x^3)$
+$(1+x)^\alpha = 1 + \alpha x + \binom\alpha2 x^2 + o(x^2)$
+M: Seno: solo potenze **dispari**, segni alterni; coseno: solo **pari**. Il log è come $e^x$ ma senza fattoriali e con segni alterni.
+
+## B6 Serie
+
+D: Condizione necessaria di convergenza.
+R: Se $\sum a_n$ converge allora $a_n \to 0$. Non è sufficiente: $\sum\frac1n$ diverge.
+
+D: Serie geometrica.
+R: $\sum_{n=0}^\infty q^n = \dfrac1{1-q}$ se $|q|<1$; diverge se $q\ge1$; indeterminata se $q\le-1$.
+
+D: Serie armonica generalizzata.
+R: $\sum \dfrac1{n^\alpha}$ converge se e solo se $\alpha > 1$.
+M: $\alpha = 1$ è il confine e sta dalla parte "sbagliata" (diverge).
+
+D: Criteri per serie a termini non negativi.
+R: **Confronto**, **confronto asintotico** ($a_n\sim b_n$ ⇒ stesso carattere), **rapporto** ($\frac{a_{n+1}}{a_n}\to\ell$), **radice** ($\sqrt[n]{a_n}\to\ell$): $\ell<1$ converge, $\ell>1$ diverge, $\ell=1$ nulla.
+
+D: Criterio di Leibniz.
+R: $\sum (-1)^n b_n$ converge se $b_n \ge 0$, $b_n$ **decrescente** e $b_n\to0$.
+
+D: Convergenza assoluta.
+R: Se $\sum|a_n|$ converge allora $\sum a_n$ converge. Il viceversa è falso: $\sum\frac{(-1)^n}n$ converge ma non assolutamente.
+
+## B7 Integrali
+
+D: Teorema fondamentale del calcolo integrale.
+R: Se $f$ è continua, $F(x) = \int_a^x f(t)\,dt$ è derivabile e $F'(x) = f(x)$. Quindi $\int_a^b f = G(b) - G(a)$ per ogni primitiva $G$.
+
+D: Teorema della media integrale.
+R: $f$ continua su $[a,b]$ ⇒ esiste $c$ con $\displaystyle\int_a^b f = f(c)(b-a)$.
+
+D: Integrazione per parti.
+R: $\int f\,g' = f\,g - \int f'\,g$.
+M: Scegli come $f$ quella che si **semplifica** derivando: "**LIATE**" — Logaritmi, Inverse trig., Algebriche, Trigonometriche, Esponenziali (da derivare in quest'ordine di preferenza).
+
+D: Integrazione per sostituzione.
+R: $\int f(g(x))\,g'(x)\,dx = \int f(t)\,dt$ con $t = g(x)$. Negli integrali definiti si cambiano anche gli estremi.
+
+D: Primitive immediate da sapere.
+R: $\int x^\alpha = \frac{x^{\alpha+1}}{\alpha+1}$ ($\alpha\ne-1$), $\int\frac1x = \ln|x|$, $\int e^x = e^x$, $\int\frac{1}{1+x^2} = \arctan x$, $\int\frac{f'}{f} = \ln|f|$, $\int\frac1{\sqrt{1-x^2}} = \arcsin x$.
+
+D: Integrale generalizzato di $\dfrac1{x^\alpha}$.
+R: $\int_1^{+\infty}\frac{dx}{x^\alpha}$ converge se $\alpha>1$. $\int_0^1\frac{dx}{x^\alpha}$ converge se $\alpha<1$.
+M: All'infinito serve decadere **più** veloce di $1/x$; vicino a 0 serve esplodere **meno** di $1/x$. $\alpha = 1$ diverge sempre.
+
+## B8 Equazioni differenziali
+
+D: Equazione lineare del primo ordine $y' + a(x)y = b(x)$.
+R: $y = e^{-A(x)}\left(\int b(x)e^{A(x)}dx + C\right)$ con $A$ primitiva di $a$.
+M: Fattore integrante $e^{A}$: moltiplicando, il primo membro diventa $(y\,e^A)'$.
+
+D: Equazioni a variabili separabili $y' = f(x)g(y)$.
+R: Prima trovare le soluzioni costanti ($g(y_0)=0$); poi $\int\frac{dy}{g(y)} = \int f(x)\,dx$.
+
+D: Lineare del 2° ordine omogenea a coefficienti costanti: $y'' + ay' + by = 0$.
+R: Polinomio caratteristico $\lambda^2 + a\lambda + b = 0$:
+$\Delta>0$: $y = c_1e^{\lambda_1x} + c_2e^{\lambda_2x}$
+$\Delta=0$: $y = (c_1 + c_2x)e^{\lambda x}$
+$\Delta<0$, $\lambda = \alpha\pm i\beta$: $y = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$
+
+D: Struttura delle soluzioni dell'equazione completa.
+R: Integrale generale = integrale generale dell'omogenea + **una** soluzione particolare.
+
+D: Metodo di somiglianza: e se il termine noto "risuona"?
+R: Si cerca una particolare della stessa forma del termine noto; se la forma è già soluzione dell'omogenea, si moltiplica per $x$ (o $x^2$ se è radice doppia).

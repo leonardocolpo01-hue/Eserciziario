@@ -259,6 +259,79 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;font-weight:600;color:var(--mute)}
 @media (max-width:1000px){#sync{display:none}}
 @media (max-width:600px){.hide-s{display:none}#ttl b{font-size:17px}}
+/* ---- Studio: dispense a schermo intero, schede, richiami ---- */
+#study{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-rows:auto 1fr}
+#study[hidden]{display:none}
+#study .sthd{background:var(--bar);color:var(--barink);display:flex;align-items:center;gap:6px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));min-height:56px}
+#study .sthd b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#study .sttabs{display:flex;gap:3px;background:#ffffff1f;border-radius:12px;padding:3px;margin:0 auto}
+#study .sttabs button{height:38px;padding:0 14px;border-radius:9px;font-weight:700;font-size:15px;color:#fffc}
+#study .sttabs button[aria-selected=true]{background:#fff;color:var(--blue)}
+#study .stmain{display:grid;grid-template-columns:300px 1fr;overflow:hidden;min-height:0}
+#study .stnav{overflow:auto;border-right:1px solid var(--line);background:var(--card);padding:6px 0 30px;-webkit-overflow-scrolling:touch}
+#study .stnav h4{margin:14px 14px 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#study .stnav button{display:flex;gap:10px;width:100%;text-align:left;padding:9px 14px;font-size:15px;line-height:1.3;align-items:baseline}
+#study .stnav button i{font-style:normal;font-weight:800;color:var(--blue2);min-width:30px;font-size:13px}
+#study .stnav button[aria-current=true]{background:var(--soft);font-weight:700;box-shadow:inset 3px 0 0 var(--blue2)}
+#study .stview{overflow:auto;-webkit-overflow-scrolling:touch;min-height:0;position:relative}
+#study .rd{max-width:780px;margin:0 auto;padding:22px 26px 80px;font-size:var(--stfs,18px);line-height:1.62}
+#study .rd .cnt h1{font-size:1.6em}#study .rd .cnt h2{font-size:1.22em;scroll-margin-top:64px}
+#study .rd .cnt table{font-size:.88em}#study .rd .cnt img.pg{display:block;width:100%;margin:10px 0;border:1px solid var(--line)}
+#study .rdtoc{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+#study .rdtoc button{flex:none;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--soft);font-weight:600;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#study .rdact{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#study .rdact button,#study .rdnav button{height:42px;padding:0 14px;border-radius:11px;background:var(--soft);font-weight:700;font-size:15px}
+#study .rdact button.pri{background:var(--blue);color:#fff}
+#study .rdnav{display:flex;gap:10px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+#study .rdnav button{flex:1;height:auto;min-height:52px;padding:8px 14px;text-align:left;font-weight:600;font-size:14px}
+#study .rdnav button small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+#study .rdnav button.nx{text-align:right}
+#study .fsz{display:flex;gap:2px}
+#study .fsz button{width:40px;height:40px;border-radius:10px;font-weight:800}
+#study .navt{display:none}
+@media (orientation:portrait),(max-width:900px){
+  #study .stmain{grid-template-columns:1fr}
+  #study .stnav{position:absolute;z-index:5;top:0;bottom:0;left:0;width:min(340px,86vw);box-shadow:8px 0 30px #0003;transform:translateX(-105%);transition:transform .2s}
+  #study.navon .stnav{transform:none}
+  #study .navt{display:inline-flex}
+  #study .stmain{position:relative}
+}
+@media (max-width:700px){#study .sttabs button{padding:0 9px;font-size:14px}#study .sthd b{display:none}}
+/* schede */
+#study .fc{max-width:760px;margin:0 auto;padding:22px 20px 80px}
+#study .fcsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+#study .fcsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#study .fcsum b{display:block;font-size:26px;line-height:1.1;color:var(--blue2)}#study .fcsum span{font-size:13px;color:var(--mute)}
+#study .deck{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;text-align:left}
+#study .deck .dt{flex:1}#study .deck .dt b{display:block;font-size:16px}#study .deck .dt span{font-size:13px;color:var(--mute)}
+#study .deck .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--soft);margin-top:7px}
+#study .deck .bar i{display:block;height:100%}
+#study .deck .due{flex:none;min-width:34px;height:28px;border-radius:999px;background:var(--amber);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 8px}
+#study .deck .due.z{background:var(--soft);color:var(--mute)}
+#study .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px #14468c1a;padding:26px 26px 22px;min-height:300px;font-size:calc(var(--stfs,18px) + 1px);line-height:1.55;cursor:pointer;-webkit-user-select:text;user-select:text}
+#study .card .lab{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+#study .card .q{font-weight:700;font-size:1.12em}
+#study .card .a{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);line-height:1.85}
+#study .card .mn{margin-top:16px;background:color-mix(in srgb,var(--amber) 14%,transparent);border-left:4px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:.95em}
+#study .card .mn b.t{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
+#study .card .tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+#study .card .katex-display{overflow-x:auto;overflow-y:hidden;margin:6px 0}
+#study .fctop{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+#study .fctop .pg{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}#study .fctop .pg i{display:block;height:100%;background:var(--blue2)}
+#study .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#study .grade button{min-height:58px;border-radius:14px;font-weight:800;font-size:16px;color:#fff;line-height:1.15}
+#study .grade button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+#study .grade .g0{background:var(--red)}#study .grade .g1{background:var(--amber)}#study .grade .g2{background:var(--green)}
+#study .fcbtn{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;margin:8px 0}
+#study .fcbtn.sec{background:var(--soft);color:var(--ink)}
+#study .fcopt{display:flex;gap:16px;align-items:center;font-size:14px;color:var(--mute);margin:4px 0 12px}
+#study .fcopt label{display:flex;gap:6px;align-items:center}
+#study .fcopt input{width:18px;height:18px;accent-color:var(--blue)}
+/* richiami */
+#study .mnl h3{margin:22px 0 6px;font-size:17px;color:var(--blue2)}
+#study .mni{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+#study .mni .q{font-weight:700;font-size:.92em;color:var(--mute);margin-bottom:3px}
+#study .mni .m{font-size:1em}
 </style>
 </head>
 <body>
@@ -271,6 +344,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
     <button class="bb" id="bNext" aria-label="Esercizio successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="grow"></div>
     <span id="sync" class="hide-s"></span>
+    <button class="bb" id="bStudy" aria-label="Studio: dispense e schede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/></svg><span class="hide-s">Studio</span></button>
     <button class="bb" id="bTh" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg><span class="hide-s">Teoria</span></button>
     <button class="bb" id="bSol" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="hide-s">Soluzione</span></button>
     <button class="bb" id="bAi" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="hide-s">Claude</span></button>
@@ -332,6 +406,16 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 </div>
 <div id="scrim"></div>
 <div id="lightbox" role="dialog" aria-label="Immagine ingrandita" hidden><button class="lbx" aria-label="Chiudi">✕</button><div class="zv"><img alt=""></div><p>Due dita per ingrandire · doppio tocco: zoom · un dito: sposta</p></div>
+<div id="study" role="dialog" aria-label="Studio" hidden>
+  <header class="sthd">
+    <button class="bb" id="stClose" aria-label="Torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="hide-s">Esercizi</span></button>
+    <button class="bb navt" id="stNavT" aria-label="Capitoli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <b id="stTitle">Studio</b>
+    <div class="sttabs" role="tablist"><button role="tab" data-t="th" id="stThTab">Dispense</button><button role="tab" data-t="fc">Schede</button><button role="tab" data-t="mn">Richiami</button></div>
+    <div class="fsz"><button class="bb" id="stFsM" aria-label="Testo più piccolo">A−</button><button class="bb" id="stFsP" aria-label="Testo più grande">A+</button></div>
+  </header>
+  <div class="stmain"><nav class="stnav" id="stNav" aria-label="Capitoli"></nav><div class="stview" id="stView"></div></div>
+</div>
 <nav id="drawer" aria-label="Indice degli esercizi">
   <div class="dhead"><button id="dMat" class="matbtn" aria-label="Cambia materia"><span id="dTitle">Quaderno</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button><button class="bb" id="dClose" aria-label="Chiudi l'indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dtools">
@@ -340,6 +424,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
       <button data-f="all" aria-pressed="true">Tutti</button>
       <button data-f="todo" aria-pressed="false">Da fare</button>
       <button data-f="rev" aria-pressed="false">Da rivedere</button>
+      <button id="dStudy" style="background:var(--blue);color:#fff">Studio: dispense e schede</button>
       <button id="dIntro">Come usare il corso</button>
       <button id="dExp" class="solo">Salva backup</button>
       <button id="dImp" class="solo">Carica backup</button><input type="file" id="impFile" accept=".json,application/json" hidden>
@@ -1669,7 +1754,8 @@ async function renderPanel() {
     if (panel !== 'th' || (thCap || capOf(cur)) !== c) return;
     const toc = (d.toc || []).map(([id, t]) => `<button data-anc="${esc(id)}">${esc(t)}</button>`).join('');
     const back = c !== capOf(cur) ? `<button class="bigbtn sec" id="thBack">Torna a ${esc(((INDEX.caps.find(x => x.id === capOf(cur)) || {}).title) || capOf(cur))}</button>` : '';
-    pbody.innerHTML = back + (toc ? `<div class="ptoc">${toc}</div>` : '') + `<div class="cnt">${d.th}</div>`;
+    pbody.innerHTML = back + `<button class="bigbtn sec" id="thFull">Leggi a schermo intero · schede di studio</button>` + (toc ? `<div class="ptoc">${toc}</div>` : '') + `<div class="cnt">${d.th}</div>`;
+    $('#thFull').onclick = () => openStudy('th', c);
     pbody.querySelectorAll('.ptoc button').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.anc); el && el.scrollIntoView({block: 'start'}); });
     const bk = $('#thBack'); if (bk) bk.onclick = () => showTheory(capOf(cur));
     if (thAnc) { const el = document.getElementById(thAnc); if (el) el.scrollIntoView({block: 'start'}); } else pbody.scrollTop = 0;
@@ -1936,6 +2022,252 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (e.key === 'ArrowRight' && e.altKey) step(1); else if (e.key === 'ArrowLeft' && e.altKey) step(-1);
   else if (e.key === 'Escape') { closeIdx(); }
+});
+
+// ---------- Studio: dispense a schermo intero, schede (ripasso a intervalli), richiami ----------
+const ST = {tab: 'th', cap: null, decks: null, deckMat: null, sess: null};
+const stEl = $('#study'), stView = $('#stView'), stNav = $('#stNav');
+const stKey = k => k + ':' + MAT;
+let stFs = ls.get('stFs', 18);
+function stCaps() {   // capitoli con teoria da leggere
+  if (!INDEX) return [];
+  const tipo = (MATS.find(m => m.id === MAT) || {}).tipo || 'latex';
+  if (tipo === 'pdf') return [];
+  const cs = tipo === 'latex' ? INDEX.caps.slice() : INDEX.caps.filter(c => !c.ex.length);
+  if (tipo === 'latex') cs.unshift({id: 'INTRO', title: 'Come usare il corso', ex: []});
+  return cs;
+}
+function stTrimCover(h) {   // le dispense ripetono la copertina (titolo del corso, docente) prima del primo capitolo
+  const i = h.indexOf('<h1'); if (i <= 0) return h;
+  const head = h.slice(0, i); return /TIMELLI|Università degli Studi|PER LA MECCATRONICA/i.test(head) && head.length < 4000 ? h.slice(i) : h;
+}
+function stGroup(id) {
+  if (id === 'INTRO') return 'Introduzione';
+  const p = id.replace(/\d+$/, '');
+  return {A: 'Parte A · Ripasso', B: 'Parte B · Analisi 1', D: 'Dispense', L: 'Slide delle lezioni'}[p] || 'Capitoli';
+}
+function openStudy(tab, cap) {
+  if (cur) save();
+  closeIdx();
+  stEl.hidden = false; document.body.classList.add('studying');
+  $('#stTitle').textContent = MATNAME;
+  stEl.style.setProperty('--stfs', stFs + 'px');
+  const caps = stCaps();
+  const pos = ls.get(stKey('stPos'), null);
+  ST.cap = cap || ST.cap && caps.some(c => c.id === ST.cap) && ST.cap || (pos && caps.some(c => c.id === pos.c) ? pos.c : (caps.find(c => c.id !== 'INTRO') || caps[0] || {}).id);
+  stTab(tab || (caps.length ? ST.tab : 'fc'));
+}
+function closeStudy() { stEl.hidden = true; document.body.classList.remove('studying'); ST.sess = null; }
+function stTab(t) {
+  ST.tab = t;
+  document.querySelectorAll('#study .sttabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  $('#stThTab').hidden = !stCaps().length;
+  stEl.classList.remove('navon');
+  stNavRender();
+  if (t === 'th') stRead(ST.cap); else if (t === 'fc') stDecks(); else stMnem();
+}
+function stNavRender() {
+  const caps = stCaps(); let h = '', g = '';
+  if (ST.tab === 'th') {
+    for (const c of caps) {
+      const gg = stGroup(c.id); if (gg !== g) { h += `<h4>${esc(gg)}</h4>`; g = gg; }
+      h += `<button data-c="${c.id}" aria-current="${c.id === ST.cap}"><i>${c.id === 'INTRO' ? '·' : esc(c.id)}</i><span>${esc(c.title.replace(/^Lezione · /, ''))}</span></button>`;
+    }
+  } else {
+    h = '<h4>Mazzi</h4>' + (ST.decks || []).map(d => `<button data-dk="${esc(d.id)}"><i>${esc(d.id)}</i><span>${esc(d.title)}</span></button>`).join('');
+  }
+  stNav.innerHTML = h || '<p class="note" style="padding:14px">Niente da mostrare.</p>';
+  const a = stNav.querySelector('[aria-current=true]'); if (a) a.scrollIntoView({block: 'nearest'});
+}
+stNav.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c) { ST.cap = b.dataset.c; stNavRender(); stRead(ST.cap); }
+  else if (b.dataset.dk) { stStart({deck: b.dataset.dk}); }
+  stEl.classList.remove('navon');
+});
+let stScrollT = 0;
+stView.addEventListener('scroll', () => {
+  if (ST.tab !== 'th' || !ST.cap) return;
+  clearTimeout(stScrollT); stScrollT = setTimeout(() => ls.set(stKey('stPos'), {c: ST.cap, y: stView.scrollTop}), 250);
+}, {passive: true});
+async function stRead(c, anc) {
+  const caps = stCaps(); if (!c) { stView.innerHTML = '<p class="note" style="padding:20px">Questa materia non ha dispense da leggere.</p>'; return; }
+  stView.innerHTML = '<p class="note" style="padding:20px">Carico…</p>';
+  let d; try { d = await loadCap(c); } catch (e) { stView.innerHTML = '<p class="note" style="padding:20px">Non riesco a caricare questo capitolo. Se sei offline, aprilo una volta con la connessione.</p>'; return; }
+  if (ST.tab !== 'th' || ST.cap !== c) return;
+  const i = caps.findIndex(x => x.id === c), pv = caps[i - 1], nx = caps[i + 1];
+  const cap = caps[i] || {title: c};
+  await stDecksLoad();
+  const deck = (ST.decks || []).find(k => k.id === c);
+  const toc = (d.toc || []).map(([id, t]) => `<button data-anc="${esc(id)}">${esc(t)}</button>`).join('');
+  const nEx = (INDEX.caps.find(x => x.id === c) || {ex: []}).ex.length;
+  stView.innerHTML = (toc ? `<div class="rdtoc">${toc}</div>` : '') + `<div class="rd">
+    <div class="rdact">${deck ? `<button class="pri" data-go="deck">Schede di ${esc(c)} (${deck.cards.length})</button>` : ''}${nEx ? `<button data-go="ex">Esercizi del capitolo (${nEx})</button>` : ''}</div>
+    <div class="cnt">${stTrimCover(d.th)}</div>
+    <div class="rdnav">${pv ? `<button data-c="${pv.id}"><small>‹ Precedente</small>${esc(pv.title.replace(/^Lezione · /, ''))}</button>` : '<span style="flex:1"></span>'}${nx ? `<button class="nx" data-c="${nx.id}"><small>Successivo ›</small>${esc(nx.title.replace(/^Lezione · /, ''))}</button>` : '<span style="flex:1"></span>'}</div></div>`;
+  const pos = ls.get(stKey('stPos'), null);
+  if (anc) { const el = document.getElementById(anc); el && el.scrollIntoView({block: 'start'}); }
+  else stView.scrollTop = pos && pos.c === c ? pos.y : 0;
+  ls.set(stKey('stPos'), {c, y: stView.scrollTop});
+}
+stView.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.anc) { const el = document.getElementById(t.dataset.anc); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
+  if (t.dataset.c) { ST.cap = t.dataset.c; stNavRender(); stRead(ST.cap); return; }
+  if (t.dataset.go === 'deck') { stStart({deck: ST.cap}); return; }
+  if (t.dataset.go === 'ex') { const c = INDEX.caps.find(x => x.id === ST.cap); closeStudy(); if (c && c.ex.length) openEx((c.ex.find(x => !prog.s[x[0]]) || c.ex[0])[0]); return; }
+});
+
+// --- schede: formato testo (vedi FORMATO.md) ---
+function parseDecks(txt) {
+  const decks = []; let dk = null, card = null, last = null;
+  const flush = () => { if (card && card.d && card.r) { card.id = dk.id + ':' + hashStr(card.d); dk.cards.push(card); } card = null; };
+  for (const raw of txt.split(/\r?\n/)) {
+    const ln = raw.replace(/\s+$/, '');
+    if (/^##\s+/.test(ln)) { flush(); const m = ln.replace(/^##\s+/, '').match(/^(\S+)\s+(.*)$/) || [0, ln.slice(3), '']; dk = {id: m[1], title: m[2] || m[1], cards: []}; decks.push(dk); continue; }
+    if (/^#/.test(ln) || !dk) continue;
+    if (!ln.trim()) { flush(); last = null; continue; }
+    const m = ln.match(/^([DRM]):\s?(.*)$/);
+    if (m) { if (m[1] === 'D') { flush(); card = {d: m[2], r: '', m: ''}; } else if (card) card[m[1].toLowerCase()] = m[2]; last = m[1].toLowerCase(); continue; }
+    if (card && last) card[last] += '\n' + ln;
+  }
+  flush();
+  return decks.filter(d => d.cards.length);
+}
+function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+async function stDecksLoad() {
+  if (ST.deckMat === MAT) return ST.decks;
+  ST.deckMat = MAT; ST.decks = [];
+  try { const r = await fetch('materie/' + MAT + '/schede.txt'); if (r.ok) ST.decks = parseDecks(await r.text()); } catch (e) {}
+  await loadKatex();
+  return ST.decks;
+}
+function fmtCard(t) {   // **grassetto**, righe, $formule$ con KaTeX
+  const K = window.katex, mac = {'\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}', '\\eps': '\\varepsilon'};
+  return String(t).split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map(p => {
+    const dm = p.match(/^\$\$([\s\S]+)\$\$$/), im = !dm && p.match(/^\$([^$]+)\$$/);
+    if ((dm || im) && K) { try { return K.renderToString((dm || im)[1], {displayMode: !!dm, throwOnError: false, macros: mac}); } catch (e) { return esc(p); } }
+    return esc(p).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  }).join('');
+}
+// ripasso a intervalli (Leitner): scatola 0 = nuova, 1..6 = intervalli crescenti in giorni
+const BOX_DAYS = [0, 1, 2, 4, 8, 16, 35];
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+function fcState() { return ls.get(stKey('fc'), {}); }
+function fcSave(s) { s._u = Date.now(); ls.set(stKey('fc'), s); if (RDB) rset('fc~' + MAT, s); }
+async function fcSync() {
+  if (!RDB) return; const r = await rget('fc~' + MAT); const l = fcState();
+  if (r && (r._u || 0) > (l._u || 0)) ls.set(stKey('fc'), r); else if (l._u && (!r || (r._u || 0) < l._u)) rset('fc~' + MAT, l);
+}
+function cardStat(st, c) { const s = st[c.id]; if (!s) return 'new'; return s.due <= today() ? 'due' : 'ok'; }
+async function stDecks() {
+  stView.innerHTML = '<p class="note" style="padding:20px">Carico le schede…</p>';
+  await stDecksLoad(); fcSync().then(() => { if (ST.tab === 'fc' && !ST.sess) stDecksRender(); }).catch(() => {});
+  if (ST.tab !== 'fc') return;
+  stNavRender(); stDecksRender();
+}
+function stDecksRender() {
+  const st = fcState(), all = (ST.decks || []).flatMap(d => d.cards);
+  if (!all.length) { stView.innerHTML = '<div class="fc"><p class="note">Per questa materia non ci sono ancora schede. Si aggiungono con un file <b>schede.txt</b> nella cartella della materia (vedi FORMATO.md).</p></div>'; return; }
+  const cnt = cs => { let n = 0, d = 0, o = 0; for (const c of cs) { const k = cardStat(st, c); k === 'new' ? n++ : k === 'due' ? d++ : o++; } return {n, d, o}; };
+  const T = cnt(all);
+  let h = `<div class="fc"><div class="fcsum"><div><b>${T.d}</b><span>da ripassare oggi</span></div><div><b>${T.n}</b><span>mai viste</span></div><div><b>${T.o}</b><span>imparate (in pausa)</span></div></div>
+    ${T.d ? `<button class="fcbtn" data-st="due">Ripassa le ${T.d} di oggi</button>` : ''}
+    ${T.n ? `<button class="fcbtn ${T.d ? 'sec' : ''}" data-st="new">Impara ${Math.min(T.n, 20)} schede nuove</button>` : ''}
+    <button class="fcbtn sec" data-st="mix">Ripasso libero: ${Math.min(all.length, 25)} a caso da tutto</button>
+    <div class="fcopt"><label><input type="checkbox" id="fcRev" ${ls.get('fcRev', false) ? 'checked' : ''}> Al contrario: mostra la risposta, indovina la domanda</label></div>
+    <p class="note" style="margin:18px 0 4px">Ogni scheda che sai torna sempre più di rado (1, 2, 4, 8, 16, 35 giorni); quelle che sbagli tornano subito.</p>`;
+  for (const d of ST.decks) {
+    const c = cnt(d.cards), N = d.cards.length;
+    h += `<button class="deck" data-dk="${esc(d.id)}"><div class="dt"><b>${esc(d.id)} · ${esc(d.title)}</b><span>${N} schede · ${c.n} nuove · ${c.o} imparate</span>
+      <div class="bar"><i style="width:${c.o / N * 100}%;background:var(--green)"></i><i style="width:${c.d / N * 100}%;background:var(--amber)"></i></div></div>
+      ${c.d ? `<span class="due">${c.d}</span>` : c.o === N ? '<span class="due z">✓</span>' : ''}</button>`;
+  }
+  stView.innerHTML = h + '</div>'; stView.scrollTop = 0;
+}
+stView.addEventListener('change', e => { if (e.target.id === 'fcRev') ls.set('fcRev', e.target.checked); });
+stView.addEventListener('click', e => {
+  const b = e.target.closest('[data-st],[data-dk],[data-g],[data-fc],.card'); if (!b || ST.tab === 'th') return;
+  if (b.dataset.st) { stStart({mode: b.dataset.st}); return; }
+  if (b.dataset.dk && ST.tab === 'fc' && !ST.sess) { stStart({deck: b.dataset.dk}); return; }
+  if (b.dataset.g) { fcGrade(+b.dataset.g); return; }
+  if (b.dataset.fc === 'flip' && ST.sess) { ST.sess.flip = true; fcRender(); return; }
+  if (b.dataset.fc === 'back') { ST.sess = null; stDecksRender(); return; }
+  if (b.dataset.fc === 'again') { stStart(ST.last); return; }
+  if (b.dataset.fc === 'read') { const dk = ST.sess && ST.sess.q[ST.sess.i] && ST.sess.q[ST.sess.i].id.split(':')[0]; ST.sess = null; if (dk && stCaps().some(c => c.id === dk)) { ST.cap = dk; stTab('th'); } return; }
+  if (b.classList.contains('card') && ST.sess && !ST.sess.flip) { if (getSelection().toString()) return; ST.sess.flip = true; fcRender(); }
+});
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+async function stStart(o) {
+  await stDecksLoad();
+  if (ST.tab !== 'fc') { ST.tab = 'fc'; document.querySelectorAll('#study .sttabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === 'fc')); stNavRender(); }
+  const st = fcState(); let q;
+  if (o.deck) {
+    const d = ST.decks.find(k => k.id === o.deck); if (!d) { stDecksRender(); return; }
+    const due = d.cards.filter(c => cardStat(st, c) === 'due'), nw = d.cards.filter(c => cardStat(st, c) === 'new'), ok = d.cards.filter(c => cardStat(st, c) === 'ok');
+    q = [...shuffle(due), ...nw, ...shuffle(ok)];
+  } else {
+    const all = ST.decks.flatMap(d => d.cards);
+    if (o.mode === 'due') q = shuffle(all.filter(c => cardStat(st, c) === 'due'));
+    else if (o.mode === 'new') q = all.filter(c => cardStat(st, c) === 'new').slice(0, 20);
+    else q = shuffle(all.slice()).slice(0, 25);
+  }
+  if (!q.length) { ST.sess = null; stDecksRender(); stView.querySelector('.fc').insertAdjacentHTML('afterbegin', '<p class="note" style="color:var(--green);font-weight:700">Niente da ripassare qui per oggi.</p>'); return; }
+  ST.last = o; ST.sess = {q, i: 0, flip: false, n: [0, 0, 0], rev: ls.get('fcRev', false), title: o.deck ? o.deck : o.mode === 'due' ? 'Ripasso di oggi' : o.mode === 'new' ? 'Schede nuove' : 'Ripasso libero'};
+  fcRender();
+}
+function fcRender() {
+  const S = ST.sess; if (!S) return;
+  if (S.i >= S.q.length) {
+    stView.innerHTML = `<div class="fc"><div class="card" style="cursor:default;text-align:center;min-height:0"><div class="lab">Fatto</div>
+      <p class="q">Hai finito: ${S.q.length} schede</p><p>Sapevi <b style="color:var(--green)">${S.n[2]}</b> · quasi <b style="color:var(--amber)">${S.n[1]}</b> · da rivedere <b style="color:var(--red)">${S.n[0]}</b></p></div>
+      <button class="fcbtn" data-fc="back">Torna ai mazzi</button><button class="fcbtn sec" data-fc="again">Ancora un giro</button></div>`;
+    return;
+  }
+  const c = S.q[S.i], f = S.rev ? c.r : c.d, b = S.rev ? c.d : c.r;
+  const dk = ST.decks.find(k => k.id === c.id.split(':')[0]);
+  stView.innerHTML = `<div class="fc"><div class="fctop"><button class="mcbtn sec" data-fc="back" style="height:34px;padding:0 12px">‹ Mazzi</button><span>${esc(S.title)} · ${S.i + 1}/${S.q.length}</span><div class="pg"><i style="width:${S.i / S.q.length * 100}%"></i></div></div>
+    <div class="card"><div class="lab">${esc(dk ? dk.id + ' · ' + dk.title : '')}</div><div class="q">${fmtCard(f)}</div>
+    ${S.flip ? `<div class="a">${fmtCard(b)}</div>${c.m ? `<div class="mn"><b class="t">Richiamo</b>${fmtCard(c.m)}</div>` : ''}` : '<div class="tap">Pensa alla risposta, poi tocca la scheda</div>'}</div>
+    ${S.flip ? `<div class="grade"><button class="g0" data-g="0">Non la sapevo<small>torna subito</small></button><button class="g1" data-g="1">Quasi<small>domani</small></button><button class="g2" data-g="2">La sapevo<small>${fcNext(c)}</small></button></div>
+      ${stCaps().some(x => x.id === (dk && dk.id)) ? '<button class="fcbtn sec" data-fc="read" style="margin-top:14px">Rileggi la dispensa di questo capitolo</button>' : ''}`
+      : '<button class="fcbtn" data-fc="flip">Mostra la risposta</button>'}</div>`;
+  stView.scrollTop = 0;
+}
+function fcNext(c) { const s = fcState()[c.id]; const b = Math.min(6, (s ? s.b : 0) + 1); const d = BOX_DAYS[b]; return d === 1 ? 'tra 1 giorno' : 'tra ' + d + ' giorni'; }
+function fcGrade(g) {
+  const S = ST.sess; if (!S || !S.flip) return;
+  const c = S.q[S.i], st = fcState(), s = st[c.id] || {b: 0};
+  if (g === 0) { s.b = 1; s.due = today(); S.q.push(c); }            // la rivedi alla fine di questo giro
+  else if (g === 1) { s.b = Math.max(1, s.b); s.due = today() + 1; }
+  else { s.b = Math.min(6, s.b + 1); s.due = today() + BOX_DAYS[s.b]; }
+  st[c.id] = s; fcSave(st); S.n[g]++; S.i++; S.flip = false; fcRender();
+}
+// --- richiami mnemonici: tutti in una pagina ---
+async function stMnem() {
+  stView.innerHTML = '<p class="note" style="padding:20px">Carico…</p>';
+  await stDecksLoad(); if (ST.tab !== 'mn') return; stNavRender();
+  let h = '<div class="fc mnl"><p class="note">Tutti i trucchi per ricordare, capitolo per capitolo. Ripassali prima dell\'esame.</p>';
+  for (const d of ST.decks) {
+    const cs = d.cards.filter(c => c.m); if (!cs.length) continue;
+    h += `<h3 id="mn-${esc(d.id)}">${esc(d.id)} · ${esc(d.title)}</h3>` + cs.map(c => `<div class="mni"><div class="q">${fmtCard(c.d)}</div><div class="m">${fmtCard(c.m)}</div></div>`).join('');
+  }
+  stView.innerHTML = h + '</div>'; stView.scrollTop = 0;
+}
+// --- comandi ---
+$('#stClose').onclick = closeStudy;
+$('#stNavT').onclick = () => stEl.classList.toggle('navon');
+document.querySelectorAll('#study .sttabs button').forEach(b => b.onclick = () => { ST.sess = null; stTab(b.dataset.t); });
+$('#stFsM').onclick = () => { stFs = Math.max(14, stFs - 1); ls.set('stFs', stFs); stEl.style.setProperty('--stfs', stFs + 'px'); };
+$('#stFsP').onclick = () => { stFs = Math.min(28, stFs + 1); ls.set('stFs', stFs); stEl.style.setProperty('--stfs', stFs + 'px'); };
+$('#bStudy').onclick = () => openStudy();
+$('#dStudy').onclick = () => openStudy();
+document.addEventListener('keydown', e => {
+  if (stEl.hidden || e.target.closest('input')) return;
+  if (e.key === 'Escape') { closeStudy(); return; }
+  const S = ST.sess; if (ST.tab !== 'fc' || !S) return;
+  if (e.key === ' ' && !S.flip) { e.preventDefault(); S.flip = true; fcRender(); }
+  else if (S.flip && ['1', '2', '3'].includes(e.key)) fcGrade(+e.key - 1);
 });
 
 // ---------- avvio ----------

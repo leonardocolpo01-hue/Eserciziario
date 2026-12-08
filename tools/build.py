@@ -470,7 +470,15 @@ def fix_imgs(html, media_dir, out_img, url_base):
             if not os.path.exists(dst): shutil.copy(p, dst)
         return f'<img loading="lazy" src="{url_base}{h}{ext}"'
     html = re.sub(r'<img\s+src="([^"]+)"', rep, html)
-    return re.sub(r'\s(width|height|style)="[^"]*"(?=[^<]*>)', '', html)
+    html = re.sub(r'\s(width|height|style)="[^"]*"(?=[^<]*>)', '', html)
+    return clean_doc(html)
+
+def clean_doc(html):
+    """toglie dai documenti Word le descrizioni automatiche delle immagini e i segnaposto dei grafici mancanti"""
+    html = re.sub(r'<figcaption[^>]*>[^<]*generato dall[’\']IA[^<]*</figcaption>', '', html)
+    html = re.sub(r'\salt="[^"]*generato dall[’\']IA[^"]*"', ' alt=""', html)
+    html = re.sub(r'<table>(?:(?!</table>).)*?Clicca qui e inserisci il grafico(?:(?!</table>).)*?</table>', '', html, flags=re.S)
+    return html
 
 QRE = re.compile(r'^\*\*(\d+)\.\*\*\s*')
 def plain(par):
@@ -616,7 +624,7 @@ def main():
         hh = hashlib.md5()
         for f in [os.path.join(TOOLS, 'build.py'), os.path.join(TOOLS, 'render.js')] + sorted(
                 q for q in glob.glob(os.path.join(mdir, '**', '*'), recursive=True)
-                if os.path.isfile(q) and os.sep + 'data' + os.sep not in q[len(mdir):]):
+                if os.path.isfile(q) and os.sep + 'data' + os.sep not in q[len(mdir):] and os.path.basename(q) != 'schede.txt'):   # le schede si leggono così come sono
             hh.update(os.path.relpath(f, ROOT).encode()); hh.update(open(f, 'rb').read())
         stamp, prev = hh.hexdigest(), os.path.join(out, '.impronta')
         if os.path.isfile(prev) and open(prev).read().strip() == stamp and os.path.isfile(os.path.join(out, 'index.json')):
