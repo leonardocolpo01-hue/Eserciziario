@@ -134,8 +134,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #zbadge{position:absolute;z-index:3;display:flex;align-items:center;gap:0;background:#141a2466;color:#fff;border-radius:999px;padding:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.6;transition:opacity .2s;touch-action:none;-webkit-user-select:none;user-select:none}
 #zbadge:hover,#zbadge.drag,#zbadge:active{opacity:1}
 #zbadge button{color:#fff;height:40px;min-width:40px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:14px;padding:0 10px}
-#zbadge #zLock{padding:0;width:40px}
-#zbadge #zLock svg{width:20px;height:20px}
+#zbadge #zLock,#zbadge #zSheet{padding:0;width:40px}
+#zbadge #zLock svg,#zbadge #zSheet svg{width:20px;height:20px}
+#zbadge #zSheet[aria-pressed=true]{background:#c8322b}
 #zbadge.locked{background:#c8322bcc;opacity:.85}
 #zbadge.pos-tl{top:12px;left:12px}#zbadge.pos-tr{top:12px;right:16px}
 #zbadge.pos-bl{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);left:12px}#zbadge.pos-br{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);right:16px}
@@ -155,6 +156,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #brushes button{display:grid;justify-items:center;gap:2px;padding:6px 8px;border-radius:12px;font-size:13px;font-weight:600;min-width:96px}
 #brushes button[aria-checked=true]{background:#e3eaf6}
 #brushes canvas{width:90px;height:34px}
+#brushes .brsep{flex:none;width:1px;background:#d9dfe9;margin:4px 2px}
+#brushes .dsh{min-width:74px}#brushes .dsh canvas{width:70px}
 #toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#141a24;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;font-size:14px;z-index:5}
 #toast.on{display:flex}#toast button{color:#9cc1ff;font-weight:700;padding:6px 10px}
 #empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#9aa6ba;font-size:15px;text-align:center;padding:20px}
@@ -367,8 +370,8 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="sizes" role="dialog" aria-label="Spessore del tratto"></div>
-        <div id="zbadge" class="pos-tr"><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
-        <div id="selbar"><span id="sbMain"><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
+        <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
+        <div id="selbar"><span id="sbMain"><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
@@ -511,7 +514,7 @@ const BR = {   // pennelli costruiti con perfect-freehand (MIT, Steve Ruiz)
 const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k]));
 function encode(strokes) {
   return JSON.stringify(strokes.map(s => {
-    const o = [s.c, s.w, 100 + BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0)]; let lx = 0, ly = 0;
+    const o = [s.c, s.w, 100 + BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0) + (s.ds ? s.ds * 1000 : 0)]; let lx = 0, ly = 0;
     if (s.g) o.push(JSON.parse(JSON.stringify(s.g, (k, v) => typeof v === 'number' ? Math.round(v * 10) / 10 : v)));
     for (let i = 0; i < s.p.length; i += 3) {
       const x = Math.round(s.p[i] * 8), y = Math.round(s.p[i + 1] * 8);
@@ -524,7 +527,7 @@ function decode(str) {
   try {
     return JSON.parse(str).map(o => {
       const q = o[2] >= 100 ? 8 : 2, cd = o[2] % 100;
-      const s = {c: o[0], w: o[1], t: BCODE[cd % 10] || 'pen', sp: (cd % 20) >= 10, sn: cd >= 20, p: []}; let x = 0, y = 0, st = 3;
+      const s = {c: o[0], w: o[1], t: BCODE[cd % 10] || 'pen', sp: (cd % 20) >= 10, sn: cd >= 20, p: []}; if (o[2] >= 1000) s.ds = Math.floor(o[2] / 1000); let x = 0, y = 0, st = 3;
       if (o[3] && typeof o[3] === 'object') { s.g = o[3]; st = 4; }
       for (let i = st; i < o.length; i += 3) { x += o[i]; y += o[i + 1]; s.p.push(x / q, y / q, o[i + 2] / 99); }
       bbox(s); return s;
@@ -580,7 +583,7 @@ const sheet = $('#sheet'), cv = $('#cv'), ov = $('#ov');
 const ctx = cv.getContext('2d'), octx = ov.getContext('2d', {desynchronized: true}) || ov.getContext('2d');
 let strokes = [], undoS = [], redoS = [];
 let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
-let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeMM = ls.get('sizeMM', [0.45, 0.65, 0.95][ls.get('size', 1)] || 0.65), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1);
+let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeMM = ls.get('sizeMM', [0.45, 0.65, 0.95][ls.get('size', 1)] || 0.65), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), sheetLock = ls.get('sheetLock', false), autoPalm = ls.get('autoPalm', true), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1), dash = ls.get('dash', 0);
 const STAB = [1, 0.55, 0.3, 0.16];   // usato solo per capire se la stabilizzazione è attiva
 // filtro "One Euro": a velocità bassa leviga molto (via il tremolio), a velocità alta quasi niente (niente ritardo)
 // stabilizzazione a "coda veloce": sotto la punta il tratto è quello vero (latenza zero),
@@ -664,7 +667,21 @@ function drawPaper(g, top, bot) {
     g.stroke(); g.strokeStyle = TH.margin; g.beginPath(); g.moveTo(60, top); g.lineTo(60, bot); g.stroke();
   }
 }
+// stili della linea: 1 tratteggio, 2 puntini, 3 misto (tratto-punto) — disegnati sulla linea centrale con spessore costante
+const DASHES = [null, w => [w * 3.2, w * 2.4], w => [0.001, w * 2.3], w => [w * 3.6, w * 2, 0.001, w * 2]];
+const DASH_NAMES = ['Continuo', 'Tratteggiato', 'Puntini', 'Misto'];
+function drawDashed(g, s, plain) {
+  const B = BR[s.t], p = s.p, w = Math.max(bw(s) * (s.t === 'hl' ? 1 : 0.9), 0.6), dark = !plain && TH.dark;
+  g.save(); g.globalAlpha = dark && s.t === 'hl' ? 0.5 : B.a; if (s.t === 'hl') g.globalCompositeOperation = dark ? 'screen' : 'multiply';
+  g.strokeStyle = plain ? s.c : (TH.ink[s.c] || s.c); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(DASHES[s.ds](w));
+  g.beginPath(); g.moveTo(p[0], p[1]);
+  if (p.length === 3) g.lineTo(p[0] + 0.01, p[1]);
+  for (let i = 3; i < p.length - 3; i += 3) g.quadraticCurveTo(p[i], p[i + 1], (p[i] + p[i + 3]) / 2, (p[i + 1] + p[i + 4]) / 2);   // curva morbida tra i punti
+  if (p.length > 3) g.lineTo(p[p.length - 3], p[p.length - 2]);
+  g.stroke(); g.restore();
+}
 function drawStroke(g, s, live, plain) {
+  if (s.ds && DASHES[s.ds]) { drawDashed(g, s, plain); return; }
   const B = BR[s.t], dark = !plain && TH.dark;
   if (live || !s.path) s.path = pathOf(s, !live);
   g.globalAlpha = dark && s.t === 'hl' ? 0.5 : B.a; if (s.t === 'hl') g.globalCompositeOperation = dark ? 'screen' : 'multiply';
@@ -970,8 +987,8 @@ function drawSel() {
   bar.style.top = (sy - 58 < 6 ? Math.min(viewH - 60, (d + pad - scrollY) * scale + 12) : sy - 58) + 'px';
 }
 function clearSel() { sel = null; selDrag = null; lasso = null; drawSel(); }
-function snapshot(s) { return {p: s.p.slice(), c: s.c, w: s.w, g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; }
-function restore(s, st) { if (st.c) s.c = st.c; if (st.w) s.w = st.w; s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
+function snapshot(s) { return {p: s.p.slice(), c: s.c, w: s.w, ds: s.ds || 0, g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; }
+function restore(s, st) { if (st.c) s.c = st.c; if (st.w) s.w = st.w; if (st.ds !== undefined) { if (st.ds) s.ds = st.ds; else delete s.ds; } s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
 function xformStroke(s, st, f, sx, sy) {
   if (st.g) {
     const g = JSON.parse(JSON.stringify(st.g));
@@ -1044,7 +1061,7 @@ function selDelete() {
 }
 function selDuplicate() {
   if (!sel) return;
-  const copies = sel.list.map(s => { const c = {c: s.c, w: s.w, t: s.t, sp: s.sp, sn: s.sn, p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; xformStroke(c, snapshot(c), (x, y) => [x + 24, y + 24], 1, 1); return c; });
+  const copies = sel.list.map(s => { const c = {c: s.c, w: s.w, t: s.t, sp: s.sp, sn: s.sn, ds: s.ds, p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; xformStroke(c, snapshot(c), (x, y) => [x + 24, y + 24], 1, 1); return c; });
   strokes.push(...copies); pushUndo({t: 'addm', list: copies}); sel = {list: copies, mode: 'move'}; selBox(); render(); changed();
 }
 
@@ -1076,9 +1093,15 @@ function zoomUI() {
   $('#zPct').textContent = Math.round(zoom * 100) + '%';
   $('#zLock').innerHTML = zoomLock ? LOCK_C : LOCK_O;
   $('#zLock').setAttribute('aria-label', zoomLock ? 'Zoom bloccato: tocca per sbloccare' : 'Zoom libero: tocca per bloccare');
-  zb.classList.toggle('locked', zoomLock);
+  zb.classList.toggle('locked', zoomLock && !sheetLock);
+  $('#zSheet').innerHTML = sheetLock ? HAND_X : HAND;
+  $('#zSheet').setAttribute('aria-pressed', sheetLock);
+  $('#zSheet').setAttribute('aria-label', sheetLock ? 'Foglio bloccato: tocca per sbloccare' : 'Foglio libero: tocca per bloccarlo mentre scrivi');
   zb.className = zb.className.replace(/pos-\w+/, 'pos-' + zoomPos);
 }
+const HAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-6.5V4a1.5 1.5 0 013 0v7m0-5.5a1.5 1.5 0 013 0V13c0 4-2.5 7-6.5 7-2.6 0-4-1.3-5.3-3.2L4 13.5a1.5 1.5 0 012.5-1.6L8 13.5"/></svg>';
+const HAND_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-6.5V4a1.5 1.5 0 013 0v7m0-5.5a1.5 1.5 0 013 0V13c0 4-2.5 7-6.5 7-2.6 0-4-1.3-5.3-3.2L4 13.5a1.5 1.5 0 012.5-1.6L8 13.5"/><path d="M3 3l18 18" stroke-width="2.4"/></svg>';
+function setSheetLock(v) { sheetLock = v; ls.set('sheetLock', v); touches.clear(); gest = null; zoomUI(); toast(v ? 'Foglio bloccato: scrivi tranquillo. Doppio tap con due dita annulla ancora' : 'Foglio sbloccato: un dito scorre, due dita fanno lo zoom'); if ($('#settings').classList.contains('on')) settingsUI(); }
 function setLock(v) { zoomLock = v; ls.set('zoomLock', v); zoomUI(); toast(v ? 'Zoom bloccato al ' + Math.round(zoom * 100) + '%' : 'Zoom sbloccato'); if ($('#settings').classList.contains('on')) settingsUI(); }
 function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set('zoom', 1); scrollY = r - viewH / scale / 2; clampScroll(); render(); }
 { // indicatore zoom: tocca il lucchetto per bloccare, la percentuale per tornare al 100%, trascinalo per spostarlo in un angolo
@@ -1093,22 +1116,62 @@ function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set
       zoomPos = (cy < sr.height / 2 ? 't' : 'b') + (cx < sr.width / 2 ? 'l' : 'r'); ls.set('zoomPos', zoomPos);
       zb.classList.remove('drag'); zb.style.left = zb.style.top = zb.style.right = zb.style.bottom = ''; zoomUI(); return; }
     if (e.type === 'pointercancel' || !s0.btn) return;
-    if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
+    if (s0.btn.id === 'zSheet') setSheetLock(!sheetLock); else if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
   zb.addEventListener('pointerup', up); zb.addEventListener('pointercancel', up);
   zb.addEventListener('touchstart', e => e.stopPropagation(), {passive: true});
 }
 function startGesture() {
   const t = [...touches.values()];
   if (!t.length) { gest = null; return; }
-  if (t.length === 1) { gest = {mode: 'pan', t: performance.now(), v: 0}; return; }
+  const now = performance.now(), keep = gest && gest.t0 && now - gest.t0 < 900 ? gest : null;
+  const base = {t0: keep ? keep.t0 : now, sx0: keep ? keep.sx0 : scrollX, sy0: keep ? keep.sy0 : scrollY, zz0: keep ? keep.zz0 : zoom};   // per tornare indietro se era il palmo
+  if (sheetLock) { gest = {mode: 'none', ...base}; return; }
+  if (t.length === 1) { gest = {mode: 'pan', t: now, v: 0, armed: false, slop: penRecent(8000) ? 24 : 8, ...base}; return; }
   const r = sheet.getBoundingClientRect(), a = t[0], b = t[1];
   const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-  gest = {mode: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom,
+  gest = {mode: 'pinch', ...base, d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom,
           lx: (cx - r.left) / scale + scrollX, ly: (cy - r.top) / scale + scrollY};
   wasPinch = true;
 }
 function cancelDrawing() { clearTimeout(holdT); drawing = null; pid = null; drawTouch = false; clearOv(); }
 const isFinger = t => t.touchType !== 'stylus';
+// --- doppio tap con due dita: lo riconosco da tutti i contatti (anche quelli ignorati come palmo), perché un tap è rapido e il palmo no ---
+let tapT = null;
+function tapStart(e) {
+  const now = performance.now(), fs = [...e.changedTouches].filter(isFinger);
+  if (!fs.length) return;
+  if (!tapT || tapT.done) tapT = {t: now, live: new Map(), n: 0, bad: pid !== null && !drawTouch};
+  else if (now - tapT.t > 160) tapT.bad = true;                 // dita arrivate troppo distanti nel tempo
+  for (const t of fs) tapT.live.set(t.identifier, [t.clientX, t.clientY]);
+  tapT.n = Math.max(tapT.n, tapT.live.size);
+}
+function tapMove(e) {
+  if (!tapT || tapT.done) return;
+  for (const t of e.changedTouches) { const p = tapT.live.get(t.identifier); if (p && Math.hypot(t.clientX - p[0], t.clientY - p[1]) > 16) tapT.bad = true; }
+}
+function tapEnd(e) {
+  if (!tapT || tapT.done) return;
+  for (const t of e.changedTouches) tapT.live.delete(t.identifier);
+  if (tapT.live.size) return;
+  const now = performance.now(), ok = !tapT.bad && tapT.n === 2 && now - tapT.t < 380 && e.type !== 'touchcancel';
+  tapT.done = true;
+  if (!ok) { if (tapT.n !== 2 || tapT.bad) lastTwoTap = 0; return; }
+  if (now - lastTwoTap < 550) { lastTwoTap = 0; if (undoS.length) { undo(); toast('Annullato l\'ultimo segno'); } else toast('Niente da annullare'); }
+  else lastTwoTap = now;
+}
+// --- riconoscimento del palmo ---
+let lastPenT = -1e9, lastPenXY = null;
+const penRecent = ms => autoPalm && performance.now() - lastPenT < ms;
+function notePen(e) { lastPenT = performance.now(); lastPenXY = [e.clientX, e.clientY]; }
+function palmLike(t, nFing) {
+  if (!autoPalm) return false;
+  const now = performance.now();
+  if (now - lastPenT < 1200) return true;                                     // il pennino si è appena alzato: è la mano che si sposta
+  if (lastPenXY && now - lastPenT < 6000 && Math.hypot(t.clientX - lastPenXY[0], t.clientY - lastPenXY[1]) < 300) return true;   // appoggiato vicino a dove scrivevi
+  if (t.radiusX && t.radiusX > 28) return true;                               // contatto largo (dove il browser lo dice)
+  if (nFing >= 3) return true;                                                // tre o più contatti insieme: palmo
+  return false;
+}
 const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
@@ -1116,9 +1179,16 @@ for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEv
 sheet.addEventListener('touchstart', e => {
   if (onUi(e)) return;
   e.preventDefault();
+  tapStart(e);
   const now = performance.now();
   if (pid !== null && !drawTouch) { for (const t of e.changedTouches) if (isFinger(t)) ignored.add(t.identifier); return; }
+  if (finger !== 'draw') {
+    const nF = [...e.touches].filter(t => isFinger(t) && !ignored.has(t.identifier)).length;
+    for (const t of e.changedTouches) if (isFinger(t) && palmLike(t, nF)) ignored.add(t.identifier);
+    if (nF >= 3) for (const t of e.touches) ignored.add(t.identifier);       // la mano intera: ignoro tutto
+  }
   const fs = [...e.touches].filter(t => isFinger(t) && !ignored.has(t.identifier));
+  if (!fs.length) { if (touches.size) { touches.clear(); gest = null; } return; }
   if (!fs.length) return;
   closeBrushes();
   if (drawTouch) { if (fs.length < 2) return; cancelDrawing(); }
@@ -1134,6 +1204,7 @@ sheet.addEventListener('touchstart', e => {
 sheet.addEventListener('touchmove', e => {
   if (onUi(e)) return;
   e.preventDefault();
+  tapMove(e);
   if (!touches.size) return;
   let changed = false;
   for (const t of e.touches) {
@@ -1141,12 +1212,13 @@ sheet.addEventListener('touchmove', e => {
     const px = o.x, py = o.y; o.x = t.clientX; o.y = t.clientY; changed = true;
     if (tapCand && Math.hypot(o.x - o.x0, o.y - o.y0) > 14) tapCand.moved = true;
     if (gest && gest.mode === 'pan') {
+      if (!gest.armed) { if (Math.hypot(o.x - o.x0, o.y - o.y0) < gest.slop) continue; gest.armed = true; gest.t = performance.now(); continue; }   // un palmo appoggiato tremola appena: non sposta il foglio
       const now = performance.now(), dy = o.y - py;
       scrollX -= (o.x - px) / scale; scrollY -= dy / scale;
       gest.v = -dy / scale / Math.max(1, now - gest.t); gest.t = now;
     }
   }
-  if (!changed || !gest) return;
+  if (!changed || !gest || gest.mode === 'none') return;
   if (gest.mode === 'pinch') {
     const v = [...touches.values()], a = v[0], b = v[1], r = sheet.getBoundingClientRect();
     if (!zoomLock) setZoom(gest.z0 * Math.hypot(a.x - b.x, a.y - b.y) / gest.d0);
@@ -1156,6 +1228,7 @@ sheet.addEventListener('touchmove', e => {
   clampScroll(); render(); flashBar();
 }, {passive: false});
 function touchEnd(e) {
+  tapEnd(e);
   for (const t of e.changedTouches) ignored.delete(t.identifier);
   let had = false;
   for (const t of e.changedTouches) if (touches.delete(t.identifier)) had = true;
@@ -1165,14 +1238,7 @@ function touchEnd(e) {
   if (touches.size) { startGesture(); return; }   // resta un dito: continua a scorrere
   gest = null;
   const now = performance.now();
-  if (tapCand && !tapCand.moved && now - tapCand.t < 400 && tapCand.n >= 2) {
-    tapCand.done = true; wasPinch = false;
-    if (tapCand.n === 2) {
-      if (now - lastTwoTap < 500) { lastTwoTap = 0; if (undoS.length) { undo(); toast('Annullato l\'ultimo segno'); } else toast('Niente da annullare'); }
-      else lastTwoTap = now;
-    } else lastTwoTap = 0;   // tre o più dita (spesso il palmo): nessuna azione
-    return;
-  }
+  if (tapCand && !tapCand.moved && now - tapCand.t < 400 && tapCand.n >= 2) { tapCand.done = true; wasPinch = false; return; }   // era un tap: niente inerzia
   ls.set('zoom', zoom);
   wasPinch = false;
   if (wasPan && Math.abs(wasPan.v) > 0.05 && now - wasPan.t < 80) {
@@ -1196,6 +1262,12 @@ sheet.addEventListener('pointerdown', e => {
   if (pid !== null && !drawTouch) return;
   if (drawTouch) cancelDrawing();
   e.preventDefault(); sheet.setPointerCapture(e.pointerId); closeBrushes();
+  if (e.pointerType === 'pen') notePen(e);
+  if (tapT) tapT.bad = true;
+  // il palmo è arrivato poco prima del pennino e ha spostato il foglio: lo rimetto dov'era
+  if (gest && gest.t0 && performance.now() - gest.t0 < 900 && (Math.abs(scrollX - gest.sx0) + Math.abs(scrollY - gest.sy0) > 0.5 || zoom !== gest.zz0)) {
+    if (zoom !== gest.zz0) setZoom(gest.zz0); scrollX = gest.sx0; scrollY = gest.sy0; clampScroll(); render();
+  }
   for (const id of touches.keys()) ignored.add(id);          // palmo già appoggiato
   touches.clear(); gest = null; tapCand = null;
   stopInertia(); pid = e.pointerId; drawTouch = false;
@@ -1209,7 +1281,7 @@ function beginStroke(e) {
   diag = {type: e.pointerType, moves: 0, co: 0, order: 0, dup: 0, notpen: 0, p0: 0, p5: 0, pmin: 9, pmax: 0, dpr: window.devicePixelRatio, ua: navigator.userAgent.match(/(iPad|iPhone|Mac OS X [\d_]+|Version\/[\d.]+|Chrome\/\d+)/g)};
   const [x, y] = toLogical(e);
   const pr = e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5;
-  drawing = {c: tool === 'hl' ? '#ffd400' : color, w: penW(), t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen',
+  drawing = {c: tool === 'hl' ? '#ffd400' : color, w: penW(), t: tool === 'hl' ? 'hl' : brush, sp: e.pointerType !== 'pen', ...(dash && tool !== 'hl' ? {ds: dash} : {}),
              p: [x, y, pr], raw: [x, y, pr], cum: [0], sm: [], fin: 0, sx: x, sy: y, spr: pr, rx: x, ry: y, pred: null};
   holdAt = null; clearTimeout(holdT); holdCheck(x, y);
   liveDraw();
@@ -1248,6 +1320,7 @@ sheet.addEventListener('pointermove', e => {
   }
   if (erasing) eraserCursor(...toLogical(e));
 });
+for (const ev of ['pointerdown', 'pointermove', 'pointerup']) sheet.addEventListener(ev, e => { if (e.pointerType === 'pen') notePen(e); }, {passive: true});   // anche il pennino sospeso sopra lo schermo conta
 function endPointer(e) {
   if (e.pointerId !== pid) return;
   pid = null; drawTouch = false;
@@ -1326,7 +1399,7 @@ function cutStroke(s, x, y, R) {
   }
   close();
   if (!cut) return null;
-  return runs.map(r => { const o = {c: s.c, w: s.w, t: s.t, sp: s.sp, p: r}; if (s.sn) o.sn = s.sn; bbox(o); return o; });
+  return runs.map(r => { const o = {c: s.c, w: s.w, t: s.t, sp: s.sp, p: r}; if (s.sn) o.sn = s.sn; if (s.ds) o.ds = s.ds; bbox(o); return o; });
 }
 function eraseAt(x, y) {
   // interpolo tra l'ultima posizione e questa: un movimento veloce non salta i tratti
@@ -1353,7 +1426,7 @@ function eraseAt(x, y) {
   if (hit) render();
   eraserCursor(x, y);
 }
-window.__qdbg = {st: () => strokes, sizes: () => sizes, setSize, undo, redo, setEr: (m, r) => { erMode = m; erR = r; }, setTool: t => { tool = t; toolUI(); }};   // per i test automatici
+window.__qdbg = {sc: () => [scrollX, scrollY, zoom, maxScroll()], st: () => strokes, sizes: () => sizes, setSize, undo, redo, setEr: (m, r) => { erMode = m; erR = r; }, setTool: t => { tool = t; toolUI(); }};   // per i test automatici
 function eraserPanel() {
   const m = $('#sizes'); m.dataset.sel = ''; m.dataset.er = '1';
   const E_MIN = 0.5, E_MAX = 15, toS = v => Math.round(Math.log(v / E_MIN) / Math.log(E_MAX / E_MIN) * 1000), fromS = v => Math.round(E_MIN * Math.pow(E_MAX / E_MIN, v / 1000) * 10) / 10;
@@ -1405,7 +1478,13 @@ function brushMenu() {
   m.innerHTML = BRUSH_LIST.map(b => `<button role="menuitemradio" aria-checked="${b === brush && tool === 'pen'}" data-b="${b}"><canvas width="180" height="68"></canvas>${BR[b].name}</button>`).join('');
   m.querySelectorAll('button').forEach(btn => {
     const c = btn.querySelector('canvas'), g = c.getContext('2d'); g.scale(2, 2); brushSample(g, btn.dataset.b, 90, 34, 1.6, color);
-    btn.onclick = () => { clearSel(); brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); closeBrushes(); toolUI(); toast(BR[brush].name); };
+    btn.onclick = () => { clearSel(); brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); closeBrushes(); toolUI(); toast(BR[brush].name + (dash ? ' · ' + DASH_NAMES[dash].toLowerCase() : '')); };
+  });
+  m.insertAdjacentHTML('beforeend', '<span class="brsep"></span>' + DASH_NAMES.map((n, i) => `<button class="dsh" role="menuitemradio" aria-checked="${dash === i}" data-ds="${i}"><canvas width="140" height="68"></canvas>${n}</button>`).join(''));
+  m.querySelectorAll('.dsh').forEach(btn => {
+    const g = btn.querySelector('canvas').getContext('2d'); g.scale(2, 2);
+    drawStroke(g, {c: color, w: 1.6, t: 'pen', sp: false, ds: +btn.dataset.ds || undefined, p: [10, 17, .6, 60, 17, .6]}, false, true);
+    btn.onclick = () => { dash = +btn.dataset.ds; ls.set('dash', dash); if (tool !== 'pen') tool = 'pen'; closeBrushes(); toolUI(); toast('Linea: ' + DASH_NAMES[dash].toLowerCase() + (dash ? ' · tieni fermo il pennino alla fine per raddrizzarla' : '')); };
   });
 }
 function closeBrushes() { $('#brushes').classList.remove('on'); const sz = $('#sizes'); if (sz) sz.classList.remove('on'); const st = $('#settings'); if (st) st.classList.remove('on'); }
@@ -1413,7 +1492,7 @@ $('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = 
 function toolUI() {
   { const c = $('#brIcon'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,88,88);
     const pts = [18, 70, .4, 30, 52, .7, 44, 40, .9, 58, 30, .8, 72, 18, .5];
-    g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? '#ffd400' : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, p: pts}, false, true); g.restore(); }
+    g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? '#ffd400' : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, ds: tool !== 'hl' && dash ? dash : undefined, p: pts}, false, true); g.restore(); }
   $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
   document.querySelectorAll('.pen').forEach(b => b.setAttribute('aria-pressed', tool === 'pen' && b.dataset.c === color));
   $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser'); $('#tSel').setAttribute('aria-pressed', tool === 'select');
@@ -1453,10 +1532,12 @@ $('#tSel').onclick = () => { tool = tool === 'select' ? 'pen' : 'select'; clearS
 $('#sbSize').onclick = () => { if (sel) { sel.mode = sel.mode === 'resize' ? (single() ? 'edit' : 'move') : 'resize'; drawSel(); } };
 $('#sbPts').onclick = () => { if (sel) { sel.mode = sel.mode === 'edit' ? 'move' : 'edit'; drawSel(); } };
 { const cols = ['#1a1a1a', '#1f4fd1', '#d0312d', '#138a52', '#ffd400'];
-  $('#sbColors').innerHTML = cols.map(c => `<button class="cdot" data-c="${c}" aria-label="Colore ${c}"><i style="background:${c}"></i></button>`).join('') + '<button id="sbBack">Indietro</button>';
+  $('#sbColors').innerHTML = cols.map(c => `<button class="cdot" data-c="${c}" aria-label="Colore ${c}"><i style="background:${c}"></i></button>`).join('') + DASH_NAMES.map((n, i) => `<button data-ds="${i}">${['━', '╍', '┈', '-·-'][i]}<span class="hide-s"> ${n}</span></button>`).join('') + '<button id="sbBack">Indietro</button>';
   $('#sbCol').onclick = () => { $('#sbMain').hidden = true; $('#sbColors').hidden = false; drawSel(); };
   $('#sbColors').addEventListener('click', e => {
     if (e.target.closest('#sbBack')) { $('#sbColors').hidden = true; $('#sbMain').hidden = false; drawSel(); return; }
+    const d = e.target.closest('[data-ds]');
+    if (d && sel) { const v = +d.dataset.ds; const items = sel.list.map(st => { const before = snapshot(st); if (v) st.ds = v; else delete st.ds; st.path = null; return [st, before, snapshot(st)]; }); pushUndo({t: 'xf', items}); render(); changed(); return; }
     const b = e.target.closest('[data-c]'); if (!b || !sel) return;
     const items = sel.list.map(st => { const before = snapshot(st); if (st.t !== 'hl') st.c = b.dataset.c; return [st, before, snapshot(st)]; });
     pushUndo({t: 'xf', items}); render(); changed();
@@ -1522,6 +1603,9 @@ function settingsUI() {
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
         <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
         <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
+      <h4>Dita e palmo</h4>
+      <div class="row"><div class="tx"><b>Blocca il foglio</b><p class="hint">Come la manina sul foglio: niente scorrimento né zoom, così il palmo non lo sposta. Il doppio tap con due dita annulla comunque.</p></div>${tg('sheetLock', sheetLock)}</div>
+      <div class="row"><div class="tx"><b>Ignora il palmo mentre scrivi</b><p class="hint">Per un secondo dopo che alzi il pennino, e per qualche secondo vicino a dove stavi scrivendo, i contatti vengono ignorati. Un dito deve muoversi un po' prima di scorrere, e se il palmo ha spostato il foglio appena prima del pennino, il foglio torna dov'era.</p></div>${tg('autoPalm', autoPalm)}</div>
       <h4>Zoom</h4>
       <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
       <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
@@ -1536,6 +1620,8 @@ $('#settings').addEventListener('click', e => {
   if (k === 'theme') { sheetTheme = val; ls.set('theme', val); applyTheme(); }
   if (k === 'paper') { paper = val; ls.set('paper', val); render(); }
   if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); zoomUI(); }
+  if (k === 'sheetLock') { sheetLock = val; ls.set('sheetLock', val); touches.clear(); gest = null; zoomUI(); }
+  if (k === 'autoPalm') { autoPalm = val; ls.set('autoPalm', val); }
   const sc = $('#settings .sb') ? $('#settings .sb').scrollTop : 0;
   if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
   if (k === 'shapes') { shapesOn = val; ls.set('shapes', val); }
