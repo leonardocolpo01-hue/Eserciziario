@@ -134,9 +134,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #zbadge{position:absolute;z-index:3;display:flex;align-items:center;gap:0;background:#141a2466;color:#fff;border-radius:999px;padding:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.6;transition:opacity .2s;touch-action:none;-webkit-user-select:none;user-select:none}
 #zbadge:hover,#zbadge.drag,#zbadge:active{opacity:1}
 #zbadge button{color:#fff;height:40px;min-width:40px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:14px;padding:0 10px}
-#zbadge #zLock,#zbadge #zSheet{padding:0;width:40px}
-#zbadge #zLock svg,#zbadge #zSheet svg{width:20px;height:20px}
-#zbadge #zSheet[aria-pressed=true]{background:#c8322b}
+#zbadge #zLock,#zbadge #zSheet,#zbadge #zH{padding:0;width:40px}
+#zbadge #zLock svg,#zbadge #zSheet svg,#zbadge #zH svg{width:20px;height:20px}
+#zbadge #zSheet[aria-pressed=true],#zbadge #zH[aria-pressed=true]{background:#c8322b}
 #zbadge.locked{background:#c8322bcc;opacity:.85}
 #zbadge.pos-tl{top:12px;left:12px}#zbadge.pos-tr{top:12px;right:16px}
 #zbadge.pos-bl{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);left:12px}#zbadge.pos-br{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);right:16px}
@@ -370,7 +370,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="sizes" role="dialog" aria-label="Spessore del tratto"></div>
-        <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
+        <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zH" aria-label="Blocca lo scorrimento orizzontale"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
         <div id="selbar"><span id="sbMain"><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
@@ -583,7 +583,7 @@ const sheet = $('#sheet'), cv = $('#cv'), ov = $('#ov');
 const ctx = cv.getContext('2d'), octx = ov.getContext('2d', {desynchronized: true}) || ov.getContext('2d');
 let strokes = [], undoS = [], redoS = [];
 let scale = 1, base = 1, zoom = ls.get('zoom', 1), dpr = 1, viewW = 0, viewH = 0, scrollY = 0, scrollX = 0;  // scroll in unità logiche
-let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeMM = ls.get('sizeMM', [0.45, 0.65, 0.95][ls.get('size', 1)] || 0.65), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), sheetLock = ls.get('sheetLock', false), autoPalm = ls.get('autoPalm', true), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1), dash = ls.get('dash', 0);
+let tool = 'pen', brush = ls.get('brush', 'pen'), color = ls.get('color', '#1a1a1a'), sizeMM = ls.get('sizeMM', [0.45, 0.65, 0.95][ls.get('size', 1)] || 0.65), finger = ls.get('finger', 'scroll'), paper = ls.get('paper', 'grid'), sheetTheme = ls.get('theme', 'white'), zoomLock = ls.get('zoomLock', false), sheetLock = ls.get('sheetLock', false), hLock = ls.get('hLock', false), autoPalm = ls.get('autoPalm', true), zoomPos = ls.get('zoomPos', 'tr'), shapesOn = ls.get('shapes', true), stab = ls.get('stab', 1), dash = ls.get('dash', 0);
 const STAB = [1, 0.55, 0.3, 0.16];   // usato solo per capire se la stabilizzazione è attiva
 // filtro "One Euro": a velocità bassa leviga molto (via il tremolio), a velocità alta quasi niente (niente ritardo)
 // stabilizzazione a "coda veloce": sotto la punta il tratto è quello vero (latenza zero),
@@ -651,7 +651,10 @@ function contentBottom() { let m = 0; for (const s of strokes) if (s.b[3] > m) m
 function maxScroll() { return Math.max(0, contentBottom() + 700 - viewH / scale); }
 function clampScroll() {
   scrollY = Math.max(0, Math.min(scrollY, maxScroll()));
-  const vw = viewW / scale; scrollX = vw >= 1000 ? (1000 - vw) / 2 : Math.max(0, Math.min(scrollX, 1000 - vw));
+  // orizzontale: oltre al foglio c'è un margine per spostarlo di lato (anche al 100%), a meno che lo scorrimento orizzontale sia bloccato
+  const vw = viewW / scale, c = (1000 - vw) / 2, m = hLock ? 0 : Math.min(vw * 0.4, 400);
+  const lo = (vw >= 1000 ? c : 0) - m, hi = (vw >= 1000 ? c : 1000 - vw) + m;
+  scrollX = Math.max(lo, Math.min(scrollX, hi));
 }
 
 function drawPaper(g, top, bot) {
@@ -692,7 +695,7 @@ let dprO = 1;
 function setT(g) { const k = scale * (g === octx ? dprO : dpr); g.setTransform(k, 0, 0, k, -scrollX * k, -scrollY * k); }
 function render() {
   if (!viewW) return;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = scale * 1000 < viewW ? TH.out : TH.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = TH.out; ctx.fillRect(0, 0, cv.width, cv.height);   // fuori dal foglio (visibile anche al 100% se lo sposti di lato)
   setT(ctx);
   const top = scrollY, bot = scrollY + viewH / scale;
   ctx.fillStyle = TH.bg; ctx.fillRect(0, top, 1000, bot - top);
@@ -1095,15 +1098,20 @@ function zoomUI() {
   $('#zLock').setAttribute('aria-label', zoomLock ? 'Zoom bloccato: tocca per sbloccare' : 'Zoom libero: tocca per bloccare');
   zb.classList.toggle('locked', zoomLock && !sheetLock);
   $('#zSheet').innerHTML = sheetLock ? HAND_X : HAND;
+  $('#zH').innerHTML = hLock ? H_X : H_ARR; $('#zH').setAttribute('aria-pressed', hLock);
+  $('#zH').setAttribute('aria-label', hLock ? 'Scorrimento orizzontale bloccato: tocca per sbloccare' : 'Scorrimento orizzontale libero: tocca per bloccarlo');
   $('#zSheet').setAttribute('aria-pressed', sheetLock);
   $('#zSheet').setAttribute('aria-label', sheetLock ? 'Foglio bloccato: tocca per sbloccare' : 'Foglio libero: tocca per bloccarlo mentre scrivi');
   zb.className = zb.className.replace(/pos-\w+/, 'pos-' + zoomPos);
 }
 const HAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-6.5V4a1.5 1.5 0 013 0v7m0-5.5a1.5 1.5 0 013 0V13c0 4-2.5 7-6.5 7-2.6 0-4-1.3-5.3-3.2L4 13.5a1.5 1.5 0 012.5-1.6L8 13.5"/></svg>';
 const HAND_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-6.5V4a1.5 1.5 0 013 0v7m0-5.5a1.5 1.5 0 013 0V13c0 4-2.5 7-6.5 7-2.6 0-4-1.3-5.3-3.2L4 13.5a1.5 1.5 0 012.5-1.6L8 13.5"/><path d="M3 3l18 18" stroke-width="2.4"/></svg>';
+const H_ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>';
+const H_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/><path d="M12 4v16" stroke-width="2.6"/></svg>';
+function setHLock(v) { hLock = v; ls.set('hLock', v); if (v) { const vw = viewW / scale; if (vw >= 1000) scrollX = (1000 - vw) / 2; } clampScroll(); render(); zoomUI(); toast(v ? 'Scorrimento orizzontale bloccato: il foglio va solo su e giù' : 'Scorrimento orizzontale libero'); if ($('#settings').classList.contains('on')) settingsUI(); }
 function setSheetLock(v) { sheetLock = v; ls.set('sheetLock', v); touches.clear(); gest = null; zoomUI(); toast(v ? 'Foglio bloccato: scrivi tranquillo. Doppio tap con due dita annulla ancora' : 'Foglio sbloccato: un dito scorre, due dita fanno lo zoom'); if ($('#settings').classList.contains('on')) settingsUI(); }
 function setLock(v) { zoomLock = v; ls.set('zoomLock', v); zoomUI(); toast(v ? 'Zoom bloccato al ' + Math.round(zoom * 100) + '%' : 'Zoom sbloccato'); if ($('#settings').classList.contains('on')) settingsUI(); }
-function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set('zoom', 1); scrollY = r - viewH / scale / 2; clampScroll(); render(); }
+function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set('zoom', 1); scrollY = r - viewH / scale / 2; scrollX = (1000 - viewW / scale) / 2; clampScroll(); render(); }
 { // indicatore zoom: tocca il lucchetto per bloccare, la percentuale per tornare al 100%, trascinalo per spostarlo in un angolo
   const zb = $('#zbadge'); let st = null;
   zb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); zb.setPointerCapture(e.pointerId);
@@ -1116,7 +1124,7 @@ function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set
       zoomPos = (cy < sr.height / 2 ? 't' : 'b') + (cx < sr.width / 2 ? 'l' : 'r'); ls.set('zoomPos', zoomPos);
       zb.classList.remove('drag'); zb.style.left = zb.style.top = zb.style.right = zb.style.bottom = ''; zoomUI(); return; }
     if (e.type === 'pointercancel' || !s0.btn) return;
-    if (s0.btn.id === 'zSheet') setSheetLock(!sheetLock); else if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
+    if (s0.btn.id === 'zH') setHLock(!hLock); else if (s0.btn.id === 'zSheet') setSheetLock(!sheetLock); else if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
   zb.addEventListener('pointerup', up); zb.addEventListener('pointercancel', up);
   zb.addEventListener('touchstart', e => e.stopPropagation(), {passive: true});
 }
@@ -1222,9 +1230,15 @@ sheet.addEventListener('touchmove', e => {
     const px = o.x, py = o.y; o.x = t.clientX; o.y = t.clientY; changed = true;
     if (tapCand && Math.hypot(o.x - o.x0, o.y - o.y0) > 14) tapCand.moved = true;
     if (gest && gest.mode === 'pan') {
-      if (!gest.armed) { if (Math.hypot(o.x - o.x0, o.y - o.y0) < gest.slop) continue; gest.armed = true; gest.t = performance.now(); continue; }   // un palmo appoggiato tremola appena: non sposta il foglio
-      const now = performance.now(), dy = o.y - py;
-      scrollX -= (o.x - px) / scale; scrollY -= dy / scale;
+      if (!gest.armed) {   // un palmo appoggiato tremola appena: non sposta il foglio
+        const ax = Math.abs(o.x - o.x0), ay = Math.abs(o.y - o.y0);
+        if (Math.hypot(ax, ay) < gest.slop) continue;
+        gest.armed = true; gest.t = performance.now(); gest.axis = ay > ax * 1.8 ? 'y' : ax > ay * 1.8 ? 'x' : '';   // un gesto chiaramente verticale resta verticale
+        continue;
+      }
+      const now = performance.now(), dy = gest.axis === 'x' ? 0 : o.y - py;
+      if (!hLock && gest.axis !== 'y') scrollX -= (o.x - px) / scale;
+      scrollY -= dy / scale;
       gest.v = -dy / scale / Math.max(1, now - gest.t); gest.t = now;
     }
   }
@@ -1355,7 +1369,7 @@ sheet.addEventListener('wheel', e => {
   else if (e.ctrlKey) {  // pizzico sul trackpad del PC
     const r = sheet.getBoundingClientRect(), lx = (e.clientX - r.left) / scale + scrollX, ly = (e.clientY - r.top) / scale + scrollY;
     setZoom(zoom * Math.exp(-e.deltaY / 200)); scrollX = lx - (e.clientX - r.left) / scale; scrollY = ly - (e.clientY - r.top) / scale; ls.set('zoom', zoom);
-  } else { scrollY += e.deltaY / scale; scrollX += e.deltaX / scale; }
+  } else { scrollY += e.deltaY / scale; if (!hLock) scrollX += e.deltaX / scale; }
   clampScroll(); render(); flashBar();
 }, {passive: false});
 let liveRaf = 0;
@@ -1616,6 +1630,7 @@ function settingsUI() {
         <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
       <h4>Dita e palmo</h4>
       <div class="row"><div class="tx"><b>Blocca il foglio</b><p class="hint">Come la manina sul foglio: niente scorrimento né zoom, così il palmo non lo sposta. Il doppio tap con due dita annulla comunque.</p></div>${tg('sheetLock', sheetLock)}</div>
+      <div class="row"><div class="tx"><b>Blocca lo scorrimento orizzontale</b><p class="hint">Come le frecce ↔ sul foglio: il foglio va solo su e giù. Da sbloccato puoi spostarlo anche di lato, pure con lo zoom bloccato.</p></div>${tg('hLock', hLock)}</div>
       <div class="row"><div class="tx"><b>Ignora il palmo mentre scrivi</b><p class="hint">Per un attimo dopo che alzi il pennino, e per qualche secondo vicino a dove stavi scrivendo, un dito da solo viene ignorato (due dita insieme funzionano sempre). Un dito deve muoversi un po' prima di scorrere, e se il palmo ha spostato il foglio appena prima del pennino, il foglio torna dov'era.</p></div>${tg('autoPalm', autoPalm)}</div>
       <h4>Zoom</h4>
       <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
@@ -1632,6 +1647,7 @@ $('#settings').addEventListener('click', e => {
   if (k === 'paper') { paper = val; ls.set('paper', val); render(); }
   if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); zoomUI(); }
   if (k === 'sheetLock') { sheetLock = val; ls.set('sheetLock', val); touches.clear(); gest = null; zoomUI(); }
+  if (k === 'hLock') { setHLock(val); return; }
   if (k === 'autoPalm') { autoPalm = val; ls.set('autoPalm', val); }
   const sc = $('#settings .sb') ? $('#settings .sb').scrollTop : 0;
   if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
