@@ -72,6 +72,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #pbody.figmode .zv{flex:1;height:auto}
 #stmt.closed #stmtBody{max-height:2.9em;overflow:hidden;-webkit-mask:linear-gradient(#000 40%,transparent)}
 #stmtTog{position:absolute;right:8px;top:6px}
+#stmtHide{position:absolute;right:52px;top:6px}
+#stmtBody{padding-right:92px}
+body.focus #stmt,body.focus #zbadge{display:none!important}
+body.focus #work{grid-template-rows:1fr}
+#focusOut{display:none;position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);height:30px;padding:0 12px 0 8px;border-radius:0 0 12px 12px;background:#141a2480;color:#fff;font-size:13px;font-weight:700;align-items:center;gap:4px;opacity:.7;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#focusOut svg{width:16px;height:16px}
+body.focus #focusOut{display:flex}
 .stmtFoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
 .pill{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
 .pill[aria-pressed=true].ok{background:var(--green);border-color:var(--green);color:#fff}
@@ -356,6 +363,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
     <section id="work">
       <div id="stmt">
         <div id="stmtBody" class="cnt"></div>
+        <button class="tb" id="stmtHide" aria-label="Nascondi la consegna e i comandi sul foglio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A10 10 0 0112 6c6 0 9.5 6 9.5 6a17 17 0 01-3.2 3.9M6.6 7.7C4 9.4 2.5 12 2.5 12s3.5 6 9.5 6c1.6 0 3-.4 4.3-1M9.9 10a3 3 0 004.1 4.1"/></svg></button>
         <button class="tb" id="stmtTog" aria-label="Riduci il testo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
         <div class="stmtFoot"><span>Esito:</span>
           <button class="pill ok" id="sOk" aria-pressed="false">Giusto</button>
@@ -367,6 +375,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <canvas id="cv"></canvas><canvas id="ov"></canvas>
         <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · ↷ nella barra: ripeti</div></div>
         <div id="sbar"></div>
+        <button id="focusOut" aria-label="Mostra la consegna e i comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Consegna</button>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="sizes" role="dialog" aria-label="Spessore del tratto"></div>
@@ -1181,7 +1190,7 @@ function palmWhy(t, nFing, pair) {
   if (lastPenXY && now - lastPenT < 3500 && Math.hypot(t.clientX - lastPenXY[0], t.clientY - lastPenXY[1]) < 220) return 'vicino alla scrittura';
   return '';
 }
-const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes');
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes,#focusOut');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 
@@ -1628,6 +1637,7 @@ function settingsUI() {
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
         <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
         <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
+      <div class="row"><div class="tx"><b>Nascondi consegna e comandi</b><p class="hint">Solo il foglio: spariscono il testo dell'esercizio e i pulsanti di zoom e blocco. Per riaverli tocca «Consegna» in alto al centro.</p></div>${tg('focus', document.body.classList.contains('focus'))}</div>
       <h4>Dita e palmo</h4>
       <div class="row"><div class="tx"><b>Blocca il foglio</b><p class="hint">Come la manina sul foglio: niente scorrimento né zoom, così il palmo non lo sposta. Il doppio tap con due dita annulla comunque.</p></div>${tg('sheetLock', sheetLock)}</div>
       <div class="row"><div class="tx"><b>Blocca lo scorrimento orizzontale</b><p class="hint">Come le frecce ↔ sul foglio: il foglio va solo su e giù. Da sbloccato puoi spostarlo anche di lato, pure con lo zoom bloccato.</p></div>${tg('hLock', hLock)}</div>
@@ -1648,6 +1658,7 @@ $('#settings').addEventListener('click', e => {
   if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); zoomUI(); }
   if (k === 'sheetLock') { sheetLock = val; ls.set('sheetLock', val); touches.clear(); gest = null; zoomUI(); }
   if (k === 'hLock') { setHLock(val); return; }
+  if (k === 'focus') { setFocus(val); return; }
   if (k === 'autoPalm') { autoPalm = val; ls.set('autoPalm', val); }
   const sc = $('#settings .sb') ? $('#settings .sb').scrollTop : 0;
   if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
@@ -1740,6 +1751,10 @@ $('#bPrev').onclick = () => step(-1); $('#bNext').onclick = () => step(1);
 function statusUI() { const s = prog.s[cur]; $('#sOk').setAttribute('aria-pressed', s === 'ok'); $('#sRev').setAttribute('aria-pressed', s === 'rev'); }
 function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else prog.s[cur] = v; statusUI(); saveProg(); renderIndex(); }
 $('#sOk').onclick = () => setStatus('ok'); $('#sRev').onclick = () => setStatus('rev');
+function setFocus(v) { document.body.classList.toggle('focus', v); ls.set('focus', v); requestAnimationFrame(resize); if ($('#settings').classList.contains('on')) settingsUI(); }
+$('#stmtHide').onclick = () => { setFocus(true); toast('Consegna e comandi nascosti: tocca «Consegna» in alto per riaverli'); };
+$('#focusOut').onclick = () => setFocus(false);
+if (ls.get('focus', false)) document.body.classList.add('focus');
 $('#stmtTog').onclick = () => { const cl = $('#stmt').classList.toggle('closed'); $('#stmtTog').style.transform = cl ? 'rotate(180deg)' : ''; $('#stmtTog').setAttribute('aria-label', cl ? 'Mostra tutto il testo' : 'Riduci il testo'); };
 $('#stmtBody').addEventListener('click', linkClick);
 // ---------- visore zoomabile per grafici e figure ----------
