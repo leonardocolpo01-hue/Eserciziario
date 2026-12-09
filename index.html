@@ -1163,14 +1163,15 @@ function tapEnd(e) {
 let lastPenT = -1e9, lastPenXY = null;
 const penRecent = ms => autoPalm && performance.now() - lastPenT < ms;
 function notePen(e) { lastPenT = performance.now(); lastPenXY = [e.clientX, e.clientY]; }
-function palmLike(t, nFing) {
-  if (!autoPalm) return false;
+const tStart = new Map(), touchLog = [];
+function palmWhy(t, nFing, pair) {
+  if (!autoPalm) return '';
   const now = performance.now();
-  if (now - lastPenT < 1200) return true;                                     // il pennino si è appena alzato: è la mano che si sposta
-  if (lastPenXY && now - lastPenT < 6000 && Math.hypot(t.clientX - lastPenXY[0], t.clientY - lastPenXY[1]) < 300) return true;   // appoggiato vicino a dove scrivevi
-  if (t.radiusX && t.radiusX > 28) return true;                               // contatto largo (dove il browser lo dice)
-  if (nFing >= 3) return true;                                                // tre o più contatti insieme: palmo
-  return false;
+  if (nFing >= 3) return 'tre o più contatti';
+  if (pair) return '';                                                        // due dita appoggiate insieme: è un gesto voluto (zoom o doppio tap)
+  if (now - lastPenT < 900) return 'pennino appena alzato';                   // è la mano che si sposta
+  if (lastPenXY && now - lastPenT < 3500 && Math.hypot(t.clientX - lastPenXY[0], t.clientY - lastPenXY[1]) < 220) return 'vicino alla scrittura';
+  return '';
 }
 const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes');
 // Safari: blocca lo zoom della pagina
@@ -1183,8 +1184,17 @@ sheet.addEventListener('touchstart', e => {
   const now = performance.now();
   if (pid !== null && !drawTouch) { for (const t of e.changedTouches) if (isFinger(t)) ignored.add(t.identifier); return; }
   if (finger !== 'draw') {
-    const nF = [...e.touches].filter(t => isFinger(t) && !ignored.has(t.identifier)).length;
-    for (const t of e.changedTouches) if (isFinger(t) && palmLike(t, nF)) ignored.add(t.identifier);
+    for (const t of e.changedTouches) tStart.set(t.identifier, now);
+    const all = [...e.touches].filter(isFinger), nF = all.filter(t => !ignored.has(t.identifier)).length;
+    for (const t of e.changedTouches) {
+      if (!isFinger(t)) continue;
+      const mate = all.find(o => o.identifier !== t.identifier && now - (tStart.get(o.identifier) || 0) < 180);
+      const why = palmWhy(t, nF, !!mate && all.length === 2);
+      if (mate && all.length === 2 && !why) ignored.delete(mate.identifier);    // il primo dito era stato scartato da solo: con il secondo diventa un gesto
+      if (why) ignored.add(t.identifier);
+      touchLog.push(`${new Date().toLocaleTimeString('it-IT')} dita ${all.length} r=${t.radiusX ? t.radiusX.toFixed(0) : '-'} f=${t.force ? t.force.toFixed(2) : '-'} ${why ? 'IGNORATO: ' + why : 'ok'}`);
+      if (touchLog.length > 8) touchLog.shift();
+    }
     if (nF >= 3) for (const t of e.touches) ignored.add(t.identifier);       // la mano intera: ignoro tutto
   }
   const fs = [...e.touches].filter(t => isFinger(t) && !ignored.has(t.identifier));
@@ -1320,7 +1330,7 @@ sheet.addEventListener('pointermove', e => {
   }
   if (erasing) eraserCursor(...toLogical(e));
 });
-for (const ev of ['pointerdown', 'pointermove', 'pointerup']) sheet.addEventListener(ev, e => { if (e.pointerType === 'pen') notePen(e); }, {passive: true});   // anche il pennino sospeso sopra lo schermo conta
+for (const ev of ['pointerdown', 'pointermove', 'pointerup']) sheet.addEventListener(ev, e => { if (e.pointerType === 'pen' && (e.buttons || ev === 'pointerup')) notePen(e); }, {passive: true});   // solo il pennino che tocca: se è sospeso in mano non blocca le dita
 function endPointer(e) {
   if (e.pointerId !== pid) return;
   pid = null; drawTouch = false;
@@ -1561,7 +1571,8 @@ async function forceUpdate() {
 }
 function diagText() {
   const D = diag.moves ? diag : lastDiag;
-  if (!D) return 'Scrivi un tratto, poi riapri questa sezione.';
+  const tl = '\n\nDita (ultimi tocchi):\n' + (touchLog.length ? touchLog.join('\n') : 'nessuno') + '\nfoglio bloccato: ' + (sheetLock ? 'sì' : 'no') + ' · ignora palmo: ' + (autoPalm ? 'sì' : 'no') + ' · zoom bloccato: ' + (zoomLock ? 'sì' : 'no');
+  if (!D) return 'Scrivi un tratto, poi riapri questa sezione.' + tl;
   const pc = v => D.co ? Math.round(v / D.co * 100) + '%' : '-';
   return [
     'Quaderno · diagnostica pennino',
@@ -1576,7 +1587,7 @@ function diagText() {
     'pressione min/max: ' + (+D.pmin).toFixed(3) + ' / ' + (+D.pmax).toFixed(3),
     'stabilizzazione: ' + ['nessuna', 'bassa', 'media', 'alta'][stab] + ' · spessore ' + fmtMM(getSize()) + ' · pennello ' + brush + ' · gomma ' + erMode + ' ' + fmtMM(erR * 2),
     'schermo: dpr ' + D.dpr + ' · ' + (D.ua || []).join(' ')
-  ].join('\n');
+  ].join('\n') + tl;
 }
 function tg(key, on) { return `<button class="tg" role="switch" data-k="${key}" data-v="${!on}" aria-pressed="${on}" aria-checked="${on}"></button>`; }
 function settingsUI() {
@@ -1605,7 +1616,7 @@ function settingsUI() {
         <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
       <h4>Dita e palmo</h4>
       <div class="row"><div class="tx"><b>Blocca il foglio</b><p class="hint">Come la manina sul foglio: niente scorrimento né zoom, così il palmo non lo sposta. Il doppio tap con due dita annulla comunque.</p></div>${tg('sheetLock', sheetLock)}</div>
-      <div class="row"><div class="tx"><b>Ignora il palmo mentre scrivi</b><p class="hint">Per un secondo dopo che alzi il pennino, e per qualche secondo vicino a dove stavi scrivendo, i contatti vengono ignorati. Un dito deve muoversi un po' prima di scorrere, e se il palmo ha spostato il foglio appena prima del pennino, il foglio torna dov'era.</p></div>${tg('autoPalm', autoPalm)}</div>
+      <div class="row"><div class="tx"><b>Ignora il palmo mentre scrivi</b><p class="hint">Per un attimo dopo che alzi il pennino, e per qualche secondo vicino a dove stavi scrivendo, un dito da solo viene ignorato (due dita insieme funzionano sempre). Un dito deve muoversi un po' prima di scorrere, e se il palmo ha spostato il foglio appena prima del pennino, il foglio torna dov'era.</p></div>${tg('autoPalm', autoPalm)}</div>
       <h4>Zoom</h4>
       <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
       <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
