@@ -604,7 +604,7 @@ def build_docx(mid, mdir, cfg, out):
     print('  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  '))
     return sum(len(c['ex']) for c in data['caps']) if r.returncode == 0 else None
 
-APP_FILES = ['index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '.nojekyll']
+APP_FILES = ['index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'marked.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '.nojekyll']
 
 def main():
     os.makedirs(OUT, exist_ok=True)

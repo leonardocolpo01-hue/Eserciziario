@@ -1,9 +1,9 @@
 // Quaderno — funziona offline dopo la prima apertura.
 // L'app è in cache con una versione; i dati delle materie si aggiornano in sottofondo.
-const VERSION = '20261209115244';
+const VERSION = '20261212165235';
 const CORE = 'quaderno-core-' + VERSION;
 const DATA = 'quaderno-data';
-const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
+const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'marked.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = scarica sempre i file nuovi dal sito, mai una copia vecchia rimasta nel browser

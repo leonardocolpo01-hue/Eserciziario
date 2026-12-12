@@ -86,6 +86,26 @@ body.focus #focusOut{display:flex}
 /* foglio */
 #sheet{position:relative;overflow:hidden;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cv,#ov{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#txl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#txi{position:absolute;left:0;top:0;transform-origin:0 0;width:1000px}
+.txb{position:absolute;line-height:1.45;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;overflow-wrap:anywhere}
+.txb>:first-child{margin-top:0}.txb>:last-child{margin-bottom:0}
+.txb p,.txb ul,.txb ol,.txb pre,.txb table,.txb blockquote{margin:.45em 0}.txb ul,.txb ol{padding-left:1.4em}.txb li{margin:.15em 0}
+.txb h1,.txb h2,.txb h3,.txb h4{margin:.7em 0 .3em;line-height:1.25}.txb h1{font-size:1.45em}.txb h2{font-size:1.28em}.txb h3{font-size:1.12em}.txb h4{font-size:1em}
+.txb code{font-size:.9em;background:#8882;border-radius:4px;padding:0 .25em}.txb pre{background:#8881;border-radius:6px;padding:.5em .7em;white-space:pre-wrap}.txb pre code{background:none;padding:0}
+.txb table{border-collapse:collapse;display:table;font-size:.92em}.txb th,.txb td{border:1px solid #8886;padding:.2em .5em}
+.txb blockquote{border-left:3px solid #8886;padding-left:.7em;margin-left:0;opacity:.85}.txb hr{border:0;border-top:1px solid #8886}
+.txb .katex{font-size:1.08em}.txb .katex-display{margin:.4em 0;overflow:hidden}
+.txb .txe,#txPv .txe{opacity:.45;font-style:italic}
+#txEd{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(860px,calc(100vw - 20px));max-height:calc(100dvh - 20px);z-index:45;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0b1e4044;display:flex;flex-direction:column;overflow:hidden}
+#txEd[hidden]{display:none}
+#txEd .txhd{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#txEd .txhd b{font-size:17px}#txEd .grow{flex:1}
+#txEd .txb2{height:40px;padding:0 13px;border-radius:10px;background:var(--soft);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:5px}
+#txEd .txb2 svg{width:18px;height:18px}#txEd .txb2.pri{background:var(--blue);color:#fff}#txEd .txb2[aria-pressed=true]{background:var(--red);color:#fff}
+#txTa{font:16px/1.45 ui-monospace,Menlo,monospace;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;min-height:150px;height:28vh;resize:vertical;outline:none}
+#txEd .txpl{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+#txPv{padding:4px 14px 14px;overflow:auto;font-size:16px;line-height:1.5;min-height:60px}
 #sbar{position:absolute;right:3px;width:5px;border-radius:3px;background:#14468c55;opacity:0;transition:opacity .4s;pointer-events:none}
 #sbar.on{opacity:1;transition:none}
 #tools{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;align-items:center;
@@ -372,7 +392,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         </div>
       </div>
       <div id="sheet">
-        <canvas id="cv"></canvas><canvas id="ov"></canvas>
+        <canvas id="cv"></canvas><div id="txl"><div id="txi"></div></div><canvas id="ov"></canvas>
         <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · ↷ nella barra: ripeti</div></div>
         <div id="sbar"></div>
         <button id="focusOut" aria-label="Mostra la consegna e i comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Consegna</button>
@@ -380,7 +400,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="sizes" role="dialog" aria-label="Spessore del tratto"></div>
         <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zH" aria-label="Blocca lo scorrimento orizzontale"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
-        <div id="selbar"><span id="sbMain"><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
+        <div id="selbar"><span id="sbMain"><button id="sbTxt">Modifica testo</button><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
@@ -393,6 +413,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
           <span class="sep"></span>
           <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
           <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
+          <button class="tb" id="tTxt" aria-label="Casella di testo: incolla o scrivi testo (anche risposte di Claude)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></svg></button>
           <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
           <span class="sep"></span>
           <button class="tb" id="tUndo" aria-label="Annulla" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button>
@@ -418,6 +439,14 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 </div>
 <div id="scrim"></div>
 <div id="lightbox" role="dialog" aria-label="Immagine ingrandita" hidden><button class="lbx" aria-label="Chiudi">✕</button><div class="zv"><img alt=""></div><p>Due dita per ingrandire · doppio tocco: zoom · un dito: sposta</p></div>
+<div id="txEd" role="dialog" aria-label="Testo" hidden>
+  <div class="txhd"><b id="txTitle">Nuovo testo</b><span class="grow"></span>
+    <button id="txPaste" class="txb2">Incolla</button>
+    <button id="txMic" class="txb2" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Detta</button>
+    <button id="txCancel" class="txb2">Annulla</button><button id="txOk" class="txb2 pri">Inserisci</button></div>
+  <textarea id="txTa" spellcheck="true" placeholder="Incolla qui la risposta di Claude, oppure scrivi o detta. Va bene il markdown: **grassetto**, elenchi, tabelle, formule tra $...$"></textarea>
+  <div class="txpl">Anteprima</div><div id="txPv" class="cnt"></div>
+</div>
 <div id="study" role="dialog" aria-label="Studio" hidden>
   <header class="sthd">
     <button class="bb" id="stClose" aria-label="Torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="hide-s">Esercizi</span></button>
@@ -523,6 +552,7 @@ const BR = {   // pennelli costruiti con perfect-freehand (MIT, Steve Ruiz)
 const BCODE = Object.fromEntries(Object.entries(BR).map(([k, v]) => [v.code, k]));
 function encode(strokes) {
   return JSON.stringify(strokes.map(s => {
+    if (s.k === 'txt') return {k: 'txt', c: s.c, x: +txX(s).toFixed(1), y: +txY(s).toFixed(1), w: +txW(s).toFixed(1), h: +txH(s).toFixed(1), fs: +s.fs.toFixed(2), md: s.md};
     const o = [s.c, s.w, 100 + BR[s.t].code + (s.sp ? 10 : 0) + (s.sn ? 20 : 0) + (s.ds ? s.ds * 1000 : 0)]; let lx = 0, ly = 0;
     if (s.g) o.push(JSON.parse(JSON.stringify(s.g, (k, v) => typeof v === 'number' ? Math.round(v * 10) / 10 : v)));
     for (let i = 0; i < s.p.length; i += 3) {
@@ -535,6 +565,7 @@ function encode(strokes) {
 function decode(str) {
   try {
     return JSON.parse(str).map(o => {
+      if (o && o.k === 'txt') return mkTxt(o);
       const q = o[2] >= 100 ? 8 : 2, cd = o[2] % 100;
       const s = {c: o[0], w: o[1], t: BCODE[cd % 10] || 'pen', sp: (cd % 20) >= 10, sn: cd >= 20, p: []}; if (o[2] >= 1000) s.ds = Math.floor(o[2] / 1000); let x = 0, y = 0, st = 3;
       if (o[3] && typeof o[3] === 'object') { s.g = o[3]; st = 4; }
@@ -693,6 +724,7 @@ function drawDashed(g, s, plain) {
   g.stroke(); g.restore();
 }
 function drawStroke(g, s, live, plain) {
+  if (s.k === 'txt') { if (plain) drawTxtPlain(g, s); return; }
   if (s.ds && DASHES[s.ds]) { drawDashed(g, s, plain); return; }
   const B = BR[s.t], dark = !plain && TH.dark;
   if (live || !s.path) s.path = pathOf(s, !live);
@@ -709,7 +741,8 @@ function render() {
   const top = scrollY, bot = scrollY + viewH / scale;
   ctx.fillStyle = TH.bg; ctx.fillRect(0, top, 1000, bot - top);
   drawPaper(ctx, top, bot);
-  for (const s of strokes) if (s.b[3] >= top && s.b[1] <= bot) drawStroke(ctx, s);
+  for (const s of strokes) if (s.k !== 'txt' && s.b[3] >= top && s.b[1] <= bot) drawStroke(ctx, s);
+  if (txReady) txSync();
   $('#empty').style.display = strokes.length ? 'none' : '';
   sbar();
   if ((sel || lasso) && !drawing) drawSel();
@@ -944,6 +977,7 @@ const HR = () => 16 / scale;                 // raggio delle maniglie in unità 
 function hitStroke(x, y, r) {
   for (let i = strokes.length - 1; i >= 0; i--) {
     const s = strokes[i], b = s.b; if (x < b[0] - r || x > b[2] + r || y < b[1] - r || y > b[3] + r) continue;
+    if (s.k === 'txt') return i;
     const p = s.p, n = p.length / 3, rr = r + bw(s) / 2;
     if (n === 1 && Math.hypot(p[0] - x, p[1] - y) < rr) return i;
     for (let j = 1; j < n; j++) if (distSeg(x, y, p[j*3-3], p[j*3-2], p[j*3], p[j*3+1]) < rr) return i;
@@ -967,7 +1001,8 @@ function handles() {
   if (sel.mode === 'resize') {
     const mx = (a + c) / 2, my = (b + d) / 2, wide = c - a > 12, tall = d - b > 12;
     hs.push({t: 'corner', x: a, y: b, ax: c, ay: d}, {t: 'corner', x: c, y: b, ax: a, ay: d}, {t: 'corner', x: c, y: d, ax: a, ay: b}, {t: 'corner', x: a, y: d, ax: c, ay: b});
-    if (tall) hs.push({t: 'side', x: mx, y: b, ax: mx, ay: d, ax1: 'y'}, {t: 'side', x: mx, y: d, ax: mx, ay: b, ax1: 'y'});
+    const txOnly = sel.list.every(s => s.k === 'txt');   // una casella di testo: altezza decisa dal contenuto
+    if (tall && !txOnly) hs.push({t: 'side', x: mx, y: b, ax: mx, ay: d, ax1: 'y'}, {t: 'side', x: mx, y: d, ax: mx, ay: b, ax1: 'y'});
     if (wide) hs.push({t: 'side', x: a, y: my, ax: c, ay: my, ax1: 'x'}, {t: 'side', x: c, y: my, ax: a, ay: my, ax1: 'x'});
   }
   return hs;
@@ -994,19 +1029,25 @@ function drawSel() {
   bar.classList.add('on');
   const one = single(), editable = !!one;
   $('#sbPts').style.display = editable ? '' : 'none';
+  const isTx = sel.list.length === 1 && sel.list[0].k === 'txt'; $('#sbTxt').style.display = isTx ? '' : 'none'; $('#sbW').style.display = sel.list.every(s => s.k === 'txt') ? 'none' : '';
   $('#sbSize').setAttribute('aria-pressed', sel.mode === 'resize'); $('#sbPts').setAttribute('aria-pressed', sel.mode === 'edit');
   bar.style.left = Math.max(6, Math.min(viewW - bar.offsetWidth - 6, sx)) + 'px';
   bar.style.top = (sy - 58 < 6 ? Math.min(viewH - 60, (d + pad - scrollY) * scale + 12) : sy - 58) + 'px';
 }
 function clearSel() { sel = null; selDrag = null; lasso = null; drawSel(); }
-function snapshot(s) { return {p: s.p.slice(), c: s.c, w: s.w, ds: s.ds || 0, g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; }
-function restore(s, st) { if (st.c) s.c = st.c; if (st.w) s.w = st.w; if (st.ds !== undefined) { if (st.ds) s.ds = st.ds; else delete s.ds; } s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
+function snapshot(s) { const o = {p: s.p.slice(), c: s.c, w: s.w, ds: s.ds || 0, g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; if (s.k === 'txt') { o.md = s.md; o.fs = s.fs; } return o; }
+function restore(s, st) { if (st.md !== undefined) { s.md = st.md; s.fs = st.fs; } if (st.c) s.c = st.c; if (st.w) s.w = st.w; if (st.ds !== undefined) { if (st.ds) s.ds = st.ds; else delete s.ds; } s.p = st.p.slice(); s.g = st.g ? JSON.parse(JSON.stringify(st.g)) : null; s.path = null; bbox(s); }
 function xformStroke(s, st, f, sx, sy) {
   if (st.g) {
     const g = JSON.parse(JSON.stringify(st.g));
     if (g.k === 'ell') { const [cx, cy] = f(g.cx, g.cy); g.cx = cx; g.cy = cy; g.rx = Math.abs(g.rx * sx); g.ry = Math.abs(g.ry * sy); }
     else g.v = g.v.map(v => f(v[0], v[1]));
     s.g = g; s.p = genShape(g);
+  } else if (s.k === 'txt') {
+    const [x0, y0] = f(Math.min(st.p[0], st.p[3]), Math.min(st.p[1], st.p[7])), [x1, y1] = f(Math.max(st.p[0], st.p[3]), Math.max(st.p[1], st.p[7]));
+    const k = sy === 1 ? 1 : Math.abs(sy); s.fs = Math.max(6, Math.min(80, st.fs * k));
+    const w = Math.max(60, Math.abs(x1 - x0)), h = Math.abs(st.p[7] - st.p[1]) * k;
+    txRect(s, Math.min(x0, x1), Math.min(y0, y1), w, h); return;
   } else { const p = st.p.slice(); for (let i = 0; i < p.length; i += 3) { const [x, y] = f(p[i], p[i+1]); p[i] = x; p[i+1] = y; } s.p = p; }
   s.path = null; bbox(s);
 }
@@ -1056,8 +1097,8 @@ function selUp(x, y) {
     let len = 0; for (let i = 2; i < L.length; i += 2) len += Math.hypot(L[i] - L[i-2], L[i+1] - L[i-1]);
     let list = [];
     if (len < 8) { const i = hitStroke(x, y, 10 / scale + 4); if (i >= 0) list = [strokes[i]]; }
-    else for (const s of strokes) { let n = 0, inn = 0; for (let i = 0; i < s.p.length; i += 9) { n++; if (inPoly(s.p[i], s.p[i+1], L)) inn++; } if (n && inn / n >= 0.5) list.push(s); }
-    sel = list.length ? {list, mode: list.length === 1 && list[0].g ? 'edit' : 'move'} : null; if (sel) { selBox(); $('#sbColors').hidden = true; $('#sbMain').hidden = false; } drawSel(); return;
+    else for (const s of strokes) { if (s.k === 'txt') { if (inPoly(txX(s) + txW(s) / 2, txY(s) + txH(s) / 2, L)) list.push(s); continue; } let n = 0, inn = 0; for (let i = 0; i < s.p.length; i += 9) { n++; if (inPoly(s.p[i], s.p[i+1], L)) inn++; } if (n && inn / n >= 0.5) list.push(s); }
+    sel = list.length ? {list, mode: list.length === 1 && list[0].g ? 'edit' : list.length === 1 && list[0].k === 'txt' ? 'resize' : 'move'} : null; if (sel) { selBox(); $('#sbColors').hidden = true; $('#sbMain').hidden = false; } drawSel(); return;
   }
   if (selDrag) {
     const items = sel.list.map((s, i) => [s, selDrag.orig[i], snapshot(s)]);
@@ -1073,12 +1114,12 @@ function selDelete() {
 }
 function selDuplicate() {
   if (!sel) return;
-  const copies = sel.list.map(s => { const c = {c: s.c, w: s.w, t: s.t, sp: s.sp, sn: s.sn, ds: s.ds, p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; xformStroke(c, snapshot(c), (x, y) => [x + 24, y + 24], 1, 1); return c; });
+  const copies = sel.list.map(s => { if (s.k === 'txt') return mkTxt({md: s.md, fs: s.fs, c: s.c, x: txX(s) + 24, y: txY(s) + 24, w: txW(s), h: txH(s)}); const c = {c: s.c, w: s.w, t: s.t, sp: s.sp, sn: s.sn, ds: s.ds, p: s.p.slice(), g: s.g ? JSON.parse(JSON.stringify(s.g)) : null}; xformStroke(c, snapshot(c), (x, y) => [x + 24, y + 24], 1, 1); return c; });
   strokes.push(...copies); pushUndo({t: 'addm', list: copies}); sel = {list: copies, mode: 'move'}; selBox(); render(); changed();
 }
 
 // --- input: il pennino (e il mouse) scrive con i Pointer Events, le dita fanno i gesti con i Touch Events ---
-let drawing = null, pid = null, erasing = false, erased = null, drawTouch = false;
+let drawing = null, pid = null, erasing = false, erased = null, drawTouch = false, txReady = false;
 let inertia = 0;
 const touches = new Map();     // dita usate per il gesto: id -> {x,y,x0,y0}
 const ignored = new Set();     // dita da ignorare (palmo appoggiato mentre si scrive)
@@ -1443,7 +1484,7 @@ function eraseAt(x, y) {
   const r = erRad(); let hit = false;
   for (const [ex, ey] of pts) for (let i = strokes.length - 1; i >= 0; i--) {
     const s = strokes[i], b = s.b;
-    if (erHl && s.t !== 'hl') continue;
+    if (s.k === 'txt' || (erHl && s.t !== 'hl')) continue;   // le caselle di testo si tolgono con il lazo → Elimina
     const rr = r + bw(s) / 2;
     if (ex < b[0] - rr || ex > b[2] + rr || ey < b[1] - rr || ey > b[3] + rr) continue;
     if (erMode === 'part') {
@@ -1549,7 +1590,7 @@ function sizePanel(target) {   // target: null = penna, oppure la selezione
   let before = target ? target.map(snapshot) : null;
   const apply = v => {
     if (!target) { setSize(v); toolUI(); }
-    else { for (const st of target) { st.w = mmW(v) / BR[st.t].k; st.path = null; bbox(st); } selBox(); render(); }
+    else { for (const st of target) { if (st.k === 'txt') continue; st.w = mmW(v) / BR[st.t].k; st.path = null; bbox(st); } selBox(); render(); }
     prev();
   };
   $('#szRange').oninput = () => apply(fromSlider(+$('#szRange').value));
@@ -2397,6 +2438,135 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ' && !S.flip) { e.preventDefault(); S.flip = true; fcRender(); }
   else if (S.flip && ['1', '2', '3'].includes(e.key)) fcGrade(+e.key - 1);
 });
+
+// ---------- caselle di testo: markdown + formule (es. risposte di Claude), spostabili, modificabili, ci si scrive sopra ----------
+// Una casella è un elemento di `strokes` con k:'txt': così selezione, spostamento, annulla/ripeti, salvataggio e sincronizzazione valgono anche per lei.
+// p = i 4 angoli del rettangolo (servono alla selezione e alle trasformazioni); x/y/tw/h si ricavano da p.
+const TX_FS = 17;                                    // corpo del testo in unità del foglio (~3,6 mm)
+const txLayer = $('#txi'), txEls = new Map();
+let mk = null;
+function loadMarked() { if (mk) return mk; return mk = new Promise(res => { const s = document.createElement('script'); s.src = 'marked.js'; s.onload = () => res(window.marked); s.onerror = () => res(null); document.head.appendChild(s); }); }
+function mkTxt(o) {
+  const s = {k: 'txt', t: 'pen', c: o.c || '#1a1a1a', w: 0.5, sp: false, md: o.md || '', fs: o.fs || TX_FS, p: []};
+  txRect(s, o.x, o.y, o.w, o.h || 40); return s;
+}
+function txRect(s, x, y, w, h) { s.p = [x, y, .5, x + w, y, .5, x + w, y + h, .5, x, y + h, .5]; s.path = null; bbox(s); }
+const txX = s => Math.min(s.p[0], s.p[3]), txY = s => Math.min(s.p[1], s.p[7]), txW = s => Math.abs(s.p[3] - s.p[0]), txH = s => Math.abs(s.p[7] - s.p[1]);
+// markdown → HTML sicuro, con le formule protette dal parser e poi date a KaTeX
+function mdHtml(md) {
+  const M = window.marked, K = window.katex, math = [];
+  let src = String(md).replace(/\r\n?/g, '\n');
+  const keep = (tex, disp) => { math.push([tex, disp]); return `§§M${math.length - 1}§§`; };
+  src = src.replace(/```[\s\S]*?```|`[^`\n]*`/g, m => m.replace(/\$/g, '\u0001'))           // dentro il codice i $ restano $
+           .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(t, true))
+           .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => keep(t, true))
+           .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => keep(t, false))
+           .replace(/(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/g, (_, a, t) => a + keep(t, false))
+           .replace(/\u0001/g, '$');
+  let html;
+  if (M) { html = M.parse(src, {gfm: true, breaks: true}); }
+  else html = '<p>' + esc(src).replace(/\n/g, '<br>') + '</p>';
+  // niente HTML grezzo né link javascript: il testo incollato è solo testo
+  const tmp = document.createElement('div'); tmp.innerHTML = html;
+  tmp.querySelectorAll('script,style,iframe,object,embed,link,meta,img,form,input,button,textarea,select').forEach(n => n.remove());
+  tmp.querySelectorAll('*').forEach(n => { for (const a of [...n.attributes]) if (/^on/i.test(a.name) || (a.name === 'href' && !/^https?:/i.test(a.value)) || a.name === 'style' || a.name === 'src') n.removeAttribute(a.name); if (n.tagName === 'A') { n.target = '_blank'; n.rel = 'noopener'; } });
+  html = tmp.innerHTML.replace(/§§M(\d+)§§/g, (_, i) => {
+    const [tex, disp] = math[+i];
+    if (!K) return esc(disp ? '$$' + tex + '$$' : '$' + tex + '$');
+    try { return K.renderToString(tex, {displayMode: disp, throwOnError: false, macros: {'\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}', '\\eps': '\\varepsilon'}}); } catch (e) { return esc(tex); }
+  });
+  return html;
+}
+// allinea gli elementi HTML alle caselle (chiamata da render)
+function txSync() {
+  const live = new Set();
+  txLayer.style.transform = `translate(${-scrollX * scale}px,${-scrollY * scale}px) scale(${scale})`;
+  for (const s of strokes) {
+    if (s.k !== 'txt') continue; live.add(s);
+    let el = txEls.get(s);
+    if (!el) { el = document.createElement('div'); el.className = 'txb cnt'; txLayer.appendChild(el); txEls.set(s, el); }
+    const key = s.md + '|' + (window.marked ? 1 : 0) + (window.katex ? 1 : 0);
+    if (el._k !== key) { el._k = key; el.innerHTML = mdHtml(s.md) || '<p class="txe">Casella vuota</p>'; el._h = 0; }
+    el.style.left = txX(s) + 'px'; el.style.top = txY(s) + 'px'; el.style.width = txW(s) + 'px';
+    el.style.fontSize = s.fs + 'px'; el.style.color = TH.ink[s.c] || s.c;
+    const h = el.offsetHeight;                     // l'altezza la decide il contenuto
+    if (h && Math.abs(h - txH(s)) > 0.5) { const x = txX(s), y = txY(s); txRect(s, x, y, txW(s), h); if (sel && sel.list.includes(s)) { selBox(); } }
+  }
+  for (const [s, el] of txEls) if (!live.has(s)) { el.remove(); txEls.delete(s); }
+}
+// per le immagini del foglio (es. da mandare a Claude): testo semplice a capo
+function drawTxtPlain(g, s) {
+  const txt = String(s.md).replace(/\$\$?([^$]+)\$\$?/g, '$1').replace(/[*_#>`]/g, '').replace(/\\\(|\\\)|\\\[|\\\]/g, '');
+  g.save(); g.fillStyle = s.c; g.font = `${s.fs}px -apple-system, system-ui, sans-serif`; g.textBaseline = 'top';
+  const W = txW(s), lh = s.fs * 1.45; let y = txY(s);
+  for (const para of txt.split('\n')) {
+    let line = '';
+    for (const w of para.split(/\s+/)) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W && line) { g.fillText(line, txX(s), y); y += lh; line = w; } else line = t; }
+    g.fillText(line, txX(s), y); y += lh;
+  }
+  g.restore();
+}
+// --- editor ---
+let txEdit = null, rec = null;
+function openTxtEditor(s) {
+  txEdit = {s, before: s ? snapshot(s) : null};
+  const ed = $('#txEd'); ed.hidden = false;
+  $('#txTa').value = s ? s.md : '';
+  $('#txTitle').textContent = s ? 'Modifica il testo' : 'Nuovo testo';
+  $('#txOk').textContent = s ? 'Fatto' : 'Inserisci';
+  txPrev(); Promise.all([loadMarked(), loadKatex()]).then(txPrev);
+  setTimeout(() => { if (!s) $('#txTa').focus(); }, 50);
+}
+function closeTxtEditor() { stopDict(); $('#txEd').hidden = true; txEdit = null; }
+function txPrev() { $('#txPv').innerHTML = mdHtml($('#txTa').value) || '<p class="txe">L\'anteprima compare qui.</p>'; }
+$('#txTa').addEventListener('input', () => { clearTimeout(txPrev.t); txPrev.t = setTimeout(txPrev, 150); });
+$('#txCancel').onclick = closeTxtEditor;
+$('#txOk').onclick = () => {
+  const md = $('#txTa').value.replace(/\s+$/, ''), E = txEdit; closeTxtEditor();
+  if (!E) return;
+  if (E.s) {   // modifica
+    if (md === E.s.md) return;
+    if (!md.trim()) { const i = strokes.indexOf(E.s); if (i >= 0) { strokes.splice(i, 1); pushUndo({t: 'del', list: [[i, E.s]]}); } clearSel(); render(); changed(); return; }
+    E.s.md = md; pushUndo({t: 'xf', items: [[E.s, E.before, snapshot(E.s)]]}); render(); if (sel) selBox(); drawSel(); changed(); return;
+  }
+  if (!md.trim()) return;
+  const vw = viewW / scale, x = Math.max(10, scrollX + 30), w = Math.min(820, Math.max(260, Math.min(1000, scrollX + vw) - x - 30));
+  const s = mkTxt({md, x, y: scrollY + 30, w, c: color});
+  strokes.push(s); pushUndo({t: 'add', s}); render(); changed();
+  tool = 'select'; toolUI(); sel = {list: [s], mode: 'resize'}; selBox(); drawSel();
+  toast('Trascinala per spostarla · quadratini: grandezza · cerchietti ai lati: larghezza');
+};
+$('#txPaste').onclick = async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t) { toast('Gli appunti sono vuoti'); return; }
+    const ta = $('#txTa'), a = ta.selectionStart, b = ta.selectionEnd;
+    ta.value = ta.value.slice(0, a) + t + ta.value.slice(b); ta.selectionStart = ta.selectionEnd = a + t.length; txPrev();
+  } catch (e) { toast('Tieni premuto nel riquadro e scegli «Incolla»'); $('#txTa').focus(); }
+};
+// dettatura: riconoscimento vocale del browser (su iPad anche il microfono della tastiera funziona)
+function stopDict() { if (rec) { try { rec.stop(); } catch (e) {} rec = null; } $('#txMic').setAttribute('aria-pressed', 'false'); }
+$('#txMic').onclick = () => {
+  if (rec) { stopDict(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Usa il microfono della tastiera per dettare'); $('#txTa').focus(); return; }
+  rec = new SR(); rec.lang = 'it-IT'; rec.interimResults = true; rec.continuous = true;
+  const ta = $('#txTa'); let base = ta.value, at = ta.selectionStart ?? base.length;
+  rec.onresult = ev => {
+    let fin = '', tmp = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) (ev.results[i].isFinal ? (fin += ev.results[i][0].transcript) : (tmp += ev.results[i][0].transcript));
+    if (fin) { const sp = at && !/\s$/.test(base.slice(0, at)) ? ' ' : ''; base = base.slice(0, at) + sp + fin.trim() + base.slice(at); at += sp.length + fin.trim().length; }
+    ta.value = base.slice(0, at) + (tmp ? ' ' + tmp : '') + base.slice(at); txPrev();
+  };
+  rec.onerror = e => { toast(e.error === 'not-allowed' ? 'Permesso del microfono negato' : 'Dettatura interrotta'); stopDict(); };
+  rec.onend = () => { if (rec) stopDict(); ta.value = base; txPrev(); };
+  try { rec.start(); $('#txMic').setAttribute('aria-pressed', 'true'); toast('Parla: il testo compare nel riquadro'); } catch (e) { stopDict(); }
+};
+$('#tTxt').onclick = () => { closeBrushes(); clearSel(); openTxtEditor(null); };
+$('#sbTxt').onclick = () => { const s = sel && sel.list.length === 1 && sel.list[0].k === 'txt' ? sel.list[0] : null; if (s) openTxtEditor(s); };
+loadMarked().then(() => { if (strokes.some(s => s.k === 'txt')) render(); });
+loadKatex().then(() => { if (strokes.some(s => s.k === 'txt')) render(); });
+txReady = true;
 
 // ---------- avvio ----------
 function parseHash() {

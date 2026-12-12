@@ -3,7 +3,7 @@
 const VERSION = '__VERSION__';
 const CORE = 'quaderno-core-' + VERSION;
 const DATA = 'quaderno-data';
-const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
+const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'marked.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = scarica sempre i file nuovi dal sito, mai una copia vecchia rimasta nel browser
