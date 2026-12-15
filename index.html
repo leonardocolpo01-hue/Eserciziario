@@ -985,6 +985,35 @@ function hitStroke(x, y, r) {
   return -1;
 }
 function inPoly(x, y, P) { let c = false; for (let i = 0, j = P.length - 2; i < P.length; j = i, i += 2) { const xi = P[i], yi = P[i+1], xj = P[j], yj = P[j+1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+// lazo: un tratto è preso se una buona parte della sua lunghezza sta dentro il giro (con un po' di tolleranza sul bordo),
+// se il suo centro sta dentro, o se è un tratto corto (la stanghetta di una x, un punto) che tocca l'interno
+function lassoPick(L0) {
+  const L = [L0[0], L0[1]];                         // giro semplificato: punti ogni ~2 unità
+  for (let i = 2; i < L0.length; i += 2) if (Math.hypot(L0[i] - L[L.length - 2], L0[i + 1] - L[L.length - 1]) > 2) L.push(L0[i], L0[i + 1]);
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < L.length; i += 2) { a = Math.min(a, L[i]); c = Math.max(c, L[i]); b = Math.min(b, L[i + 1]); d = Math.max(d, L[i + 1]); }
+  const tol = Math.max(3, 9 / scale);
+  const nearEdge = (x, y) => { for (let i = 0, j = L.length - 2; i < L.length; j = i, i += 2) if (distSeg(x, y, L[j], L[j + 1], L[i], L[i + 1]) < tol) return true; return false; };
+  const inside = (x, y) => inPoly(x, y, L) || nearEdge(x, y);
+  const out = [];
+  for (const s of strokes) {
+    const B = s.b; if (B[2] < a - tol || B[0] > c + tol || B[3] < b - tol || B[1] > d + tol) continue;   // lontano dal giro
+    if (s.k === 'txt') { if (inPoly(txX(s) + txW(s) / 2, txY(s) + txH(s) / 2, L)) out.push(s); continue; }
+    const p = s.p, n = p.length / 3;
+    if (inPoly((B[0] + B[2]) / 2, (B[1] + B[3]) / 2, L)) { out.push(s); continue; }   // centro dentro
+    // lunghezza dentro / lunghezza totale, campionando ogni ~2 unità
+    let tot = 0, inn = 0, any = inPoly(p[0], p[1], L), px = p[0], py = p[1], pin = inside(px, py);
+    for (let j = 1; j < n; j++) {
+      const x = p[j * 3], y = p[j * 3 + 1], seg = Math.hypot(x - px, y - py);
+      if (seg < 1.5 && j < n - 1) continue;
+      const qin = inside(x, y); tot += seg; if (pin && qin) inn += seg; else if (pin || qin) inn += seg / 2;
+      if (!any && qin) any = inPoly(x, y, L);   // per i tratti corti conta solo l'interno vero, non il bordo
+      px = x; py = y; pin = qin;
+    }
+    const short = Math.max(B[2] - B[0], B[3] - B[1]) < 40;
+    if ((tot && inn / tot >= 0.35) || (!tot && any) || (short && any)) out.push(s);
+  }
+  return out;
+}
 function selBox() {
   let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
   for (const s of sel.list) for (let i = 0; i < s.p.length; i += 3) { a = Math.min(a, s.p[i]); c = Math.max(c, s.p[i]); b = Math.min(b, s.p[i+1]); d = Math.max(d, s.p[i+1]); }
@@ -1097,7 +1126,7 @@ function selUp(x, y) {
     let len = 0; for (let i = 2; i < L.length; i += 2) len += Math.hypot(L[i] - L[i-2], L[i+1] - L[i-1]);
     let list = [];
     if (len < 8) { const i = hitStroke(x, y, 10 / scale + 4); if (i >= 0) list = [strokes[i]]; }
-    else for (const s of strokes) { if (s.k === 'txt') { if (inPoly(txX(s) + txW(s) / 2, txY(s) + txH(s) / 2, L)) list.push(s); continue; } let n = 0, inn = 0; for (let i = 0; i < s.p.length; i += 9) { n++; if (inPoly(s.p[i], s.p[i+1], L)) inn++; } if (n && inn / n >= 0.5) list.push(s); }
+    else list = lassoPick(L);
     sel = list.length ? {list, mode: list.length === 1 && list[0].g ? 'edit' : list.length === 1 && list[0].k === 'txt' ? 'resize' : 'move'} : null; if (sel) { selBox(); $('#sbColors').hidden = true; $('#sbMain').hidden = false; } drawSel(); return;
   }
   if (selDrag) {
@@ -1500,7 +1529,7 @@ function eraseAt(x, y) {
   if (hit) render();
   eraserCursor(x, y);
 }
-window.__qdbg = {sc: () => [scrollX, scrollY, zoom, maxScroll()], st: () => strokes, sizes: () => sizes, setSize, undo, redo, setEr: (m, r) => { erMode = m; erR = r; }, setTool: t => { tool = t; toolUI(); }};   // per i test automatici
+window.__qdbg = {sel: () => sel ? sel.list.map(s => strokes.indexOf(s)) : [], sc: () => [scrollX, scrollY, zoom, maxScroll()], st: () => strokes, sizes: () => sizes, setSize, undo, redo, setEr: (m, r) => { erMode = m; erR = r; }, setTool: t => { tool = t; toolUI(); }};   // per i test automatici
 function eraserPanel() {
   const m = $('#sizes'); m.dataset.sel = ''; m.dataset.er = '1';
   const E_MIN = 0.5, E_MAX = 15, toS = v => Math.round(Math.log(v / E_MIN) / Math.log(E_MAX / E_MIN) * 1000), fromS = v => Math.round(E_MIN * Math.pow(E_MAX / E_MIN, v / 1000) * 10) / 10;
