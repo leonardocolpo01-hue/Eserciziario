@@ -2631,6 +2631,7 @@ async function pdfCourseDl(pw) {
   const prog = t => { const e = $('#pdfProg'); if (e) e.textContent = t; };
   const btn = $('#pdfUnlock button'); if (btn) btn.disabled = true;
   const u8 = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  if (!C.salt || !C.check) { prog('Elenco dei PDF non aggiornato: chiudi e riapri questa scheda.'); if (btn) btn.disabled = false; return; }
   try {
     prog('Controllo la password…');
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -2690,7 +2691,12 @@ async function pdfList() {
   let h = `<div class="fc"><button class="fcbtn" id="pdfAdd">Carica un PDF dall'iPad</button>
     <p class="note">I PDF che carichi restano solo su questo dispositivo (non vanno sul sito né su GitHub) e si aprono anche senza connessione. Vanno con la materia aperta: ${esc(MATNAME)}.</p>`;
   // PDF del corso messi sul sito cifrati: si sbloccano una volta con la password e poi restano sul dispositivo
-  let course = null; try { const r = await fetch('materie/' + MAT + '/pdf/index.json', {cache: 'no-cache'}); if (r.ok) course = await r.json(); } catch (e) {}
+  let course = null;
+  for (let t = 0; t < 3; t++) {   // l'elenco deve essere quello attuale: se arriva una copia vecchia (senza i dati di cifratura) riprovo
+    try { const r = await fetch('materie/' + MAT + '/pdf/index.json?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) course = await r.json(); } catch (e) {}
+    if (!course || course.salt) break;
+    course = null; await new Promise(r => setTimeout(r, 1200));
+  }
   if (ST.tab !== 'pdf') return;
   const have = new Set((await pdfStore.list()).map(f => f.src).filter(Boolean));
   const missing = course ? course.files.filter(c => !all.some(f => f.src === c.f)) : [];
