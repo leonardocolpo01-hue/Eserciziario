@@ -74,7 +74,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #stmtTog{position:absolute;right:8px;top:6px}
 #stmtHide{position:absolute;right:52px;top:6px}
 #stmtBody{padding-right:92px}
-body.focus #stmt,body.focus #zbadge{display:none!important}
+body.focus #stmt{display:none!important}
+#zbadge #zMin{padding:0;width:34px}#zbadge #zMin svg{width:18px;height:18px}
+#zbadge.min{padding:2px}#zbadge.min>:not(#zMin){display:none}#zbadge.min #zMin{width:34px;height:34px}
 body.focus #work{grid-template-rows:1fr}
 #focusOut{display:none;position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);height:30px;padding:0 12px 0 8px;border-radius:0 0 12px 12px;background:#141a2480;color:#fff;font-size:13px;font-weight:700;align-items:center;gap:4px;opacity:.7;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #focusOut svg{width:16px;height:16px}
@@ -400,7 +402,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
     <section id="work">
       <div id="stmt">
         <div id="stmtBody" class="cnt"></div>
-        <button class="tb" id="stmtHide" aria-label="Nascondi la consegna e i comandi sul foglio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A10 10 0 0112 6c6 0 9.5 6 9.5 6a17 17 0 01-3.2 3.9M6.6 7.7C4 9.4 2.5 12 2.5 12s3.5 6 9.5 6c1.6 0 3-.4 4.3-1M9.9 10a3 3 0 004.1 4.1"/></svg></button>
+        <button class="tb" id="stmtHide" aria-label="Nascondi la consegna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A10 10 0 0112 6c6 0 9.5 6 9.5 6a17 17 0 01-3.2 3.9M6.6 7.7C4 9.4 2.5 12 2.5 12s3.5 6 9.5 6c1.6 0 3-.4 4.3-1M9.9 10a3 3 0 004.1 4.1"/></svg></button>
         <button class="tb" id="stmtTog" aria-label="Riduci il testo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
         <div class="stmtFoot"><span>Esito:</span>
           <button class="pill ok" id="sOk" aria-pressed="false">Giusto</button>
@@ -412,11 +414,11 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <canvas id="cv"></canvas><div id="txl"><div id="txi"></div></div><canvas id="ov"></canvas>
         <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · ↷ nella barra: ripeti</div></div>
         <div id="sbar"></div>
-        <button id="focusOut" aria-label="Mostra la consegna e i comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Consegna</button>
+        <button id="focusOut" aria-label="Mostra la consegna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Consegna</button>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
         <div id="sizes" role="dialog" aria-label="Spessore del tratto"></div>
-        <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zH" aria-label="Blocca lo scorrimento orizzontale"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button></div>
+        <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zH" aria-label="Blocca lo scorrimento orizzontale"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button><button id="zMin" aria-label="Riduci i comandi"></button></div>
         <div id="selbar"><span id="sbMain"><button id="sbTxt">Modifica testo</button><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
@@ -1190,6 +1192,9 @@ const LOCK_O = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function zoomUI() {
   const zb = $('#zbadge'); if (!zb) return;
   $('#zPct').textContent = Math.round(zoom * 100) + '%';
+  const mn = ls.get('zbMin', false); zb.classList.toggle('min', mn);
+  $('#zMin').innerHTML = mn ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  $('#zMin').setAttribute('aria-label', mn ? 'Mostra i comandi di zoom e blocco' : 'Riduci i comandi di zoom e blocco');
   $('#zLock').innerHTML = zoomLock ? LOCK_C : LOCK_O;
   $('#zLock').setAttribute('aria-label', zoomLock ? 'Zoom bloccato: tocca per sbloccare' : 'Zoom libero: tocca per bloccare');
   zb.classList.toggle('locked', zoomLock && !sheetLock);
@@ -1220,7 +1225,7 @@ function resetZoom() { const r = viewH / scale / 2 + scrollY; setZoom(1); ls.set
       zoomPos = (cy < sr.height / 2 ? 't' : 'b') + (cx < sr.width / 2 ? 'l' : 'r'); ls.set('zoomPos', zoomPos);
       zb.classList.remove('drag'); zb.style.left = zb.style.top = zb.style.right = zb.style.bottom = ''; zoomUI(); return; }
     if (e.type === 'pointercancel' || !s0.btn) return;
-    if (s0.btn.id === 'zH') setHLock(!hLock); else if (s0.btn.id === 'zSheet') setSheetLock(!sheetLock); else if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
+    if (s0.btn.id === 'zMin') { ls.set('zbMin', !ls.get('zbMin', false)); zoomUI(); if ($('#settings').classList.contains('on')) settingsUI(); } else if (s0.btn.id === 'zH') setHLock(!hLock); else if (s0.btn.id === 'zSheet') setSheetLock(!sheetLock); else if (s0.btn.id === 'zLock') setLock(!zoomLock); else if (s0.btn.id === 'zPct') { if (Math.abs(zoom - 1) > 0.005) { resetZoom(); toast('Zoom 100%'); } } };
   zb.addEventListener('pointerup', up); zb.addEventListener('pointercancel', up);
   zb.addEventListener('touchstart', e => e.stopPropagation(), {passive: true});
 }
@@ -1724,7 +1729,8 @@ function settingsUI() {
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
         <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
         <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
-      <div class="row"><div class="tx"><b>Nascondi consegna e comandi</b><p class="hint">Solo il foglio: spariscono il testo dell'esercizio e i pulsanti di zoom e blocco. Per riaverli tocca «Consegna» in alto al centro.</p></div>${tg('focus', document.body.classList.contains('focus'))}</div>
+      <div class="row"><div class="tx"><b>Nascondi la consegna</b><p class="hint">Sparisce il testo dell'esercizio e il foglio prende tutto lo spazio. Per riaverlo tocca «Consegna» in alto al centro.</p></div>${tg('focus', document.body.classList.contains('focus'))}</div>
+      <div class="row"><div class="tx"><b>Riduci i comandi di zoom e blocco</b><p class="hint">I pulsanti sul foglio (manina, ↔, lucchetto, %) si chiudono in un bottoncino: toccalo per riaprirli. Funziona anche con la freccia ‹ sui comandi.</p></div>${tg('zbMin', ls.get('zbMin', false))}</div>
       <h4>Dita e palmo</h4>
       <div class="row"><div class="tx"><b>Blocca il foglio</b><p class="hint">Come la manina sul foglio: niente scorrimento né zoom, così il palmo non lo sposta. Il doppio tap con due dita annulla comunque.</p></div>${tg('sheetLock', sheetLock)}</div>
       <div class="row"><div class="tx"><b>Blocca lo scorrimento orizzontale</b><p class="hint">Come le frecce ↔ sul foglio: il foglio va solo su e giù. Da sbloccato puoi spostarlo anche di lato, pure con lo zoom bloccato.</p></div>${tg('hLock', hLock)}</div>
@@ -1746,6 +1752,7 @@ $('#settings').addEventListener('click', e => {
   if (k === 'sheetLock') { sheetLock = val; ls.set('sheetLock', val); touches.clear(); gest = null; zoomUI(); }
   if (k === 'hLock') { setHLock(val); return; }
   if (k === 'focus') { setFocus(val); return; }
+  if (k === 'zbMin') { ls.set('zbMin', val); zoomUI(); return; }
   if (k === 'autoPalm') { autoPalm = val; ls.set('autoPalm', val); }
   const sc = $('#settings .sb') ? $('#settings .sb').scrollTop : 0;
   if (k === 'zoomPos') { zoomPos = val; ls.set('zoomPos', val); zoomUI(); }
@@ -1839,7 +1846,7 @@ function statusUI() { const s = prog.s[cur]; $('#sOk').setAttribute('aria-presse
 function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else prog.s[cur] = v; statusUI(); saveProg(); renderIndex(); }
 $('#sOk').onclick = () => setStatus('ok'); $('#sRev').onclick = () => setStatus('rev');
 function setFocus(v) { document.body.classList.toggle('focus', v); ls.set('focus', v); requestAnimationFrame(resize); if ($('#settings').classList.contains('on')) settingsUI(); }
-$('#stmtHide').onclick = () => { setFocus(true); toast('Consegna e comandi nascosti: tocca «Consegna» in alto per riaverli'); };
+$('#stmtHide').onclick = () => { setFocus(true); toast('Consegna nascosta: tocca «Consegna» in alto per riaverla'); };
 $('#focusOut').onclick = () => setFocus(false);
 if (ls.get('focus', false)) document.body.classList.add('focus');
 $('#stmtTog').onclick = () => { const cl = $('#stmt').classList.toggle('closed'); $('#stmtTog').style.transform = cl ? 'rotate(180deg)' : ''; $('#stmtTog').setAttribute('aria-label', cl ? 'Mostra tutto il testo' : 'Riduci il testo'); };
