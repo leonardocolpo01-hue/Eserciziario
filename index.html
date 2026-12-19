@@ -75,6 +75,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #stmtHide{position:absolute;right:52px;top:6px}
 #stmtBody{padding-right:92px}
 body.focus #stmt{display:none!important}
+.pdfonly{display:none!important}body.pdfmode .pdfonly{display:inline-flex!important}
+body.pdfmode #bPrev,body.pdfmode #bNext,body.pdfmode #bTh,body.pdfmode #bSol,body.pdfmode #bAi,body.pdfmode #stmt,body.pdfmode #empty,body.pdfmode #focusOut,body.pdfmode #ptabs .pt{display:none!important}
+body.pdfmode #work{grid-template-rows:1fr}
+body.fullsheet #bar{display:none}body.fullsheet #app{grid-template-rows:1fr}
+#fullOut{display:none;position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);height:30px;padding:0 12px 0 8px;border-radius:0 0 12px 12px;background:#141a2480;color:#fff;font-size:13px;font-weight:700;align-items:center;gap:5px;opacity:.75;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#fullOut svg{width:16px;height:16px}body.fullsheet #fullOut{display:flex}
+.pdfidxh{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.pdfidxh b{font-size:16px}
+.pdfidxh form{display:flex;gap:6px}.pdfidxh input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.pdfidxh button{height:40px;padding:0 14px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700}
+.olist{display:flex;flex-direction:column}.oli{text-align:left;padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.3}.oli:active{background:var(--soft)}
 #zbadge #zMin{padding:0;width:34px}#zbadge #zMin svg{width:18px;height:18px}
 #zbadge.min{padding:2px}#zbadge.min>:not(#zMin){display:none}#zbadge.min #zMin{width:34px;height:34px}
 body.focus #work{grid-template-rows:1fr}
@@ -394,6 +404,9 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
     <div class="grow"></div>
     <span id="sync" class="hide-s"></span>
     <button class="bb" id="bStudy" aria-label="Studio: dispense e schede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/></svg><span class="hide-s">Studio</span></button>
+    <button class="bb pdfonly" id="bPdfIdx" aria-label="Indice del PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span class="hide-s">Indice</span></button>
+    <button class="bb pdfonly" id="bPdfFull" aria-label="Schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="hide-s">Schermo intero</span></button>
+    <button class="bb pdfonly" id="bPdfClose" aria-label="Chiudi il PDF e torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="hide-s">Chiudi PDF</span></button>
     <button class="bb" id="bTh" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg><span class="hide-s">Teoria</span></button>
     <button class="bb" id="bSol" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="hide-s">Soluzione</span></button>
     <button class="bb" id="bAi" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="hide-s">Claude</span></button>
@@ -414,6 +427,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <canvas id="cv"></canvas><div id="txl"><div id="txi"></div></div><canvas id="ov"></canvas>
         <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · ↷ nella barra: ripeti</div></div>
         <div id="sbar"></div>
+        <button id="fullOut" aria-label="Esci da schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Esci</button>
         <button id="focusOut" aria-label="Mostra la consegna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Consegna</button>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
         <div id="settings" role="dialog" aria-label="Impostazioni del foglio"></div>
@@ -537,6 +551,7 @@ async function loadCap(c) {
 
 // ---------- stato ----------
 let cur = null;                // id esercizio corrente
+let pdfSheet = null, pdfPrevCur = null, pdfPosT = 0;   // PDF aperto nel quaderno (vedi più sotto)
 let prog = {s: {}, k: {}};     // s: esito, k: esercizi con inchiostro
 let panel = null;              // 'th' | 'sol' | 'ai' | null
 let thCap = null, thAnc = null;
@@ -707,7 +722,8 @@ function resize() {
 new ResizeObserver(resize).observe(sheet);
 
 function contentBottom() { let m = 0; for (const s of strokes) if (s.b[3] > m) m = s.b[3]; return m; }
-function maxScroll() { return Math.max(0, contentBottom() + 700 - viewH / scale); }
+const docBottom = () => pdfSheet ? Math.max(pdfSheet.total, contentBottom() + 200) : contentBottom() + 700;
+function maxScroll() { return Math.max(0, docBottom() - viewH / scale); }
 function clampScroll() {
   scrollY = Math.max(0, Math.min(scrollY, maxScroll()));
   // orizzontale: oltre al foglio c'è un margine per spostarlo di lato (anche al 100%), a meno che lo scorrimento orizzontale sia bloccato
@@ -733,9 +749,9 @@ function drawPaper(g, top, bot) {
 const DASHES = [null, w => [w * 3.2, w * 2.4], w => [0.001, w * 2.3], w => [w * 3.6, w * 2, 0.001, w * 2]];
 const DASH_NAMES = ['Continuo', 'Tratteggiato', 'Puntini', 'Misto'];
 function drawDashed(g, s, plain) {
-  const B = BR[s.t], p = s.p, w = Math.max(bw(s) * (s.t === 'hl' ? 1 : 0.9), 0.6), dark = !plain && TH.dark;
+  const B = BR[s.t], p = s.p, w = Math.max(bw(s) * (s.t === 'hl' ? 1 : 0.9), 0.6), dark = !plain && TH.dark && !pdfSheet;
   g.save(); g.globalAlpha = dark && s.t === 'hl' ? 0.5 : B.a; if (s.t === 'hl') g.globalCompositeOperation = dark ? 'screen' : 'multiply';
-  g.strokeStyle = plain ? s.c : (TH.ink[s.c] || s.c); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(DASHES[s.ds](w));
+  g.strokeStyle = plain || pdfSheet ? s.c : (TH.ink[s.c] || s.c); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(DASHES[s.ds](w));
   g.beginPath(); g.moveTo(p[0], p[1]);
   if (p.length === 3) g.lineTo(p[0] + 0.01, p[1]);
   for (let i = 3; i < p.length - 3; i += 3) g.quadraticCurveTo(p[i], p[i + 1], (p[i] + p[i + 3]) / 2, (p[i + 1] + p[i + 4]) / 2);   // curva morbida tra i punti
@@ -745,10 +761,10 @@ function drawDashed(g, s, plain) {
 function drawStroke(g, s, live, plain) {
   if (s.k === 'txt') { if (plain) drawTxtPlain(g, s); return; }
   if (s.ds && DASHES[s.ds]) { drawDashed(g, s, plain); return; }
-  const B = BR[s.t], dark = !plain && TH.dark;
+  const B = BR[s.t], dark = !plain && TH.dark && !pdfSheet;
   if (live || !s.path) s.path = pathOf(s, !live);
   g.globalAlpha = dark && s.t === 'hl' ? 0.5 : B.a; if (s.t === 'hl') g.globalCompositeOperation = dark ? 'screen' : 'multiply';
-  g.fillStyle = plain ? s.c : (TH.ink[s.c] || s.c); g.fill(s.path);
+  g.fillStyle = plain || pdfSheet ? s.c : (TH.ink[s.c] || s.c); g.fill(s.path);
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
 }
 let dprO = 1;
@@ -758,8 +774,8 @@ function render() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = TH.out; ctx.fillRect(0, 0, cv.width, cv.height);   // fuori dal foglio (visibile anche al 100% se lo sposti di lato)
   setT(ctx);
   const top = scrollY, bot = scrollY + viewH / scale;
-  ctx.fillStyle = TH.bg; ctx.fillRect(0, top, 1000, bot - top);
-  drawPaper(ctx, top, bot);
+  if (pdfSheet) pdfPaint(ctx, top, bot);
+  else { ctx.fillStyle = TH.bg; ctx.fillRect(0, top, 1000, bot - top); drawPaper(ctx, top, bot); }
   for (const s of strokes) if (s.k !== 'txt' && s.b[3] >= top && s.b[1] <= bot) drawStroke(ctx, s);
   if (txReady) txSync();
   $('#empty').style.display = strokes.length ? 'none' : '';
@@ -768,7 +784,7 @@ function render() {
 }
 let sbarT;
 function sbar() {
-  const total = Math.max(contentBottom() + 700, viewH / scale), el = $('#sbar');
+  const total = Math.max(docBottom(), viewH / scale), el = $('#sbar');
   if (total <= viewH / scale + 1) { el.style.display = 'none'; return; }
   el.style.display = ''; const h = Math.max(30, viewH * (viewH / scale) / total);
   el.style.height = h + 'px'; el.style.top = (scrollY / (total - viewH / scale)) * (viewH - h) + 'px';
@@ -1282,7 +1298,7 @@ function palmWhy(t, nFing, pair) {
   if (lastPenXY && now - lastPenT < 3500 && Math.hypot(t.clientX - lastPenXY[0], t.clientY - lastPenXY[1]) < 220) return 'vicino alla scrittura';
   return '';
 }
-const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes,#focusOut');
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes,#focusOut,#fullOut');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 
@@ -1778,7 +1794,7 @@ async function save() {
   const id = cur, enc = encode(strokes), u = Date.now();
   await idb.set('ink:' + KP() + id, {v: enc, u});
   const had = !!prog.k[id], has = strokes.length > 0;
-  if (had !== has) { if (has) prog.k[id] = 1; else delete prog.k[id]; saveProg(); renderIndex(); }
+  if (had !== has && !id.startsWith('pdf-')) { if (has) prog.k[id] = 1; else delete prog.k[id]; saveProg(); renderIndex(); }
   if (RDB) {
     const parts = []; for (let i = 0; i < enc.length; i += 200000) parts.push(enc.slice(i, i + 200000));
     if (!parts.length) parts.push('[]');
@@ -1817,6 +1833,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 async function openEx(id, opts = {}) {
   if (!FLAT.includes(id)) return;
   if (cur && cur !== id) await save();
+  if (pdfSheet) pdfTeardown();
   cur = id; ls.set(CK(), id);
   try { history.replaceState(null, '', '#m-' + MAT + '--' + id.replace('.', '-')); } catch (e) {}
   const c = capOf(id), info = INDEX.caps.find(x => x.id === c), lv = info.ex.find(e => e[0] === id)[1];
@@ -1996,6 +2013,7 @@ async function renderPanel() {
     const b1 = $('#rvBox'); if (b1) b1.onclick = () => { reveal.box = true; renderPanel(); };
     const b2 = $('#rvFull'); if (b2) b2.onclick = () => { reveal.full = true; renderPanel(); };
   } else if (panel === 'ai') renderAi();
+  else if (panel === 'pdfidx') pbody.innerHTML = pdfIdxHtml();
   else if (panel === 'fig') renderFig();
 }
 
@@ -2545,7 +2563,7 @@ function txSync() {
     const key = s.md + '|' + (window.marked ? 1 : 0) + (window.katex ? 1 : 0);
     if (el._k !== key) { el._k = key; el.innerHTML = mdHtml(s.md) || '<p class="txe">Casella vuota</p>'; el._h = 0; }
     el.style.left = txX(s) + 'px'; el.style.top = txY(s) + 'px'; el.style.width = txW(s) + 'px';
-    el.style.fontSize = s.fs + 'px'; el.style.color = TH.ink[s.c] || s.c;
+    el.style.fontSize = s.fs + 'px'; el.style.color = pdfSheet ? s.c : (TH.ink[s.c] || s.c);
     const h = el.offsetHeight;                     // l'altezza la decide il contenuto
     if (h && Math.abs(h - txH(s)) > 0.5) { const x = txX(s), y = txY(s); txRect(s, x, y, txW(s), h); if (sel && sel.list.includes(s)) { selBox(); } }
   }
@@ -2808,7 +2826,7 @@ stView.addEventListener('click', async e => {
   if (ST.tab !== 'pdf') return;
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'pdfAdd') { $('#pdfIn').click(); return; }
-  if (b.dataset.pdf) { pdfOpen(b.dataset.pdf); return; }
+  if (b.dataset.pdf) { closeStudy(); openPdfSheet(b.dataset.pdf); return; }
   if (b.dataset.del) {
     if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Sicuro? Tocca di nuovo'; setTimeout(() => { if (b.isConnected) { b.classList.remove('sure'); b.textContent = 'Elimina'; } }, 3500); return; }
     await pdfStore.del(b.dataset.del); ls.set('pdfPos:' + b.dataset.del, null); toastSt('PDF eliminato da questo dispositivo'); pdfList(); return;
@@ -2837,6 +2855,120 @@ async function pdfOutlineGo(path) {
   if (!it || !it.dest) return;
   try { const dest = typeof it.dest === 'string' ? await PV.doc.getDestination(it.dest) : it.dest; const idx = await PV.doc.getPageIndex(dest[0]); pdfGo(idx + 1); } catch (e) {}
 }
+
+// ---------- PDF nel quaderno: le pagine sono lo sfondo del foglio, sopra si scrive con tutti gli strumenti ----------
+// Coordinate: ogni pagina è larga 1000 unità (come il foglio); le pagine sono una sotto l'altra con un piccolo spazio.
+const PDF_GAP = 18, PDF_TOP = 10;
+async function openPdfSheet(id) {
+  let rec, lib;
+  try { [rec, lib] = await Promise.all([pdfStore.get(id), loadPdfjs()]); } catch (e) { toast('Non riesco ad aprire il visualizzatore: la prima volta serve la connessione'); return; }
+  if (!rec) return;
+  toast('Apro «' + rec.name + '»…');
+  let doc;
+  try { doc = await lib.getDocument({data: new Uint8Array(await rec.blob.arrayBuffer()), standardFontDataUrl: 'pdfjs/standard_fonts/', isEvalSupported: false}).promise; }
+  catch (e) { toast('Questo PDF non si apre: forse è danneggiato o protetto'); return; }
+  const pages = []; let y = PDF_TOP;
+  for (let i = 1; i <= doc.numPages; i += 16) {   // misure esatte di tutte le pagine: i tratti restano sempre al loro posto
+    const batch = await Promise.all(Array.from({length: Math.min(16, doc.numPages - i + 1)}, (_, k) => doc.getPage(i + k).then(p => p.getViewport({scale: 1}))));
+    for (const v of batch) { const h = 1000 * v.height / v.width; pages.push({y, h}); y += h + PDF_GAP; }
+  }
+  if (!rec.pages) { rec.pages = doc.numPages; pdfStore.put(rec).catch(() => {}); }
+  if (cur) await save();
+  if (!pdfSheet) pdfPrevCur = cur;
+  else pdfFree();
+  pdfSheet = {id, name: rec.name, doc, pages, total: y, cache: new Map(), queue: [], busy: false, outline: null};
+  doc.getOutline().then(o => { if (pdfSheet && pdfSheet.doc === doc) { pdfSheet.outline = o || []; if (panel === 'pdfidx') renderPanel(); } }).catch(() => {});
+  cur = 'pdf-' + id;
+  document.body.classList.add('pdfmode');
+  $('#tId').textContent = rec.name; $('#tSub').textContent = doc.numPages + ' pagine';
+  clearSel(); loadInk(cur);
+  scrollY = ls.get('pdfY:' + id, 0) || 0; scrollX = (1000 - viewW / scale) / 2;
+  requestAnimationFrame(() => { resize(); clampScroll(); render(); });
+  if (panel && panel !== 'pdfidx') openPanel(null);
+}
+function pdfFree() { if (!pdfSheet) return; for (const c of pdfSheet.cache.values()) { c.cv.width = c.cv.height = 0; } pdfSheet.cache.clear(); pdfSheet.queue = []; try { pdfSheet.doc.destroy(); } catch (e) {} }
+function pdfTeardown() { pdfFree(); pdfSheet = null; document.body.classList.remove('pdfmode'); if (panel === 'pdfidx') openPanel(null); setFull(false); }
+async function closePdfSheet() {
+  await save(); pdfTeardown();
+  const back = pdfPrevCur && FLAT.includes(pdfPrevCur) ? pdfPrevCur : (ls.get(CK(), null) && FLAT.includes(ls.get(CK(), null)) ? ls.get(CK(), null) : FLAT[0]);
+  cur = null; if (back) openEx(back);
+}
+// sfondo: pagine disegnate da pdf.js alla risoluzione dello zoom, solo quelle vicine allo schermo
+function pdfPaint(g, top, bot) {
+  const P = pdfSheet, view = bot - top, want = Math.min(2600, Math.round(1000 * scale * Math.min(dpr, 2.5)));
+  g.fillStyle = TH.dark ? '#2a2f38' : '#e4e8ef'; g.fillRect(-2000, top, 5000, view);
+  let first = -1;
+  for (let i = 0; i < P.pages.length; i++) {
+    const pg = P.pages[i];
+    if (pg.y > bot + view || pg.y + pg.h < top - view) { const c = P.cache.get(i); if (c && (pg.y > bot + 3 * view || pg.y + pg.h < top - 3 * view)) { c.cv.width = c.cv.height = 0; P.cache.delete(i); } continue; }
+    const vis = pg.y <= bot && pg.y + pg.h >= top;
+    if (vis) {
+      if (first < 0) first = i;
+      g.fillStyle = '#fff'; g.fillRect(0, pg.y, 1000, pg.h);
+      const c = P.cache.get(i); if (c) g.drawImage(c.cv, 0, pg.y, 1000, pg.h);
+    }
+    const c = P.cache.get(i);
+    if ((!c || c.w < want * 0.75) && !P.queue.includes(i)) P.queue.push(i);
+  }
+  const mid = (top + bot) / 2;
+  P.queue.sort((a, b) => Math.abs(P.pages[a].y + P.pages[a].h / 2 - mid) - Math.abs(P.pages[b].y + P.pages[b].h / 2 - mid));
+  P.want = want; pdfPump();
+  if (first >= 0) {
+    let k = first; while (k + 1 < P.pages.length && P.pages[k + 1].y < top + view * 0.4) k++;
+    const t = 'Pagina ' + (k + 1) + ' di ' + P.pages.length; if ($('#tSub').textContent !== t) $('#tSub').textContent = t;
+  }
+  clearTimeout(pdfPosT); pdfPosT = setTimeout(() => { if (pdfSheet) ls.set('pdfY:' + pdfSheet.id, Math.round(scrollY)); }, 400);
+}
+async function pdfPump() {
+  const P = pdfSheet; if (!P || P.busy || !P.queue.length) return;
+  P.busy = true;
+  const i = P.queue.shift(), want = P.want;
+  try {
+    const c = P.cache.get(i);
+    if (!c || c.w < want * 0.75) {
+      const pg = await P.doc.getPage(i + 1); if (P !== pdfSheet) return;
+      const v0 = pg.getViewport({scale: 1}); let k = want / v0.width;
+      if (v0.width * v0.height * k * k > 6e6) k = Math.sqrt(6e6 / (v0.width * v0.height));   // limite di memoria dell'iPad
+      const vp = pg.getViewport({scale: k}), cv = document.createElement('canvas');
+      cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+      await pg.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
+      if (P !== pdfSheet) { cv.width = cv.height = 0; return; }
+      if (c) { c.cv.width = c.cv.height = 0; }
+      P.cache.set(i, {cv, w: cv.width});
+      requestAnimationFrame(render);
+    }
+  } catch (e) {} finally { P.busy = false; if (P === pdfSheet) setTimeout(pdfPump, 0); }
+}
+function pdfGoPage(n) { if (!pdfSheet) return; const pg = pdfSheet.pages[n - 1]; if (!pg) return; scrollY = pg.y - 8; clampScroll(); render(); }
+// indice nel pannello laterale (si apre e si chiude con «Indice»)
+function pdfIdxHtml() {
+  const P = pdfSheet; if (!P) return '';
+  const o = P.outline;
+  const head = `<div class="pdfidxh"><b>${esc(P.name)}</b><form id="pdfJump"><input type="number" min="1" max="${P.pages.length}" placeholder="Vai a pagina…" inputmode="numeric"><button type="submit">Vai</button></form></div>`;
+  if (!o) return head + '<p class="note">Leggo l\'indice…</p>';
+  if (!o.length) return head + '<p class="note">Questo PDF non ha un indice: usa «Vai a pagina».</p>';
+  const walk = (items, lv, path) => items.map((it, i) => `<button class="oli" data-ol="${path}${i}" style="padding-left:${10 + lv * 14}px">${esc(it.title)}</button>` + (lv < 2 && it.items && it.items.length ? walk(it.items, lv + 1, path + i + '/') : '')).join('');
+  return head + '<div class="olist">' + walk(o, 0, '') + '</div>';
+}
+async function pdfOlGo(path) {
+  let items = pdfSheet.outline, it;
+  for (const seg of path.split('/')) { it = items[+seg]; items = it && it.items || []; }
+  if (!it || !it.dest) return;
+  try { const dest = typeof it.dest === 'string' ? await pdfSheet.doc.getDestination(it.dest) : it.dest; const idx = await pdfSheet.doc.getPageIndex(dest[0]); pdfGoPage(idx + 1); } catch (e) {}
+}
+pbody.addEventListener('click', e => { const b = e.target.closest('.oli'); if (b && pdfSheet) { pdfOlGo(b.dataset.ol); if (matchMedia('(orientation:portrait)').matches) openPanel(null); } });
+pbody.addEventListener('submit', e => { if (e.target.id === 'pdfJump') { e.preventDefault(); const n = +e.target.querySelector('input').value; if (n >= 1) pdfGoPage(Math.min(n, pdfSheet.pages.length)); } });
+// schermo intero: via la barra in alto (e a tutto schermo del sistema dove l'iPad lo permette)
+function setFull(v) {
+  document.body.classList.toggle('fullsheet', v);
+  try { if (v && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!v && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  requestAnimationFrame(resize);
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('fullsheet')) { document.body.classList.remove('fullsheet'); requestAnimationFrame(resize); } });
+$('#bPdfIdx').onclick = () => openPanel('pdfidx');
+$('#bPdfFull').onclick = () => { setFull(true); toast('Schermo intero: tocca «Esci» in alto per tornare'); };
+$('#fullOut').onclick = () => setFull(false);
+$('#bPdfClose').onclick = closePdfSheet;
 
 // ---------- avvio ----------
 function parseHash() {
