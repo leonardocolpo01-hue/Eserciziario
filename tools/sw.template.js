@@ -10,7 +10,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('quaderno-') && k !== CORE && k !== DATA && k !== 'quaderno-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('quaderno-') && k !== CORE && k !== DATA && k !== 'quaderno-fonts' && k !== 'quaderno-pdfjs').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
@@ -20,6 +20,10 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return;
+  if (u.pathname.includes('/pdfjs/')) {   // visualizzatore PDF: scaricato la prima volta che apri un PDF, poi resta offline
+    e.respondWith(caches.open('quaderno-pdfjs').then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; }))));
+    return;
+  }
   const isData = u.pathname.includes('/materie/');
   if (!isData) {   // app: prima la cache della versione
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req)).catch(() => caches.match('index.html')));
