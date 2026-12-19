@@ -2643,13 +2643,14 @@ async function pdfCourseDl(pw) {
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
       const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: C.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
       let plain;
-      try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, buf.subarray(33)); } catch (e) { throw new Error('password'); }
+      try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, buf.slice(33)); } catch (e) { throw new Error('password'); }   // copia vera: alcuni Safari sbagliano con le viste
       ls.set('pdfPw', pw);
       await pdfStore.put({id: 'c' + hashStr(MAT + c.f), mat: MAT, src: c.f, name: c.name, size: plain.byteLength, added: Date.now() - i, blob: new Blob([plain], {type: 'application/pdf'})});
     }
     toastSt('PDF del corso pronti, anche offline'); pdfList();
   } catch (e) {
-    prog(e.message === 'password' ? 'Password sbagliata: riprova.' : e.message === 'rete' ? 'Download non riuscito: serve la connessione.' : 'Qualcosa è andato storto: riprova.');
+    if (e.message === 'password') { ls.set('pdfPw', ''); const i = $('#pdfPw'); if (i) { i.value = ''; i.focus(); } }
+    prog(e.message === 'password' ? 'Password sbagliata: incollala di nuovo nel campo vuoto.' : e.message === 'rete' ? 'Download non riuscito: serve la connessione.' : 'Qualcosa è andato storto: riprova.');
     if (btn) btn.disabled = false;
   }
 }
@@ -2689,7 +2690,7 @@ async function pdfList() {
   if (missing.length) {
     PV.course = {iter: course.iter, files: missing};
     h += `<div class="pdfcourse"><b>PDF del corso pronti da scaricare</b>${missing.map(c => `<span>· ${esc(c.name)} (${fmtSize(c.size)})</span>`).join('')}
-      <form id="pdfUnlock"><input type="password" id="pdfPw" placeholder="Password" autocomplete="current-password" value="${esc(ls.get('pdfPw', '') || '')}"><button class="fcbtn" type="submit">Scarica e sblocca</button></form>
+      <form id="pdfUnlock"><input type="text" id="pdfPw" placeholder="Incolla qui la password" value="${esc(ls.get('pdfPw', '') || '')}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="fcbtn" type="submit">Scarica e sblocca</button></form>
       <div id="pdfProg" class="note"></div></div>`;
   }
   if (!all.length && !missing.length) h += '<p class="note" style="margin-top:24px">Ancora nessun PDF. Carica la dispensa, le slide delle lezioni o gli appunti.</p>';
@@ -2806,7 +2807,8 @@ stView.addEventListener('click', async e => {
   else if (a === 'fit') pdfZoom(1);
   else if (a === 'pg') { const v = prompt('Vai alla pagina (1–' + PV.doc.numPages + ')', PV.cur); const n = parseInt(v, 10); if (n >= 1 && n <= PV.doc.numPages) pdfGo(n); }
 });
-stView.addEventListener('submit', e => { if (e.target.id === 'pdfUnlock') { e.preventDefault(); const pw = $('#pdfPw').value.trim(); if (pw) pdfCourseDl(pw); } });
+const normPw = v => String(v).normalize('NFKC').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\s\u200b-\u200d\ufeff`'"«»]/g, '').toLowerCase();   // trattini «tipografici», spazi, apici copiati per sbaglio
+stView.addEventListener('submit', e => { if (e.target.id === 'pdfUnlock') { e.preventDefault(); const pw = normPw($('#pdfPw').value); if (pw) pdfCourseDl(pw); } });
 stView.addEventListener('change', e => { if (e.target.id === 'pdfIn' && e.target.files.length) pdfAddFiles([...e.target.files]); });
 function pdfNavHtml() {
   if (!PV.doc) return '';
