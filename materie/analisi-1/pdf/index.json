@@ -1,10 +1,18 @@
 {
+ "v": 2,
  "iter": 200000,
+ "salt": "iAC2O0MV6H5QG/iwAXJuKQ==",
+ "check": {
+  "iv": "GsDeUMtI/MlqRz6D",
+  "ct": "AqFpwvibcxvhdj+H7TE4DClz6xDxdDds+ABV"
+ },
+ "chunk": 1048576,
  "files": [
   {
    "f": "dispensa-analisi1.pdf.enc",
    "name": "Dispensa di Analisi Matematica 1 (Léna, 2025-26)",
-   "size": 4239463
+   "size": 4239463,
+   "esize": 4239556
   }
  ]
 }

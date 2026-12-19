@@ -1,10 +1,18 @@
 {
+ "v": 2,
  "iter": 200000,
+ "salt": "IlRzZtmBUbh+oqMAVu3SMQ==",
+ "check": {
+  "iv": "Zv7pyZJ2yF2grUGz",
+  "ct": "3rHKN+UgTVHRTx/qe1lUBo7EwqOTrtP4k4Df"
+ },
+ "chunk": 1048576,
  "files": [
   {
    "f": "slide-leghe-metalliche.pdf.enc",
    "name": "Leghe metalliche: slide del corso (Timelli)",
-   "size": 17931122
+   "size": 17931122,
+   "esize": 17931423
   }
  ]
 }

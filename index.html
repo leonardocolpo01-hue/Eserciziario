@@ -2630,27 +2630,34 @@ async function pdfCourseDl(pw) {
   const C = PV.course; if (!C) return;
   const prog = t => { const e = $('#pdfProg'); if (e) e.textContent = t; };
   const btn = $('#pdfUnlock button'); if (btn) btn.disabled = true;
+  const u8 = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
   try {
+    prog('Controllo la password…');
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: u8(C.salt), iterations: C.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    try { await crypto.subtle.decrypt({name: 'AES-GCM', iv: u8(C.check.iv)}, key, u8(C.check.ct)); } catch (e) { throw new Error('password'); }   // campione: dice con certezza se la password è giusta
+    ls.set('pdfPw', pw);
     for (const [i, c] of C.files.entries()) {
       prog(`Scarico ${i + 1}/${C.files.length}: ${c.name}…`);
-      const r = await fetch('materie/' + MAT + '/pdf/' + c.f, {cache: 'no-store'}); if (!r.ok) throw new Error('rete');
-      const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
-      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) prog(`Scarico ${i + 1}/${C.files.length}: ${c.name} · ${Math.round(got / total * 100)}%`); }
+      const r = await fetch('materie/' + MAT + '/pdf/' + c.f + '?v=' + c.esize, {cache: 'no-store'}); if (!r.ok) throw new Error('rete');
+      const rd = r.body.getReader(), parts = []; let got = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; prog(`Scarico ${i + 1}/${C.files.length}: ${c.name} · ${Math.min(100, Math.round(got / c.esize * 100))}%`); }
+      if (got !== c.esize) throw new Error(`scaricati ${got} byte su ${c.esize}`);
       const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
-      if (String.fromCharCode(...buf.slice(0, 5)) !== 'QPDF1') throw new Error('formato');
-      prog(`Sblocco ${c.name}…`);
-      const salt = buf.slice(5, 21), iv = buf.slice(21, 33);
-      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-      const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: C.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-      let plain;
-      try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, buf.slice(33)); } catch (e) { throw new Error('password'); }   // copia vera: alcuni Safari sbagliano con le viste
-      ls.set('pdfPw', pw);
-      await pdfStore.put({id: 'c' + hashStr(MAT + c.f), mat: MAT, src: c.f, name: c.name, size: plain.byteLength, added: Date.now() - i, blob: new Blob([plain], {type: 'application/pdf'})});
+      if (String.fromCharCode(...buf.slice(0, 5)) !== 'QPDF2') throw new Error('file di una versione vecchia: riprova tra qualche minuto');
+      const pre = buf.slice(5, 13), n = C.chunk + 16, out = [];
+      for (let k = 0, at = 13; at < got; k++, at += n) {   // a pezzi da 1 MB: Safari regge meglio
+        const iv = new Uint8Array(12); iv.set(pre); new DataView(iv.buffer).setUint32(8, k);
+        try { out.push(new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, buf.slice(at, Math.min(got, at + n))))); }
+        catch (e) { throw new Error(`decifratura non riuscita al pezzo ${k + 1}`); }
+        if (k % 3 === 0) prog(`Sblocco ${c.name} · ${Math.round(at / got * 100)}%`);
+      }
+      await pdfStore.put({id: 'c' + hashStr(MAT + c.f), mat: MAT, src: c.f, name: c.name, size: c.size, added: Date.now() - i, blob: new Blob(out, {type: 'application/pdf'})});
     }
     toastSt('PDF del corso pronti, anche offline'); pdfList();
   } catch (e) {
-    if (e.message === 'password') { ls.set('pdfPw', ''); const i = $('#pdfPw'); if (i) { i.value = ''; i.focus(); } }
-    prog(e.message === 'password' ? 'Password sbagliata: incollala di nuovo nel campo vuoto.' : e.message === 'rete' ? 'Download non riuscito: serve la connessione.' : 'Qualcosa è andato storto: riprova.');
+    if (e.message === 'password') { ls.set('pdfPw', ''); const inp = $('#pdfPw'); if (inp) { inp.value = ''; inp.focus(); } }
+    prog(e.message === 'password' ? 'Password sbagliata: scrivila di nuovo.' : e.message === 'rete' ? 'Download non riuscito: serve la connessione.' : 'Non riuscito (' + e.message + '). Mandami questo messaggio.');
     if (btn) btn.disabled = false;
   }
 }
@@ -2688,7 +2695,7 @@ async function pdfList() {
   const have = new Set((await pdfStore.list()).map(f => f.src).filter(Boolean));
   const missing = course ? course.files.filter(c => !all.some(f => f.src === c.f)) : [];
   if (missing.length) {
-    PV.course = {iter: course.iter, files: missing};
+    PV.course = {iter: course.iter, salt: course.salt, check: course.check, chunk: course.chunk, files: missing};
     h += `<div class="pdfcourse"><b>PDF del corso pronti da scaricare</b>${missing.map(c => `<span>· ${esc(c.name)} (${fmtSize(c.size)})</span>`).join('')}
       <form id="pdfUnlock"><input type="text" id="pdfPw" placeholder="Incolla qui la password" value="${esc(ls.get('pdfPw', '') || '')}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="fcbtn" type="submit">Scarica e sblocca</button></form>
       <div id="pdfProg" class="note"></div></div>`;
