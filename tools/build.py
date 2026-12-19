@@ -624,7 +624,7 @@ def main():
         hh = hashlib.md5()
         for f in [os.path.join(TOOLS, 'build.py'), os.path.join(TOOLS, 'render.js')] + sorted(
                 q for q in glob.glob(os.path.join(mdir, '**', '*'), recursive=True)
-                if os.path.isfile(q) and os.sep + 'data' + os.sep not in q[len(mdir):] and os.path.basename(q) != 'schede.txt'):   # le schede si leggono così come sono
+                if os.path.isfile(q) and os.sep + 'data' + os.sep not in q[len(mdir):] and os.path.basename(q) != 'schede.txt' and os.sep + 'pdf' + os.sep not in q[len(mdir):]):   # le schede si leggono così come sono
             hh.update(os.path.relpath(f, ROOT).encode()); hh.update(open(f, 'rb').read())
         stamp, prev = hh.hexdigest(), os.path.join(out, '.impronta')
         if os.path.isfile(prev) and open(prev).read().strip() == stamp and os.path.isfile(os.path.join(out, 'index.json')):

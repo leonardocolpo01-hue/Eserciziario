@@ -368,6 +368,10 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 #study .pvp{position:relative;background:#fff;box-shadow:0 2px 10px #0002;flex:none}
 #study .pvp canvas{position:absolute;inset:0;width:100%;height:100%}
 #study .pvp span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#aab;font-size:22px;font-weight:700}
+#study .pdfcourse{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue2);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:4px}
+#study .pdfcourse b{font-size:16px}#study .pdfcourse span{font-size:14px;color:var(--mute)}
+#study .pdfcourse form{display:flex;gap:8px;margin-top:8px;align-items:center}#study .pdfcourse input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+#study .pdfcourse .fcbtn{width:auto;padding:0 16px;margin:0;min-height:46px}#study .pdfcourse .fcbtn:disabled{opacity:.5}
 #stToast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:#141a24;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
 #stToast.on{opacity:1}
 /* richiami */
@@ -2615,6 +2619,33 @@ loadKatex().then(() => { if (strokes.some(s => s.k === 'txt')) render(); });
 txReady = true;
 
 // ---------- I miei PDF: caricati dall'iPad, salvati solo sul dispositivo, letti con pdf.js ----------
+async function pdfCourseDl(pw) {
+  const C = PV.course; if (!C) return;
+  const prog = t => { const e = $('#pdfProg'); if (e) e.textContent = t; };
+  const btn = $('#pdfUnlock button'); if (btn) btn.disabled = true;
+  try {
+    for (const [i, c] of C.files.entries()) {
+      prog(`Scarico ${i + 1}/${C.files.length}: ${c.name}…`);
+      const r = await fetch('materie/' + MAT + '/pdf/' + c.f, {cache: 'no-store'}); if (!r.ok) throw new Error('rete');
+      const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) prog(`Scarico ${i + 1}/${C.files.length}: ${c.name} · ${Math.round(got / total * 100)}%`); }
+      const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+      if (String.fromCharCode(...buf.slice(0, 5)) !== 'QPDF1') throw new Error('formato');
+      prog(`Sblocco ${c.name}…`);
+      const salt = buf.slice(5, 21), iv = buf.slice(21, 33);
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: C.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+      let plain;
+      try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, buf.subarray(33)); } catch (e) { throw new Error('password'); }
+      ls.set('pdfPw', pw);
+      await pdfStore.put({id: 'c' + hashStr(MAT + c.f), mat: MAT, src: c.f, name: c.name, size: plain.byteLength, added: Date.now() - i, blob: new Blob([plain], {type: 'application/pdf'})});
+    }
+    toastSt('PDF del corso pronti, anche offline'); pdfList();
+  } catch (e) {
+    prog(e.message === 'password' ? 'Password sbagliata: riprova.' : e.message === 'rete' ? 'Download non riuscito: serve la connessione.' : 'Qualcosa è andato storto: riprova.');
+    if (btn) btn.disabled = false;
+  }
+}
 const pdfStore = (() => {
   let p;
   try { p = new Promise((res, rej) => { const r = indexedDB.open('quaderno-pdf', 1);
@@ -2623,7 +2654,7 @@ const pdfStore = (() => {
   p.catch(() => {});
   const tx = (mode, fn) => p.then(db => new Promise((res, rej) => { const t = db.transaction('files', mode), st = t.objectStore('files'); const out = fn(st); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }));
   return {
-    list: () => p.then(db => new Promise(res => { const out = []; const q = db.transaction('files').objectStore('files').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { const v = c.value; out.push({id: v.id, mat: v.mat, name: v.name, size: v.size, added: v.added, pages: v.pages}); c.continue(); } else res(out); }; q.onerror = () => res(out); })).catch(() => []),
+    list: () => p.then(db => new Promise(res => { const out = []; const q = db.transaction('files').objectStore('files').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { const v = c.value; out.push({id: v.id, mat: v.mat, name: v.name, size: v.size, added: v.added, pages: v.pages, src: v.src}); c.continue(); } else res(out); }; q.onerror = () => res(out); })).catch(() => []),
     get: id => tx('readonly', st => st.get(id)),
     put: v => tx('readwrite', st => st.put(v)),
     del: id => tx('readwrite', st => st.delete(id)),
@@ -2642,8 +2673,19 @@ async function pdfList() {
   if (ST.tab !== 'pdf') return;
   stNavRender();
   let h = `<div class="fc"><button class="fcbtn" id="pdfAdd">Carica un PDF dall'iPad</button>
-    <p class="note">I PDF restano solo su questo dispositivo (non vanno sul sito né su GitHub) e si aprono anche senza connessione. Vanno con la materia aperta: ${esc(MATNAME)}.</p>`;
-  if (!all.length) h += '<p class="note" style="margin-top:24px">Ancora nessun PDF. Carica la dispensa, le slide delle lezioni o gli appunti.</p>';
+    <p class="note">I PDF che carichi restano solo su questo dispositivo (non vanno sul sito né su GitHub) e si aprono anche senza connessione. Vanno con la materia aperta: ${esc(MATNAME)}.</p>`;
+  // PDF del corso messi sul sito cifrati: si sbloccano una volta con la password e poi restano sul dispositivo
+  let course = null; try { const r = await fetch('materie/' + MAT + '/pdf/index.json', {cache: 'no-cache'}); if (r.ok) course = await r.json(); } catch (e) {}
+  if (ST.tab !== 'pdf') return;
+  const have = new Set((await pdfStore.list()).map(f => f.src).filter(Boolean));
+  const missing = course ? course.files.filter(c => !all.some(f => f.src === c.f)) : [];
+  if (missing.length) {
+    PV.course = {iter: course.iter, files: missing};
+    h += `<div class="pdfcourse"><b>PDF del corso pronti da scaricare</b>${missing.map(c => `<span>· ${esc(c.name)} (${fmtSize(c.size)})</span>`).join('')}
+      <form id="pdfUnlock"><input type="password" id="pdfPw" placeholder="Password" autocomplete="current-password" value="${esc(ls.get('pdfPw', '') || '')}"><button class="fcbtn" type="submit">Scarica e sblocca</button></form>
+      <div id="pdfProg" class="note"></div></div>`;
+  }
+  if (!all.length && !missing.length) h += '<p class="note" style="margin-top:24px">Ancora nessun PDF. Carica la dispensa, le slide delle lezioni o gli appunti.</p>';
   for (const f of all) {
     const pos = ls.get('pdfPos:' + f.id, null);
     h += `<div class="deck pdfi"><button class="dt" data-pdf="${f.id}"><b>${esc(f.name)}</b><span>${f.pages ? f.pages + ' pagine · ' : ''}${fmtSize(f.size)}${pos && pos.p > 1 ? ' · eri a pagina ' + pos.p : ''}</span></button>
@@ -2757,6 +2799,7 @@ stView.addEventListener('click', async e => {
   else if (a === 'fit') pdfZoom(1);
   else if (a === 'pg') { const v = prompt('Vai alla pagina (1–' + PV.doc.numPages + ')', PV.cur); const n = parseInt(v, 10); if (n >= 1 && n <= PV.doc.numPages) pdfGo(n); }
 });
+stView.addEventListener('submit', e => { if (e.target.id === 'pdfUnlock') { e.preventDefault(); const pw = $('#pdfPw').value.trim(); if (pw) pdfCourseDl(pw); } });
 stView.addEventListener('change', e => { if (e.target.id === 'pdfIn' && e.target.files.length) pdfAddFiles([...e.target.files]); });
 function pdfNavHtml() {
   if (!PV.doc) return '';

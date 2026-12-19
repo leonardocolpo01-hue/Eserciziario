@@ -24,6 +24,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open('quaderno-pdfjs').then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; }))));
     return;
   }
+  if (u.pathname.endsWith('.enc')) return;   // PDF cifrati: si scaricano una volta e l'app li tiene già, inutile duplicarli in cache
   const isData = u.pathname.includes('/materie/');
   if (!isData) {   // app: prima la cache della versione
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req)).catch(() => caches.match('index.html')));
