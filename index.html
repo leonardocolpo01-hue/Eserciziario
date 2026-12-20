@@ -1009,6 +1009,120 @@ function recognize(p) {
   const z = sm[sm.length - 1]; fine.push(z[0], z[1], z[2] ?? .5);
   return {name: 'Curva', kind: 'curve', p: fine};
 }
+// ---------- evidenziatore intelligente: frase → barra dritta, scarabocchio → blocco pieno, giro attorno → rettangolo/ellisse puliti ----------
+// sui PDF la forma si aggancia alle parole vere della pagina (posizioni del testo lette da pdf.js)
+function hlGuess(s) {
+  const a = ptsOf(s.p); if (a.length < 4) return null;
+  const L = plen(a); if (L < 10) return null;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const q of a) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+  const w = x1 - x0, h = y1 - y0, diag = Math.hypot(w, h) || 1, th = bw(s);
+  const r = resample(a, 64), S = r[0], E = r[r.length - 1], chord = Math.hypot(E[0] - S[0], E[1] - S[1]);
+  // 1) frase: tratto quasi dritto
+  let md = 0; for (const q of r) md = Math.max(md, segDist(q, S, E));
+  if (chord > 0.8 * L && md < Math.max(th * 0.9, 0.09 * chord)) {
+    const ang = Math.atan2(E[1] - S[1], E[0] - S[0]), hz = Math.min(Math.abs(ang), Math.PI - Math.abs(ang)) < 0.26;
+    if (hz) { let ym = 0; for (const q of r) ym += q[1]; ym /= r.length; return {kind: 'line', x0, x1, y: ym, bb: [x0, y0, x1, y1]}; }
+    const [ex, ey] = snapAngle(S[0], S[1], E[0], E[1]); return {kind: 'seg', v: [[S[0], S[1]], [ex, ey]]};
+  }
+  // scarabocchio avanti e indietro sopra un blocco di testo
+  let rev = 0, dir = 0, run = 0;
+  for (let i = 1; i < r.length; i++) { const dx = r[i][0] - r[i-1][0]; if (Math.abs(dx) < 0.3) continue; const sg = Math.sign(dx);
+    if (sg !== dir) { if (dir && run > 0.3 * w) rev++; dir = sg; run = 0; } run += Math.abs(dx); }
+  const block = h > th * 1.1 && w > th * 1.5;
+  if (rev >= 3 && block) return {kind: 'block', bb: [x0, y0, x1, y1]};
+  // 2) giro chiuso attorno a qualcosa
+  if (chord < Math.max(th * 2.5, 0.3 * diag) && L > 1.6 * diag && w > th && h > th * 0.8) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = w / 2, ry = h / 2;
+    let eE = 0, eR = 0;
+    for (const q of r) { eE += Math.abs(Math.hypot((q[0] - cx) / rx, (q[1] - cy) / ry) - 1);
+      eR += Math.min(Math.abs(q[0] - x0) / w, Math.abs(q[0] - x1) / w, Math.abs(q[1] - y0) / h, Math.abs(q[1] - y1) / h) * 2; }
+    return {kind: eR < eE * 0.8 ? 'rect' : 'ell', bb: [x0, y0, x1, y1]};
+  }
+  if (rev >= 2 && block) return {kind: 'block', bb: [x0, y0, x1, y1]};
+  return null;
+}
+async function pdfWords(i) {   // parole della pagina i in coordinate del foglio: [x0, y0, x1, y1]
+  const P = pdfSheet; if (!P) return [];
+  P.words = P.words || new Map(); if (P.words.has(i)) return P.words.get(i);
+  const out = [];
+  try {
+    const pg = await P.doc.getPage(i + 1), vp = pg.getViewport({scale: 1}), k = 1000 / vp.width, top = P.pages[i].y, tc = await pg.getTextContent();
+    const U = (await pdfLib).Util;
+    const mc = document.createElement('canvas').getContext('2d'); mc.font = '100px Helvetica, Arial, sans-serif';
+    for (const it of tc.items) {
+      if (!it.str || !it.str.trim()) continue;
+      const t = U.transform(vp.transform, it.transform), fh = Math.hypot(t[2], t[3]); if (Math.abs(t[1]) > Math.abs(t[0]) * 0.2) continue;   // solo testo orizzontale
+      const bx = t[4], by = t[5], W = it.width * (vp.scale || 1), tot = mc.measureText(it.str).width || 1;
+      const yA = top + (by - fh * 0.82) * k, yB = top + (by + fh * 0.22) * k;
+      // divido la riga in parole, con larghezze proporzionali a come sono disegnate
+      const re = /\S+/g; let m;
+      while ((m = re.exec(it.str))) { const a = mc.measureText(it.str.slice(0, m.index)).width / tot, b = mc.measureText(it.str.slice(0, m.index + m[0].length)).width / tot;
+        out.push([(bx + W * a) * k, yA, (bx + W * b) * k, yB]); }
+    }
+  } catch (e) {}
+  P.words.set(i, out); return out;
+}
+function hlPageAt(y) { const P = pdfSheet; if (!P) return -1; for (let i = 0; i < P.pages.length; i++) if (y >= P.pages[i].y && y <= P.pages[i].y + P.pages[i].h) return i; return -1; }
+function hlSpiral(cx, cy, rx, ry, th, ell) {   // forma piena: anelli concentrici dall'esterno verso il centro, un solo tratto (bordo pulito, nessuna zona più scura)
+  const r = th / 2, st = th * 0.75, v = [];
+  rx = Math.max(rx, r + 0.1); ry = Math.max(ry, r + 0.1);
+  for (let k = 0; ; k++) {
+    const ax = rx - r - k * st, ay = ry - r - k * st;
+    if (ay <= 0.5 || ax <= 0.5) { const L = Math.max(0.1, rx - r - Math.max(0, k * st - (ry - r))); v.push([cx - Math.max(0.1, ax + Math.max(0, -ay)), cy], [cx + Math.max(0.1, ax + Math.max(0, -ay)), cy]); break; }
+    if (ell) for (let i = 0; i <= 64; i++) { const t = Math.PI + i / 64 * Math.PI * 2; v.push([cx + ax * Math.cos(t), cy + ay * Math.sin(t)]); } if (ell) for (let i = 1; i <= 4; i++) { const t = Math.PI + i / 64 * Math.PI * 2; v.push([cx + ax * Math.cos(t), cy + ay * Math.sin(t)]); }
+    else { const rr = Math.min(th * 0.5, ax, ay), arc = (ox, oy, a0) => { for (let i = 0; i <= 6; i++) { const t = a0 + i / 6 * Math.PI / 2; v.push([ox + rr * Math.cos(t), oy + rr * Math.sin(t)]); } };
+      v.push([cx, cy - ay]); arc(cx + ax - rr, cy - ay + rr, -Math.PI / 2); arc(cx + ax - rr, cy + ay - rr, 0); arc(cx - ax + rr, cy + ay - rr, Math.PI / 2); arc(cx - ax + rr, cy - ay + rr, Math.PI); v.push([cx, cy - ay], [Math.min(cx + th * 1.2, cx + ax - rr), cy - ay]); }
+  }
+  return v;
+}
+const hlBlock = (x0, y0, x1, y1, th) => hlSpiral((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, th, false);
+const hlEll = (cx, cy, rx, ry, th) => hlSpiral(cx, cy, rx, ry, th, true);
+function hlApply(s, g, w) {
+  if (w) s.w = w;
+  s.g = g; s.sn = true; s.sp = false; s.p = genShape(g); s.path = null; bbox(s);
+}
+function hlSmart(s) {
+  const G = hlGuess(s); if (!G) return false;
+  const th = bw(s), pad = th * 0.35;
+  const geo = () => {   // forma pulita senza testo sotto
+    if (G.kind === 'line') hlApply(s, {k: 'line', v: [[G.x0, G.y], [G.x1, G.y]]});
+    else if (G.kind === 'seg') hlApply(s, {k: 'line', v: G.v});
+    else if (G.kind === 'block') { const [a, b, c, d] = G.bb; hlApply(s, {k: 'poly', v: hlBlock(a - th / 2, b - th / 2, c + th / 2, d + th / 2, th)}); }
+    else if (G.kind === 'rect') { const [a, b, c, d] = G.bb; hlApply(s, {k: 'poly', v: hlBlock(a, b, c, d, th)}); }
+    else { const [a, b, c, d] = G.bb; hlApply(s, {k: 'poly', v: hlEll((a + c) / 2, (b + d) / 2, (c - a) / 2, (d - b) / 2, th)}); }
+  };
+  geo();
+  if (!pdfSheet || G.kind === 'seg') return G;
+  const bb = G.bb, pi = hlPageAt((bb[1] + bb[3]) / 2); if (pi < 0) return G;
+  pdfWords(pi).then(words => {
+    if (!words.length || !strokes.includes(s)) return;
+    let hit = null;
+    if (G.kind === 'line') {   // parole attraversate dalla barra: stessa riga, sovrapposte in orizzontale
+      const cand = words.filter(q => G.y > q[1] - th * 0.35 && G.y < q[3] + th * 0.35 && q[2] > G.x0 && q[0] < G.x1 && (Math.min(q[2], G.x1) - Math.max(q[0], G.x0)) > 0.35 * (q[2] - q[0]));
+      if (!cand.length) return;
+      // tengo la riga più vicina al centro della barra
+      const lc = q => (q[1] + q[3]) / 2; cand.sort((a, b) => Math.abs(lc(a) - G.y) - Math.abs(lc(b) - G.y));
+      const ref = lc(cand[0]), row = cand.filter(q => Math.abs(lc(q) - ref) < (cand[0][3] - cand[0][1]) * 0.5);
+      hit = row.reduce((a, q) => [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])], [1e9, 1e9, -1e9, -1e9]);
+      const H = hit[3] - hit[1], ext = H * 0.12;
+      hlApply(s, {k: 'line', v: [[hit[0] + H * 0.5 - ext, (hit[1] + hit[3]) / 2], [hit[2] - H * 0.5 + ext, (hit[1] + hit[3]) / 2]]}, H * 1.08 / BR.hl.k);
+    } else {   // blocco o contorno: tutte le parole con il centro dentro la zona disegnata
+      const m = G.kind === 'block' ? th * 0.4 : 0, ex = (bb[0] + bb[2]) / 2, ey = (bb[1] + bb[3]) / 2, erx = (bb[2] - bb[0]) / 2, ery = (bb[3] - bb[1]) / 2;
+      const inn = words.filter(q => { const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2;
+        if (G.kind === 'ell') return Math.hypot((cx - ex) / erx, (cy - ey) / ery) < 0.92;   // dentro l'ellisse disegnata, non solo nel suo riquadro
+        if (G.kind === 'rect') return cx > bb[0] && cx < bb[2] && cy > bb[1] + 0.12 * (bb[3] - bb[1]) && cy < bb[3] - 0.12 * (bb[3] - bb[1]);
+        return cx > bb[0] - m && cx < bb[2] + m && cy > bb[1] - m && cy < bb[3] + m; });
+      if (!inn.length) return;
+      hit = inn.reduce((a, q) => [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])], [1e9, 1e9, -1e9, -1e9]);
+      if (G.kind === 'block') hlApply(s, {k: 'poly', v: hlBlock(hit[0] - pad * 0.5, hit[1] - pad * 0.3, hit[2] + pad * 0.5, hit[3] + pad * 0.3, th)});
+      else if (G.kind === 'rect') hlApply(s, {k: 'poly', v: hlBlock(hit[0] - pad, hit[1] - pad * 0.6, hit[2] + pad, hit[3] + pad * 0.6, th)});
+      else { const cx = (hit[0] + hit[2]) / 2, cy = (hit[1] + hit[3]) / 2; hlApply(s, {k: 'poly', v: hlEll(cx, cy, (hit[2] - hit[0]) / 2 * 1.12 + pad, (hit[3] - hit[1]) / 2 * 1.35 + pad, th)}); }
+    }
+    render(); changed();
+  });
+  return G;
+}
 let holdT = 0, holdAt = null;
 function holdCheck(x, y) {
   if (!shapesOn || !drawing || drawing.t === 'hl' || drawing.snap) return;
@@ -1499,6 +1613,7 @@ function endPointer(e) {
     if (!s.snap && s.raw) rebuildLive(s, true);   // levigo anche l'ultimo pezzo: il tratto finisce esattamente dove hai alzato il pennino
     for (const k of ['snap', 'anchor', 'sx', 'sy', 'spr', 'rx', 'ry', 'pred', 'lt', 'et', 'dx', 'dy', 'raw', 'cum', 'sm', 'fin']) delete s[k];
     bbox(s); strokes.push(s); clearOv();
+    if (s.t === 'hl' && shapesOn && !s.sn) { const G = hlSmart(s); if (G) toast({line: 'Evidenziato', seg: 'Linea dritta', block: 'Blocco evidenziato', rect: 'Riquadro pieno', ell: 'Ellisse piena'}[G.kind]); }
     setT(ctx); drawStroke(ctx, s);
     $('#empty').style.display = 'none';
     pushUndo({t: 'add', s}); changed();
@@ -1762,7 +1877,7 @@ function settingsUI() {
       <p class="hint">Sul foglio nero l'inchiostro nero diventa bianco e gli altri colori si schiariscono. Cambia solo come lo vedi.</p>
       <h4>Righe</h4><div class="tiles">${papers}</div>
       <h4>Scrittura</h4>
-      <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati.</p></div>${tg('shapes', shapesOn)}</div>
+      <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati. L'evidenziatore si pulisce da solo: barra dritta sulla frase, blocco pieno se scarabocchi, riquadro o ellisse pieni se giri attorno a una formula (sui PDF si aggancia alle parole).</p></div>${tg('shapes', shapesOn)}</div>
       <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
       <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto viene morbido. Sotto la punta il tratto resta quello vero, quindi non c'è ritardo: la levigatura si applica alla parte appena scritta.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
