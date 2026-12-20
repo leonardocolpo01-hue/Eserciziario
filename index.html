@@ -84,7 +84,31 @@ body.fullsheet #bar{display:none}body.fullsheet #app{grid-template-rows:1fr}
 .pdfidxh{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.pdfidxh b{font-size:16px}
 .pdfidxh form{display:flex;gap:6px}.pdfidxh input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink)}
 .pdfidxh button{height:40px;padding:0 14px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700}
-.olist{display:flex;flex-direction:column}.oli{text-align:left;padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.3}.oli:active{background:var(--soft)}
+body:not(.pdffromstudy) #bPdfBack{display:none!important}
+#pscrub{display:none;position:absolute;z-index:3;right:0;top:70px;bottom:110px;width:44px;touch-action:none}
+body.pdfmode #pscrub{display:block}
+#pscrub::before{content:"";position:absolute;right:8px;top:22px;bottom:22px;width:4px;border-radius:2px;background:#8a93a333}
+#pscrubT{position:absolute;right:2px;top:0;min-width:40px;height:44px;border-radius:14px;background:#141a24b3;color:#fff;font:700 13px/44px system-ui;text-align:center;padding:0 6px;box-shadow:0 2px 10px #0003;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#pscrub.on #pscrubT{background:var(--blue)}
+#pscrubTip{display:none;position:absolute;right:52px;max-width:min(420px,60vw);background:#141a24f0;color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;box-shadow:0 6px 20px #0004;pointer-events:none}
+#pscrubTip b{font-size:20px}#pscrubTip span{display:block;opacity:.8;margin-top:2px}
+#pscrub.on #pscrubTip{display:block}
+.pxtabs{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}.pxtabs button{flex:1;height:34px;border-radius:8px;font-weight:700;background:none!important;color:var(--mute)!important}.pxtabs button[aria-selected=true]{background:var(--card)!important;color:var(--blue2)!important;box-shadow:0 1px 4px #0002}
+body.pdfmode #bStudy,body.pdfmode #sync{display:none!important}
+@media (max-width:1300px){body.pdfmode #bar .pdfonly span{display:none}}
+#pdfFind{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+.olist{display:flex;flex-direction:column;gap:2px}
+.och{border-radius:10px}.och.here{background:color-mix(in srgb,var(--blue2) 8%,transparent)}
+.och summary{display:flex;gap:8px;align-items:baseline;padding:10px 8px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;border-radius:10px}
+.och summary::-webkit-details-marker{display:none}.och summary::before{content:"›";display:inline-block;width:12px;transition:transform .15s;color:var(--mute)}.och[open] summary::before{transform:rotate(90deg)}
+.och summary span,.oli span{flex:1}.och summary i,.oli i{font-style:normal;font-size:12.5px;color:var(--mute);font-weight:600}
+.oli{display:flex;gap:8px;align-items:baseline;text-align:left;padding:7px 8px;border-radius:8px;font-size:14.5px;line-height:1.3;width:100%}
+.oli.lv0,.oli.lv1{color:var(--ink)}.oli.lv1{padding-left:28px}.oli.lv2{padding-left:44px;font-size:13.5px;color:var(--mute)}.oli:active{background:var(--soft)}.oli.cur{background:var(--blue);color:#fff}.oli.cur i{color:#fffc}
+.ostd{margin:0 0 4px 28px;font-size:13px;font-weight:700;color:var(--blue2);padding:4px 0}
+.pthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;padding-bottom:20px}
+.pth{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute)}.pth div{width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}.pth canvas{width:100%;height:100%;display:block}
+.pth.cur div{outline:3px solid var(--blue2)}.pth.cur span{color:var(--blue2);font-weight:800}
+#study .cplink{display:inline-flex;align-items:center;gap:4px;margin:-4px 0 10px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue2) 12%,transparent);color:var(--blue2);font-weight:700;font-size:13.5px}
 #zbadge #zMin{padding:0;width:34px}#zbadge #zMin svg{width:18px;height:18px}
 #zbadge.min{padding:2px}#zbadge.min>:not(#zMin){display:none}#zbadge.min #zMin{width:34px;height:34px}
 body.focus #work{grid-template-rows:1fr}
@@ -404,6 +428,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
     <div class="grow"></div>
     <span id="sync" class="hide-s"></span>
     <button class="bb" id="bStudy" aria-label="Studio: dispense e schede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/></svg><span class="hide-s">Studio</span></button>
+    <button class="bb pdfonly" id="bPdfBack" aria-label="Torna allo Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Studio</span></button>
     <button class="bb pdfonly" id="bPdfIdx" aria-label="Indice del PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span class="hide-s">Indice</span></button>
     <button class="bb pdfonly" id="bPdfFull" aria-label="Schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="hide-s">Schermo intero</span></button>
     <button class="bb pdfonly" id="bPdfClose" aria-label="Chiudi il PDF e torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="hide-s">Chiudi PDF</span></button>
@@ -427,6 +452,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <canvas id="cv"></canvas><div id="txl"><div id="txi"></div></div><canvas id="ov"></canvas>
         <div id="empty"><div>Scrivi qui con il pennino.<br>Un dito scorre il foglio · due dita pizzicano per lo zoom<br>Doppio tocco con due dita: annulla · ↷ nella barra: ripeti</div></div>
         <div id="sbar"></div>
+        <div id="pscrub" aria-label="Scorri veloce tra le pagine"><div id="pscrubT">1</div><div id="pscrubTip"></div></div>
         <button id="fullOut" aria-label="Esci da schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Esci</button>
         <button id="focusOut" aria-label="Mostra la consegna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Consegna</button>
         <div id="brushes" role="menu" aria-label="Pennelli"></div>
@@ -1298,7 +1324,7 @@ function palmWhy(t, nFing, pair) {
   if (lastPenXY && now - lastPenT < 3500 && Math.hypot(t.clientX - lastPenXY[0], t.clientY - lastPenXY[1]) < 220) return 'vicino alla scrittura';
   return '';
 }
-const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes,#focusOut,#fullOut');
+const onUi = e => e.target.closest && e.target.closest('#tools,#toast,#brushes,#settings,#selbar,#zbadge,#sizes,#focusOut,#fullOut,#pscrub');
 // Safari: blocca lo zoom della pagina
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
 
@@ -2013,7 +2039,7 @@ async function renderPanel() {
     const b1 = $('#rvBox'); if (b1) b1.onclick = () => { reveal.box = true; renderPanel(); };
     const b2 = $('#rvFull'); if (b2) b2.onclick = () => { reveal.full = true; renderPanel(); };
   } else if (panel === 'ai') renderAi();
-  else if (panel === 'pdfidx') pbody.innerHTML = pdfIdxHtml();
+  else if (panel === 'pdfidx') { pbody.innerHTML = pdfIdxHtml(); if (pdfSheet && pdfSheet.tab === 'pg') pdfThumbs(); else pdfIdxMark(); }
   else if (panel === 'fig') renderFig();
 }
 
@@ -2277,6 +2303,10 @@ function stCaps() {   // capitoli con teoria da leggere
   if (tipo === 'latex') cs.unshift({id: 'INTRO', title: 'Come usare il corso', ex: []});
   return cs;
 }
+function stLinkSecs(html, L, CP) {   // dopo ogni titolo di sezione: il collegamento alla pagina delle slide/dispensa che ne parla
+  if (!L || !L.sec) return html;
+  return html.replace(/(<h([12])[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/h\2>)/g, (m, all, lv, id) => L.sec[id] ? all + `<button class="cplink" data-cp="${L.sec[id]}">${CP.label === 'Slide' ? 'Vedi le slide' : 'Vedi nella dispensa'} · p. ${L.sec[id]}</button>` : all);
+}
 function stTrimCover(h) {   // le dispense ripetono la copertina (titolo del corso, docente) prima del primo capitolo
   const i = h.indexOf('<h1'); if (i <= 0) return h;
   const head = h.slice(0, i); return /TIMELLI|Università degli Studi|PER LA MECCATRONICA/i.test(head) && head.length < 4000 ? h.slice(i) : h;
@@ -2286,7 +2316,7 @@ function stGroup(id) {
   const p = id.replace(/\d+$/, '');
   return {A: 'Parte A · Ripasso', B: 'Parte B · Analisi 1', D: 'Dispense', L: 'Slide delle lezioni'}[p] || 'Capitoli';
 }
-function openStudy(tab, cap) {
+function openStudy(tab, cap, keep) {
   if (cur) save();
   closeIdx();
   stEl.hidden = false; document.body.classList.add('studying');
@@ -2295,9 +2325,11 @@ function openStudy(tab, cap) {
   const caps = stCaps();
   const pos = ls.get(stKey('stPos'), null);
   ST.cap = cap || ST.cap && caps.some(c => c.id === ST.cap) && ST.cap || (pos && caps.some(c => c.id === pos.c) ? pos.c : (caps.find(c => c.id !== 'INTRO') || caps[0] || {}).id);
+  if (keep && ST.tab === 'fc' && ST.sess) { stTab2Keep(); return; }
   stTab(tab || (caps.length ? ST.tab : 'fc'));
 }
-function closeStudy() { if (PV.io) { PV.io.disconnect(); PV.doc = null; } stEl.hidden = true; document.body.classList.remove('studying'); ST.sess = null; }
+function stTab2Keep() { document.querySelectorAll('#study .sttabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === 'fc')); stNavRender(); fcRender(); }
+function closeStudy(keep) { if (PV.io) { PV.io.disconnect(); PV.doc = null; } stEl.hidden = true; document.body.classList.remove('studying'); if (!keep) ST.sess = null; }
 function stTab(t) {
   ST.tab = t;
   document.querySelectorAll('#study .sttabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
@@ -2342,12 +2374,14 @@ async function stRead(c, anc) {
   const i = caps.findIndex(x => x.id === c), pv = caps[i - 1], nx = caps[i + 1];
   const cap = caps[i] || {title: c};
   await stDecksLoad();
+  const CP = ST.course = await coursePdf().catch(() => null), L = CP && CP.file.links;
+  if (ST.tab !== 'th' || ST.cap !== c) return;
   const deck = (ST.decks || []).find(k => k.id === c);
   const toc = (d.toc || []).map(([id, t]) => `<button data-anc="${esc(id)}">${esc(t)}</button>`).join('');
   const nEx = (INDEX.caps.find(x => x.id === c) || {ex: []}).ex.length;
   stView.innerHTML = (toc ? `<div class="rdtoc">${toc}</div>` : '') + `<div class="rd">
-    <div class="rdact">${deck ? `<button class="pri" data-go="deck">Schede di ${esc(c)} (${deck.cards.length})</button>` : ''}${nEx ? `<button data-go="ex">Esercizi del capitolo (${nEx})</button>` : ''}</div>
-    <div class="cnt">${stTrimCover(d.th)}</div>
+    <div class="rdact">${deck ? `<button class="pri" data-go="deck">Schede di ${esc(c)} (${deck.cards.length})</button>` : ''}${nEx ? `<button data-go="ex">Esercizi del capitolo (${nEx})</button>` : ''}${L && L.decks && L.decks[c] ? `<button data-cp="${L.decks[c]}">${CP.label === 'Slide' ? 'Slide del capitolo' : 'Capitolo nella dispensa'} · p. ${L.decks[c]}</button>` : ''}</div>
+    <div class="cnt">${stLinkSecs(stTrimCover(d.th), L, CP)}</div>
     <div class="rdnav">${pv ? `<button data-c="${pv.id}"><small>‹ Precedente</small>${esc(pv.title.replace(/^Lezione · /, ''))}</button>` : '<span style="flex:1"></span>'}${nx ? `<button class="nx" data-c="${nx.id}"><small>Successivo ›</small>${esc(nx.title.replace(/^Lezione · /, ''))}</button>` : '<span style="flex:1"></span>'}</div></div>`;
   const pos = ls.get(stKey('stPos'), null);
   if (anc) { const el = document.getElementById(anc); el && el.scrollIntoView({block: 'start'}); }
@@ -2359,6 +2393,7 @@ stView.addEventListener('click', e => {
   if (t.dataset.anc) { const el = document.getElementById(t.dataset.anc); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
   if (t.dataset.c) { ST.cap = t.dataset.c; stNavRender(); stRead(ST.cap); return; }
   if (t.dataset.go === 'deck') { stStart({deck: ST.cap}); return; }
+  if (t.dataset.cp) { openCoursePage(+t.dataset.cp); return; }
   if (t.dataset.go === 'ex') { const c = INDEX.caps.find(x => x.id === ST.cap); closeStudy(); if (c && c.ex.length) openEx((c.ex.find(x => !prog.s[x[0]]) || c.ex[0])[0]); return; }
 });
 
@@ -2431,6 +2466,7 @@ function stDecksRender() {
 }
 stView.addEventListener('change', e => { if (e.target.id === 'fcRev') ls.set('fcRev', e.target.checked); });
 stView.addEventListener('click', e => {
+  const cpb = e.target.closest('[data-cp]'); if (cpb && ST.tab === 'fc') { openCoursePage(+cpb.dataset.cp); return; }
   const b = e.target.closest('[data-st],[data-dk],[data-g],[data-fc],.card'); if (!b || ST.tab === 'th' || ST.tab === 'pdf') return;
   if (b.dataset.st) { stStart({mode: b.dataset.st}); return; }
   if (b.dataset.dk && ST.tab === 'fc' && !ST.sess) { stStart({deck: b.dataset.dk}); return; }
@@ -2443,7 +2479,7 @@ stView.addEventListener('click', e => {
 });
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 async function stStart(o) {
-  await stDecksLoad();
+  await stDecksLoad(); if (!ST.course) ST.course = await coursePdf().catch(() => null);
   if (ST.tab !== 'fc') { ST.tab = 'fc'; document.querySelectorAll('#study .sttabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === 'fc')); stNavRender(); }
   const st = fcState(); let q;
   if (o.deck) {
@@ -2474,7 +2510,8 @@ function fcRender() {
     <div class="card"><div class="lab">${esc(dk ? dk.id + ' · ' + dk.title : '')}</div><div class="q">${fmtCard(f)}</div>
     ${S.flip ? `<div class="a">${fmtCard(b)}</div>${c.m ? `<div class="mn"><b class="t">Richiamo</b>${fmtCard(c.m)}</div>` : ''}` : '<div class="tap">Pensa alla risposta, poi tocca la scheda</div>'}</div>
     ${S.flip ? `<div class="grade"><button class="g0" data-g="0">Non la sapevo<small>torna subito</small></button><button class="g1" data-g="1">Quasi<small>domani</small></button><button class="g2" data-g="2">La sapevo<small>${fcNext(c)}</small></button></div>
-      ${stCaps().some(x => x.id === (dk && dk.id)) ? '<button class="fcbtn sec" data-fc="read" style="margin-top:14px">Rileggi la dispensa di questo capitolo</button>' : ''}`
+      ${ST.course && ST.course.file.links && ST.course.file.links.cards[c.id] ? `<button class="fcbtn sec" data-cp="${ST.course.file.links.cards[c.id]}" style="margin-top:14px">${ST.course.label === 'Slide' ? 'Vedi nelle slide' : 'Vedi nella dispensa'} · pagina ${ST.course.file.links.cards[c.id]}</button>` : ''}
+      ${stCaps().some(x => x.id === (dk && dk.id)) ? '<button class="fcbtn sec" data-fc="read" style="margin-top:8px">Rileggi la dispensa di questo capitolo</button>' : ''}`
       : '<button class="fcbtn" data-fc="flip">Mostra la risposta</button>'}</div>`;
   stView.scrollTop = 0;
 }
@@ -2859,7 +2896,20 @@ async function pdfOutlineGo(path) {
 // ---------- PDF nel quaderno: le pagine sono lo sfondo del foglio, sopra si scrive con tutti gli strumenti ----------
 // Coordinate: ogni pagina è larga 1000 unità (come il foglio); le pagine sono una sotto l'altra con un piccolo spazio.
 const PDF_GAP = 18, PDF_TOP = 10;
-async function openPdfSheet(id) {
+let pdfFromStudy = false;
+// elenco dei PDF del corso (indice curato e collegamenti con le dispense/schede): dal sito, con copia di riserva per l'offline
+async function courseMeta(mat = MAT) {
+  try { const r = await fetch('materie/' + mat + '/pdf/index.json?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) { const j = await r.json(); ls.set('courseIdx:' + mat, j); return j; } } catch (e) {}
+  return ls.get('courseIdx:' + mat, null);
+}
+// il PDF del corso installato su questo iPad per la materia (se c'è) + i suoi collegamenti
+async function coursePdf(mat = MAT) {
+  const [all, meta] = await Promise.all([pdfStore.list(), courseMeta(mat)]);
+  if (!meta) return null;
+  for (const f of meta.files) { const rec = all.find(r => r.mat === mat && r.src === f.f); return {rec, file: f, label: mat === 'leghe-metalliche' ? 'Slide' : 'Dispensa'}; }
+  return null;
+}
+async function openPdfSheet(id, page, opt = {}) {
   let rec, lib;
   try { [rec, lib] = await Promise.all([pdfStore.get(id), loadPdfjs()]); } catch (e) { toast('Non riesco ad aprire il visualizzatore: la prima volta serve la connessione'); return; }
   if (!rec) return;
@@ -2876,26 +2926,57 @@ async function openPdfSheet(id) {
   if (cur) await save();
   if (!pdfSheet) pdfPrevCur = cur;
   else pdfFree();
-  pdfSheet = {id, name: rec.name, doc, pages, total: y, cache: new Map(), queue: [], busy: false, outline: null};
-  doc.getOutline().then(o => { if (pdfSheet && pdfSheet.doc === doc) { pdfSheet.outline = o || []; if (panel === 'pdfidx') renderPanel(); } }).catch(() => {});
+  pdfSheet = {id, name: rec.name, doc, pages, total: y, cache: new Map(), queue: [], busy: false, toc: null, links: null, tab: 'toc', mat: rec.mat};
+  pdfFromStudy = !!opt.fromStudy;
+  document.body.classList.toggle('pdffromstudy', pdfFromStudy);
+  pdfLoadToc(pdfSheet, rec);
   cur = 'pdf-' + id;
   document.body.classList.add('pdfmode');
   $('#tId').textContent = rec.name; $('#tSub').textContent = doc.numPages + ' pagine';
   clearSel(); loadInk(cur);
-  scrollY = ls.get('pdfY:' + id, 0) || 0; scrollX = (1000 - viewW / scale) / 2;
+  scrollY = page ? pages[Math.min(page, pages.length) - 1].y - 8 : (ls.get('pdfY:' + id, 0) || 0); scrollX = (1000 - viewW / scale) / 2;
   requestAnimationFrame(() => { resize(); clampScroll(); render(); });
   if (panel && panel !== 'pdfidx') openPanel(null);
+  if (page) toast('Pagina ' + page + (pdfFromStudy ? ' · «‹ Studio» in alto per tornare' : ''));
 }
-function pdfFree() { if (!pdfSheet) return; for (const c of pdfSheet.cache.values()) { c.cv.width = c.cv.height = 0; } pdfSheet.cache.clear(); pdfSheet.queue = []; try { pdfSheet.doc.destroy(); } catch (e) {} }
-function pdfTeardown() { pdfFree(); pdfSheet = null; document.body.classList.remove('pdfmode'); if (panel === 'pdfidx') openPanel(null); setFull(false); }
+// indice: quello curato del corso se c'è, altrimenti i segnalibri del PDF se sono sensati, altrimenti costruito dai titoli delle pagine
+async function pdfLoadToc(P, rec) {
+  if (rec.src) {
+    const meta = await courseMeta(rec.mat); const f = meta && meta.files.find(x => x.f === rec.src);
+    if (f && f.toc) { P.toc = f.toc; P.links = f.links || null; P.tocKind = 'corso'; pdfIdxRefresh(); return; }
+  }
+  let o = []; try { o = (await P.doc.getOutline()) || []; } catch (e) {}
+  const conv = async items => { const out = []; for (const it of items) { let p = null; try { const d = typeof it.dest === 'string' ? await P.doc.getDestination(it.dest) : it.dest; if (d) p = (await P.doc.getPageIndex(d[0])) + 1; } catch (e) {} out.push({t: it.title.trim(), p: p || 1, c: it.items && it.items.length ? await conv(it.items) : []}); } return out; };
+  const count = n => n.reduce((a, x) => a + 1 + count(x.c), 0);
+  if (o.length && count(o) <= P.pages.length * 0.8) { P.toc = await conv(o); P.tocKind = 'segnalibri'; pdfIdxRefresh(); return; }
+  // costruito dai titoli: per ogni pagina il testo più grande nella parte alta
+  P.toc = []; P.tocKind = 'auto'; P.tocProg = 0;
+  const flat = [];
+  for (let n = 1; n <= P.pages.length && P === pdfSheet; n++) {
+    try {
+      const pg = await P.doc.getPage(n), vp = pg.getViewport({scale: 1}), tc = await pg.getTextContent();
+      let best = 0, parts = [];
+      for (const it of tc.items) { const sz = Math.hypot(it.transform[2], it.transform[3]), yTop = vp.height - it.transform[5]; if (!it.str.trim() || yTop > vp.height * 0.45) continue; if (sz > best + 0.5) { best = sz; parts = [it.str]; } else if (Math.abs(sz - best) <= 0.5) parts.push(it.str); }
+      let t = parts.join(' ').replace(/\s+/g, ' ').trim();
+      if (t.length > 90) t = t.slice(0, 88) + '…';
+      if (t && t.length >= 3 && !/^\d+$/.test(t)) { const tt = t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; if (!flat.length || flat[flat.length - 1].t !== tt) flat.push({t: tt, p: n, c: []}); }
+    } catch (e) {}
+    if (n % 10 === 0 || n === P.pages.length) { P.toc = flat.slice(); P.tocProg = n; pdfIdxRefresh(); await new Promise(r => setTimeout(r, 0)); }
+  }
+}
+function pdfFree() { if (!pdfSheet) return; for (const c of pdfSheet.cache.values()) { c.cv.width = c.cv.height = 0; } pdfSheet.cache.clear(); pdfSheet.queue = []; pdfThumbsFree(); try { pdfSheet.doc.destroy(); } catch (e) {} }
+function pdfTeardown() { pdfFree(); pdfSheet = null; document.body.classList.remove('pdfmode', 'pdffromstudy'); if (panel === 'pdfidx') openPanel(null); setFull(false); }
 async function closePdfSheet() {
+  const back2study = pdfFromStudy;
   await save(); pdfTeardown();
   const back = pdfPrevCur && FLAT.includes(pdfPrevCur) ? pdfPrevCur : (ls.get(CK(), null) && FLAT.includes(ls.get(CK(), null)) ? ls.get(CK(), null) : FLAT[0]);
-  cur = null; if (back) openEx(back);
+  cur = null; if (back) await openEx(back);
+  if (back2study) { pdfFromStudy = false; openStudy(ST.tab, ST.cap, true); }
 }
 // sfondo: pagine disegnate da pdf.js alla risoluzione dello zoom, solo quelle vicine allo schermo
 function pdfPaint(g, top, bot) {
-  const P = pdfSheet, view = bot - top, want = Math.min(2600, Math.round(1000 * scale * Math.min(dpr, 2.5)));
+  const P = pdfSheet, view = bot - top, full = Math.min(2600, Math.round(1000 * scale * Math.min(dpr, 2.5)));
+  const want = P.scrub ? Math.min(full, 700) : full;   // mentre trascini la barra: pagine leggere, poi nitide
   g.fillStyle = TH.dark ? '#2a2f38' : '#e4e8ef'; g.fillRect(-2000, top, 5000, view);
   let first = -1;
   for (let i = 0; i < P.pages.length; i++) {
@@ -2906,18 +2987,22 @@ function pdfPaint(g, top, bot) {
       if (first < 0) first = i;
       g.fillStyle = '#fff'; g.fillRect(0, pg.y, 1000, pg.h);
       const c = P.cache.get(i); if (c) g.drawImage(c.cv, 0, pg.y, 1000, pg.h);
+      else { g.fillStyle = '#b8c0cc'; g.font = '600 40px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(String(i + 1), 500, pg.y + Math.min(pg.h / 2, view / 2)); g.textAlign = 'start'; }
     }
     const c = P.cache.get(i);
     if ((!c || c.w < want * 0.75) && !P.queue.includes(i)) P.queue.push(i);
   }
   const mid = (top + bot) / 2;
+  P.queue = P.queue.filter(i => { const pg = P.pages[i]; return pg.y <= bot + view && pg.y + pg.h >= top - view; });
   P.queue.sort((a, b) => Math.abs(P.pages[a].y + P.pages[a].h / 2 - mid) - Math.abs(P.pages[b].y + P.pages[b].h / 2 - mid));
   P.want = want; pdfPump();
   if (first >= 0) {
     let k = first; while (k + 1 < P.pages.length && P.pages[k + 1].y < top + view * 0.4) k++;
+    P.cur = k + 1;
     const t = 'Pagina ' + (k + 1) + ' di ' + P.pages.length; if ($('#tSub').textContent !== t) $('#tSub').textContent = t;
   }
-  clearTimeout(pdfPosT); pdfPosT = setTimeout(() => { if (pdfSheet) ls.set('pdfY:' + pdfSheet.id, Math.round(scrollY)); }, 400);
+  pdfScrubUI();
+  clearTimeout(pdfPosT); pdfPosT = setTimeout(() => { if (pdfSheet) { ls.set('pdfY:' + pdfSheet.id, Math.round(scrollY)); if (panel === 'pdfidx') pdfIdxMark(); } }, 400);
 }
 async function pdfPump() {
   const P = pdfSheet; if (!P || P.busy || !P.queue.length) return;
@@ -2933,30 +3018,94 @@ async function pdfPump() {
       cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
       await pg.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
       if (P !== pdfSheet) { cv.width = cv.height = 0; return; }
-      if (c) { c.cv.width = c.cv.height = 0; }
-      P.cache.set(i, {cv, w: cv.width});
-      requestAnimationFrame(render);
+      const old = P.cache.get(i); if (old && old.w >= cv.width) { cv.width = cv.height = 0; } else { if (old) { old.cv.width = old.cv.height = 0; } P.cache.set(i, {cv, w: cv.width}); requestAnimationFrame(render); }
     }
   } catch (e) {} finally { P.busy = false; if (P === pdfSheet) setTimeout(pdfPump, 0); }
 }
 function pdfGoPage(n) { if (!pdfSheet) return; const pg = pdfSheet.pages[n - 1]; if (!pg) return; scrollY = pg.y - 8; clampScroll(); render(); }
-// indice nel pannello laterale (si apre e si chiude con «Indice»)
+function pdfTitleAt(n) {   // titolo dell'argomento a cui appartiene la pagina n
+  const P = pdfSheet; if (!P || !P.toc) return '';
+  let best = null; const walk = (items, chap) => { for (const it of items) { if (it.p <= n && (!best || it.p >= best.p)) best = {p: it.p, t: it.t, chap}; walk(it.c || [], chap || it.t); } };
+  walk(P.toc, null);
+  return best ? (best.chap && best.chap !== best.t ? best.chap + ' · ' : '') + best.t : '';
+}
+// --- barra di scorrimento veloce sul bordo destro: trascini e salti tra le pagine ---
+const scrub = $('#pscrub'), scrubThumb = $('#pscrubT'), scrubTip = $('#pscrubTip');
+function pdfScrubUI() {
+  const P = pdfSheet; if (!P) return;
+  const H = scrub.clientHeight - 44, frac = Math.max(0, Math.min(1, scrollY / Math.max(1, P.total - viewH / scale)));
+  scrubThumb.style.transform = `translateY(${frac * H}px)`;
+  scrubThumb.textContent = P.cur || 1;
+}
+let scrubDrag = null;
+function scrubAt(e) {
+  const P = pdfSheet; if (!P) return;
+  const r = scrub.getBoundingClientRect(), frac = Math.max(0, Math.min(1, (e.clientY - r.top - 22) / (r.height - 44)));
+  const n = Math.max(1, Math.min(P.pages.length, Math.round(frac * (P.pages.length - 1)) + 1));
+  if (n !== scrubDrag.n) { scrubDrag.n = n; pdfGoPage(n); }
+  scrubTip.innerHTML = `<b>${n}</b> / ${P.pages.length}<span>${esc(pdfTitleAt(n))}</span>`;
+  scrubTip.style.top = Math.max(8, Math.min(r.height - 70, e.clientY - r.top - 30)) + 'px';
+}
+scrub.addEventListener('pointerdown', e => { if (!pdfSheet) return; e.preventDefault(); e.stopPropagation(); scrub.setPointerCapture(e.pointerId); scrubDrag = {n: 0}; pdfSheet.scrub = true; scrub.classList.add('on'); scrubAt(e); });
+scrub.addEventListener('pointermove', e => { if (scrubDrag) { e.preventDefault(); scrubAt(e); } });
+const scrubEnd = () => { if (!scrubDrag) return; scrubDrag = null; scrub.classList.remove('on'); if (pdfSheet) { pdfSheet.scrub = false; render(); } };
+scrub.addEventListener('pointerup', scrubEnd); scrub.addEventListener('pointercancel', scrubEnd);
+scrub.addEventListener('touchstart', e => e.stopPropagation(), {passive: true});
+// --- pannello laterale: indice (capitoli che si aprono e chiudono, ricerca) e miniature delle pagine ---
+function pdfIdxRefresh() { if (panel === 'pdfidx') renderPanel(); }
 function pdfIdxHtml() {
   const P = pdfSheet; if (!P) return '';
-  const o = P.outline;
-  const head = `<div class="pdfidxh"><b>${esc(P.name)}</b><form id="pdfJump"><input type="number" min="1" max="${P.pages.length}" placeholder="Vai a pagina…" inputmode="numeric"><button type="submit">Vai</button></form></div>`;
-  if (!o) return head + '<p class="note">Leggo l\'indice…</p>';
-  if (!o.length) return head + '<p class="note">Questo PDF non ha un indice: usa «Vai a pagina».</p>';
-  const walk = (items, lv, path) => items.map((it, i) => `<button class="oli" data-ol="${path}${i}" style="padding-left:${10 + lv * 14}px">${esc(it.title)}</button>` + (lv < 2 && it.items && it.items.length ? walk(it.items, lv + 1, path + i + '/') : '')).join('');
-  return head + '<div class="olist">' + walk(o, 0, '') + '</div>';
+  let h = `<div class="pdfidxh"><div class="pxtabs"><button data-pxt="toc" aria-selected="${P.tab === 'toc'}">Indice</button><button data-pxt="pg" aria-selected="${P.tab === 'pg'}">Pagine</button></div>
+    <form id="pdfJump"><input type="number" min="1" max="${P.pages.length}" placeholder="Vai a pagina (1–${P.pages.length})" inputmode="numeric"><button type="submit">Vai</button></form></div>`;
+  if (P.tab === 'pg') return h + `<div class="pthumbs">${P.pages.map((pg, i) => `<button class="pth" data-pg="${i + 1}"><div style="aspect-ratio:1000/${pg.h.toFixed(0)}"></div><span>${i + 1}</span></button>`).join('')}</div>`;
+  h += `<input type="search" id="pdfFind" placeholder="Cerca nell'indice" value="${esc(P.find || '')}" autocomplete="off">`;
+  if (!P.toc) return h + '<p class="note">Preparo l\'indice…</p>';
+  if (P.tocKind === 'auto') h += `<p class="note">Indice costruito dai titoli delle pagine${P.tocProg < P.pages.length ? ` (letto fino a pagina ${P.tocProg}…)` : ''}.</p>`;
+  if (!P.toc.length) return h + '<p class="note">Nessun titolo trovato: usa «Pagine» o «Vai a pagina».</p>';
+  const D = P.links && P.links.decks ? Object.entries(P.links.decks) : [];
+  const q = norm(P.find || ''), match = it => !q || norm(it.t).includes(q) || (it.c || []).some(match);
+  const item = (it, lv) => (match(it) ? `<button class="oli lv${lv}" data-pg="${it.p}"><span>${esc(it.t)}</span><i>${it.p}</i></button>` : '') + (lv < 2 && it.c && it.c.length && (q || lv > 0) ? it.c.map(x => item(x, lv + 1)).join('') : '');
+  h += '<div class="olist">' + P.toc.map((ch, k) => {
+    if (!match(ch)) return '';
+    if (!ch.c || !ch.c.length) return item(ch, 0);
+    const study = D.filter(([d, p]) => p === ch.p && STD_DECK(d)).map(([d]) => `<button class="ostd" data-std="${d}">Dispensa ${d} nello Studio</button>`).join('');
+    return `<details class="och" data-k="${k}" ${q ? 'open' : ''}><summary><span>${esc(ch.t)}</span><i>${ch.p}</i></summary>${study}<button class="oli lv1" data-pg="${ch.p}"><span>Inizio del capitolo</span><i>${ch.p}</i></button>${ch.c.map(x => item(x, 1)).join('')}</details>`;
+  }).join('') + '</div>';
+  return h;
 }
-async function pdfOlGo(path) {
-  let items = pdfSheet.outline, it;
-  for (const seg of path.split('/')) { it = items[+seg]; items = it && it.items || []; }
-  if (!it || !it.dest) return;
-  try { const dest = typeof it.dest === 'string' ? await pdfSheet.doc.getDestination(it.dest) : it.dest; const idx = await pdfSheet.doc.getPageIndex(dest[0]); pdfGoPage(idx + 1); } catch (e) {}
+function norm(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+const STD_DECK = d => stCaps().some(c => c.id === d);
+function pdfIdxMark() {   // evidenzia ed apre il capitolo della pagina corrente
+  const P = pdfSheet; if (!P || P.tab !== 'toc' || P.find) return;
+  const n = P.cur || 1; let ck = -1; (P.toc || []).forEach((ch, k) => { if (ch.p <= n) ck = k; });
+  pbody.querySelectorAll('details.och').forEach(d => d.classList.toggle('here', +d.dataset.k === ck));
+  const d = pbody.querySelector(`details.och[data-k="${ck}"]`); if (d && !d.open && !d._userClosed) d.open = true;
+  let bestEl = null; pbody.querySelectorAll('details.och.here .oli').forEach(b => { if (+b.dataset.pg <= n) bestEl = b; });
+  pbody.querySelectorAll('.oli.cur').forEach(b => b.classList.remove('cur')); if (bestEl) bestEl.classList.add('cur');
 }
-pbody.addEventListener('click', e => { const b = e.target.closest('.oli'); if (b && pdfSheet) { pdfOlGo(b.dataset.ol); if (matchMedia('(orientation:portrait)').matches) openPanel(null); } });
+// miniature: disegnate piccole solo quando compaiono nel pannello
+let thumbIO = null; const thumbCache = new Map();
+function pdfThumbsFree() { if (thumbIO) thumbIO.disconnect(); thumbIO = null; for (const c of thumbCache.values()) c.width = c.height = 0; thumbCache.clear(); }
+function pdfThumbs() {
+  const P = pdfSheet; if (!P) return;
+  if (thumbIO) thumbIO.disconnect();
+  thumbIO = new IntersectionObserver(es => es.forEach(async e => {
+    if (!e.isIntersecting) return; const b = e.target, n = +b.dataset.pg, box = b.firstElementChild; thumbIO.unobserve(b);
+    let cv = thumbCache.get(n);
+    if (!cv) { try { const pg = await P.doc.getPage(n), v = pg.getViewport({scale: 1}), vp = pg.getViewport({scale: 220 / v.width}); cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; await pg.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise; thumbCache.set(n, cv); } catch (err) { return; } }
+    if (P !== pdfSheet || !box.isConnected) return; const im = document.createElement('canvas'); im.width = cv.width; im.height = cv.height; im.getContext('2d').drawImage(cv, 0, 0); box.appendChild(im);
+  }), {root: pbody, rootMargin: '400px 0px'});
+  pbody.querySelectorAll('.pth').forEach(b => { b.classList.toggle('cur', +b.dataset.pg === P.cur); thumbIO.observe(b); });
+  const c = pbody.querySelector('.pth.cur'); if (c) c.scrollIntoView({block: 'center'});
+}
+pbody.addEventListener('click', e => {
+  if (!pdfSheet || panel !== 'pdfidx') return;
+  const t = e.target.closest('[data-pxt]'); if (t) { pdfSheet.tab = t.dataset.pxt; renderPanel(); return; }
+  const s = e.target.closest('[data-std]'); if (s) { openStudy('th', s.dataset.std); return; }
+  const b = e.target.closest('[data-pg]'); if (b) { pdfGoPage(+b.dataset.pg); pbody.querySelectorAll('.pth.cur').forEach(x => x.classList.remove('cur')); if (b.classList.contains('pth')) b.classList.add('cur'); if (matchMedia('(orientation:portrait)').matches) openPanel(null); }
+});
+pbody.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.och') && !d.open) d._userClosed = true; }, true);
+pbody.addEventListener('input', e => { if (e.target.id === 'pdfFind' && pdfSheet) { pdfSheet.find = e.target.value; const pos = e.target.selectionStart; renderPanel(); const f = $('#pdfFind'); if (f) { f.focus(); f.setSelectionRange(pos, pos); } } });
 pbody.addEventListener('submit', e => { if (e.target.id === 'pdfJump') { e.preventDefault(); const n = +e.target.querySelector('input').value; if (n >= 1) pdfGoPage(Math.min(n, pdfSheet.pages.length)); } });
 // schermo intero: via la barra in alto (e a tutto schermo del sistema dove l'iPad lo permette)
 function setFull(v) {
@@ -2969,6 +3118,13 @@ $('#bPdfIdx').onclick = () => openPanel('pdfidx');
 $('#bPdfFull').onclick = () => { setFull(true); toast('Schermo intero: tocca «Esci» in alto per tornare'); };
 $('#fullOut').onclick = () => setFull(false);
 $('#bPdfClose').onclick = closePdfSheet;
+$('#bPdfBack').onclick = closePdfSheet;
+// --- Studio ↔ PDF: dalle dispense e dalle schede si apre la pagina giusta delle slide/dispensa del corso ---
+async function openCoursePage(p) {
+  const C = await coursePdf();
+  if (!C || !C.rec) { toastSt('Prima scarica i PDF del corso: Studio → PDF'); stTab('pdf'); return; }
+  closeStudy(true); openPdfSheet(C.rec.id, p, {fromStudy: true});
+}
 
 // ---------- avvio ----------
 function parseHash() {

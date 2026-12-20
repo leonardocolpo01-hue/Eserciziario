@@ -12,7 +12,1265 @@
    "f": "dispensa-analisi1.pdf.enc",
    "name": "Dispensa di Analisi Matematica 1 (Léna, 2025-26)",
    "size": 4239463,
-   "esize": 4239556
+   "esize": 4239556,
+   "toc": [
+    {
+     "t": "Insiemi e Numeri",
+     "p": 5,
+     "c": [
+      {
+       "t": "Insiemi, Insiemi Numerici",
+       "p": 5,
+       "c": []
+      },
+      {
+       "t": "Elementi di logica",
+       "p": 8,
+       "c": [
+        {
+         "t": "Definizione 1.1",
+         "p": 8
+        }
+       ]
+      },
+      {
+       "t": "Relazione d'ordine e disuguaglianze",
+       "p": 13,
+       "c": [
+        {
+         "t": "Definizione 1.2",
+         "p": 13
+        },
+        {
+         "t": "Definizione 1.3",
+         "p": 14
+        },
+        {
+         "t": "Definizione 1.4",
+         "p": 14
+        },
+        {
+         "t": "Definizione 1.5",
+         "p": 15
+        },
+        {
+         "t": "Definizione 1.6",
+         "p": 15
+        },
+        {
+         "t": "Definizione 1.7",
+         "p": 16
+        },
+        {
+         "t": "Teorema 1.8",
+         "p": 17
+        },
+        {
+         "t": "Teorema 1.9 · proprietà caratteristica del sup",
+         "p": 17
+        },
+        {
+         "t": "Teorema 1.10 · proprietà caratteristica del inf",
+         "p": 18
+        },
+        {
+         "t": "Definizione 1.11",
+         "p": 20
+        },
+        {
+         "t": "Definizione 1.12",
+         "p": 20
+        },
+        {
+         "t": "Teorema 1.13",
+         "p": 20
+        },
+        {
+         "t": "Definizione 1.14",
+         "p": 21
+        },
+        {
+         "t": "Teorema 1.15 · Disuguaglianza triangolare",
+         "p": 22
+        }
+       ]
+      },
+      {
+       "t": "Insiemi infiniti e induzione",
+       "p": 24,
+       "c": [
+        {
+         "t": "Definizione 1.16",
+         "p": 24
+        },
+        {
+         "t": "Definizione 1.17",
+         "p": 25
+        },
+        {
+         "t": "Teorema 1.18",
+         "p": 25
+        },
+        {
+         "t": "Teorema 1.19 · di Cantor",
+         "p": 26
+        },
+        {
+         "t": "Definizione 1.20 · Simbolo di sommatoria",
+         "p": 27
+        },
+        {
+         "t": "Definizione 1.21",
+         "p": 31
+        },
+        {
+         "t": "Definizione 1.22",
+         "p": 32
+        },
+        {
+         "t": "Teorema 1.23",
+         "p": 34
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Funzioni",
+     "p": 37,
+     "c": [
+      {
+       "t": "Concetto generale",
+       "p": 37,
+       "c": [
+        {
+         "t": "Definizione 2.1",
+         "p": 37
+        },
+        {
+         "t": "Definizione 2.2",
+         "p": 37
+        }
+       ]
+      },
+      {
+       "t": "Funzioni reali di variabile reale",
+       "p": 38,
+       "c": [
+        {
+         "t": "Definizione 2.3",
+         "p": 38
+        },
+        {
+         "t": "Definizione 2.4",
+         "p": 39
+        },
+        {
+         "t": "Definizione 2.5",
+         "p": 39
+        },
+        {
+         "t": "Definizione 2.6",
+         "p": 40
+        },
+        {
+         "t": "Definizione 2.7",
+         "p": 42
+        },
+        {
+         "t": "Definizione 2.8",
+         "p": 45
+        }
+       ]
+      },
+      {
+       "t": "Composizione e funzione inversa",
+       "p": 48,
+       "c": [
+        {
+         "t": "Definizione 2.9",
+         "p": 48
+        },
+        {
+         "t": "Definizione 2.10",
+         "p": 49
+        },
+        {
+         "t": "Teorema 2.11",
+         "p": 50
+        },
+        {
+         "t": "Definizione 2.12",
+         "p": 51
+        },
+        {
+         "t": "Proposizione 2.13",
+         "p": 53
+        }
+       ]
+      },
+      {
+       "t": "Funzioni potenza",
+       "p": 54,
+       "c": [
+        {
+         "t": "Definizione 2.14",
+         "p": 54
+        },
+        {
+         "t": "Definizione 2.15",
+         "p": 54
+        },
+        {
+         "t": "Proposizione 2.16",
+         "p": 55
+        }
+       ]
+      },
+      {
+       "t": "Funzioni esponenziale e logaritmo di base a",
+       "p": 56,
+       "c": [
+        {
+         "t": "Definizione 2.17",
+         "p": 56
+        },
+        {
+         "t": "Proposizione 2.18",
+         "p": 56
+        },
+        {
+         "t": "Definizione 2.19",
+         "p": 57
+        },
+        {
+         "t": "Proposizione 2.21",
+         "p": 60
+        }
+       ]
+      },
+      {
+       "t": "Funzioni trigonometriche inverse",
+       "p": 61,
+       "c": []
+      },
+      {
+       "t": "Funzioni iperboliche e loro inverse",
+       "p": 66,
+       "c": []
+      }
+     ]
+    },
+    {
+     "t": "Successioni e limiti di successioni",
+     "p": 72,
+     "c": [
+      {
+       "t": "Definizioni di base",
+       "p": 72,
+       "c": [
+        {
+         "t": "Definizione 3.1",
+         "p": 72
+        },
+        {
+         "t": "Definizione 3.2",
+         "p": 73
+        },
+        {
+         "t": "Definizione 3.4",
+         "p": 75
+        },
+        {
+         "t": "Definizione 3.5",
+         "p": 75
+        },
+        {
+         "t": "Teorema 3.6",
+         "p": 77
+        },
+        {
+         "t": "Teorema 3.7",
+         "p": 77
+        },
+        {
+         "t": "Definizione 3.8",
+         "p": 77
+        },
+        {
+         "t": "Definizione 3.9 · Classifica delle successioni",
+         "p": 79
+        }
+       ]
+      },
+      {
+       "t": "Calcolo dei limiti",
+       "p": 80,
+       "c": [
+        {
+         "t": "Proposizione 3.10 · Successioni notevoli",
+         "p": 80
+        },
+        {
+         "t": "Definizione 3.11",
+         "p": 80
+        },
+        {
+         "t": "Teorema 3.12 · Permanenza del segno, prima forma",
+         "p": 81
+        },
+        {
+         "t": "Teorema 3.13 · Algebra dei limiti",
+         "p": 81
+        }
+       ]
+      },
+      {
+       "t": "Successioni monotone e sottosuccessioni",
+       "p": 87,
+       "c": [
+        {
+         "t": "Definizione 3.14",
+         "p": 87
+        },
+        {
+         "t": "Teorema 3.15",
+         "p": 88
+        },
+        {
+         "t": "Teorema 3.16",
+         "p": 89
+        },
+        {
+         "t": "Proposizione 3.17",
+         "p": 90
+        },
+        {
+         "t": "Teorema 3.19",
+         "p": 92
+        },
+        {
+         "t": "Teorema 3.20",
+         "p": 92
+        }
+       ]
+      },
+      {
+       "t": "Disuguaglianze e confronti",
+       "p": 93,
+       "c": [
+        {
+         "t": "Teorema 3.21 · Permanenza del segno, seconda forma",
+         "p": 93
+        },
+        {
+         "t": "Teorema 3.22 · del confronto, caso di convergenza",
+         "p": 93
+        },
+        {
+         "t": "Teorema 3.23 · del confronto, caso di divergenza",
+         "p": 93
+        },
+        {
+         "t": "Corollario 3.24",
+         "p": 94
+        },
+        {
+         "t": "Definizione 3.25",
+         "p": 94
+        },
+        {
+         "t": "Teorema 3.26",
+         "p": 94
+        },
+        {
+         "t": "Teorema 3.27 · Limiti infiniti in potenze",
+         "p": 95
+        }
+       ]
+      },
+      {
+       "t": "Ordine e stime asintotiche",
+       "p": 96,
+       "c": [
+        {
+         "t": "Definizione 3.28",
+         "p": 96
+        },
+        {
+         "t": "Definizione 3.29",
+         "p": 97
+        },
+        {
+         "t": "Definizione 3.30 · Notazione di Landau",
+         "p": 98
+        },
+        {
+         "t": "Proposizione 3.31",
+         "p": 98
+        },
+        {
+         "t": "Proposizione 3.32",
+         "p": 98
+        },
+        {
+         "t": "Teorema 3.33 · Criterio del\u0010 rapporto",
+         "p": 99
+        },
+        {
+         "t": "Teorema 3.35 · Gerarchia degli infiniti",
+         "p": 100
+        },
+        {
+         "t": "Teorema 3.36 · Criterio della radice",
+         "p": 101
+        },
+        {
+         "t": "Definizione 3.37",
+         "p": 102
+        },
+        {
+         "t": "Teorema 3.38 · Principio di sostituzione degli asintotici",
+         "p": 104
+        },
+        {
+         "t": "Proposizione 3.39 · Stime asintotiche notevoli",
+         "p": 105
+        },
+        {
+         "t": "Teorema 3.40 · Formula di Stirling",
+         "p": 105
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Limiti di funzioni e continuità",
+     "p": 108,
+     "c": [
+      {
+       "t": "Limite di una funzione di variabile reale e funzione continua",
+       "p": 108,
+       "c": [
+        {
+         "t": "Definizione 4.1 · Limite finito al finito",
+         "p": 108
+        },
+        {
+         "t": "Definizione 4.2 · Limite finito a l’infinito",
+         "p": 109
+        },
+        {
+         "t": "Definizione 4.3 · Limite infinito al finito",
+         "p": 110
+        },
+        {
+         "t": "Definizione 4.4 · Limite infinito a l’infinito",
+         "p": 110
+        },
+        {
+         "t": "Teorema 4.5 · Unicità del limite",
+         "p": 110
+        },
+        {
+         "t": "Teorema 4.6",
+         "p": 111
+        },
+        {
+         "t": "Teorema 4.7",
+         "p": 112
+        },
+        {
+         "t": "Definizione 4.8 · Limite destro e limite sinistro",
+         "p": 112
+        },
+        {
+         "t": "Teorema 4.9",
+         "p": 112
+        },
+        {
+         "t": "Teorema 4.10",
+         "p": 113
+        },
+        {
+         "t": "Definizione 4.11",
+         "p": 113
+        }
+       ]
+      },
+      {
+       "t": "Calcolo dei limiti",
+       "p": 115,
+       "c": [
+        {
+         "t": "Definizione 4.12",
+         "p": 115
+        },
+        {
+         "t": "Teorema 4.13 · della permanenza del segno, prima forma",
+         "p": 115
+        },
+        {
+         "t": "Teorema 4.14 · della permanenza del segno, seconda forma",
+         "p": 115
+        },
+        {
+         "t": "Teorema 4.15 · Algebra dei limiti finiti",
+         "p": 116
+        },
+        {
+         "t": "Corollario 4.16 · Algebra delle funzioni continue",
+         "p": 116
+        },
+        {
+         "t": "Teorema 4.17 · del confronto",
+         "p": 117
+        },
+        {
+         "t": "Corollario 4.18",
+         "p": 117
+        },
+        {
+         "t": "Corollario 4.19",
+         "p": 117
+        },
+        {
+         "t": "Corollario 4.20 · corollario della permanenza del segno",
+         "p": 117
+        },
+        {
+         "t": "Teorema 4.21 · Limite notevoli 1",
+         "p": 117
+        },
+        {
+         "t": "Definizione 4.22 · Limite per eccesso o per difetto",
+         "p": 117
+        },
+        {
+         "t": "Teorema 4.23 · Limiti notevoli 2",
+         "p": 118
+        },
+        {
+         "t": "Teorema 4.24 · Gerarchia degli infiniti",
+         "p": 119
+        },
+        {
+         "t": "Teorema 4.25 · Composizione dei limiti",
+         "p": 119
+        },
+        {
+         "t": "Corollario 4.26 · Continuità della funzione composta",
+         "p": 121
+        },
+        {
+         "t": "Teorema 4.27 · Continuità delle funzioni elementari",
+         "p": 121
+        },
+        {
+         "t": "Teorema 4.28 · Limiti notevoli 3",
+         "p": 123
+        }
+       ]
+      },
+      {
+       "t": "Confronti e stime asintotiche",
+       "p": 124,
+       "c": [
+        {
+         "t": "Definizione 4.29 · Simboli di Landau",
+         "p": 124
+        },
+        {
+         "t": "Teorema 4.30 · Gerarchia degli infiniti",
+         "p": 125
+        },
+        {
+         "t": "Teorema 4.31 · principio di sostituzione",
+         "p": 125
+        },
+        {
+         "t": "Proposizione 4.32",
+         "p": 129
+        },
+        {
+         "t": "Teorema 4.33",
+         "p": 131
+        }
+       ]
+      },
+      {
+       "t": "Proprietà globali delle funzioni continue",
+       "p": 132,
+       "c": [
+        {
+         "t": "Definizione 4.34",
+         "p": 132
+        },
+        {
+         "t": "Teorema 4.35 · degli zeri",
+         "p": 132
+        },
+        {
+         "t": "Teorema 4.36 · dei valori intermedi",
+         "p": 134
+        },
+        {
+         "t": "Teorema 4.37 · di Weierstrass",
+         "p": 134
+        },
+        {
+         "t": "Teorema 4.38",
+         "p": 136
+        },
+        {
+         "t": "Teorema 4.39",
+         "p": 137
+        },
+        {
+         "t": "Teorema 4.40",
+         "p": 137
+        },
+        {
+         "t": "Teorema 4.41",
+         "p": 138
+        },
+        {
+         "t": "Teorema 4.42",
+         "p": 140
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Derivate",
+     "p": 141,
+     "c": [
+      {
+       "t": "Definizioni di base",
+       "p": 141,
+       "c": [
+        {
+         "t": "Definizione 5.1",
+         "p": 141
+        },
+        {
+         "t": "Definizione 5.2",
+         "p": 142
+        },
+        {
+         "t": "Definizione 5.3",
+         "p": 142
+        }
+       ]
+      },
+      {
+       "t": "Calcolo delle derivate",
+       "p": 144,
+       "c": [
+        {
+         "t": "Teorema 5.4",
+         "p": 144
+        },
+        {
+         "t": "Teorema 5.5 · Algebra delle derivate",
+         "p": 144
+        },
+        {
+         "t": "Teorema 5.6 · Derivata di una funzione composta; regola della catena",
+         "p": 145
+        },
+        {
+         "t": "Teorema 5.7 · Derivata delle funzioni inverse",
+         "p": 147
+        },
+        {
+         "t": "Corollario 5.8",
+         "p": 148
+        },
+        {
+         "t": "Proposizione 5.9 · Derivatà delle funzioni trigonometriche inverse",
+         "p": 148
+        }
+       ]
+      },
+      {
+       "t": "Teoremi classici sulle funzioni derivabili",
+       "p": 149,
+       "c": [
+        {
+         "t": "Definizione 5.10",
+         "p": 149
+        },
+        {
+         "t": "Teorema 5.11 · di Fermat",
+         "p": 150
+        },
+        {
+         "t": "Definizione 5.12",
+         "p": 150
+        },
+        {
+         "t": "Teorema 5.13 · di Rolle",
+         "p": 152
+        },
+        {
+         "t": "Teorema 5.14 · del valore medio, di Lagrange",
+         "p": 152
+        },
+        {
+         "t": "Teorema 5.15 · test di monotonia",
+         "p": 153
+        },
+        {
+         "t": "Teorema 5.16 · caratterizzazione delle funzioni constante in un intervallo",
+         "p": 154
+        }
+       ]
+      },
+      {
+       "t": "Teorema di de l'Hospital e calcolo dei limiti",
+       "p": 157,
+       "c": [
+        {
+         "t": "Teorema 5.17 · di de l’Hospital",
+         "p": 157
+        },
+        {
+         "t": "Corollario 5.18 · corollario di de l’Hospital",
+         "p": 159
+        }
+       ]
+      },
+      {
+       "t": "Derivata destra e sinistra, non-derivabilità, limiti della derivata",
+       "p": 160,
+       "c": [
+        {
+         "t": "Definizione 5.19",
+         "p": 160
+        },
+        {
+         "t": "Proposizione 5.20",
+         "p": 161
+        },
+        {
+         "t": "Teorema 5.21",
+         "p": 162
+        },
+        {
+         "t": "Corollario 5.22",
+         "p": 163
+        }
+       ]
+      },
+      {
+       "t": "Derivata seconda, convessità, concavità e flessioni",
+       "p": 164,
+       "c": [
+        {
+         "t": "Definizione 5.23",
+         "p": 164
+        },
+        {
+         "t": "Definizione 5.24",
+         "p": 165
+        },
+        {
+         "t": "Teorema 5.25 · caratterizzazione geometrica",
+         "p": 166
+        },
+        {
+         "t": "Teorema 5.26 · caratterizzazione analitica",
+         "p": 166
+        },
+        {
+         "t": "Teorema 5.27",
+         "p": 166
+        }
+       ]
+      },
+      {
+       "t": "Studio di funzione",
+       "p": 168,
+       "c": [
+        {
+         "t": "Definizione 5.28",
+         "p": 168
+        },
+        {
+         "t": "Teorema 5.29",
+         "p": 168
+        }
+       ]
+      },
+      {
+       "t": "Derivate di ordine superiori e approssimazioni",
+       "p": 172,
+       "c": [
+        {
+         "t": "Definizione 5.30",
+         "p": 172
+        },
+        {
+         "t": "Definizione 5.31",
+         "p": 173
+        },
+        {
+         "t": "Teorema 5.32 · Approssimazione lineare",
+         "p": 173
+        },
+        {
+         "t": "Definizione 5.33",
+         "p": 175
+        },
+        {
+         "t": "Teorema 5.34 · Formula di MacLaurin con resto di Peano",
+         "p": 175
+        },
+        {
+         "t": "Teorema 5.35 · Formula di Taylor con resto di Peano",
+         "p": 176
+        },
+        {
+         "t": "Definizione 5.36",
+         "p": 179
+        },
+        {
+         "t": "Definizione 5.37",
+         "p": 184
+        },
+        {
+         "t": "Definizione 5.38",
+         "p": 185
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Serie",
+     "p": 187,
+     "c": [
+      {
+       "t": "Serie numeriche, convergenza e somma",
+       "p": 187,
+       "c": [
+        {
+         "t": "Definizione 6.1",
+         "p": 187
+        },
+        {
+         "t": "Teorema 6.2 · Condizione necessaria per la convergenza",
+         "p": 188
+        },
+        {
+         "t": "Teorema 6.3 · Definizione del resto",
+         "p": 189
+        },
+        {
+         "t": "Teorema 6.4 · Linearità della somma",
+         "p": 189
+        }
+       ]
+      },
+      {
+       "t": "Serie a termini non negativi",
+       "p": 190,
+       "c": [
+        {
+         "t": "Teorema 6.5 · Criterio del confronto",
+         "p": 190
+        },
+        {
+         "t": "Teorema 6.6",
+         "p": 190
+        },
+        {
+         "t": "Teorema 6.7",
+         "p": 192
+        },
+        {
+         "t": "Teorema 6.8 · Criteri della radice e del rapporto",
+         "p": 192
+        }
+       ]
+      },
+      {
+       "t": "Serie a termini di segno variabile",
+       "p": 194,
+       "c": [
+        {
+         "t": "Definizione 6.9",
+         "p": 194
+        },
+        {
+         "t": "Teorema 6.10",
+         "p": 194
+        },
+        {
+         "t": "Teorema 6.11 · Criterio di Leibniz",
+         "p": 195
+        }
+       ]
+      },
+      {
+       "t": "Metodi ed esempi per lo studio delle serie",
+       "p": 197,
+       "c": []
+      },
+      {
+       "t": "Cenni sulle serie di MacLaurin e di Taylor",
+       "p": 202,
+       "c": [
+        {
+         "t": "Teorema 6.12",
+         "p": 202
+        },
+        {
+         "t": "Definizione 6.13",
+         "p": 202
+        },
+        {
+         "t": "Definizione 6.14",
+         "p": 204
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Integrali",
+     "p": 205,
+     "c": [
+      {
+       "t": "Idea intuitiva",
+       "p": 205,
+       "c": []
+      },
+      {
+       "t": "Definizione dell'integrale",
+       "p": 206,
+       "c": [
+        {
+         "t": "Definizione 7.1",
+         "p": 206
+        }
+       ]
+      },
+      {
+       "t": "Proprietà fondamentali",
+       "p": 208,
+       "c": [
+        {
+         "t": "Teorema 7.2",
+         "p": 208
+        },
+        {
+         "t": "Teorema 7.3",
+         "p": 208
+        },
+        {
+         "t": "Teorema 7.4",
+         "p": 208
+        },
+        {
+         "t": "Teorema 7.5",
+         "p": 208
+        },
+        {
+         "t": "Teorema 7.6 · Proprietà elementari dell’integrale",
+         "p": 208
+        },
+        {
+         "t": "Teorema 7.7 · della media integrale",
+         "p": 209
+        }
+       ]
+      },
+      {
+       "t": "Teorema fondamentale del calcolo integrale",
+       "p": 210,
+       "c": [
+        {
+         "t": "Definizione 7.8",
+         "p": 210
+        },
+        {
+         "t": "Teorema 7.9",
+         "p": 210
+        },
+        {
+         "t": "Definizione 7.10",
+         "p": 211
+        },
+        {
+         "t": "Definizione 7.11",
+         "p": 211
+        },
+        {
+         "t": "Teorema 7.12 · Teorema fondamentale del calcolo integrale, prima forma",
+         "p": 211
+        },
+        {
+         "t": "Teorema 7.13 · Teorema fondamentale del calcolo integrale, seconda forma",
+         "p": 212
+        }
+       ]
+      },
+      {
+       "t": "Calcolo di primitive",
+       "p": 213,
+       "c": [
+        {
+         "t": "Teorema 7.14 · Integrazione per sostituzione",
+         "p": 217
+        },
+        {
+         "t": "Teorema 7.15 · Formula di integrazione per parti",
+         "p": 219
+        },
+        {
+         "t": "Teorema 7.16 · amesso",
+         "p": 227
+        }
+       ]
+      },
+      {
+       "t": "Integrali generalizzati",
+       "p": 230,
+       "c": [
+        {
+         "t": "Definizione 7.17",
+         "p": 231
+        },
+        {
+         "t": "Teorema 7.18 · Criterio del confronto",
+         "p": 233
+        },
+        {
+         "t": "Teorema 7.19 · Criterio del confronto asintotico",
+         "p": 233
+        },
+        {
+         "t": "Definizione 7.20",
+         "p": 233
+        },
+        {
+         "t": "Teorema 7.21",
+         "p": 235
+        },
+        {
+         "t": "Definizione 7.22",
+         "p": 237
+        },
+        {
+         "t": "Teorema 7.23",
+         "p": 237
+        },
+        {
+         "t": "Teorema 7.24 · Confronto serie-integrale",
+         "p": 238
+        },
+        {
+         "t": "Corollario 7.25",
+         "p": 239
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Equazioni differenziali",
+     "p": 243,
+     "c": [
+      {
+       "t": "Equazioni lineari del primo ordine",
+       "p": 243,
+       "c": [
+        {
+         "t": "Definizione 8.1",
+         "p": 243
+        },
+        {
+         "t": "Teorema 8.2",
+         "p": 243
+        },
+        {
+         "t": "Teorema 8.3",
+         "p": 244
+        },
+        {
+         "t": "Teorema 8.4",
+         "p": 246
+        }
+       ]
+      },
+      {
+       "t": "Equazioni lineare del secondo ordine",
+       "p": 247,
+       "c": [
+        {
+         "t": "Teorema 8.5",
+         "p": 248
+        },
+        {
+         "t": "Teorema 8.6",
+         "p": 249
+        },
+        {
+         "t": "Teorema 8.7",
+         "p": 249
+        }
+       ]
+      },
+      {
+       "t": "Equazioni a coefficienti constanti",
+       "p": 250,
+       "c": [
+        {
+         "t": "Proposizione 8.8 · Criterio del determinante Wronskiano",
+         "p": 250
+        },
+        {
+         "t": "Proposizione 8.9",
+         "p": 251
+        },
+        {
+         "t": "Teorema 8.10",
+         "p": 251
+        }
+       ]
+      },
+      {
+       "t": "Equazioni a variabili separabili",
+       "p": 259,
+       "c": [
+        {
+         "t": "Teorema 8.11",
+         "p": 260
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "links": {
+    "sec": {
+     "B1--insiemi-e-numeri": 26,
+     "B1--insiemi-e-operazioni": 8,
+     "B1--logica-elementare": 8,
+     "B1--campi-ordinati-e-proprietà-archimedea": 14,
+     "B1--maggioranti-estremo-superiore-e-inferiore": 16,
+     "B1--intervalli-densità-valore-assoluto": 20,
+     "B1--cardinalità-e-numerabilità": 25,
+     "B1--sommatorie": 28,
+     "B1--sub:induzione": 30,
+     "B1--fattoriali-binomiali-binomio-di-newton": 36,
+     "B2--funzioni": 51,
+     "B2--funzioni-tra-insiemi": 50,
+     "B2--funzioni-reali-di-variabile-reale-proprietà": 41,
+     "B2--composizione": 121,
+     "B2--funzione-inversa": 53,
+     "B2--funzioni-elementari-dove-trovarle": 60,
+     "B2--funzioni-iperboliche-e-loro-inverse": 66,
+     "B3--successioni-e-limiti-di-successioni": 94,
+     "B3--definizioni-di-base": 79,
+     "B3--calcolo-dei-limiti": 80,
+     "B3--successioni-monotone-e-sottosuccessioni": 92,
+     "B3--disuguaglianze-e-confronti": 93,
+     "B3--sub:asintotici": 98,
+     "B4--limiti-di-funzioni-e-continuità": 131,
+     "B4--limite-di-una-funzione": 108,
+     "B4--continuità-e-discontinuità": 114,
+     "B4--calcolo-dei-limiti": 118,
+     "B4--confronti-asintoti-studio-qualitativo": 128,
+     "B4--proprietà-globali-delle-funzioni-continue": 132,
+     "B5--derivate-e-studio-di-funzione": 181,
+     "B5--definizioni-di-base": 141,
+     "B5--calcolo-delle-derivate": 147,
+     "B5--teoremi-classici-sulle-funzioni-derivabili": 151,
+     "B5--il-teorema-di-de-lhospital": 158,
+     "B5--derivata-destra-e-sinistra-non-derivabilità-limite-della-derivata": 161,
+     "B5--derivata-seconda-convessità-flessi": 165,
+     "B5--studio-di-funzione-completo": 168,
+     "B5--formula-di-taylor-e-ordini-di-infinitesimo": 176,
+     "B6--serie": 192,
+     "B6--definizioni": 188,
+     "B6--serie-a-termini-non-negativi": 190,
+     "B6--serie-a-termini-di-segno-variabile": 195,
+     "B6--serie-di-taylor-cenni": 202,
+     "B7--integrali": 212,
+     "B7--integrale-di-riemann": 207,
+     "B7--primitive-e-teorema-fondamentale": 212,
+     "B7--calcolo-di-primitive": 214,
+     "B7--integrali-generalizzati": 230,
+     "B8--equazioni-differenziali": 243,
+     "B8--equazioni-lineari-del-primo-ordine": 243,
+     "B8--equazioni-lineari-del-secondo-ordine": 247,
+     "B8--coefficienti-costanti": 255,
+     "B8--equazioni-a-variabili-separabili": 260
+    },
+    "cards": {
+     "B1:1lgvzxt": 16,
+     "B1:1o1x1bz": 17,
+     "B1:al3lt9": 16,
+     "B1:pvpso2": 30,
+     "B1:1oz80ip": 36,
+     "B1:1vogxaz": 26,
+     "B2:1w44gx5": 50,
+     "B2:1wfqfw3": 138,
+     "B2:xryli2": 119,
+     "B2:1f48zyl": 66,
+     "B3:93fut9": 88,
+     "B3:1b9mpsq": 100,
+     "B3:md7odr": 99,
+     "B3:1dh3aqs": 91,
+     "B4:s811ml": 123,
+     "B4:2mf1jh": 114,
+     "B4:12yjk3p": 132,
+     "B4:hizg89": 134,
+     "B4:1c3yj8g": 134,
+     "B4:1djbbwl": 130,
+     "B5:1kjon47": 169,
+     "B5:1khtx9r": 150,
+     "B5:1eih098": 150,
+     "B5:1a2xtyj": 152,
+     "B5:pix5kh": 152,
+     "B5:1t572n3": 157,
+     "B5:5ifw4f": 168,
+     "B5:1e3hz0n": 168,
+     "B5:md8v4u": 176,
+     "B5:1nmy356": 181,
+     "B6:ixwtci": 188,
+     "B6:at8swb": 188,
+     "B6:1o7qzk6": 192,
+     "B6:1a1u62n": 190,
+     "B6:dytc26": 195,
+     "B6:19qjn6p": 195,
+     "B7:1e35lq3": 211,
+     "B7:nnv78d": 209,
+     "B7:1m84qcp": 219,
+     "B7:17cbcvd": 217,
+     "B7:6dt0tb": 237,
+     "B8:1j8dfsv": 247,
+     "B8:1tq69j1": 259,
+     "B8:1vzjq4s": 247,
+     "B8:1xhwb5d": 247
+    },
+    "decks": {
+     "B1": 5,
+     "B2": 37,
+     "B3": 72,
+     "B4": 108,
+     "B5": 141,
+     "B6": 187,
+     "B7": 205,
+     "B8": 243
+    }
+   },
+   "pages": 265
   }
  ]
 }

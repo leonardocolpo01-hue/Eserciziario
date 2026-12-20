@@ -12,7 +12,948 @@
    "f": "slide-leghe-metalliche.pdf.enc",
    "name": "Leghe metalliche: slide del corso (Timelli)",
    "size": 17931122,
-   "esize": 17931423
+   "esize": 17931423,
+   "toc": [
+    {
+     "t": "Introduzione al Corso",
+     "p": 1,
+     "c": [
+      {
+       "t": "Obiettivi del corso",
+       "p": 2
+      },
+      {
+       "t": "Lezioni e ricevimento",
+       "p": 3
+      },
+      {
+       "t": "Date e appelli",
+       "p": 4
+      },
+      {
+       "t": "Articolazione del corso",
+       "p": 5
+      },
+      {
+       "t": "Testi di riferimento",
+       "p": 6
+      },
+      {
+       "t": "Il ruolo della metallurgia e dei materiali metallici",
+       "p": 7
+      },
+      {
+       "t": "Riferimenti del docente",
+       "p": 12
+      }
+     ]
+    },
+    {
+     "t": "Proprietà meccaniche: prova di trazione",
+     "p": 13,
+     "c": [
+      {
+       "t": "Le prove meccaniche",
+       "p": 14
+      },
+      {
+       "t": "Deformazione elastica",
+       "p": 15
+      },
+      {
+       "t": "Tensione ingegneristica",
+       "p": 16
+      },
+      {
+       "t": "Comuni stati di tensione",
+       "p": 17
+      },
+      {
+       "t": "La prova statica di trazione - tipologia di campioni",
+       "p": 18
+      },
+      {
+       "t": "Modalità della prova",
+       "p": 19
+      },
+      {
+       "t": "La curva − ingegneristica o nominale",
+       "p": 20
+      },
+      {
+       "t": "Proprietà lineari elastiche",
+       "p": 21
+      },
+      {
+       "t": "Tensione di snervamento, casi limite",
+       "p": 22
+      },
+      {
+       "t": "Tensione di rottura",
+       "p": 23
+      },
+      {
+       "t": "Grandezze ricavabili dalla prova",
+       "p": 24
+      },
+      {
+       "t": "Tenacità ed elasticità",
+       "p": 25
+      },
+      {
+       "t": "Effetto della temperatura",
+       "p": 26
+      }
+     ]
+    },
+    {
+     "t": "Proprietà meccaniche: prova di durezza",
+     "p": 27,
+     "c": [
+      {
+       "t": "Durezza: concetto tecnologico",
+       "p": 28
+      },
+      {
+       "t": "Durezza Brinell",
+       "p": 30
+      },
+      {
+       "t": "Durezza Rockwell",
+       "p": 31
+      },
+      {
+       "t": "Durometro",
+       "p": 32
+      },
+      {
+       "t": "Microdurezza",
+       "p": 33
+      },
+      {
+       "t": "Regole generali da seguire",
+       "p": 34
+      },
+      {
+       "t": "Esempi",
+       "p": 35
+      }
+     ]
+    },
+    {
+     "t": "Proprietà meccaniche: prova di resilienza",
+     "p": 37,
+     "c": [
+      {
+       "t": "Generalità: la transizione duttile fragile",
+       "p": 38
+      },
+      {
+       "t": "Generalità: tecniche di saldatura innovative",
+       "p": 40
+      },
+      {
+       "t": "La prova di resilienza Charpy",
+       "p": 41
+      },
+      {
+       "t": "Descrizione della prova e definizione di resilienza",
+       "p": 42
+      },
+      {
+       "t": "Curve di resilienza e transizione frattura duttile-fragile",
+       "p": 43
+      },
+      {
+       "t": "Transizione frattura duttile-fragile: effetto degli elementi in lega (es. carbonio)",
+       "p": 45
+      },
+      {
+       "t": "Considerazioni generali",
+       "p": 46
+      }
+     ]
+    },
+    {
+     "t": "I metalli allo stato solido",
+     "p": 47,
+     "c": [
+      {
+       "t": "I legami atomici",
+       "p": 48
+      },
+      {
+       "t": "Le proprietà dello stato metallico",
+       "p": 49
+      },
+      {
+       "t": "Il reticolo cubico semplice",
+       "p": 50
+      },
+      {
+       "t": "Il reticolo esagonale compatto",
+       "p": 51
+      },
+      {
+       "t": "I reticoli dei principali metalli",
+       "p": 52
+      },
+      {
+       "t": "Numero di atomi per cella unitaria",
+       "p": 53
+      },
+      {
+       "t": "Comportamento allotropico del ferro",
+       "p": 54
+      },
+      {
+       "t": "Vuoti nel reticolo cristallino",
+       "p": 55
+      },
+      {
+       "t": "Siti interstiziali nei reticoli CCC",
+       "p": 56
+      },
+      {
+       "t": "Siti interstiziali nei reticoli CFC",
+       "p": 57
+      }
+     ]
+    },
+    {
+     "t": "Difetti cristallini",
+     "p": 59,
+     "c": [
+      {
+       "t": "I reticoli cristallini",
+       "p": 60
+      },
+      {
+       "t": "Le vacanze",
+       "p": 61
+      },
+      {
+       "t": "Le vacanze e gli auto-interstiziali",
+       "p": 62
+      },
+      {
+       "t": "I difetti puntiformi",
+       "p": 63
+      },
+      {
+       "t": "I difetti di impilaggio",
+       "p": 64
+      },
+      {
+       "t": "I bordi grano",
+       "p": 65
+      },
+      {
+       "t": "I geminati",
+       "p": 66
+      },
+      {
+       "t": "Le dislocazioni: cenni storici",
+       "p": 67
+      },
+      {
+       "t": "Le dislocazioni a spigolo",
+       "p": 68
+      },
+      {
+       "t": "Le dislocazioni a vite",
+       "p": 69
+      },
+      {
+       "t": "Dislocazioni e bordi grano",
+       "p": 70
+      },
+      {
+       "t": "Il movimento delle dislocazioni",
+       "p": 71
+      },
+      {
+       "t": "Rete di dislocazioni",
+       "p": 73
+      }
+     ]
+    },
+    {
+     "t": "Soluzioni solide",
+     "p": 74,
+     "c": [
+      {
+       "t": "Terminologia",
+       "p": 75
+      },
+      {
+       "t": "Termodinamica",
+       "p": 76
+      },
+      {
+       "t": "I difetti puntiformi",
+       "p": 77
+      },
+      {
+       "t": "Le soluzioni solide",
+       "p": 78
+      },
+      {
+       "t": "Distorsione del reticolo cristallino",
+       "p": 79
+      },
+      {
+       "t": "Soluzioni solide interstiziali",
+       "p": 80
+      },
+      {
+       "t": "Concetto di solubilità",
+       "p": 82
+      }
+     ]
+    },
+    {
+     "t": "Diffusione allo stato solido",
+     "p": 84,
+     "c": [
+      {
+       "t": "Mobilità atomica",
+       "p": 85
+      },
+      {
+       "t": "Diffusione volumetrica nei cristalli reali",
+       "p": 86
+      },
+      {
+       "t": "Diffusione mediante vacanze",
+       "p": 87
+      },
+      {
+       "t": "La 1a legge di Fick",
+       "p": 88
+      },
+      {
+       "t": "Coefficienti di diffusione",
+       "p": 89
+      },
+      {
+       "t": "La 2a legge di Fick",
+       "p": 90
+      },
+      {
+       "t": "Processo di carbocementazione",
+       "p": 91
+      }
+     ]
+    },
+    {
+     "t": "La solidificazione dei materiali metallici",
+     "p": 92,
+     "c": [
+      {
+       "t": "Distribuzione atomica ordinata e disordinata",
+       "p": 93
+      },
+      {
+       "t": "La solidificazione",
+       "p": 94
+      },
+      {
+       "t": "Accrescimento",
+       "p": 95
+      },
+      {
+       "t": "Nucleazione omogenea",
+       "p": 96
+      },
+      {
+       "t": "Tipologie di accrescimento",
+       "p": 97
+      },
+      {
+       "t": "Accrescimento dendritico",
+       "p": 98
+      },
+      {
+       "t": "Tempo di solidificazione",
+       "p": 99
+      },
+      {
+       "t": "Sdas vs. proprietà meccaniche",
+       "p": 100
+      },
+      {
+       "t": "Struttura dei getti e dei lingotti",
+       "p": 101
+      },
+      {
+       "t": "Contrazione volumetrica (ritiro)",
+       "p": 104
+      },
+      {
+       "t": "Cavità da ritiro",
+       "p": 105
+      },
+      {
+       "t": "Ritiro interdendritico",
+       "p": 106
+      },
+      {
+       "t": "Porosità gassose",
+       "p": 107
+      }
+     ]
+    },
+    {
+     "t": "Rafforzamento dei materiali metallici",
+     "p": 109,
+     "c": [
+      {
+       "t": "Concetto di rafforzamento",
+       "p": 110
+      },
+      {
+       "t": "Dislocazioni e bordo grano",
+       "p": 111
+      },
+      {
+       "t": "La legge di Hall-Petch",
+       "p": 112
+      },
+      {
+       "t": "Dislocazioni ed elementi in soluzione solida",
+       "p": 113
+      },
+      {
+       "t": "Valutazione dell’effetto degli elementi in lega",
+       "p": 115
+      },
+      {
+       "t": "Interazione tra dislocazione e seconda fase",
+       "p": 117
+      },
+      {
+       "t": "Formazione di una fase coerente: solubilizzazione",
+       "p": 119
+      },
+      {
+       "t": "Formazione di una fase coerente: precipitazione",
+       "p": 120
+      },
+      {
+       "t": "Effetto della temperatura di invecchiamento",
+       "p": 121
+      },
+      {
+       "t": "Deformazione plastica",
+       "p": 122
+      },
+      {
+       "t": "Effetto della densità di dislocazioni",
+       "p": 123
+      },
+      {
+       "t": "Tecnologie di deformazione a freddo",
+       "p": 125
+      },
+      {
+       "t": "Ricristallizzazione",
+       "p": 126
+      }
+     ]
+    },
+    {
+     "t": "Diagrammi di stato",
+     "p": 129,
+     "c": [
+      {
+       "t": "Definizioni",
+       "p": 130
+      },
+      {
+       "t": "Esempio: il ferro puro",
+       "p": 131
+      },
+      {
+       "t": "Regola delle fasi",
+       "p": 132
+      },
+      {
+       "t": "Sistema con miscibilità completa allo stato liquido e allo stato solido",
+       "p": 133
+      },
+      {
+       "t": "La regola della leva inversa",
+       "p": 134
+      },
+      {
+       "t": "Sistema con miscibilità completa allo stato liquido e immiscibilità completa allo stato solido",
+       "p": 135
+      },
+      {
+       "t": "Sistema con miscibilità completa allo stato liquido e parziale allo stato solido",
+       "p": 136
+      }
+     ]
+    },
+    {
+     "t": "Diagramma Fe-C",
+     "p": 141,
+     "c": [
+      {
+       "t": "Il diagramma di stato del ferro",
+       "p": 142
+      },
+      {
+       "t": "Il ruolo del carbonio",
+       "p": 143
+      },
+      {
+       "t": "Il diagramma ferro-carbonio",
+       "p": 145
+      },
+      {
+       "t": "Il diagramma Fe-C semplificato",
+       "p": 147
+      },
+      {
+       "t": "Acciaio eutettoidico",
+       "p": 148
+      },
+      {
+       "t": "La cementite terziaria",
+       "p": 149
+      },
+      {
+       "t": "Acciai ipoeutettoidici",
+       "p": 150
+      },
+      {
+       "t": "Microstrutture tipiche degli acciai",
+       "p": 151
+      },
+      {
+       "t": "Effetto di perlite e cementite sulle caratteristiche meccaniche",
+       "p": 153
+      },
+      {
+       "t": "Elementi gammageni",
+       "p": 154
+      },
+      {
+       "t": "La regione delle ghise nel diagramma Fe-C",
+       "p": 155
+      },
+      {
+       "t": "Ghisa ipo-eutettica",
+       "p": 156
+      },
+      {
+       "t": "Dispensa · 2 Il Ferro puro",
+       "p": 158
+      },
+      {
+       "t": "Dispensa · 4 Punti critici",
+       "p": 161
+      },
+      {
+       "t": "Dispensa · 7.3 Azione contemporanea di due o più elementi in lega",
+       "p": 169
+      }
+     ]
+    },
+    {
+     "t": "Leghe di rame per l’industria elettronica",
+     "p": 170,
+     "c": [
+      {
+       "t": "Un po’ di storia …",
+       "p": 172
+      },
+      {
+       "t": "Proprietà di interesse",
+       "p": 173
+      },
+      {
+       "t": "Il rame e le sue leghe",
+       "p": 174
+      },
+      {
+       "t": "Rame puro",
+       "p": 175
+      },
+      {
+       "t": "Effetto dell’ossigeno",
+       "p": 176
+      },
+      {
+       "t": "Rame basso legato (Cu99%)",
+       "p": 177
+      },
+      {
+       "t": "Ottoni",
+       "p": 178
+      },
+      {
+       "t": "Bronzi",
+       "p": 180
+      },
+      {
+       "t": "Altre leghe di rame",
+       "p": 182
+      },
+      {
+       "t": "Altri prodotti",
+       "p": 183
+      },
+      {
+       "t": "Processo di estrazione",
+       "p": 184
+      },
+      {
+       "t": "Processi di deformazione plastica",
+       "p": 191
+      },
+      {
+       "t": "Produzione di barre e tubi",
+       "p": 192
+      },
+      {
+       "t": "Produzione di laminati",
+       "p": 193
+      },
+      {
+       "t": "Produzione di barre sagomate e di fili",
+       "p": 194
+      },
+      {
+       "t": "Il processo di trafilatura",
+       "p": 195
+      },
+      {
+       "t": "Le variabili di processo",
+       "p": 196
+      },
+      {
+       "t": "Effetto del processo di trafilatura",
+       "p": 197
+      },
+      {
+       "t": "I difetti",
+       "p": 198
+      },
+      {
+       "t": "Metallurgia delle polveri",
+       "p": 199
+      },
+      {
+       "t": "Settori di impiego",
+       "p": 202
+      },
+      {
+       "t": "Uno sguardo al futuro…",
+       "p": 206
+      }
+     ]
+    }
+   ],
+   "links": {
+    "sec": {
+     "D1--s1": 14,
+     "D1--s2": 16,
+     "D1--s3": 15,
+     "D1--s4": 18,
+     "D1--s5": 20,
+     "D1--s6": 24,
+     "D1--s7": 28,
+     "D1--s8": 29,
+     "D1--s9": 30,
+     "D1--s10": 31,
+     "D1--s11": 43,
+     "D1--s12": 41,
+     "D1--s13": 45,
+     "D2--s1": 49,
+     "D2--s2": 51,
+     "D2--s3": 53,
+     "D2--s4": 54,
+     "D2--s5": 55,
+     "D2--s6": 56,
+     "D2--s7": 56,
+     "D2--s8": 55,
+     "D2--s9": 57,
+     "D2--s10": 56,
+     "D2--s11": 55,
+     "D2--s12": 56,
+     "D2--s13": 59,
+     "D2--s14": 54,
+     "D2--s15": 69,
+     "D2--s16": 63,
+     "D2--s17": 64,
+     "D3--s1": 78,
+     "D3--s2": 78,
+     "D3--s3": 79,
+     "D3--s4": 79,
+     "D3--s5": 80,
+     "D3--s6": 82,
+     "D3--s7": 85,
+     "D3--s8": 85,
+     "D3--s9": 86,
+     "D3--s10": 86,
+     "D3--s11": 87,
+     "D3--s12": 88,
+     "D3--s13": 84,
+     "D3--s14": 91,
+     "D4--s1": 93,
+     "D4--s2": 95,
+     "D4--s3": 95,
+     "D4--s4": 97,
+     "D4--s5": 99,
+     "D4--s6": 102,
+     "D4--s7": 104,
+     "D4--s8": 110,
+     "D4--s9": 110,
+     "D4--s10": 112,
+     "D4--s11": 113,
+     "D4--s12": 116,
+     "D4--s13": 117,
+     "D4--s14": 118,
+     "D4--s15": 118,
+     "D4--s16": 116,
+     "D4--s17": 119,
+     "D4--s18": 119,
+     "D4--s19": 120,
+     "D4--s20": 120,
+     "D4--s21": 123,
+     "D4--s22": 126,
+     "D5--s1": 130,
+     "D5--s2": 130,
+     "D5--s3": 132,
+     "D5--s4": 132,
+     "D5--s5": 133,
+     "D5--s6": 139,
+     "D5--s7": 134,
+     "D5--s8": 158,
+     "D5--s9": 143,
+     "D5--s10": 155,
+     "D5--s11": 142,
+     "D5--s12": 148,
+     "D5--s13": 150,
+     "D5--s14": 153,
+     "D5--s15": 154,
+     "D5--s16": 156,
+     "D5--s17": 155,
+     "D5--s18": 146,
+     "D6--s1": 148,
+     "D6--s2": 148,
+     "D6--s3": 148,
+     "D6--s4": 165,
+     "D6--s5": 152,
+     "D6--s6": 151,
+     "D6--s7": 152,
+     "D6--s8": 150,
+     "D6--s9": 150,
+     "D6--s10": 148,
+     "D6--s11": 152,
+     "D6--s12": 148,
+     "D6--s14": 148,
+     "D9--s1": 165,
+     "D9--s2": 165,
+     "D9--s3": 150,
+     "D9--s4": 148,
+     "D9--s5": 165,
+     "D9--s6": 150,
+     "D9--s7": 146,
+     "D9--s8": 166,
+     "D9--s9": 161,
+     "D9--s10": 151,
+     "D9--s11": 150,
+     "D9--s14": 151,
+     "D9--s15": 150,
+     "D7--s1": 173,
+     "D7--s2": 174,
+     "D7--s3": 175,
+     "D7--s4": 177,
+     "D7--s5": 179,
+     "D7--s6": 180,
+     "D7--s7": 182,
+     "D7--s8": 183,
+     "D7--s9": 184,
+     "D7--s10": 196,
+     "D7--s11": 170,
+     "D7--s12": 197,
+     "D7--s13": 184,
+     "D7--s14": 178,
+     "D7--s15": 178,
+     "D7--s17": 202,
+     "D7--s19": 202,
+     "D7--s20": 178,
+     "D7--s21": 182,
+     "D8--s1": 30,
+     "D8--s2": 24,
+     "D8--s3": 41,
+     "D8--s4": 53,
+     "D8--s5": 143,
+     "D8--s6": 63,
+     "D8--s7": 79,
+     "D8--s8": 88,
+     "D8--s9": 87,
+     "D8--s10": 101,
+     "D8--s11": 112,
+     "D8--s12": 118,
+     "D8--s13": 132,
+     "D8--s14": 134,
+     "D8--s15": 144,
+     "D8--s16": 155,
+     "D8--s17": 155,
+     "D8--s18": 154,
+     "D8--s19": 166,
+     "D8--s20": 140,
+     "D8--s21": 119,
+     "D8--s22": 148,
+     "D8--s23": 178,
+     "D8--s24": 182,
+     "D8--s26": 120,
+     "D8--s27": 27,
+     "D8--s28": 56,
+     "D8--s29": 88,
+     "D8--s30": 99,
+     "D8--s31": 134,
+     "D8--s32": 144,
+     "D8--s33": 119,
+     "D8--s34": 119,
+     "D10--s1": 55,
+     "D10--s2": 56,
+     "D10--s3": 56,
+     "D10--s4": 55,
+     "D10--s5": 57,
+     "D10--s6": 56,
+     "D10--s7": 55,
+     "D10--s8": 56
+    },
+    "cards": {
+     "D1:nknf6i": 16,
+     "D1:1t30tdf": 21,
+     "D1:w004so": 15,
+     "D1:2v0y4p": 19,
+     "D1:16c9kv5": 20,
+     "D1:1sdh17m": 22,
+     "D1:gey09p": 23,
+     "D1:sl9yr0": 15,
+     "D1:146ew67": 28,
+     "D1:1agecg2": 29,
+     "D1:lzaqei": 30,
+     "D1:1p9yesi": 31,
+     "D1:1pebeyo": 41,
+     "D1:2zves6": 41,
+     "D1:17fflr": 38,
+     "D1:artazv": 38,
+     "D2:18jkcqw": 53,
+     "D2:q2k9o1": 50,
+     "D2:1mgam9l": 53,
+     "D2:1dl0f39": 51,
+     "D2:tt2p17": 52,
+     "D2:1hk7mau": 51,
+     "D2:5swyw4": 56,
+     "D2:wg8o7u": 53,
+     "D2:1clazxa": 52,
+     "D2:1em67b4": 56,
+     "D2:ceymrt": 52,
+     "D2:ygai24": 63,
+     "D2:1qybol1": 60,
+     "D2:mzzwvc": 69,
+     "D2:1aylnog": 65,
+     "D2:13vcqw1": 64,
+     "D3:9pe05c": 78,
+     "D3:15h19tg": 79,
+     "D3:1vqmyr2": 79,
+     "D3:16knj9f": 78,
+     "D3:tgntxx": 82,
+     "D3:1xct5zc": 86,
+     "D3:iq84vv": 86,
+     "D3:148o6gg": 86,
+     "D3:sfhh8e": 87,
+     "D3:su2wm2": 90,
+     "D3:1k4nsam": 90,
+     "D3:1yzb1vf": 89,
+     "D3:13iv2y4": 91,
+     "D3:1rcfp48": 81,
+     "D4:17z8rtw": 93,
+     "D4:17ozfb7": 95,
+     "D4:1un50jn": 96,
+     "D4:7dqco4": 98,
+     "D4:j2nl9j": 99,
+     "D4:1kkixir": 100,
+     "D4:1bxy7zu": 101,
+     "D4:1emxome": 103,
+     "D4:1q2b5xs": 110,
+     "D4:13x2n4g": 110,
+     "D4:6mpg12": 112,
+     "D4:eo4kbn": 113,
+     "D4:e5kxyz": 116,
+     "D4:1qkjkux": 117,
+     "D4:1npk7z2": 117,
+     "D4:4eeplu": 120,
+     "D4:45jmxu": 121,
+     "D4:ao8brt": 120,
+     "D4:1aw2zgl": 120,
+     "D4:1rvj3k9": 123,
+     "D4:3skhaq": 126,
+     "D5:e759vf": 130,
+     "D5:wd5ve1": 132,
+     "D5:oudt4n": 139,
+     "D5:17i7ecm": 133,
+     "D5:782tcx": 155,
+     "D5:h2fdsj": 155,
+     "D5:1dhca21": 150,
+     "D5:wm9nsn": 134,
+     "D5:1ryl428": 145,
+     "D5:16jgz7d": 146,
+     "D5:1q4fpcm": 150,
+     "D5:1w32dvb": 148,
+     "D5:xcty28": 142,
+     "D5:cyl1no": 146,
+     "D5:rdt7so": 155,
+     "D5:t1cvof": 150,
+     "D5:ebzy4w": 150,
+     "D5:1hcl9dh": 145,
+     "D5:10pgwpx": 154,
+     "D5:23g0y9": 169,
+     "D5:8qb3et": 150,
+     "D6:h3hrrz": 145,
+     "D6:8qic6c": 145,
+     "D7:k6w2r6": 173,
+     "D7:14bq1uv": 174,
+     "D7:tn0uld": 175,
+     "D7:1xsz2yw": 188,
+     "D7:1o72p22": 178,
+     "D7:u9fijf": 178,
+     "D7:17mou5n": 180,
+     "D7:16larpd": 182,
+     "D7:ita52x": 174,
+     "D7:1y7kxrq": 180,
+     "D7:1jm6b0k": 182,
+     "D7:7tkn7f": 183,
+     "D7:fomdb5": 184,
+     "D7:1hffkcg": 184,
+     "D7:12lkoif": 178,
+     "D7:1iqjc92": 183,
+     "D9:b134ri": 148,
+     "D9:1q2zazr": 150
+    },
+    "decks": {
+     "D1": 13,
+     "D2": 47,
+     "D3": 74,
+     "D4": 92,
+     "D5": 129,
+     "D6": 141,
+     "D9": 141,
+     "D7": 170,
+     "D8": 1,
+     "D10": 47
+    }
+   },
+   "pages": 208
   }
  ]
 }
