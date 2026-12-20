@@ -181,7 +181,13 @@ body.barline #bar{border-bottom:1px solid #e5e7eb}
 #sizes input[type=range]{width:100%;height:36px;accent-color:var(--blue2);touch-action:pan-x}
 #sizes .erm{display:flex;gap:6px}#sizes .erm button{flex:1;text-align:left;padding:8px 10px;border-radius:10px;background:var(--soft);border:2px solid transparent;display:flex;flex-direction:column;gap:2px}#sizes .erm button[aria-checked=true]{border-color:var(--blue2);background:var(--soft)}#sizes .erm small{font-size:11.5px;color:var(--mute);line-height:1.25}#sizes .erhl{display:flex;align-items:center;gap:8px;font-size:14px}#sizes .erhl input{width:20px;height:20px;accent-color:var(--blue2)}
 #sizes .szq{display:flex;gap:4px}#sizes .szq button{flex:1;height:34px;border-radius:8px;background:var(--soft);font-weight:700;font-size:13px}
-#settings{position:fixed;right:12px;top:calc(max(6px,env(safe-area-inset-top)) + 62px);display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0b1e4033;z-index:30;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;font-size:15px}
+#settings .stabs{display:flex;gap:2px;margin:10px 12px 0;background:var(--soft);border-radius:11px;padding:3px;flex:none}
+#settings .stabs button{flex:1;height:36px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--mute);padding:0 4px;white-space:nowrap}
+#settings .stabs button[aria-selected=true]{background:var(--card);color:var(--blue2);box-shadow:0 1px 4px #0002}
+#settings .row.col{display:block}#settings .row.col .seg4{margin-top:10px}
+#settings .sbtn{flex:none;height:38px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}#settings .sbtn.pri{background:var(--blue);color:#fff}#settings .sbtn.danger{color:#c8322b;background:color-mix(in srgb,#c8322b 12%,transparent)}
+#settings h4:first-child{margin-top:10px}
+#settings{position:fixed;right:12px;top:calc(max(6px,env(safe-area-inset-top)) + 62px);display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0b1e4033;z-index:75;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;font-size:15px}
 #settings.on{display:flex}
 #settings .sh{display:flex;align-items:center;gap:8px;padding:12px 10px 10px 18px;border-bottom:1px solid var(--line);flex:none}
 #settings .sh b{flex:1;font-size:17px;font-weight:800}
@@ -2194,7 +2200,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '20/12 23:37';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '20/12 23:40';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -2231,40 +2237,61 @@ function settingsUI() {
     lines: `background-color:${T.bg};background-image:linear-gradient(transparent 10px,${T.line} 10px,${T.line} 11px,transparent 11px);background-size:100% 12px`, blank: `background:${T.bg}`};
   const papers = [['grid', 'Quadretti'], ['lines', 'Righe'], ['blank', 'Vuoto']].map(([v, l]) => `<button class="tile" data-k="paper" data-v="${v}" aria-pressed="${paper === v}"><span class="pv" style="${pat[v]}"></span>${l}</button>`).join('');
   const corners = ['tl', 'tr', 'bl', 'br'].map(v => `<button data-k="zoomPos" data-v="${v}" aria-pressed="${zoomPos === v}" aria-label="Angolo ${{tl: 'in alto a sinistra', tr: 'in alto a destra', bl: 'in basso a sinistra', br: 'in basso a destra'}[v]}"><i></i></button>`).join('');
-  $('#settings').innerHTML = `
-    <div class="sh"><b>Impostazioni del foglio</b><button data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="sb">
-      <h4>Tema dell'app</h4><div class="tiles">${Object.entries(UI_THEMES).map(([k, T]) => `<button class="tile" data-k="uiTheme" data-v="${k}" aria-pressed="${uiTheme === k}"><span class="pv" style="background:${(THEMES[T.sheet] || THEMES.white).bg}"><b style="position:absolute;left:0;right:0;top:0;height:13px;background:${T.bar};${T.line ? 'border-bottom:1px solid #e5e7eb' : ''}"></b><b style="position:absolute;left:18%;right:18%;bottom:5px;height:11px;border-radius:5px;background:${T.tb};border:1px solid ${T.tbd}"></b></span>${T.n}</button>`).join('')}</div>
-      <h4>Stile delle icone</h4><div class="tiles">${Object.entries(ICON_STYLES).map(([k, S]) => `<button class="tile ics" data-k="iconStyle" data-v="${k}" aria-pressed="${iconStyle === k}"><span class="pv" style="background:${tbBg()}"><svg viewBox="0 0 24 24">${lineSvg(brush, color, -40, k)}</svg><svg viewBox="0 0 24 24">${lineSvg('hl', hlColor, -40, k)}</svg><svg viewBox="0 0 24 24">${eraserSvg(erMode, erHl, k)}</svg></span>${S.n}</button>`).join('')}</div>
-      <p class="hint">Scegliendo un tema cambiano anche il colore del foglio e lo stile delle icone; poi puoi cambiarli qui sotto e sopra come preferisci.</p>
-      <h4>Colore del foglio</h4><div class="tiles">${themes}</div>
-      <p class="hint">Sul foglio nero l'inchiostro nero diventa bianco e gli altri colori si schiariscono. Cambia solo come lo vedi.</p>
+  const TABS = [['sheet', 'Foglio'], ['write', 'Scrittura'], ['touch', 'Dita e zoom'], ['look', 'Aspetto'], ['app', 'App']];
+  let tab = ls.get('setTab', 'sheet'); if (!TABS.some(t => t[0] === tab)) tab = 'sheet';
+  const row = (title, hint, ctl) => `<div class="row"><div class="tx"><b>${title}</b>${hint ? `<p class="hint">${hint}</p>` : ''}</div>${ctl}</div>`;
+  const btn = (id, label, cls = '') => `<button class="sbtn ${cls}" id="${id}">${label}</button>`;
+  const body = {
+    sheet: `<h4>Colore del foglio</h4><div class="tiles">${themes}</div>
+      <p class="hint">Sui fogli scuri l'inchiostro nero diventa bianco: cambia solo come lo vedi.</p>
       <h4>Righe</h4><div class="tiles">${papers}</div>
-      <h4>Scrittura</h4>
-      <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati. L'evidenziatore si pulisce da solo: barra dritta sulla frase, blocco pieno se scarabocchi, riquadro o ellisse pieni se giri attorno a una formula (sui PDF si aggancia alle parole).</p></div>${tg('shapes', shapesOn)}</div>
-      <div class="row"><div class="tx"><b>Barra degli strumenti</b><p class="hint">Tocca la penna per scrivere, toccala di nuovo per scegliere pennello (penna, matita, pennarello…), tipo di linea e spessore; lo stesso per evidenziatore e gomma. Tieni premuto uno strumento e trascinalo per spostarlo.</p></div><button onclick="resetToolOrder()" style="flex:none;font-weight:700;color:#14468c;background:#eef1f6;border-radius:10px;padding:8px 12px">Ordine iniziale</button></div>
-      <div class="row"><div class="tx"><b>Cancella tutto il foglio</b><p class="hint">Si può annullare subito dopo con la freccia indietro.</p></div><button onclick="document.getElementById('tClr').click(); document.getElementById('settings').classList.remove('on')" style="flex:none;font-weight:700;color:#b3261e;background:#fbe9e8;border-radius:10px;padding:8px 12px">Cancella</button></div>
-      <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
-      <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto viene morbido. Sotto la punta il tratto resta quello vero, quindi non c'è ritardo: la levigatura si applica alla parte appena scritta.</p></div>
+      <h4>Spazio</h4>
+      ${row('Nascondi la consegna', 'Il foglio prende tutto lo spazio. Per riaverla tocca «Consegna» in alto.', tg('focus', document.body.classList.contains('focus')))}
+      <h4>Questo foglio</h4>
+      ${row('Cancella tutto il foglio', 'Si annulla subito dopo con la freccia indietro.', btn('setClr', 'Cancella', 'danger'))}`,
+    write: `<h4>Tratto</h4>
+      <div class="row col"><div class="tx"><b>Stabilizzazione</b><p class="hint">Più è alta, più il tratto è morbido. Nessun ritardo sotto la punta.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
-      <h4>App</h4>
-      <div class="row"><div class="tx"><b>Aggiorna l'app</b><p class="hint">Scarica subito l'ultima versione dal sito. I tuoi fogli restano salvati. Versione installata: <b>${APP_BUILD}</b></p></div><button class="mcbtn" id="forceUpd" style="flex:none">Aggiorna</button></div>
-      <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
-        <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
-        <button class="mcbtn" id="diagCopy">Copia il testo</button></details>
-      <div class="row"><div class="tx"><b>Nascondi la consegna</b><p class="hint">Sparisce il testo dell'esercizio e il foglio prende tutto lo spazio. Per riaverlo tocca «Consegna» in alto al centro.</p></div>${tg('focus', document.body.classList.contains('focus'))}</div>
-      <div class="row"><div class="tx"><b>Riduci i comandi di zoom e blocco</b><p class="hint">I pulsanti sul foglio (manina, ↔, lucchetto, %) si chiudono in un bottoncino: toccalo per riaprirli. Funziona anche con la freccia ‹ sui comandi.</p></div>${tg('zbMin', ls.get('zbMin', false))}</div>
-      <h4>Dita e palmo</h4>
-      <div class="row"><div class="tx"><b>Blocca il foglio</b><p class="hint">Come la manina sul foglio: niente scorrimento né zoom, così il palmo non lo sposta. Il doppio tap con due dita annulla comunque.</p></div>${tg('sheetLock', sheetLock)}</div>
-      <div class="row"><div class="tx"><b>Blocca lo scorrimento orizzontale</b><p class="hint">Come le frecce ↔ sul foglio: il foglio va solo su e giù. Da sbloccato puoi spostarlo anche di lato, pure con lo zoom bloccato.</p></div>${tg('hLock', hLock)}</div>
-      <div class="row"><div class="tx"><b>Ignora il palmo mentre scrivi</b><p class="hint">Per un attimo dopo che alzi il pennino, e per qualche secondo vicino a dove stavi scrivendo, un dito da solo viene ignorato (due dita insieme funzionano sempre). Un dito deve muoversi un po' prima di scorrere, e se il palmo ha spostato il foglio appena prima del pennino, il foglio torna dov'era.</p></div>${tg('autoPalm', autoPalm)}</div>
+      ${row('Forme automatiche', 'Tieni fermo il pennino a fine tratto: linee, cerchi, parentesi, radici, Σ si raddrizzano. L\'evidenziatore si pulisce da solo.', tg('shapes', shapesOn))}
+      ${row('Scrivere con il dito', finger === 'draw' ? 'Un dito scrive, due dita scorrono e fanno lo zoom.' : 'Un dito scorre il foglio, scrive solo il pennino.', tg('finger', finger === 'draw'))}
+      <h4>Barra degli strumenti</h4>
+      <p class="hint">Tocca la penna per scrivere, toccala di nuovo per pennello, linea e spessore (lo stesso per evidenziatore e gomma). Tieni premuto uno strumento e trascinalo per spostarlo.</p>
+      ${row('Ordine degli strumenti', '', btn('setOrd', 'Ordine iniziale'))}`,
+    touch: `<h4>Dita e palmo</h4>
+      ${row('Ignora il palmo mentre scrivi', 'Subito dopo il pennino, un dito vicino a dove scrivi viene ignorato. Due dita funzionano sempre.', tg('autoPalm', autoPalm))}
+      ${row('Blocca il foglio', 'Niente scorrimento né zoom: il palmo non lo sposta. Come la manina sul foglio.', tg('sheetLock', sheetLock))}
+      ${row('Blocca lo scorrimento orizzontale', 'Il foglio va solo su e giù. Come le frecce ↔ sul foglio.', tg('hLock', hLock))}
       <h4>Zoom</h4>
-      <div class="row"><div class="tx"><b>Blocca lo zoom</b><p class="hint">Come il lucchetto sul foglio. Lo zoom resta al ${Math.round(zoom * 100)}%.</p></div>${tg('zoomLock', zoomLock)}</div>
-      <div class="row"><div class="tx"><b>Posizione del lucchetto</b><p class="hint">Scegli l'angolo, oppure trascinalo con il dito sul foglio.</p></div><div class="corners">${corners}</div></div>
-    </div>`;
+      ${row('Blocca lo zoom', 'Resta al ' + Math.round(zoom * 100) + '%. Come il lucchetto sul foglio.', tg('zoomLock', zoomLock))}
+      ${row('Riduci i comandi sul foglio', 'Manina, ↔, lucchetto e % si chiudono in un bottoncino.', tg('zbMin', ls.get('zbMin', false)))}
+      ${row('Posizione dei comandi', 'Scegli l\'angolo, oppure trascinali sul foglio.', `<div class="corners">${corners}</div>`)}`,
+    look: `<h4>Tema dell'app</h4><div class="tiles">${Object.entries(UI_THEMES).map(([k, T]) => `<button class="tile" data-k="uiTheme" data-v="${k}" aria-pressed="${uiTheme === k}"><span class="pv" style="background:${(THEMES[T.sheet] || THEMES.white).bg}"><b style="position:absolute;left:0;right:0;top:0;height:13px;background:${T.bar};${T.barLine ? 'border-bottom:1px solid #e5e7eb' : ''}"></b><b style="position:absolute;left:18%;right:18%;bottom:5px;height:11px;border-radius:5px;background:${T.tb || '#fff'};border:1px solid ${T.tbd || '#d9dfe9'}"></b></span>${T.n}</button>`).join('')}</div>
+      <p class="hint">Classico segue la modalità chiara o scura dell'iPad; Notte è sempre scuro, gli altri sempre chiari. Il tema cambia anche colore del foglio e icone: poi puoi cambiarli a parte.</p>
+      <h4>Stile delle icone</h4><div class="tiles">${Object.entries(ICON_STYLES).map(([k, S]) => `<button class="tile ics" data-k="iconStyle" data-v="${k}" aria-pressed="${iconStyle === k}"><span class="pv" style="background:${tbBg()}"><svg viewBox="0 0 24 24">${lineSvg(brush, color, -40, k)}</svg><svg viewBox="0 0 24 24">${lineSvg('hl', hlColor, -40, k)}</svg><svg viewBox="0 0 24 24">${eraserSvg(erMode, erHl, k)}</svg></span>${S.n}</button>`).join('')}</div>`,
+    app: `<h4>Versione</h4>
+      ${row('Aggiorna l\'app', 'I tuoi fogli restano salvati. Versione: <b style="white-space:nowrap">' + APP_BUILD + '</b>', '<button class="sbtn pri" id="forceUpd">Aggiorna</button>')}
+      <h4>I tuoi dati</h4>
+      <p class="hint">Fogli, progressi, schede e formulario restano su questo iPad. Fai ogni tanto una copia di sicurezza.</p>
+      ${row('Salva una copia', 'Un file da tenere in File o mandare a te stesso.', btn('setExp', 'Salva'))}
+      ${row('Ripristina da una copia', 'Carica un file salvato prima.', btn('setImp', 'Carica'))}
+      <h4>Assistenza</h4>
+      <details><summary class="hint" style="cursor:pointer">Diagnostica del pennino (da mandare a Claude se qualcosa non va)</summary>
+        <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
+        <button class="sbtn" id="diagCopy">Copia il testo</button></details>`,
+  };
+  $('#settings').innerHTML = `
+    <div class="sh"><b>Impostazioni</b><button data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="stabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" data-st="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+    <div class="sb">${body[tab]}</div>`;
 }
+function openSettings(tab) { if (tab) ls.set('setTab', tab); closeBrushes(); settingsUI(); $('#settings').classList.add('on'); }
 $('#settings').addEventListener('click', e => {
+  const st = e.target.closest('[data-st]'); if (st) { ls.set('setTab', st.dataset.st); settingsUI(); return; }
   if (e.target.closest('#forceUpd')) { forceUpdate(); return; }
+  if (e.target.closest('#setClr')) { $('#settings').classList.remove('on'); $('#tClr').click(); return; }
+  if (e.target.closest('#setOrd')) { resetToolOrder(); return; }
+  if (e.target.closest('#setExp')) { exportBackup(); return; }
+  if (e.target.closest('#setImp')) { $('#impFile').click(); return; }
   if (e.target.closest('#diagCopy')) { const t = diagText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copiato: incollalo in chat'), () => { const r = document.createRange(); r.selectNodeContents($('#diagTxt')); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); toast('Testo selezionato: tocca Copia'); }); return; }
   if (e.target.closest('[data-close]')) { $('#settings').classList.remove('on'); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
@@ -3780,7 +3807,7 @@ $('#home').addEventListener('click', async e => {
   if (k === 'ex') goEx(); else if (k === 'th') goStudy('th'); else if (k === 'fc') goStudy('fc'); else if (k === 'mn') goStudy('mn');
   else if (k === 'pdf') goPdf();
   else if (k === 'intro') { await goEx(); $('#dIntro').click(); }
-  else if (k === 'set') { await goEx(); settingsUI(); $('#settings').classList.add('on'); }
+  else if (k === 'set') openSettings('look');
 });
 
 // ======================= STRUMENTI DI STUDIO =======================
