@@ -156,6 +156,8 @@ body.focus #focusOut{display:flex}
 .sz{border-radius:50%;background:#141a24}
 #brushes{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);display:none;gap:6px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:8px;box-shadow:0 10px 30px #14468c33;z-index:4;max-width:calc(100% - 16px);overflow-x:auto}
 #brushes.on{display:flex}
+#tools [hidden]{display:none!important}
+#brushes .bsz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:84px;font-size:13px}#brushes .bsz small{color:#5b6475;font-size:11.5px}#brushes .szw{height:34px;display:grid;place-items:center}#brushes .szw span{border-radius:50%;display:block}
 #swatches{display:contents}#tools{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}#tools.reorder>*:not(.lift){opacity:.55}#tools .lift,#tools #swatches.lift>*{transform:scale(1.18) translateY(-6px);background:#e6eefb;box-shadow:0 6px 16px #14468c40;border-radius:11px;opacity:1;transition:transform .12s}.tb.sw.tmp .dot{outline:2px dashed #8a93a3;outline-offset:2px}
 .rbw{width:22px;height:22px;border-radius:50%;background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#00c7be,#007aff,#5856d6,#af52de,#ff2d55,#ff3b30);box-shadow:inset 0 0 0 4px #fff,0 0 0 1px #0002}
 #palette{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);transform:translateX(-50%);display:none;flex-direction:column;gap:10px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px #14468c33;z-index:5;width:min(560px,calc(100% - 16px));max-height:calc(100% - 100px);overflow:auto}
@@ -477,21 +479,20 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
+          <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
+          <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
+          <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
+          <button class="tb" id="tTxt" aria-label="Casella di testo: incolla o scrivi testo (anche risposte di Claude)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></svg></button>
           <span class="sep" id="tSep1"></span>
           <span id="swatches"></span>
           <button class="tb" id="tPal" aria-label="Tutti i colori"><span class="rbw"></span></button>
-          <button class="tb" id="tSize" aria-label="Spessore"><span class="sz" id="szDot" style="width:7px;height:7px"></span></button>
           <span class="sep" id="tSep2"></span>
-          <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
-          <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
-          <button class="tb" id="tTxt" aria-label="Casella di testo: incolla o scrivi testo (anche risposte di Claude)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></svg></button>
-          <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
-          <span class="sep" id="tSep3"></span>
           <button class="tb" id="tUndo" aria-label="Annulla" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button>
           <button class="tb" id="tRedo" aria-label="Ripeti" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 00-6 6"/></svg></button>
-          <button class="tb" id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
-          <span class="sep" id="tSep4"></span>
+          <span class="sep" id="tSep3"></span>
           <button class="tb" id="tSet" aria-label="Impostazioni del foglio" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+          <button class="tb" hidden id="tSize" aria-label="Spessore"><span class="sz" id="szDot" style="width:7px;height:7px"></span></button>
+          <button class="tb" hidden id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
         </div>
       </div>
     </section>
@@ -1772,21 +1773,27 @@ function brushMenu() {
   m.innerHTML = BRUSH_LIST.map(b => `<button role="menuitemradio" aria-checked="${b === brush && tool === 'pen'}" data-b="${b}"><canvas width="180" height="68"></canvas>${BR[b].name}</button>`).join('');
   m.querySelectorAll('button').forEach(btn => {
     const c = btn.querySelector('canvas'), g = c.getContext('2d'); g.scale(2, 2); brushSample(g, btn.dataset.b, 90, 34, 1.6, color);
-    btn.onclick = () => { clearSel(); brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); if (pcols[brush]) { color = pcols[brush]; ls.set('color', color); } closeBrushes(); toolUI(); toast(BR[brush].name + (dash ? ' · ' + DASH_NAMES[dash].toLowerCase() : '')); };
+    btn.onclick = () => { clearSel(); brush = btn.dataset.b; tool = 'pen'; ls.set('brush', brush); if (pcols[brush]) { color = pcols[brush]; ls.set('color', color); } toolUI(); brushMenu(); };
   });
   m.insertAdjacentHTML('beforeend', '<span class="brsep"></span>' + DASH_NAMES.map((n, i) => `<button class="dsh" role="menuitemradio" aria-checked="${dash === i}" data-ds="${i}"><canvas width="140" height="68"></canvas>${n}</button>`).join(''));
+  m.insertAdjacentHTML('beforeend', `<span class="brsep"></span><button class="bsz" id="brSz"><span class="szw"><span style="width:${Math.round(4 + Math.min(18, getSize() * 2.4))}px;height:${Math.round(4 + Math.min(18, getSize() * 2.4))}px;background:${color}"></span></span>Spessore<small>${fmtMM(getSize())}</small></button>`);
+  $('#brSz').onclick = () => { $('#brushes').classList.remove('on'); const z = $('#sizes'); z.dataset.sel = ''; z.dataset.er = ''; sizePanel(null); };
   m.querySelectorAll('.dsh').forEach(btn => {
     const g = btn.querySelector('canvas').getContext('2d'); g.scale(2, 2);
     drawStroke(g, {c: color, w: 1.6, t: 'pen', sp: false, ds: +btn.dataset.ds || undefined, p: [10, 17, .6, 60, 17, .6]}, false, true);
-    btn.onclick = () => { dash = +btn.dataset.ds; ls.set('dash', dash); if (tool !== 'pen') tool = 'pen'; closeBrushes(); toolUI(); toast('Linea: ' + DASH_NAMES[dash].toLowerCase() + (dash ? ' · tieni fermo il pennino alla fine per raddrizzarla' : '')); };
+    btn.onclick = () => { dash = +btn.dataset.ds; ls.set('dash', dash); if (tool !== 'pen') tool = 'pen'; toolUI(); brushMenu(); };
   });
 }
 function closeBrushes() { $('#brushes').classList.remove('on'); $('#palette').classList.remove('on'); const sz = $('#sizes'); if (sz) sz.classList.remove('on'); const st = $('#settings'); if (st) st.classList.remove('on'); }
-$('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = $('#brushes'); if (m.classList.contains('on')) { closeBrushes(); return; } brushMenu(); m.classList.add('on'); };
+$('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = $('#brushes');
+  if (tool !== 'pen') { clearSel(); closeBrushes(); tool = 'pen'; toolUI(); return; }   // primo tocco: torna alla penna (col pennello scelto)
+  if (m.classList.contains('on')) { closeBrushes(); return; } closeBrushes(); brushMenu(); m.classList.add('on'); };
 function toolUI() {
+  if (tool === 'pen' || tool === 'hl') lastDraw = tool;
+  $('#tBrush').setAttribute('aria-pressed', tool === 'pen');
   { const c = $('#brIcon'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,88,88);
     const pts = [18, 70, .4, 30, 52, .7, 44, 40, .9, 58, 30, .8, 72, 18, .5];
-    g.save(); const sc = 1; drawStroke(g, {c: tool === 'hl' ? hlColor : color, w: 4.5, t: tool === 'hl' ? 'hl' : brush, sp: false, ds: tool !== 'hl' && dash ? dash : undefined, p: pts}, false, true); g.restore(); }
+    g.save(); const sc = 1; drawStroke(g, {c: color, w: 4.5, t: brush, sp: false, ds: dash || undefined, p: pts}, false, true); g.restore(); }
   $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
   swatchesUI(); $('#tHl path').setAttribute('fill', hlColor);
   $('#tHl').setAttribute('aria-pressed', tool === 'hl'); $('#tEr').setAttribute('aria-pressed', tool === 'eraser'); $('#tSel').setAttribute('aria-pressed', tool === 'select');
@@ -1797,9 +1804,10 @@ function toolUI() {
 // ---------- colori: ogni strumento ha i suoi colori salvati, più una tavolozza con tantissimi colori ----------
 const PAL_INK = ['#1a1a1a', '#1f4fd1', '#d0312d', '#138a52'], PAL_HL = ['#ffd400', '#7ee06a', '#ff8fc8', '#6cc8ff', '#ffa63d'];
 let pals = ls.get('pals', {}), pcols = ls.get('pcols', {}), hlColor = ls.get('hlColor', '#ffd400');
-const palKey = () => tool === 'hl' ? 'hl' : brush;
+let lastDraw = 'pen';   // l'ultimo strumento che scrive: con gomma, lazo o testo la barra continua a mostrare i suoi colori
+const palKey = () => (tool === 'hl' || (tool !== 'pen' && lastDraw === 'hl')) ? 'hl' : brush;
 const palOf = k => (pals[k] && pals[k].length ? pals[k] : (k === 'hl' ? PAL_HL : PAL_INK)).slice();
-const curCol = () => tool === 'hl' ? hlColor : color;
+const curCol = () => palKey() === 'hl' ? hlColor : color;
 function hsl2hex(h, s, l) { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
   return '#' + [f(0), f(8), f(4)].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join(''); }
 const HUES = [0, 12, 25, 38, 50, 65, 90, 130, 160, 180, 195, 210, 225, 245, 265, 285, 305, 325, 345];
@@ -1814,12 +1822,12 @@ function inkCol(c) {   // sul foglio scuro gli inchiostri scuri si schiariscono,
 }
 function useCol(c) {
   c = c.toLowerCase();
-  if (tool === 'hl') { hlColor = c; ls.set('hlColor', c); }
-  else { if (tool !== 'pen') tool = 'pen'; color = c; pcols[brush] = c; ls.set('pcols', pcols); ls.set('color', c); }
+  if (palKey() === 'hl') { hlColor = c; ls.set('hlColor', c); tool = 'hl'; }
+  else { tool = 'pen'; color = c; pcols[brush] = c; ls.set('pcols', pcols); ls.set('color', c); }
   toolUI(); if ($('#brushes').classList.contains('on')) brushMenu();
 }
 function swatchesUI() {
-  const k = palKey(), cur = curCol().toLowerCase(), max = innerWidth < 760 ? 3 : innerWidth < 1000 ? 5 : 7;
+  const k = palKey(), cur = curCol().toLowerCase(), max = innerWidth < 760 ? 2 : innerWidth < 1000 ? 3 : 4;
   let list = palOf(k).slice(0, max); const on = tool === 'pen' || tool === 'hl';
   if (!list.includes(cur)) list = [cur, ...list.slice(0, max - 1)];
   $('#swatches').innerHTML = list.map(c => `<button class="tb sw${palOf(k).includes(c) ? '' : ' tmp'}" data-c="${c}" aria-label="Colore ${c}" aria-pressed="${on && c === cur}" style="color:${c}"><span class="dot" style="background:${c}"></span></button>`).join('');
@@ -1855,7 +1863,7 @@ $('#palette').addEventListener('change', e => { if (e.target.id === 'palPick') p
 $('#tPal').onclick = () => { const m = $('#palette'); if (m.classList.contains('on')) { m.classList.remove('on'); return; } closeBrushes(); palEdit = false; paletteUI(); };
 addEventListener('resize', () => swatchesUI());
 // barra strumenti: tieni premuto uno strumento e trascinalo per cambiarne la posizione (l'ordine resta salvato)
-{ const T = $('#tools'), ord = ls.get('toolOrder', null);
+{ const T = $('#tools'), ord = ls.get('toolOrder2', null);
   if (ord) for (const id of ord) { const e = document.getElementById(id); if (e && e.parentNode === T) T.appendChild(e); }
   const itemOf = t => { if (t.closest('#swatches')) return $('#swatches'); while (t && t.parentNode !== T) t = t.parentNode; return t; };
   const rectOf = el => { if (el.id !== 'swatches') return el.getBoundingClientRect(); const r = [...el.children].map(c => c.getBoundingClientRect()); return r.length ? {left: Math.min(...r.map(q => q.left)), right: Math.max(...r.map(q => q.right))} : {left: 0, right: 0}; };
@@ -1872,11 +1880,11 @@ addEventListener('resize', () => swatchesUI());
     if (next) { const r = rectOf(next); if (x > (r.left + r.right) / 2) T.insertBefore(next, drag); }
   });
   const end = () => { clearTimeout(lp); start = null; if (!drag) return; drag.classList.remove('lift'); T.classList.remove('reorder'); drag = null; eat = true; setTimeout(() => eat = false, 350);
-    ls.set('toolOrder', [...T.children].map(e => e.id).filter(Boolean)); };
+    ls.set('toolOrder2', [...T.children].map(e => e.id).filter(Boolean)); };
   T.addEventListener('pointerup', end); T.addEventListener('pointercancel', end);
   T.addEventListener('click', e => { if (eat) { e.stopPropagation(); e.preventDefault(); } }, true);
   T.addEventListener('contextmenu', e => e.preventDefault());
-  window.resetToolOrder = () => { ls.set('toolOrder', null); location.reload(); };
+  window.resetToolOrder = () => { ls.set('toolOrder2', null); location.reload(); };
 }
 const fmtMM = v => v.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 2}) + ' mm';
 // cursore dello spessore: scala non lineare, più precisione sui tratti sottili
@@ -1903,7 +1911,9 @@ function sizePanel(target) {   // target: null = penna, oppure la selezione
   m.classList.add('on'); prev();
 }
 $('#tSize').onclick = () => { const m = $('#sizes'); if (m.classList.contains('on') && !m.dataset.sel) { m.classList.remove('on'); return; } closeBrushes(); m.dataset.sel = ''; if (tool === 'eraser') { eraserPanel(); return; } m.dataset.er = ''; sizePanel(null); };
-$('#tHl').onclick = () => { clearSel(); tool = tool === 'hl' ? 'pen' : 'hl'; toolUI(); };
+$('#tHl').onclick = () => { clearSel(); const m = $('#sizes');
+  if (tool !== 'hl') { closeBrushes(); tool = 'hl'; toolUI(); return; }   // secondo tocco: spessore dell'evidenziatore
+  if (m.classList.contains('on')) { m.classList.remove('on'); return; } closeBrushes(); m.dataset.sel = ''; m.dataset.er = ''; sizePanel(null); };
 $('#tEr').onclick = () => { clearSel(); if (tool === 'eraser') { const m = $('#sizes'); if (m.classList.contains('on') && m.dataset.er) { m.classList.remove('on'); return; } closeBrushes(); eraserPanel(); return; } tool = 'eraser'; $('#sizes').classList.remove('on'); toolUI(); toast('Gomma · toccala di nuovo per grandezza e modalità'); };
 $('#tSel').onclick = () => { tool = tool === 'select' ? 'pen' : 'select'; clearSel(); toolUI(); if (tool === 'select') toast('Disegna un lazo attorno a ciò che vuoi spostare, o tocca un segno'); };
 $('#sbSize').onclick = () => { if (sel) { sel.mode = sel.mode === 'resize' ? (single() ? 'edit' : 'move') : 'resize'; drawSel(); } };
@@ -1976,7 +1986,8 @@ function settingsUI() {
       <h4>Righe</h4><div class="tiles">${papers}</div>
       <h4>Scrittura</h4>
       <div class="row"><div class="tx"><b>Forme automatiche</b><p class="hint">Finisci il tratto e tieni fermo il pennino mezzo secondo: linee, cerchi, parentesi, radici, integrali e Σ vengono raddrizzati. L'evidenziatore si pulisce da solo: barra dritta sulla frase, blocco pieno se scarabocchi, riquadro o ellisse pieni se giri attorno a una formula (sui PDF si aggancia alle parole).</p></div>${tg('shapes', shapesOn)}</div>
-      <div class="row"><div class="tx"><b>Barra degli strumenti</b><p class="hint">Tieni premuto uno strumento (o i colori) e trascinalo per spostarlo. I colori salvati si scelgono dal cerchio arcobaleno.</p></div><button onclick="resetToolOrder()" style="flex:none;font-weight:700;color:#14468c;background:#eef1f6;border-radius:10px;padding:8px 12px">Ordine iniziale</button></div>
+      <div class="row"><div class="tx"><b>Barra degli strumenti</b><p class="hint">Tocca la penna per scrivere, toccala di nuovo per scegliere pennello (penna, matita, pennarello…), tipo di linea e spessore; lo stesso per evidenziatore e gomma. Tieni premuto uno strumento e trascinalo per spostarlo.</p></div><button onclick="resetToolOrder()" style="flex:none;font-weight:700;color:#14468c;background:#eef1f6;border-radius:10px;padding:8px 12px">Ordine iniziale</button></div>
+      <div class="row"><div class="tx"><b>Cancella tutto il foglio</b><p class="hint">Si può annullare subito dopo con la freccia indietro.</p></div><button onclick="document.getElementById('tClr').click(); document.getElementById('settings').classList.remove('on')" style="flex:none;font-weight:700;color:#b3261e;background:#fbe9e8;border-radius:10px;padding:8px 12px">Cancella</button></div>
       <div class="row"><div class="tx"><b>Scrivere con il dito</b><p class="hint">${finger === 'draw' ? 'Un dito scrive. Due dita scorrono e fanno lo zoom.' : 'Spento: un dito scorre il foglio, scrive solo il pennino.'}</p></div>${tg('finger', finger === 'draw')}</div>
       <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto viene morbido. Sotto la punta il tratto resta quello vero, quindi non c'è ritardo: la levigatura si applica alla parte appena scritta.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
