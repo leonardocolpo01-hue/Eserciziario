@@ -156,6 +156,7 @@ body.focus #focusOut{display:flex}
 .sz{border-radius:50%;background:#141a24}
 #brushes{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);display:none;gap:6px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:8px;box-shadow:0 10px 30px #14468c33;z-index:4;max-width:calc(100% - 16px);overflow-x:auto}
 #brushes.on{display:flex}
+.brwrap{display:flex;flex-direction:column;align-items:center;gap:0;line-height:0}#brSvg{width:26px;height:26px;margin-bottom:-4px}#brIcon{width:26px;height:10px}
 #tools [hidden]{display:none!important}
 #brushes .bsz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:84px;font-size:13px}#brushes .bsz small{color:#5b6475;font-size:11.5px}#brushes .szw{height:34px;display:grid;place-items:center}#brushes .szw span{border-radius:50%;display:block}
 #swatches{display:contents}#tools{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}#tools.reorder>*:not(.lift){opacity:.55}#tools .lift,#tools #swatches.lift>*{transform:scale(1.18) translateY(-6px);background:#e6eefb;box-shadow:0 6px 16px #14468c40;border-radius:11px;opacity:1;transition:transform .12s}.tb.sw.tmp .dot{outline:2px dashed #8a93a3;outline-offset:2px}
@@ -478,7 +479,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="selbar"><span id="sbMain"><button id="sbTxt">Modifica testo</button><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
-          <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><canvas id="brIcon" width="88" height="88" style="width:30px;height:30px"></canvas></button>
+          <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><span class="brwrap"><svg id="brSvg" viewBox="0 0 24 24"></svg><canvas id="brIcon" width="96" height="36"></canvas></span></button>
           <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
           <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
           <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
@@ -1788,11 +1789,23 @@ function closeBrushes() { $('#brushes').classList.remove('on'); $('#palette').cl
 $('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = $('#brushes');
   if (tool !== 'pen') { clearSel(); closeBrushes(); tool = 'pen'; toolUI(); return; }   // primo tocco: torna alla penna (col pennello scelto)
   if (m.classList.contains('on')) { closeBrushes(); return; } closeBrushes(); brushMenu(); m.classList.add('on'); };
+function brushSvg(b, c) {   // disegnino dello strumento, in diagonale, con la punta del colore scelto
+  const K = 'stroke="#141a24" stroke-width="1" stroke-linejoin="round"';
+  const body = {
+    pen: `<rect x="8" y="10" width="13" height="4" rx="1.2" fill="#e9edf3" ${K}/><path d="M8 10.3L3.6 12 8 13.7z" fill="#fff" ${K}/><circle cx="3.7" cy="12" r="1" fill="${c}"/><path d="M18 10V8.6h-6" fill="none" ${K}/><rect x="19" y="10" width="2" height="4" fill="${c}"/>`,
+    marker: `<rect x="9" y="8.8" width="12" height="6.4" rx="1.6" fill="#e9edf3" ${K}/><rect x="15.5" y="8.8" width="5.5" height="6.4" rx="1.4" fill="${c}" ${K}/><path d="M9 10L6 10.8 6 13.2 9 14z" fill="#cfd6e0" ${K}/><path d="M6 10.9L3.2 11.6 3.2 13.4 6 13.1z" fill="${c}" ${K}/>`,
+    fountain: `<rect x="11" y="9.6" width="10" height="4.8" rx="1.8" fill="#26324a" ${K}/><rect x="13.5" y="9.6" width="1.3" height="4.8" fill="#d9b35a"/><rect x="9" y="10.2" width="2.2" height="3.6" fill="#3b4762" ${K}/><path d="M9 10L5 10.9 2.6 12 5 13.1 9 14z" fill="#e2c072" ${K}/><path d="M3 12h4" stroke="#141a24" stroke-width=".7"/><circle cx="6.9" cy="12" r=".6" fill="#141a24"/><circle cx="2.9" cy="12" r=".7" fill="${c}"/>`,
+    pencil: `<path d="M8 9.5h11v5H8z" fill="#f2c94c" ${K}/><path d="M8 11.2h11M8 12.8h11" stroke="#d6a72a" stroke-width=".6"/><rect x="19" y="9.5" width="1.6" height="5" fill="#b8bfca" ${K}/><path d="M20.6 9.5h1.2a.9.9 0 01.9.9v3.2a.9.9 0 01-.9.9h-1.2z" fill="#f4a7b4" ${K}/><path d="M8 9.5L3.4 12 8 14.5z" fill="#efd2b0" ${K}/><path d="M5.2 11L3.4 12 5.2 13z" fill="${c}"/>`,
+  }[b] || '';
+  return `<g transform="rotate(-40 12 12)">${body}</g>`;
+}
 function toolUI() {
   if (tool === 'pen' || tool === 'hl') lastDraw = tool;
   $('#tBrush').setAttribute('aria-pressed', tool === 'pen');
   { const c = $('#brIcon'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,88,88);
-    const pts = [18, 70, .4, 30, 52, .7, 44, 40, .9, 58, 30, .8, 72, 18, .5];
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 96, 36);
+    const pts = [10, 22, .4, 26, 14, .7, 42, 22, .9, 58, 15, .8, 74, 19, .5];
+    $('#brSvg').innerHTML = brushSvg(brush, color);
     g.save(); const sc = 1; drawStroke(g, {c: color, w: 4.5, t: brush, sp: false, ds: dash || undefined, p: pts}, false, true); g.restore(); }
   $('#tBrush').setAttribute('aria-label', 'Pennello: ' + BR[brush].name);
   swatchesUI(); $('#tHl path').setAttribute('fill', hlColor);
