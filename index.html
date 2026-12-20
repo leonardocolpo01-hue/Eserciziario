@@ -156,6 +156,7 @@ body.focus #focusOut{display:flex}
 .sz{border-radius:50%;background:#141a24}
 #brushes{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);display:none;gap:6px;background:#fff;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:8px;box-shadow:0 10px 30px #14468c33;z-index:4;max-width:calc(100% - 16px);overflow-x:auto}
 #brushes.on{display:flex}
+.erico{width:30px;height:30px}
 .brwrap{display:flex;flex-direction:column;align-items:center;gap:0;line-height:0}#brSvg{width:26px;height:26px;margin-bottom:-4px}#brIcon{width:26px;height:10px}
 #tools [hidden]{display:none!important}
 #brushes .bsz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:84px;font-size:13px}#brushes .bsz small{color:#5b6475;font-size:11.5px}#brushes .szw{height:34px;display:grid;place-items:center}#brushes .szw span{border-radius:50%;display:block}
@@ -1728,8 +1729,8 @@ function eraserPanel() {
   const E_MIN = 0.5, E_MAX = 15, toS = v => Math.round(Math.log(v / E_MIN) / Math.log(E_MAX / E_MIN) * 1000), fromS = v => Math.round(E_MIN * Math.pow(E_MAX / E_MIN, v / 1000) * 10) / 10;
   m.innerHTML = `<div class="szh"><b>Gomma</b><span id="szVal">${fmtMM(erR * 2)}</span></div>
     <div class="erm" role="radiogroup" aria-label="Modalità">
-      <button data-m="stroke" aria-checked="${erMode === 'stroke'}" role="radio"><b>Tratto intero</b><small>cancella tutto il segno che tocchi</small></button>
-      <button data-m="part" aria-checked="${erMode === 'part'}" role="radio"><b>Precisa</b><small>cancella solo dove passi</small></button>
+      <button data-m="stroke" aria-checked="${erMode === 'stroke'}" role="radio"><svg viewBox="0 0 24 24" class="erico">${eraserSvg('stroke', erHl)}</svg><b>Tratto intero</b><small>cancella tutto il segno che tocchi</small></button>
+      <button data-m="part" aria-checked="${erMode === 'part'}" role="radio"><svg viewBox="0 0 24 24" class="erico">${eraserSvg('part', erHl)}</svg><b>Precisa</b><small>cancella solo dove passi</small></button>
     </div>
     <canvas id="szPrev" width="560" height="90"></canvas>
     <input type="range" id="szRange" min="0" max="1000" value="${toS(erR * 2)}" aria-label="Grandezza della gomma">
@@ -1742,8 +1743,8 @@ function eraserPanel() {
   const apply = v => { erR = v / 2; ls.set('erR', erR); toolUI(); prev(); };
   $('#szRange').oninput = () => apply(fromS(+$('#szRange').value));
   m.querySelectorAll('.szq button').forEach(b => b.onclick = () => { $('#szRange').value = toS(+b.dataset.v); apply(+b.dataset.v); });
-  m.querySelectorAll('.erm button').forEach(b => b.onclick = () => { erMode = b.dataset.m; ls.set('erMode', erMode); m.querySelectorAll('.erm button').forEach(x => x.setAttribute('aria-checked', x === b)); });
-  $('#erHl').onchange = e => { erHl = e.target.checked; ls.set('erHl', erHl); };
+  m.querySelectorAll('.erm button').forEach(b => b.onclick = () => { erMode = b.dataset.m; ls.set('erMode', erMode); m.querySelectorAll('.erm button').forEach(x => x.setAttribute('aria-checked', x === b)); toolUI(); eraserPanel(); });
+  $('#erHl').onchange = e => { erHl = e.target.checked; ls.set('erHl', erHl); toolUI(); eraserPanel(); };
   m.classList.add('on'); prev();
 }
 function pushUndo(op) { undoS.push(op); if (undoS.length > 300) undoS.shift(); redoS = []; undoBtns(); }
@@ -1789,6 +1790,14 @@ function closeBrushes() { $('#brushes').classList.remove('on'); $('#palette').cl
 $('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = $('#brushes');
   if (tool !== 'pen') { clearSel(); closeBrushes(); tool = 'pen'; toolUI(); return; }   // primo tocco: torna alla penna (col pennello scelto)
   if (m.classList.contains('on')) { closeBrushes(); return; } closeBrushes(); brushMenu(); m.classList.add('on'); };
+function eraserSvg(mode, hl) {   // gomma: tratto intero (il segno sotto sparisce tutto) o precisa (buco solo dove passa); giallo = solo evidenziatore
+  const ln = hl ? 'stroke="#f2c200" stroke-width="3.4" stroke-opacity=".85"' : 'stroke="#141a24" stroke-width="1.7"';
+  const er = `<g transform="rotate(-38 15.5 8)"><rect x="9.5" y="5" width="12" height="6.2" rx="1.6" fill="#f5c6c6" stroke="#141a24" stroke-width="1.4"/><path d="M14 5v6.2" stroke="#141a24" stroke-width="1.4"/><rect x="14" y="5" width="7.5" height="6.2" rx="1.4" fill="#8fb3e8" stroke="#141a24" stroke-width="1.4"/></g>`;
+  const line = mode === 'part'
+    ? `<path d="M2.5 19.5c1.6-2.4 3.2-.6 4.6-1.4" fill="none" stroke-linecap="round" ${ln}/><path d="M14.4 18.6c1.4-1 2.6 1 4.2-.4s1.6-1 2.8-.6" fill="none" stroke-linecap="round" ${ln}/><circle cx="10.8" cy="18.3" r="2.6" fill="none" stroke="#7a8394" stroke-width="1" stroke-dasharray="1.2 1.2"/>`
+    : `<path d="M2.5 19.5c1.6-2.4 3.2-.6 4.6-1.4s3.2-1.6 4.4-.6 2.6 1 4.2-.4 2.6-1 4.6-.4" fill="none" stroke-linecap="round" stroke-dasharray="1.3 2.1" opacity=".45" ${ln}/>`;
+  return line + er;
+}
 function brushSvg(b, c) {   // disegnino dello strumento, in diagonale, con la punta del colore scelto
   const K = 'stroke="#141a24" stroke-width="1" stroke-linejoin="round"';
   const body = {
@@ -1802,6 +1811,7 @@ function brushSvg(b, c) {   // disegnino dello strumento, in diagonale, con la p
 function toolUI() {
   if (tool === 'pen' || tool === 'hl') lastDraw = tool;
   $('#tBrush').setAttribute('aria-pressed', tool === 'pen');
+  { const e = $('#tEr svg'); e.innerHTML = eraserSvg(erMode, erHl); e.setAttribute('fill', 'none'); e.removeAttribute('stroke'); $('#tEr').setAttribute('aria-label', 'Gomma · ' + (erMode === 'part' ? 'precisa' : 'tratto intero') + (erHl ? ' · solo evidenziatore' : '')); }
   { const c = $('#brIcon'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,88,88);
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 96, 36);
     const pts = [10, 22, .4, 26, 14, .7, 42, 22, .9, 58, 15, .8, 74, 19, .5];
