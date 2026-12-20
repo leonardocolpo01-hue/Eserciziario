@@ -145,10 +145,11 @@ body.focus #focusOut{display:flex}
 #sbar{position:absolute;right:3px;width:5px;border-radius:3px;background:#14468c55;opacity:0;transition:opacity .4s;pointer-events:none}
 #sbar.on{opacity:1;transition:none}
 #tools{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;align-items:center;
-  background:#ffffffee;color:#141a24;border:1px solid #d9dfe9;border-radius:16px;padding:5px;box-shadow:0 6px 24px #14468c26;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+  background:var(--tbbg,#ffffffee);color:var(--tbink,#141a24);border:1px solid var(--tbbd,#d9dfe9);border-radius:16px;padding:5px;box-shadow:0 6px 24px #14468c26;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
 .tb{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none}
 .tb svg{width:22px;height:22px}
-.tb[aria-pressed=true]{background:#e3eaf6}
+.tb[aria-pressed=true]{background:var(--tbsel,#e3eaf6)}
+body.barline #bar{border-bottom:1px solid #e5e7eb}
 .tb:disabled{opacity:.3}
 .dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #0002}
 .tb[aria-pressed=true] .dot{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px currentColor}
@@ -192,6 +193,7 @@ body.focus #focusOut{display:flex}
 #settings .tile{border:2px solid var(--line);border-radius:12px;padding:6px 6px 7px;display:grid;gap:5px;justify-items:center;font-size:13px;font-weight:600}
 #settings .tile[aria-pressed=true]{border-color:var(--blue2);background:var(--soft)}
 #settings .pv{width:100%;height:44px;border-radius:7px;border:1px solid #0002;position:relative;overflow:hidden}
+#settings .ics .pv{display:flex;align-items:center;justify-content:center;gap:2px}#settings .ics svg{width:26px;height:26px}
 #settings .pv i{position:absolute;left:12%;right:18%;top:52%;height:3px;border-radius:2px;transform:rotate(-8deg)}
 #settings .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 #settings .row:first-of-type{border-top:0}
@@ -481,20 +483,20 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><span class="brwrap"><svg id="brSvg" viewBox="0 0 24 24"></svg><canvas id="brIcon" width="96" height="36"></canvas></span></button>
-          <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
-          <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
-          <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
-          <button class="tb" id="tTxt" aria-label="Casella di testo: incolla o scrivi testo (anche risposte di Claude)"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></svg></button>
+          <button class="tb" id="tHl" aria-label="Evidenziatore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8 8H6.5v-5z" fill="#ffe14d"/><path d="M4 21h9"/></svg></button>
+          <button class="tb" id="tEr" aria-label="Gomma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 19l-5-5 9-9 7 7-7 7z" fill="#f5c6c6"/><path d="M9 19h11M8.5 9.5l7 7"/></svg></button>
+          <button class="tb" id="tSel" aria-label="Selezione (lazo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.6"><path d="M12 4c4.8 0 8 2.3 8 5.2S16.8 14.5 12 14.5 4 12.1 4 9.2 7.2 4 12 4z"/><path d="M7.5 13.5c-1 1.5-.6 3.5 1.2 4.2 1.4.6 1.6 2 .8 2.8" stroke-dasharray="none"/></svg></button>
+          <button class="tb" id="tTxt" aria-label="Casella di testo: incolla o scrivi testo (anche risposte di Claude)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></svg></button>
           <span class="sep" id="tSep1"></span>
           <span id="swatches"></span>
           <button class="tb" id="tPal" aria-label="Tutti i colori"><span class="rbw"></span></button>
           <span class="sep" id="tSep2"></span>
-          <button class="tb" id="tUndo" aria-label="Annulla" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button>
-          <button class="tb" id="tRedo" aria-label="Ripeti" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 00-6 6"/></svg></button>
+          <button class="tb" id="tUndo" aria-label="Annulla" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6"/></svg></button>
+          <button class="tb" id="tRedo" aria-label="Ripeti" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 00-6 6"/></svg></button>
           <span class="sep" id="tSep3"></span>
-          <button class="tb" id="tSet" aria-label="Impostazioni del foglio" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+          <button class="tb" id="tSet" aria-label="Impostazioni del foglio" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
           <button class="tb" hidden id="tSize" aria-label="Spessore"><span class="sz" id="szDot" style="width:7px;height:7px"></span></button>
-          <button class="tb" hidden id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="#141a24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
+          <button class="tb" hidden id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
         </div>
       </div>
     </section>
@@ -748,6 +750,12 @@ const PAPERS = ['grid', 'lines', 'blank'];
 const THEMES = {
   white:  {bg: '#ffffff', grid: '#dbe4f3', line: '#d3ddef', margin: '#f0b6b6', out: '#e6eaf1', hint: '#9aa6ba', ink: {}},
   yellow: {bg: '#fdf3b8', grid: '#e9da8c', line: '#9fc2e6', margin: '#e39b9b', out: '#e6dfb4', hint: '#a39a6a', ink: {}},
+  ardesia: {bg: '#f4f5f7', grid: '#dfe3ea', line: '#d3d9e2', margin: '#e9b4b4', out: '#e3e6eb', hint: '#98a1af', ink: {}},
+  avorio: {bg: '#fbf5e6', grid: '#e8d9b8', line: '#d9c7a0', margin: '#e3a28f', out: '#ece2cc', hint: '#a0906c', ink: {}},
+  acqua:  {bg: '#f2fbfb', grid: '#cfe9ea', line: '#bfe0e2', margin: '#f0b6b6', out: '#e2f0f0', hint: '#86a9ab', ink: {}},
+  lavanda: {bg: '#faf8ff', grid: '#e6e1f8', line: '#dcd5f4', margin: '#efb5c8', out: '#ece8f8', hint: '#a49cc6', ink: {}},
+  notte:  {bg: '#1b2029', grid: '#2a3140', line: '#313a4b', margin: '#5e3535', out: '#11151c', hint: '#6b7487', dark: true,
+           ink: {'#1a1a1a': '#f2f2f2', '#1f4fd1': '#86abff', '#d0312d': '#ff7d74', '#138a52': '#52dda0'}},
   black:  {bg: '#15171c', grid: '#272d39', line: '#2d3747', margin: '#5e3535', out: '#0b0c0f', hint: '#6b7487', dark: true,
            ink: {'#1a1a1a': '#f2f2f2', '#1f4fd1': '#86abff', '#d0312d': '#ff7d74', '#138a52': '#52dda0'}},
 };
@@ -1790,7 +1798,40 @@ function closeBrushes() { $('#brushes').classList.remove('on'); $('#palette').cl
 $('#tBrush').onclick = () => { $('#settings').classList.remove('on'); const m = $('#brushes');
   if (tool !== 'pen') { clearSel(); closeBrushes(); tool = 'pen'; toolUI(); return; }   // primo tocco: torna alla penna (col pennello scelto)
   if (m.classList.contains('on')) { closeBrushes(); return; } closeBrushes(); brushMenu(); m.classList.add('on'); };
-// icone degli strumenti: colori pieni piatti + contorni sottili; la punta ha il colore scelto
+// ---------- temi dell'app e stili delle icone ----------
+const UI_THEMES = {
+  classico: {n: 'Classico', bar: '#14468c', ink: '#fff', acc: '#14468c', soft: '#e3eaf6', tb: '#ffffffee', tbi: '#141a24', tbs: '#e3eaf6', tbd: '#d9dfe9', sheet: 'white', icons: 'classico'},
+  ardesia:  {n: 'Ardesia', bar: '#2b313b', ink: '#fff', acc: '#3d4655', soft: '#e8ebf0', tb: '#ffffff', tbi: '#2b313b', tbs: '#e8ebf0', tbd: '#dfe3ea', sheet: 'ardesia', icons: 'bicolore'},
+  carta:    {n: 'Carta', bar: '#7a5a3c', ink: '#fff8ec', acc: '#7a5a3c', soft: '#f1e4c8', tb: '#fffaf0', tbi: '#5a4130', tbs: '#f1e4c8', tbd: '#e8d9b8', sheet: 'avorio', icons: 'schizzo'},
+  notte:    {n: 'Notte', bar: '#11151c', ink: '#e7ecf4', acc: '#3d6fd1', tb: '#232a35', tbi: '#e7ecf4', tbs: '#33405a', tbd: '#333c4b', sheet: 'notte', icons: 'lineare', dark: true},
+  minimal:  {n: 'Minimal', bar: '#ffffff', ink: '#111111', acc: '#111111', soft: '#f0f1f3', tb: '#ffffff', tbi: '#111111', tbs: '#f0f1f3', tbd: '#e5e7eb', sheet: 'white', icons: 'minimal', line: true},
+  oceano:   {n: 'Oceano', bar: '#0f6e74', ink: '#fff', acc: '#0f6e74', soft: '#dff3f3', tb: '#ffffff', tbi: '#0b3b3e', tbs: '#dff3f3', tbd: '#cfe9ea', sheet: 'acqua', icons: 'arrotondato'},
+  lavanda:  {n: 'Lavanda', bar: '#5b4bb7', ink: '#fff', acc: '#534ab7', soft: '#eeedfe', tb: '#ffffff', tbi: '#3c3489', tbs: '#eeedfe', tbd: '#e6e1f8', sheet: 'lavanda', icons: 'glifo'},
+};
+let uiTheme = ls.get('uiTheme', 'classico'); if (!UI_THEMES[uiTheme]) uiTheme = 'classico';
+let iconStyle = ls.get('iconStyle', UI_THEMES[uiTheme].icons);
+const ICF = {body: '#e4e8ee', metal: '#bcc4d0', dark: '#3a4660', gold: '#e0b44a', yel: '#f6c945', wood: '#f0cfa6', pink: '#f5a3b3', blue: '#8fb3e8'};
+const ICON_STYLES = {
+  classico:    {n: 'Classico', fill: ICF, w: 1.15},
+  lineare:     {n: 'Lineare', fill: null, w: 1.35},
+  bicolore:    {n: 'Bicolore', fill: {body: '#c9d0da', metal: '#8f98a6', dark: '#6b7586', gold: '#8f98a6', yel: '#c9d0da', wood: '#e3e7ed', pink: '#8f98a6', blue: '#c9d0da'}, w: 0},
+  glifo:       {n: 'Glifo pieno', fill: 'ink', w: 0},
+  arrotondato: {n: 'Arrotondato', fill: {body: '#bfe7e3', metal: '#8fd0cb', dark: '#5b7fa8', gold: '#f2c46b', yel: '#ffd97a', wood: '#f6d5b0', pink: '#ffb8a8', blue: '#9fd8f0'}, w: 1.9, rx: 2.4},
+  schizzo:     {n: 'Schizzo', fill: ICF, w: 1.2, op: .6, sk: true},
+  minimal:     {n: 'Minimal', fill: 'white', w: .9},
+  verticale:   {n: 'Verticale', fill: ICF, w: 1.15, rot: 90},
+};
+function applyUiTheme() {
+  const T = UI_THEMES[uiTheme], R = document.documentElement.style;
+  R.setProperty('--bar', T.bar); R.setProperty('--barink', T.ink); R.setProperty('--blue', T.acc);
+  for (const [k, v] of [['--tbbg', T.tb], ['--tbink', T.tbi], ['--tbsel', T.tbs], ['--tbbd', T.tbd]]) R.setProperty(k, v);
+  if (T.soft) { R.setProperty('--soft', T.soft); R.setProperty('--blue2', T.acc); } else { R.removeProperty('--soft'); R.removeProperty('--blue2'); }
+  if (T.dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+  document.body.classList.toggle('barline', !!T.line);
+  const mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.content = T.bar;
+}
+applyUiTheme();
+// icone degli strumenti: la punta ha il colore scelto
 const TOOL_SHAPES = {
   pen: [['r', 8, 10, 13, 4, 'body'], ['p', 'M8 10.3L3.6 12 8 13.7z', 'metal'], ['c', 3.8, 12, 1, 'tip'], ['p', 'M18 10V8.6h-6', 'line'], ['r', 19, 10, 2, 4, 'tip']],
   marker: [['r', 9, 8.8, 12, 6.4, 'body'], ['r', 15.5, 8.8, 5.5, 6.4, 'tip'], ['p', 'M9 10L6 10.8 6 13.2 9 14z', 'metal'], ['p', 'M6 10.9L3.2 11.6 3.2 13.4 6 13.1z', 'tip']],
@@ -1799,19 +1840,26 @@ const TOOL_SHAPES = {
   hl: [['r', 9, 8.4, 12, 7.2, 'body'], ['r', 16, 8.4, 5, 7.2, 'tip'], ['p', 'M9 9.6L5.4 10.6 4.4 13.6 9 14.4z', 'tip']],
   er: [['r', 7, 8.6, 14, 6.8, 'pink'], ['r', 13, 8.6, 8, 6.8, 'blue']],
 };
-const TOOL_FILL = {body: '#e4e8ee', metal: '#bcc4d0', dark: '#3a4660', gold: '#e0b44a', yel: '#f6c945', wood: '#f0cfa6', pink: '#f5a3b3', blue: '#8fb3e8'};
-function lineSvg(k, c, rot = -40) {
-  const K = '#141a24';
-  return `<g transform="rotate(${rot} 12 12)">` + TOOL_SHAPES[k].map(p => {
-    const role = p[p.length - 1], line = role === 'line';
-    const A = (line ? `fill="none" stroke="${K}" stroke-width="1"` : `fill="${role === 'tip' ? c : TOOL_FILL[role]}" stroke="${K}" stroke-width="1.15"`) + ' stroke-linejoin="round" stroke-linecap="round"';
-    return p[0] === 'r' ? `<rect x="${p[1]}" y="${p[2]}" width="${p[3]}" height="${p[4]}" rx="1.3" ${A}/>` : p[0] === 'c' ? `<circle cx="${p[1]}" cy="${p[2]}" r="${p[3]}" ${A}/>` : `<path d="${p[1]}" ${A}/>`;
+TOOL_SHAPES.er = [['r', 4, 7.5, 16, 9, 'blue'], ['p', 'M6 7.5h4.5v9H6a2 2 0 01-2-2v-5a2 2 0 012-2z', 'erz']];
+TOOL_SHAPES.erp = [['r', 9, 10, 12.5, 4, 'blue'], ['r', 7, 10.3, 2.4, 3.4, 'metal'], ['p', 'M7 10.6H5.2a1.4 1.4 0 000 2.8H7z', 'erz']];
+let skN = 0;
+function lineSvg(k, c, rot = -40, sty = iconStyle, erz) {
+  const S = ICON_STYLES[sty] || ICON_STYLES.classico, K = (UI_THEMES[uiTheme] || UI_THEMES.classico).tbi;
+  const fillOf = role => role === 'tip' ? c : role === 'erz' ? (erz || '#f5a3b3') : S.fill === 'ink' ? K : S.fill === 'white' ? 'none' : S.fill ? S.fill[role] : 'none';
+  const id = S.sk ? 'sk' + (++skN) : '';
+  return (S.sk ? `<defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="0.8"/></filter></defs>` : '') +
+    `<g transform="rotate(${S.rot != null ? S.rot : rot} 12 12)"${id ? ` filter="url(#${id})"` : ''}>` + TOOL_SHAPES[k].map(p => {
+    const role = p[p.length - 1], line = role === 'line', colored = role === 'tip' || role === 'erz';
+    let A;
+    if (line) A = `fill="none" stroke="${S.fill === 'ink' ? (UI_THEMES[uiTheme].tb.startsWith('#2') ? '#11151c' : '#fff') : K}" stroke-width="1"`;
+    else if (!S.w) A = `fill="${fillOf(role)}"` + (colored && S.fill === 'ink' ? ` stroke="${K}" stroke-width=".6"` : '');
+    else A = `fill="${fillOf(role)}" ${S.op && !colored ? `fill-opacity="${S.op}"` : ''} stroke="${K}" stroke-width="${S.w}"`;
+    A += ' stroke-linejoin="round" stroke-linecap="round"';
+    return p[0] === 'r' ? `<rect x="${p[1]}" y="${p[2]}" width="${p[3]}" height="${p[4]}" rx="${S.rx || 1.3}" ${A}/>` : p[0] === 'c' ? `<circle cx="${p[1]}" cy="${p[2]}" r="${p[3]}" ${A}/>` : `<path d="${p[1]}" ${A}/>`;
   }).join('') + '</g>';
 }
-function eraserSvg(mode, hl) {   // la forma dice la modalità: gommino intero = tratto intero, gomma a penna con punta tonda = precisa; parte gialla = solo evidenziatore
-  const K = '#141a24', A = `stroke="${K}" stroke-width="1.15" stroke-linejoin="round"`, tipC = hl ? '#ffe14d' : '#f5a3b3';
-  if (mode === 'part') return `<g transform="rotate(-40 12 12)"><rect x="9" y="10" width="12.5" height="4" rx="1.2" fill="#8fb3e8" ${A}/><rect x="7" y="10.3" width="2.4" height="3.4" fill="#bcc4d0" ${A}/><path d="M7 10.6H5.2a1.4 1.4 0 000 2.8H7z" fill="${tipC}" ${A}/></g>`;
-  return `<g transform="rotate(-35 12 12)"><rect x="4" y="7.5" width="16" height="9" rx="2" fill="#8fb3e8" ${A}/><path d="M6 7.5h4.5v9H6a2 2 0 01-2-2v-5a2 2 0 012-2z" fill="${tipC}" ${A}/></g>`;
+function eraserSvg(mode, hl, sty) {   // la forma dice la modalità: gommino intero = tratto intero, gomma a penna con punta tonda = precisa; parte gialla = solo evidenziatore
+  return mode === 'part' ? lineSvg('erp', '', -40, sty, hl ? '#ffe14d' : null) : lineSvg('er', '', -35, sty, hl ? '#ffe14d' : null);
 }
 function brushSvg(b, c) { return TOOL_SHAPES[b] ? lineSvg(b, c) : ''; }
 function toolUI() {
@@ -1972,7 +2020,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '20/12 15:49';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '20/12 15:53';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -2002,8 +2050,8 @@ function diagText() {
 }
 function tg(key, on) { return `<button class="tg" role="switch" data-k="${key}" data-v="${!on}" aria-pressed="${on}" aria-checked="${on}"></button>`; }
 function settingsUI() {
-  const ink = {white: '#1a1a1a', yellow: '#1a1a1a', black: '#f2f2f2'};
-  const themes = [['white', 'Bianco'], ['yellow', 'Giallo'], ['black', 'Nero']].map(([v, l]) => { const T = THEMES[v];
+  const ink = {white: '#1a1a1a', yellow: '#1a1a1a', ardesia: '#1a1a1a', avorio: '#3b2a1c', acqua: '#0b3b3e', lavanda: '#26215c', notte: '#f2f2f2', black: '#f2f2f2'};
+  const themes = [['white', 'Bianco'], ['yellow', 'Giallo'], ['ardesia', 'Ardesia'], ['avorio', 'Avorio'], ['acqua', 'Acqua'], ['lavanda', 'Lavanda'], ['notte', 'Notte'], ['black', 'Nero']].map(([v, l]) => { const T = THEMES[v];
     return `<button class="tile" data-k="theme" data-v="${v}" aria-pressed="${sheetTheme === v}"><span class="pv" style="background:${T.bg}"><i style="background:${ink[v]}"></i></span>${l}</button>`; }).join('');
   const T = TH, pat = {grid: `background-color:${T.bg};background-image:linear-gradient(${T.grid} 1px,transparent 1px),linear-gradient(90deg,${T.grid} 1px,transparent 1px);background-size:9px 9px`,
     lines: `background-color:${T.bg};background-image:linear-gradient(transparent 10px,${T.line} 10px,${T.line} 11px,transparent 11px);background-size:100% 12px`, blank: `background:${T.bg}`};
@@ -2012,6 +2060,9 @@ function settingsUI() {
   $('#settings').innerHTML = `
     <div class="sh"><b>Impostazioni del foglio</b><button data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="sb">
+      <h4>Tema dell'app</h4><div class="tiles">${Object.entries(UI_THEMES).map(([k, T]) => `<button class="tile" data-k="uiTheme" data-v="${k}" aria-pressed="${uiTheme === k}"><span class="pv" style="background:${(THEMES[T.sheet] || THEMES.white).bg}"><b style="position:absolute;left:0;right:0;top:0;height:13px;background:${T.bar};${T.line ? 'border-bottom:1px solid #e5e7eb' : ''}"></b><b style="position:absolute;left:18%;right:18%;bottom:5px;height:11px;border-radius:5px;background:${T.tb};border:1px solid ${T.tbd}"></b></span>${T.n}</button>`).join('')}</div>
+      <h4>Stile delle icone</h4><div class="tiles">${Object.entries(ICON_STYLES).map(([k, S]) => `<button class="tile ics" data-k="iconStyle" data-v="${k}" aria-pressed="${iconStyle === k}"><span class="pv" style="background:${UI_THEMES[uiTheme].tb}"><svg viewBox="0 0 24 24">${lineSvg(brush, color, -40, k)}</svg><svg viewBox="0 0 24 24">${lineSvg('hl', hlColor, -40, k)}</svg><svg viewBox="0 0 24 24">${eraserSvg(erMode, erHl, k)}</svg></span>${S.n}</button>`).join('')}</div>
+      <p class="hint">Scegliendo un tema cambiano anche il colore del foglio e lo stile delle icone; poi puoi cambiarli qui sotto e sopra come preferisci.</p>
       <h4>Colore del foglio</h4><div class="tiles">${themes}</div>
       <p class="hint">Sul foglio nero l'inchiostro nero diventa bianco e gli altri colori si schiariscono. Cambia solo come lo vedi.</p>
       <h4>Righe</h4><div class="tiles">${papers}</div>
@@ -2045,6 +2096,8 @@ $('#settings').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k, v = b.dataset.v, val = v === 'true' ? true : v === 'false' ? false : v;
   if (k === 'theme') { sheetTheme = val; ls.set('theme', val); applyTheme(); }
+  if (k === 'uiTheme') { uiTheme = val; ls.set('uiTheme', val); const T = UI_THEMES[val]; sheetTheme = T.sheet; ls.set('theme', T.sheet); iconStyle = T.icons; ls.set('iconStyle', T.icons); applyUiTheme(); applyTheme(); toolUI(); }
+  if (k === 'iconStyle') { iconStyle = val; ls.set('iconStyle', val); toolUI(); }
   if (k === 'paper') { paper = val; ls.set('paper', val); render(); }
   if (k === 'zoomLock') { zoomLock = val; ls.set('zoomLock', val); zoomUI(); }
   if (k === 'sheetLock') { sheetLock = val; ls.set('sheetLock', val); touches.clear(); gest = null; zoomUI(); }
