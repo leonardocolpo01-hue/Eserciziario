@@ -383,6 +383,117 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
 .hrec{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .hrec button{display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:left;border-top:1px solid var(--line);color:var(--ink)}.hrec button:first-child{border-top:0}.hrec b{font-size:15.5px}
 .hrec small{margin-left:auto;color:var(--mute);white-space:nowrap;padding-left:8px}
+/* ---------- strumenti di studio ---------- */
+#xpage{position:fixed;inset:0;z-index:66;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+#xpage[hidden]{display:none}
+.xph{display:flex;align-items:center;gap:12px;background:var(--bar);color:var(--barink);padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));min-height:56px}
+body.barline .xph{border-bottom:1px solid var(--line)}
+.xph b{font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xBody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px max(18px,calc((100% - 900px)/2)) 60px}
+#xBody h3{margin:22px 0 10px;font-size:16px;color:var(--mute);display:flex;align-items:center;gap:10px}
+#xBody>h3:first-child{margin-top:4px}
+#xmodal{position:fixed;inset:0;z-index:80;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px}
+#xmodal[hidden]{display:none}
+#xmodal .xm{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 50px #0005}
+#xmodal h3{margin:0 0 6px;font-size:19px}
+.xmb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.xmb button,.xbig{height:44px;padding:0 16px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:15px}
+.xmb button.pri,.xbig.pri{background:var(--blue);color:#fff}
+.xbig{width:100%;margin:6px 0}
+.xmb button:disabled{opacity:.6}
+.xlink{color:var(--blue2);font-weight:700;font-size:14px;background:none;padding:4px 6px}
+.xlab{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-weight:700;font-size:14px}
+.xlab input,.xlab textarea,.xlab select,.xcol textarea,.xsearch{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-weight:400;font-size:16px;background:var(--bg);color:var(--ink)}
+.xsearch{margin:8px 0 12px}
+.xcol{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.xl{font-weight:700;font-size:14px}
+.xprev{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line);display:block;margin:6px 0;background:#fff}
+.xseg{display:flex;gap:4px;background:var(--soft);border-radius:11px;padding:3px;flex-wrap:wrap}
+.xseg button{flex:1;height:38px;border-radius:9px;font-weight:700;color:var(--mute);min-width:70px}
+.xseg button[aria-pressed=true]{background:var(--card);color:var(--blue2);box-shadow:0 1px 4px #0002}
+.xchips{display:flex;flex-wrap:wrap;gap:6px}
+.xchips button{padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px;border:1px solid transparent}
+.xchips button[aria-pressed=true]{background:var(--blue);color:#fff}
+.xform{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end;margin:12px 0}
+.xform label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px}
+.xform input[type=date]{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.xcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.xcard .big{font-size:30px;line-height:1.1}.xcard span{color:var(--mute);font-size:14px}
+.xgoal{flex-direction:row;align-items:center;gap:14px}.xgoal svg{width:86px;height:86px;flex:none}.xgoal b{font-size:22px}
+.rbg{fill:none;stroke:var(--soft);stroke-width:11}.rfg{fill:none;stroke:var(--green);stroke-width:11;stroke-linecap:round}
+.xstep{display:flex;align-items:center;gap:8px;margin-top:6px}.xstep button{width:32px;height:32px;border-radius:9px;background:var(--soft);font-weight:800;color:var(--ink)}.xstep span{font-size:13px}
+.xchart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.xchart svg{width:100%;height:auto;display:block}
+.xax{font-size:11px;fill:var(--mute)}
+.xleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}.xleg i,.xrowl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.xsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.xsum div{background:var(--soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.xsum b{font-size:22px}.xsum span{font-size:13px;color:var(--mute)}
+.xrowl{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.xrowl span{color:var(--mute);font-size:14px}
+.xbars{display:flex;flex-direction:column;gap:8px}.xbars>div{display:grid;grid-template-columns:170px 1fr 30px;align-items:center;gap:10px;font-size:14px}
+.xbars>div>i{display:block;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.xbars>div>i>i{display:block;height:100%;background:var(--amber);border-radius:5px}
+.xweak{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.xweak>div{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.xweak span{font-size:13px;color:var(--mute)}.xweak .hbar{display:flex}
+.xweak button{height:40px;padding:0 14px;border-radius:11px;background:var(--blue);color:#fff;font-weight:700;flex:none}
+.xday{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.xday.today b{color:var(--blue2)}
+.xday div{display:flex;flex-wrap:wrap;gap:6px}.xday span{background:var(--soft);border-radius:8px;padding:3px 8px}.xday span.m{background:none;color:var(--mute)}
+.xres{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.xres summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;flex-wrap:wrap;list-style:none}.xres summary::-webkit-details-marker{display:none}
+.xres summary em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13px}.xres summary small{color:var(--mute);font-size:13px}
+.xres .cnt{padding:0 14px 14px}.xsol{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.okc{color:var(--green);font-weight:700}.koc{color:var(--red);font-weight:700}
+.xself{display:flex;gap:4px}.xself button{height:32px;padding:0 10px;border-radius:9px;background:var(--soft);font-weight:700;font-size:13px;color:var(--ink)}.xself button[aria-pressed=true]{background:var(--blue);color:#fff}
+.xmine{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.xmine .a{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}.xmine small{color:var(--mute)}
+.cimg{max-width:100%;border-radius:8px;display:block;margin:4px 0;background:#fff}
+#cePad{width:100%;height:auto;aspect-ratio:900/380;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none}
+.fitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.fitem .fh{display:flex;flex-direction:column;margin-bottom:4px}.fitem .fh small{color:var(--mute);font-size:12.5px}
+#pbody .fitem{padding:10px 12px}
+.cnt h2 .fadd.sec{background:var(--soft);color:var(--blue2);vertical-align:middle;margin-left:10px}
+.fadd{margin-left:auto;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:#ffffff40;color:inherit}
+#study .rdact button.done{background:var(--green);color:light-dark(#fff,#10141b)}
+.chlog{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+/* pomodoro */
+#pomo{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 12px);z-index:70;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px 0 10px;border-radius:23px;background:#c8322b;color:#fff;box-shadow:0 6px 18px #0004}
+#pomo[hidden]{display:none}#pomo svg{width:22px;height:22px}#pomo b{font-size:17px;font-variant-numeric:tabular-nums}#pomo small{font-size:12px;opacity:.9;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pomo.brk{background:#0b7a4f}#pomo.paused{background:#5d6573}
+body.pdfmode #pomo{right:60px}
+#pomoMenu{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);z-index:71;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;box-shadow:0 10px 30px #0004}
+#pomoMenu[hidden]{display:none}#pomoMenu button{text-align:left;padding:11px 14px;border-radius:9px;font-weight:600}#pomoMenu button:active{background:var(--soft)}
+/* coda: allenamento e simulazione */
+#qbar{display:none;align-items:center;gap:6px;min-width:0}
+body.qmode #qbar{display:flex}
+body.qmode #bPrev,body.qmode #bNext{display:none}
+body.sim #bar .navseg,body.sim #bIdx,body.sim #bTh,body.sim #bSol,body.sim #bAi,body.sim #ptabs,body.sim .stmtFoot{display:none!important}
+#qInfo{display:flex;flex-direction:column;line-height:1.15;min-width:0}#qInfo b{font-size:13px;white-space:nowrap}#qInfo span{font-size:12.5px;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qDots{display:flex;gap:3px;flex-wrap:wrap;max-width:260px;max-height:34px;overflow:hidden}
+#qDots button{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--barink) 30%,transparent);padding:0}
+#qDots button.cur{outline:2px solid var(--barink);outline-offset:1px}#qDots .ok{background:#3fcf8e}#qDots .rev{background:#f2a54a}#qDots .ans{background:var(--barink)}
+#qEnd{font-weight:800}
+@media (max-width:1000px){#qDots{display:none}}
+#whyBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 2px}#whyBar span{font-size:13px;color:var(--mute);font-weight:700}
+#whyBar button{height:32px;padding:0 10px;border-radius:9px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:700}#whyBar button[aria-pressed=true]{background:var(--amber);color:light-dark(#fff,#10141b)}
+#bmChips{display:flex;gap:6px;flex-wrap:wrap}.pill.bmp{display:inline-flex;align-items:center;gap:6px}
+.bmr{display:inline-block;width:10px;height:14px;background:#e0453a;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);flex:none}
+.bmi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:6px 0;color:var(--ink)}
+#crop{position:fixed;z-index:62;cursor:crosshair;touch-action:none;background:#0000000d}#crop[hidden]{display:none}
+#crop i{position:absolute;border:2px dashed var(--blue2);background:color-mix(in srgb,var(--blue2) 12%,transparent);border-radius:4px}
+/* home: oggi e strumenti */
+.hplan{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;color:var(--ink);width:100%}
+.hph{display:flex;align-items:baseline;gap:10px}.hph b{font-size:19px}.hph span{color:var(--mute);font-size:14px;flex:1}
+.hres.hq{background:#c8322b}
+.hcta b{font-size:17px}.hcta span{color:var(--mute);font-size:14px}
+.htask{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--line);text-align:left;color:var(--ink);width:100%}
+.htask>i{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;flex:none}
+.htask.done>i{background:var(--green);border-color:var(--green);color:light-dark(#fff,#10141b)}.htask.done b{text-decoration:line-through;opacity:.7}
+.htask em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.htools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.htools button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:left;min-height:92px}
+.htools svg{width:24px;height:24px;color:var(--blue2)}.htools b{font-size:15px}
+@media (max-width:900px){.htools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tentimer{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 10px;max-width:640px}.tentimer b{font-size:30px;font-variant-numeric:tabular-nums}
+.tentimer>i{display:block;width:100%;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.tentimer>i>i{display:block;height:100%;background:var(--blue)}
+.tenopts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tenopts button{flex:1;min-width:70px;height:48px;border-radius:12px;background:var(--soft);font-weight:800;font-size:17px;color:var(--ink)}
+.tenopts .good{background:var(--green);color:light-dark(#fff,#10141b)}.tenopts .bad{background:var(--red);color:#fff}
+#xBody .fc{max-width:680px;margin:0 auto}
 #study .sttabs{display:flex;gap:3px;background:color-mix(in srgb,var(--barink) 12%,transparent);border-radius:12px;padding:3px;margin:0 auto}
 #study .sttabs button{height:38px;padding:0 14px;border-radius:9px;font-weight:700;font-size:15px;color:color-mix(in srgb,var(--barink) 80%,transparent)}
 #study .sttabs button[aria-selected=true]{background:var(--barink);color:var(--bar)}
@@ -417,32 +528,32 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
 }
 @media (max-width:700px){#study .sttabs button{padding:0 9px;font-size:14px}#study .sthd b{display:none}}
 /* schede */
-#study .fc{max-width:760px;margin:0 auto;padding:22px 20px 80px}
-#study .fcsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
-#study .fcsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-#study .fcsum b{display:block;font-size:26px;line-height:1.1;color:var(--blue2)}#study .fcsum span{font-size:13px;color:var(--mute)}
-#study .deck{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;text-align:left}
-#study .deck .dt{flex:1}#study .deck .dt b{display:block;font-size:16px}#study .deck .dt span{font-size:13px;color:var(--mute)}
-#study .deck .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--soft);margin-top:7px}
-#study .deck .bar i{display:block;height:100%}
-#study .deck .due{flex:none;min-width:34px;height:28px;border-radius:999px;background:var(--amber);color:light-dark(#fff,#10141b);font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 8px}
-#study .deck .due.z{background:var(--soft);color:var(--mute)}
-#study .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px #14468c1a;padding:26px 26px 22px;min-height:300px;font-size:calc(var(--stfs,18px) + 1px);line-height:1.55;cursor:pointer;-webkit-user-select:text;user-select:text}
-#study .card .lab{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-#study .card .q{font-weight:700;font-size:1.12em}
-#study .card .a{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);line-height:1.85}
-#study .card .mn{margin-top:16px;background:color-mix(in srgb,var(--amber) 14%,transparent);border-left:4px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:.95em}
-#study .card .mn b.t{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
-#study .card .tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
-#study .card .katex-display{overflow-x:auto;overflow-y:hidden;margin:6px 0}
-#study .fctop{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}
-#study .fctop .pg{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}#study .fctop .pg i{display:block;height:100%;background:var(--blue2)}
-#study .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-#study .grade button{min-height:58px;border-radius:14px;font-weight:800;font-size:16px;color:#fff;line-height:1.15}
-#study .grade button small{display:block;font-weight:600;font-size:12px;opacity:.85}
-#study .grade .g0{background:#c8322b}#study .grade .g1{background:#b05c08}#study .grade .g2{background:#0b7a4f}
-#study .fcbtn{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;margin:8px 0}
-#study .fcbtn.sec{background:var(--soft);color:var(--ink)}
+#study .fc,#xBody .fc{max-width:760px;margin:0 auto;padding:22px 20px 80px}
+#study .fcsum,#xBody .fcsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+#study .fcsum div,#xBody .fcsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#study .fcsum b,#xBody .fcsum b{display:block;font-size:26px;line-height:1.1;color:var(--blue2)}#study .fcsum span{font-size:13px;color:var(--mute)}
+#study .deck,#xBody .deck{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;text-align:left}
+#study .deck .dt,#xBody .deck .dt{flex:1}#study .deck .dt b{display:block;font-size:16px}#study .deck .dt span{font-size:13px;color:var(--mute)}
+#study .deck .bar,#xBody .deck .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--soft);margin-top:7px}
+#study .deck .bar i,#xBody .deck .bar i{display:block;height:100%}
+#study .deck .due,#xBody .deck .due{flex:none;min-width:34px;height:28px;border-radius:999px;background:var(--amber);color:light-dark(#fff,#10141b);font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 8px}
+#study .deck .due.z,#xBody .deck .due.z{background:var(--soft);color:var(--mute)}
+#study .card,#xBody .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px #14468c1a;padding:26px 26px 22px;min-height:300px;font-size:calc(var(--stfs,18px) + 1px);line-height:1.55;cursor:pointer;-webkit-user-select:text;user-select:text}
+#study .card .lab,#xBody .card .lab{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+#study .card .q,#xBody .card .q{font-weight:700;font-size:1.12em}
+#study .card .a,#xBody .card .a{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);line-height:1.85}
+#study .card .mn,#xBody .card .mn{margin-top:16px;background:color-mix(in srgb,var(--amber) 14%,transparent);border-left:4px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:.95em}
+#study .card .mn b.t,#xBody .card .mn b.t{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
+#study .card .tap,#xBody .card .tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+#study .card .katex-display,#xBody .card .katex-display{overflow-x:auto;overflow-y:hidden;margin:6px 0}
+#study .fctop,#xBody .fctop{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+#study .fctop .pg,#xBody .fctop .pg{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}#study .fctop .pg i{display:block;height:100%;background:var(--blue2)}
+#study .grade,#xBody .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#study .grade button,#xBody .grade button{min-height:58px;border-radius:14px;font-weight:800;font-size:16px;color:#fff;line-height:1.15}
+#study .grade button small,#xBody .grade button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+#study .grade .g0,#xBody .grade .g0{background:#c8322b}#study .grade .g1,#xBody .grade .g1{background:#b05c08}#study .grade .g2,#xBody .grade .g2{background:#0b7a4f}
+#study .fcbtn,#xBody .fcbtn{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;margin:8px 0}
+#study .fcbtn.sec,#xBody .fcbtn.sec{background:var(--soft);color:var(--ink)}
 #study .fcopt{display:flex;gap:16px;align-items:center;font-size:14px;color:var(--mute);margin:4px 0 12px}
 #study .fcopt label{display:flex;gap:6px;align-items:center}
 #study .fcopt input{width:18px;height:18px;accent-color:var(--blue)}
@@ -476,6 +587,7 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
   <header id="bar">
     <button class="bb" id="bHome" data-home aria-label="Pagina iniziale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></button>
     <div class="navseg" aria-label="Sezioni"></div>
+    <div id="qbar"><button class="bb" id="qPrev" aria-label="Precedente">‹</button><div id="qInfo"></div><button class="bb" id="qNext" aria-label="Successiva">›</button><div id="qDots"></div><button class="bb" id="qEnd">Fine</button></div>
     <button class="bb" id="bIdx" aria-label="Indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hide-s">Indice</span></button>
     <button class="bb" id="bPrev" aria-label="Esercizio precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div id="ttl"><b id="tId">—</b><span id="tSub"></span></div>
@@ -485,6 +597,8 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
     <button class="bb" id="bStudy" aria-label="Studio: dispense e schede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/></svg><span class="hide-s">Studio</span></button>
     <button class="bb pdfonly" id="bPdfBack" aria-label="Torna allo Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Studio</span></button>
     <button class="bb pdfonly" id="bPdfList" aria-label="Tutti i PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h5l2 2h9v10H4z"/></svg><span class="hide-m">Documenti</span></button>
+    <button class="bb pdfonly" id="bPdfMark" aria-label="Segnalibro su questa pagina" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg></button>
+    <button class="bb pdfonly" id="bPdfCrop" aria-label="Ritaglia per una scheda o il formulario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 9M8 16l12-9"/></svg></button>
     <button class="bb pdfonly" id="bPdfIdx" aria-label="Indice del PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span class="hide-s">Indice</span></button>
     <button class="bb pdfonly" id="bPdfFull" aria-label="Schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="hide-s">Schermo intero</span></button>
     <button class="bb pdfonly" id="bPdfClose" aria-label="Chiudi il PDF e torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="hide-s">Chiudi PDF</span></button>
@@ -501,7 +615,7 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
         <div class="stmtFoot"><span>Esito:</span>
           <button class="pill ok" id="sOk" aria-pressed="false">Giusto</button>
           <button class="pill rev" id="sRev" aria-pressed="false">Da rivedere</button>
-          <span class="grow"></span><span id="lvTag"></span>
+          <span id="bmChips"></span><span class="grow"></span><span id="lvTag"></span>
         </div>
       </div>
       <div id="sheet">
@@ -516,7 +630,7 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
         <div id="sizes" role="dialog" aria-label="Spessore del tratto"></div>
         <div id="palette" role="dialog" aria-label="Colori"></div>
         <div id="zbadge" class="pos-tr"><button id="zSheet" aria-label="Blocca il foglio"></button><button id="zH" aria-label="Blocca lo scorrimento orizzontale"></button><button id="zLock" aria-label="Blocca lo zoom"></button><button id="zPct" aria-label="Torna al 100%">100%</button><button id="zMin" aria-label="Riduci i comandi"></button></div>
-        <div id="selbar"><span id="sbMain"><button id="sbTxt">Modifica testo</button><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
+        <div id="selbar"><span id="sbMain"><button id="sbTxt">Modifica testo</button><button id="sbPts" aria-pressed="false">Modifica forma</button><button id="sbSize" aria-pressed="false">Ridimensiona</button><button id="sbCol">Colore e linea</button><button id="sbW">Spessore</button><button id="sbDup">Duplica</button><button id="sbCard">Scheda</button><button id="sbForm">Formulario</button><button id="sbDel">Elimina</button><button id="sbOk">Fine</button></span><span id="sbColors" hidden></span></div>
         <div id="toast"><span id="toastT"></span><button id="toastB">Annulla</button></div>
         <div id="tools" role="toolbar" aria-label="Strumenti di scrittura">
           <button class="tb" id="tBrush" aria-label="Scegli il pennello" aria-haspopup="true"><span class="brwrap"><svg id="brSvg" viewBox="0 0 24 24"></svg><canvas id="brIcon" width="96" height="36"></canvas></span></button>
@@ -542,6 +656,7 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
         <button class="pt" data-p="th" role="tab">Teoria</button>
         <button class="pt" data-p="sol" role="tab">Soluzione</button>
         <button class="pt" data-p="ai" role="tab">Claude</button>
+        <button class="pt" data-p="form" role="tab">Formulario</button>
         <button class="pt" data-p="fig" role="tab" id="ptFig" hidden>Grafico</button>
         <span class="grow"></span>
         <button class="tb" id="pClose" aria-label="Chiudi il pannello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -572,6 +687,11 @@ body.barline .hhd{border-bottom:1px solid var(--line)}
   </header>
   <div class="stmain"><nav class="stnav" id="stNav" aria-label="Capitoli"></nav><div class="stview" id="stView"></div></div>
 </div>
+<div id="xpage" hidden><header class="xph"><button class="bb" id="xBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Indietro</span></button><b id="xTitle"></b><span id="xRight"></span></header><div id="xBody"></div></div>
+<div id="crop" hidden><i></i></div>
+<div id="xmodal" hidden><div class="xm"></div></div>
+<button id="pomo" hidden aria-label="Timer della sessione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></svg><b>25:00</b><small>concentrazione</small></button>
+<div id="pomoMenu" hidden><button data-pm="pause">Pausa / riprendi</button><button data-pm="plus">+5 minuti</button><button data-pm="skip">Passa alla fase successiva</button><button data-pm="stop">Ferma la sessione</button></div>
 <div id="home" role="main" aria-label="Pagina iniziale" hidden>
   <header class="hhd"><b class="hlogo">Quaderno</b><div id="homeMat" class="hmat" aria-label="Materia"></div></header>
   <div id="homeBody"></div>
@@ -2064,6 +2184,8 @@ $('#sbPts').onclick = () => { if (sel) { sel.mode = sel.mode === 'edit' ? 'move'
   });
 }
 $('#sbW').onclick = () => { if (!sel) return; $('#sizes').dataset.sel = '1'; $('#sizes').dataset.er = ''; sizePanel(sel.list); };
+$('#sbCard').onclick = () => { const img = grabSel(); if (!img) { toast('Selezione troppo piccola o fuori schermo'); return; } clearSel(); cardEdit({fimg: img, src: pdfSheet ? pdfSheet.name + ' · p. ' + (pdfSheet.cur || 1) : 'Esercizio ' + cur}); };
+$('#sbForm').onclick = () => { const img = grabSel(); if (!img) { toast('Selezione troppo piccola o fuori schermo'); return; } clearSel(); formEdit({img, src: pdfSheet ? pdfSheet.name + ' · p. ' + (pdfSheet.cur || 1) : 'Esercizio ' + cur}); };
 $('#sbDel').onclick = selDelete; $('#sbDup').onclick = selDuplicate; $('#sbOk').onclick = clearSel;
 $('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
 $('#tClr').onclick = () => { if (!strokes.length) return; const all = strokes.slice(); strokes = []; pushUndo({t: 'clear', all}); scrollY = 0; render(); changed(); toast('Foglio cancellato', undo); };
@@ -2072,7 +2194,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '20/12 20:13';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '20/12 23:37';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -2245,11 +2367,12 @@ async function openEx(id, opts = {}) {
   renderIndex();
   if (place === 'pdf' && !pdfSheet && $('#study').hidden) { place = 'ex'; navUI(); }
   if (place === 'ex') rememberPlace();
+  logOnce('ex', id); bmChips(id); { const w = $('#whyBar'); if (w) w.remove(); } if (qActive()) { if (Q.ids.includes(id) && Q.ids[Q.i] !== id) { qTime(); Q.i = Q.ids.indexOf(id); qSave(); } qUI(); }
 }
-function step(d) { const i = FLAT.indexOf(cur); const j = i + d; if (j >= 0 && j < FLAT.length) openEx(FLAT[j]); }
+function step(d) { if (qActive() && Q.ids.includes(cur)) { qGo(Q.i + d); return; } const i = FLAT.indexOf(cur); const j = i + d; if (j >= 0 && j < FLAT.length) openEx(FLAT[j]); }
 $('#bPrev').onclick = () => step(-1); $('#bNext').onclick = () => step(1);
 function statusUI() { const s = prog.s[cur]; $('#sOk').setAttribute('aria-pressed', s === 'ok'); $('#sRev').setAttribute('aria-pressed', s === 'rev'); }
-function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else prog.s[cur] = v; statusUI(); saveProg(); renderIndex(); }
+function setStatus(v) { if (prog.s[cur] === v) delete prog.s[cur]; else { prog.s[cur] = v; logAdd(v === 'ok' ? 'ok' : 'rev'); } statusUI(); saveProg(); renderIndex(); if (prog.s[cur] === 'rev') askWhy(cur); else { const w = $('#whyBar'); if (w) w.remove(); } if (qActive()) qUI(); }
 $('#sOk').onclick = () => setStatus('ok'); $('#sRev').onclick = () => setStatus('rev');
 function setFocus(v) { document.body.classList.toggle('focus', v); ls.set('focus', v); requestAnimationFrame(resize); if ($('#settings').classList.contains('on')) settingsUI(); }
 $('#stmtHide').onclick = () => { setFocus(true); toast('Consegna nascosta: tocca «Consegna» in alto per riaverla'); };
@@ -2332,6 +2455,7 @@ function setupMC(id, e) {
     body.appendChild(row); btns = [...row.children];
   }
   if (!btns.length) return;
+  if (simMC(id, mc, btns)) return;
   const bar = document.createElement('div'); bar.className = 'mcbar'; body.appendChild(bar);
   const correct = mc.k === 'mc' ? mc.ans : [mc.ans];
   const show = chosen => {
@@ -2342,7 +2466,7 @@ function setupMC(id, e) {
     $('#mcRetry').onclick = () => { delete prog.a[id]; delete prog.s[id]; saveProg(); statusUI(); renderIndex(); openEx(id); };
     return ok;
   };
-  const decide = chosen => { prog.a[id] = chosen; prog.s[id] = show(chosen) ? 'ok' : 'rev'; saveProg(); statusUI(); renderIndex(); };
+  const decide = chosen => { prog.a[id] = chosen; prog.s[id] = show(chosen) ? 'ok' : 'rev'; logAdd(prog.s[id]); saveProg(); statusUI(); renderIndex(); if (prog.s[id] === 'rev') askWhy(id); if (qActive()) qUI(); };
   if (prog.a[id]) { show(prog.a[id]); return; }
   if (multi) {
     bar.innerHTML = `<span class="note">Più risposte giuste: scegline ${correct.length} e verifica.</span><button class="mcbtn" id="mcCheck" disabled>Verifica</button>`;
@@ -2353,6 +2477,7 @@ function setupMC(id, e) {
 
 // ---------- pannello ----------
 function openPanel(p) {
+  if (p && document.body.classList.contains('sim')) { toast('Durante la simulazione teoria, soluzioni e Claude sono chiusi'); return; }
   if (panel === p) { panel = null; } else { panel = p; if (p === 'th') { thCap = capOf(cur); thAnc = null; } }
   $('#main').classList.toggle('split', !!panel);
   for (const [b, k] of [['#bTh', 'th'], ['#bSol', 'sol'], ['#bAi', 'ai']]) $(b).setAttribute('aria-pressed', panel === k);
@@ -2402,6 +2527,7 @@ async function renderPanel() {
     const b1 = $('#rvBox'); if (b1) b1.onclick = () => { reveal.box = true; renderPanel(); };
     const b2 = $('#rvFull'); if (b2) b2.onclick = () => { reveal.full = true; renderPanel(); };
   } else if (panel === 'ai') renderAi();
+  else if (panel === 'form') formPanel();
   else if (panel === 'pdfidx') { pbody.innerHTML = pdfIdxHtml(); if (pdfSheet && pdfSheet.tab === 'pg') pdfThumbs(); else pdfIdxMark(); }
   else if (panel === 'fig') renderFig();
 }
@@ -2750,6 +2876,7 @@ async function stRead(c, anc) {
   const pos = ls.get(stKey('stPos'), null);
   if (anc) { const el = document.getElementById(anc); el && el.scrollIntoView({block: 'start'}); }
   else stView.scrollTop = pos && pos.c === c ? pos.y : 0;
+  xReadHook(c);
   ls.set(stKey('stPos'), {c, y: stView.scrollTop}); if (place === 'study') rememberPlace();
 }
 stView.addEventListener('click', e => {
@@ -2782,6 +2909,7 @@ async function stDecksLoad() {
   if (ST.deckMat === MAT) return ST.decks;
   ST.deckMat = MAT; ST.decks = [];
   try { const r = await fetch('materie/' + MAT + '/schede.txt'); if (r.ok) ST.decks = parseDecks(await r.text()); } catch (e) {}
+  try { const mine = await myCards(); if (mine.length) ST.decks.unshift({id: 'MIE', title: 'Le mie schede', cards: mine}); } catch (e) {}
   await loadKatex();
   return ST.decks;
 }
@@ -2868,11 +2996,11 @@ function fcRender() {
       <button class="fcbtn" data-fc="back">Torna ai mazzi</button><button class="fcbtn sec" data-fc="again">Ancora un giro</button></div>`;
     return;
   }
-  const c = S.q[S.i], f = S.rev ? c.r : c.d, b = S.rev ? c.d : c.r;
+  const c = S.q[S.i], fk = S.rev ? 'r' : 'd', bk = S.rev ? 'd' : 'r';
   const dk = ST.decks.find(k => k.id === c.id.split(':')[0]);
   stView.innerHTML = `<div class="fc"><div class="fctop"><button class="mcbtn sec" data-fc="back" style="height:34px;padding:0 12px">‹ Mazzi</button><span>${esc(S.title)} · ${S.i + 1}/${S.q.length}</span><div class="pg"><i style="width:${S.i / S.q.length * 100}%"></i></div></div>
-    <div class="card"><div class="lab">${esc(dk ? dk.id + ' · ' + dk.title : '')}</div><div class="q">${fmtCard(f)}</div>
-    ${S.flip ? `<div class="a">${fmtCard(b)}</div>${c.m ? `<div class="mn"><b class="t">Richiamo</b>${fmtCard(c.m)}</div>` : ''}` : '<div class="tap">Pensa alla risposta, poi tocca la scheda</div>'}</div>
+    <div class="card"><div class="lab">${esc(dk ? dk.id + ' · ' + dk.title : '')}</div><div class="q">${cardFace(c, fk)}</div>
+    ${S.flip ? `<div class="a">${cardFace(c, bk)}</div>${c.m ? `<div class="mn"><b class="t">Richiamo</b>${fmtCard(c.m)}</div>` : ''}` : '<div class="tap">Pensa alla risposta, poi tocca la scheda</div>'}</div>
     ${S.flip ? `<div class="grade"><button class="g0" data-g="0">Non la sapevo<small>torna subito</small></button><button class="g1" data-g="1">Quasi<small>domani</small></button><button class="g2" data-g="2">La sapevo<small>${fcNext(c)}</small></button></div>
       ${ST.course && ST.course.file.links && ST.course.file.links.cards[c.id] ? `<button class="fcbtn sec" data-cp="${ST.course.file.links.cards[c.id]}" style="margin-top:14px">${ST.course.label === 'Slide' ? 'Vedi nelle slide' : 'Vedi nella dispensa'} · pagina ${ST.course.file.links.cards[c.id]}</button>` : ''}
       ${stCaps().some(x => x.id === (dk && dk.id)) ? '<button class="fcbtn sec" data-fc="read" style="margin-top:8px">Rileggi la dispensa di questo capitolo</button>' : ''}`
@@ -2886,7 +3014,7 @@ function fcGrade(g) {
   if (g === 0) { s.b = 1; s.due = today(); S.q.push(c); }            // la rivedi alla fine di questo giro
   else if (g === 1) { s.b = Math.max(1, s.b); s.due = today() + 1; }
   else { s.b = Math.min(6, s.b + 1); s.due = today() + BOX_DAYS[s.b]; }
-  st[c.id] = s; fcSave(st); S.n[g]++; S.i++; S.flip = false; fcRender();
+  st[c.id] = s; fcSave(st); logAdd('cards'); S.n[g]++; S.i++; S.flip = false; fcRender();
 }
 // --- richiami mnemonici: tutti in una pagina ---
 async function stMnem() {
@@ -3339,7 +3467,8 @@ async function closePdfSheet() {
 }
 // sfondo: pagine disegnate da pdf.js alla risoluzione dello zoom, solo quelle vicine allo schermo
 function pdfPaint(g, top, bot) {
-  const P = pdfSheet, view = bot - top, full = Math.min(2600, Math.round(1000 * scale * Math.min(dpr, 2.5)));
+  const P = pdfSheet; P.bmp = new Set(bmAll().filter(b => b.pdf === P.id).map(b => b.page));
+  const view = bot - top, full = Math.min(2600, Math.round(1000 * scale * Math.min(dpr, 2.5)));
   const want = P.scrub ? Math.min(full, 700) : full;   // mentre trascini la barra: pagine leggere, poi nitide
   g.fillStyle = TH.dark ? '#2a2f38' : '#e4e8ef'; g.fillRect(-2000, top, 5000, view);
   let first = -1;
@@ -3351,6 +3480,7 @@ function pdfPaint(g, top, bot) {
       if (first < 0) first = i;
       g.fillStyle = '#fff'; g.fillRect(0, pg.y, 1000, pg.h);
       const c = P.cache.get(i); if (c) g.drawImage(c.cv, 0, pg.y, 1000, pg.h);
+      if (P.bmp && P.bmp.has(i + 1)) { g.fillStyle = '#e0453a'; g.beginPath(); g.moveTo(930, pg.y); g.lineTo(970, pg.y); g.lineTo(970, pg.y + 64); g.lineTo(950, pg.y + 50); g.lineTo(930, pg.y + 64); g.closePath(); g.fill(); }
       else { g.fillStyle = '#b8c0cc'; g.font = '600 40px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(String(i + 1), 500, pg.y + Math.min(pg.h / 2, view / 2)); g.textAlign = 'start'; }
     }
     const c = P.cache.get(i);
@@ -3362,7 +3492,7 @@ function pdfPaint(g, top, bot) {
   P.want = want; pdfPump();
   if (first >= 0) {
     let k = first; while (k + 1 < P.pages.length && P.pages[k + 1].y < top + view * 0.4) k++;
-    P.cur = k + 1;
+    if (P.cur !== k + 1) { P.cur = k + 1; logOnce('pages', P.id + ':' + P.cur); bmUI(); }
     const t = 'Pagina ' + (k + 1) + ' di ' + P.pages.length; if ($('#tSub').textContent !== t) $('#tSub').textContent = t;
   }
   pdfScrubUI();
@@ -3422,6 +3552,7 @@ function pdfIdxHtml() {
   let h = `<div class="pdfidxh"><div class="pxtabs"><button data-pxt="toc" aria-selected="${P.tab === 'toc'}">Indice</button><button data-pxt="pg" aria-selected="${P.tab === 'pg'}">Pagine</button></div>
     <form id="pdfJump"><input type="number" min="1" max="${P.pages.length}" placeholder="Vai a pagina (1–${P.pages.length})" inputmode="numeric"><button type="submit">Vai</button></form></div>`;
   if (P.tab === 'pg') return h + `<div class="pthumbs">${P.pages.map((pg, i) => `<button class="pth" data-pg="${i + 1}"><div style="aspect-ratio:1000/${pg.h.toFixed(0)}"></div><span>${i + 1}</span></button>`).join('')}</div>`;
+  { const bl = bmAll().filter(b => b.pdf === P.id); if (bl.length) h += `<details class="och" open><summary><span>Segnalibri (${bl.length})</span></summary>${bmListHtml(bl, false)}</details>`; }
   h += `<input type="search" id="pdfFind" placeholder="Cerca nell'indice" value="${esc(P.find || '')}" autocomplete="off">`;
   if (!P.toc) return h + '<p class="note">Preparo l\'indice…</p>';
   if (P.tocKind === 'auto') h += `<p class="note">Indice costruito dai titoli delle pagine${P.tocProg < P.pages.length ? ` (letto fino a pagina ${P.tocProg}…)` : ''}.</p>`;
@@ -3481,7 +3612,7 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
 $('#bPdfIdx').onclick = () => openPanel('pdfidx');
 $('#bPdfFull').onclick = () => { setFull(true); toast('Schermo intero: tocca «Esci» in alto per tornare'); };
 $('#fullOut').onclick = () => setFull(false);
-$('#bPdfClose').onclick = () => goEx(); $('#bPdfList').onclick = goPdfList;
+$('#bPdfClose').onclick = () => goEx(); $('#bPdfMark').onclick = bmEdit; $('#bPdfCrop').onclick = cropMode; $('#bPdfList').onclick = goPdfList;
 $('#bPdfBack').onclick = closePdfSheet;
 // --- Studio ↔ PDF: dalle dispense e dalle schede si apre la pagina giusta delle slide/dispensa del corso ---
 async function openCoursePage(p) {
@@ -3501,6 +3632,13 @@ const NAV_ICONS = {
   ex: '<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>',
   study: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/>',
   pdf: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h6M9 16.5h6"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>',
+  bolt: '<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/>',
+  clock: '<path d="M9 2.5h6M12 2.5v3"/><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3-3"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+  sigma: '<path d="M18 5H6l6 7-6 7h12"/>',
+  bookmark: '<path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/>',
   cards: '<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4.5h12a2 2 0 012 2v9"/>',
   bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0012 3z"/>',
 };
@@ -3603,12 +3741,14 @@ async function homeRender() {
   $('#homeMat').innerHTML = MATS.map(m => `<button data-mat="${m.id}" aria-pressed="${m.id === MAT}">${esc(m.nome)}</button>`).join('');
   H.innerHTML = `
     ${resume ? `<button class="hres" data-r="0"><span class="hic">${navSvg(resume.k.startsWith('pdf') ? 'pdf' : HOME_ICON[resume.k] || 'ex')}</span><span class="htx"><small>Riprendi da dove eri · ${esc(ago(resume.t))}</small><b>${esc(resume.title)}</b><span>${esc(resume.sub)}</span></span><span class="hgo">Riprendi ›</span></button>` : ''}
+    ${homeExtra('plan')}
     <div class="hgrid">
       <button class="htile" data-h="ex"><span class="hic">${navSvg('ex')}</span><b>Esercizi</b><span>${done} giusti · ${rev} da rivedere · ${FLAT.length} in tutto</span><i class="hbar"><i style="width:${FLAT.length ? Math.round(100 * done / FLAT.length) : 0}%"></i></i><small>Ultimo: ${esc(lastEx || '')}${lastCap ? ' · ' + esc(lastCap.title) : ''}</small></button>
       ${caps.length ? `<button class="htile" data-h="th"><span class="hic">${navSvg('study')}</span><b>Dispense</b><span>${caps.filter(c => c.id !== 'INTRO').length} capitoli semplificati, collegati alle slide</span><small>${stc ? 'Eri a: ' + esc(stc.title.replace(/^Lezione · /, '')) : ''}</small></button>` : ''}
       <button class="htile" data-h="fc"><span class="hic">${navSvg('cards')}</span><b>Schede</b><span id="hFc">Ripasso a intervalli</span><small id="hFc2"></small></button>
       <button class="htile" data-h="pdf"><span class="hic">${navSvg('pdf')}</span><b>PDF</b><span id="hPdf">Slide e dispense del corso, i tuoi PDF</span><small id="hPdf2"></small></button>
     </div>
+    ${homeExtra('tools')}
     <div class="hrow"><button data-h="mn">Richiami</button><button data-h="intro">Come usare il corso</button><button data-h="set">Tema e aspetto</button></div>
     ${R.length ? `<h3>Recenti</h3><div class="hrec">${R.slice(0, 8).map((r, i) => `<button data-r="${i}"><span class="hic s">${navSvg(r.k.startsWith('pdf') ? 'pdf' : HOME_ICON[r.k] || 'ex')}</span><span class="htx"><b>${esc(r.title)}</b><span>${esc(r.sub)}${r.mat !== MAT ? ' · ' + esc(r.matName || r.mat) : ''}</span></span><small>${esc(ago(r.t))}</small></button>`).join('')}</div>` : ''}`;
   // dati che arrivano dopo: schede da ripassare, PDF sul dispositivo
@@ -3642,6 +3782,755 @@ $('#home').addEventListener('click', async e => {
   else if (k === 'intro') { await goEx(); $('#dIntro').click(); }
   else if (k === 'set') { await goEx(); settingsUI(); $('#settings').classList.add('on'); }
 });
+
+// ======================= STRUMENTI DI STUDIO =======================
+// registro attività · pomodoro · statistiche · piano d'esame · simulazione · punti deboli · schede mie · interrogazione · formulario · 10 minuti · segnalibri
+const dayKey = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
+const MAT_COL = ['#3b6fd8', '#e08a2b', '#2e9e6b', '#b0489c'];
+const matCol = id => MAT_COL[Math.max(0, MATS.findIndex(m => m.id === id)) % MAT_COL.length];
+const fmtMin = m => { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
+
+// --- registro: ogni giorno, per materia, minuti attivi ed eventi (esercizi, schede, pagine, pomodori) ---
+let LOGC = null, logT = 0;
+const logGet = () => LOGC || (LOGC = ls.get('log', {}));
+function logAdd(k, n = 1, mat = MAT) {
+  if (!mat) return;
+  const L = logGet(), d = dayKey(), D = L[d] || (L[d] = {}), M = D[mat] || (D[mat] = {});
+  M[k] = Math.round(((M[k] || 0) + n) * 100) / 100;
+  clearTimeout(logT); logT = setTimeout(() => {
+    const keys = Object.keys(L).sort(); if (keys.length > 400) for (const x of keys.slice(0, keys.length - 400)) delete L[x];
+    ls.set('log', L);
+  }, 700);
+}
+const seenToday = () => { const s = ls.get('seen', {d: ''}); if (s.d !== dayKey()) { s.d = dayKey(); s.k = []; } return s; };
+function logOnce(kind, key) { const s = seenToday(), k = kind + '|' + MAT + '|' + key; if (s.k.includes(k)) return; s.k.push(k); if (s.k.length > 3000) s.k.splice(0, 500); ls.set('seen', s); logAdd(kind); }
+let lastAct = Date.now();
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, () => { lastAct = Date.now(); }, {passive: true, capture: true}));
+setInterval(() => {   // tempo di studio: conta solo se l'app è aperta davanti a te e l'hai toccata negli ultimi 2 minuti
+  if (document.visibilityState !== 'visible' || Date.now() - lastAct > 120000 || place === 'home' || !MAT) return;
+  if (POMO.st && POMO.st.paused) return;
+  logAdd('min', 0.25);
+}, 15000);
+function dayTot(d, mat) { const D = logGet()[d] || {}; const out = {}; for (const [m, v] of Object.entries(D)) if (!mat || m === mat) for (const [k, n] of Object.entries(v)) out[k] = (out[k] || 0) + n; return out; }
+
+// --- finestre comuni: pagina a schermo intero e finestrella ---
+function xOpen(title, html, opt = {}) {
+  const P = $('#xpage'); P.hidden = false; P.dataset.k = opt.k || '';
+  $('#xTitle').textContent = title; $('#xRight').innerHTML = opt.right || '';
+  $('#xBody').innerHTML = html; $('#xBody').scrollTop = 0; P.onclose = opt.onclose || null;
+  return $('#xBody');
+}
+function xClose() { const P = $('#xpage'); if (P.hidden) return; P.hidden = true; const f = P.onclose; P.onclose = null; $('#xBody').innerHTML = ''; if (f) f(); if (place === 'home') homeRender(); }
+$('#xBack').onclick = xClose;
+function xModal(html, cls = '') {
+  const M = $('#xmodal'); M.hidden = false; M.querySelector('.xm').className = 'xm ' + cls; M.querySelector('.xm').innerHTML = html;
+  return M.querySelector('.xm');
+}
+function xModalClose() { $('#xmodal').hidden = true; $('#xmodal .xm').innerHTML = ''; }
+$('#xmodal').addEventListener('click', e => { if (e.target.id === 'xmodal' || e.target.closest('[data-xclose]')) xModalClose(); });
+function beep(kind) {   // suono breve fatto dal browser (nessun file)
+  try {
+    const A = beep.a || (beep.a = new (window.AudioContext || window.webkitAudioContext)()); A.resume && A.resume();
+    const notes = kind === 'end' ? [660, 880, 1100] : [880, 660];
+    notes.forEach((f, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f; o.type = 'sine'; o.connect(g); g.connect(A.destination);
+      const t = A.currentTime + i * 0.22; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.start(t); o.stop(t + 0.22); });
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
+}
+
+// ======================= 1. POMODORO =======================
+const POMO = {st: ls.get('pomo', null)};
+const pomoSave = () => ls.set('pomo', POMO.st);
+const snapToday = mat => ({...dayTot(dayKey(), mat)});
+function pomoStart(focus, brk, what) {
+  beep.a || beep('none');   // sblocca l'audio con il tocco dell'avvio (Safari lo vuole)
+  POMO.st = {phase: 'focus', end: Date.now() + focus * 60000, focus, brk, what: what || '', mat: MAT, snap: snapToday(MAT), t0: Date.now(), n: (POMO.st && POMO.st.n) || 0};
+  pomoSave(); pomoUI(); toast('Pomodoro avviato: ' + focus + ' minuti');
+}
+function pomoStop() { POMO.st = null; pomoSave(); pomoUI(); $('#pomoMenu').hidden = true; }
+function pomoLeft() { const S = POMO.st; if (!S) return 0; return S.paused != null ? S.paused : Math.max(0, S.end - Date.now()); }
+function pomoUI() {
+  const S = POMO.st, b = $('#pomo');
+  if (!S) { b.hidden = true; return; }
+  b.hidden = false; const s = Math.ceil(pomoLeft() / 1000);
+  b.querySelector('b').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  b.querySelector('small').textContent = S.paused != null ? 'in pausa' : S.phase === 'focus' ? (S.what ? S.what : 'concentrazione') : 'pausa';
+  b.classList.toggle('brk', S.phase === 'break'); b.classList.toggle('paused', S.paused != null);
+}
+function sessSummary(a, b) {   // cosa hai fatto tra due istantanee del registro
+  const d = k => Math.max(0, Math.round((b[k] || 0) - (a[k] || 0)));
+  return {min: d('min'), ok: d('ok'), rev: d('rev'), ex: d('ex'), cards: d('cards'), pages: d('pages')};
+}
+function sumHtml(s) {
+  const it = [[s.ex, 'esercizi aperti'], [s.ok, 'giusti'], [s.rev, 'da rivedere'], [s.cards, 'schede ripassate'], [s.pages, 'pagine di PDF']].filter(x => x[0]);
+  return `<div class="xsum">${it.length ? it.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('') : '<p class="note">In questa sessione l\'app non ha registrato esercizi, schede o pagine.</p>'}</div>`;
+}
+function pomoTick() {
+  const S = POMO.st; if (!S) return;
+  if (S.paused == null && Date.now() >= S.end) {
+    if (S.phase === 'focus') {
+      S.n = (S.n || 0) + 1; logAdd('pomo', 1, S.mat); const sum = sessSummary(S.snap, snapToday(S.mat));
+      S.phase = 'break'; S.end = Date.now() + S.brk * 60000; pomoSave(); beep('end');
+      const m = xModal(`<h3>Pomodoro finito · ${S.focus} min</h3><p class="note">${S.what ? 'Obiettivo: ' + esc(S.what) + ' · ' : ''}Ecco cosa hai fatto:</p>${sumHtml(sum)}
+        <p class="note">Ora ${S.brk} minuti di pausa. Invece di prendere il telefono, puoi ripassare 5 schede.</p>
+        <div class="xmb"><button class="pri" data-p="quick">Ripasso veloce · 5 schede</button><button data-p="skip">Salta la pausa</button><button data-p="stop">Fine sessione</button></div>`);
+      m.onclick = e => { const p = e.target.closest('[data-p]'); if (!p) return; xModalClose();
+        if (p.dataset.p === 'quick') tenOpen({cards: 5, timer: false, title: 'Ripasso in pausa'});
+        if (p.dataset.p === 'skip') pomoStart(S.focus, S.brk, S.what);
+        if (p.dataset.p === 'stop') pomoStop(); };
+    } else {
+      beep('brk'); const n = S.n; pomoStop(); POMO.st = null;
+      const m = xModal(`<h3>Pausa finita</h3><p class="note">Pomodori fatti in questa sessione: <b>${n}</b>.</p><div class="xmb"><button class="pri" data-p="again">Un altro pomodoro</button><button data-xclose>Basta per ora</button></div>`);
+      m.onclick = e => { if (e.target.closest('[data-p="again"]')) { xModalClose(); pomoStart(S.focus, S.brk, S.what); POMO.st.n = n; pomoSave(); } };
+    }
+  }
+  pomoUI();
+}
+setInterval(() => { pomoTick(); qTick(); }, 1000);
+$('#pomo').onclick = () => { const M = $('#pomoMenu'); M.hidden = !M.hidden; };
+$('#pomoMenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-pm]'); if (!b) return; const S = POMO.st; if (!S) return;
+  const k = b.dataset.pm;
+  if (k === 'pause') { if (S.paused != null) { S.end = Date.now() + S.paused; S.paused = null; } else S.paused = Math.max(0, S.end - Date.now()); }
+  if (k === 'plus') { if (S.paused != null) S.paused += 300000; else S.end += 300000; }
+  if (k === 'skip') { if (S.paused != null) S.paused = 0; S.end = Date.now() - 1; S.paused = null; }
+  if (k === 'stop') { pomoStop(); return; }
+  pomoSave(); pomoUI(); $('#pomoMenu').hidden = true;
+});
+function pomoSetup() {
+  const m = xModal(`<h3>Sessione di studio</h3><p class="note">Il timer resta in basso a destra in tutte le sezioni. Alla fine ti dico cosa hai fatto e in pausa ti propongo un ripasso veloce.</p>
+    <div class="xseg" id="pmDur">${[[25, 5], [50, 10], [15, 3], [90, 15]].map(([f, b], i) => `<button data-f="${f}" data-b="${b}" aria-pressed="${i === 0}">${f} + ${b}</button>`).join('')}</div>
+    <label class="xlab">Su cosa lavori (facoltativo)<input id="pmWhat" placeholder="es. Limiti, capitolo B4" maxlength="60" value="${esc(todayFocusLabel())}"></label>
+    <div class="xmb"><button class="pri" id="pmGo">Avvia</button><button data-xclose>Annulla</button></div>`);
+  m.querySelectorAll('#pmDur button').forEach(b => b.onclick = () => m.querySelectorAll('#pmDur button').forEach(x => x.setAttribute('aria-pressed', x === b)));
+  $('#pmGo').onclick = () => { const b = m.querySelector('#pmDur [aria-pressed=true]'); const w = $('#pmWhat').value.trim(); xModalClose(); pomoStart(+b.dataset.f, +b.dataset.b, w); };
+}
+
+// ======================= 2. STATISTICHE =======================
+function weekStart(k = dayKey()) { const d = new Date(k + 'T12:00:00'); const w = (d.getDay() + 6) % 7; return addDays(k, -w); }
+function streak() {
+  let k = dayKey(), n = 0; if ((dayTot(k).min || 0) < 10) k = addDays(k, -1);
+  while ((dayTot(k).min || 0) >= 10 && n < 999) { n++; k = addDays(k, -1); }
+  return n;
+}
+function statsOpen() {
+  const goal = ls.get('goalH', 5), ws = weekStart(), days = [...Array(7)].map((_, i) => addDays(ws, i));
+  const wk = {}; for (const d of days) for (const [k, n] of Object.entries(dayTot(d))) wk[k] = (wk[k] || 0) + n;
+  const pct = Math.min(1, (wk.min || 0) / (goal * 60));
+  // grafico: ultimi 14 giorni, barre per materia
+  const last = [...Array(14)].map((_, i) => addDays(dayKey(), i - 13)), L = logGet();
+  const maxM = Math.max(60, ...last.map(d => dayTot(d).min || 0));
+  const W = 640, H = 190, bw = W / 14;
+  let bars = '';
+  last.forEach((d, i) => {
+    let y = H - 22; const D = L[d] || {};
+    for (const m of MATS) { const v = (D[m.id] && D[m.id].min) || 0; if (!v) continue; const h = v / maxM * (H - 40); y -= h; bars += `<rect x="${i * bw + 6}" y="${y}" width="${bw - 12}" height="${h}" rx="3" fill="${matCol(m.id)}"><title>${esc(m.nome)}: ${fmtMin(v)}</title></rect>`; }
+    const dd = new Date(d + 'T12:00:00');
+    bars += `<text x="${i * bw + bw / 2}" y="${H - 6}" text-anchor="middle" class="xax">${'DLMMGVS'[dd.getDay()]}${dd.getDate()}</text>`;
+  });
+  const legend = MATS.map(m => `<span><i style="background:${matCol(m.id)}"></i>${esc(m.nome)}</span>`).join('');
+  const per = MATS.map(m => { let w = 0, all = 0; for (const d of Object.keys(L)) { const v = (L[d][m.id] && L[d][m.id].min) || 0; all += v; if (d >= ws) w += v; } return `<div class="xrowl"><i style="background:${matCol(m.id)}"></i><b>${esc(m.nome)}</b><span>${fmtMin(w)} questa settimana · ${fmtMin(all)} in tutto</span></div>`; }).join('');
+  const sims = ls.get('sims:' + MAT, []);
+  const R = 38, C = 2 * Math.PI * R;
+  const B = xOpen('Statistiche', `
+    <div class="xcards">
+      <div class="xcard xgoal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" class="rbg"/><circle cx="50" cy="50" r="${R}" class="rfg" stroke-dasharray="${C * pct} ${C}" transform="rotate(-90 50 50)"/></svg>
+        <div><b>${fmtMin(wk.min || 0)}</b><span>su ${goal} h questa settimana</span><div class="xstep"><button data-g="-1" aria-label="Obiettivo più basso">−</button><span>Obiettivo ${goal} h</span><button data-g="1" aria-label="Obiettivo più alto">+</button></div></div></div>
+      <div class="xcard"><b class="big">${streak()}</b><span>${streak() === 1 ? 'giorno di fila' : 'giorni di fila'} con almeno 10 minuti</span></div>
+      <div class="xcard"><b class="big">${Math.round(wk.pomo || 0)}</b><span>pomodori questa settimana</span></div>
+    </div>
+    <h3>Ultimi 14 giorni</h3>
+    <div class="xchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Minuti di studio negli ultimi 14 giorni">${bars}</svg><div class="xleg">${legend}</div></div>
+    <h3>Questa settimana</h3>
+    <div class="xsum">${[[wk.ok, 'esercizi giusti'], [wk.rev, 'da rivedere'], [wk.cards, 'schede ripassate'], [wk.pages, 'pagine di PDF'], [wk.ex, 'esercizi aperti']].map(([n, l]) => `<div><b>${Math.round(n || 0)}</b><span>${l}</span></div>`).join('')}</div>
+    <h3>Per materia</h3>${per}
+    ${sims.length ? `<h3>Simulazioni d'esame · ${esc(MATNAME)}</h3>` + sims.slice(-8).reverse().map(s => `<div class="xrowl"><b>${s.score}%</b><span>${esc(s.date)} · ${s.n} domande · ${fmtMin(s.min)}</span></div>`).join('') : ''}
+    <p class="note">Il tempo conta solo mentre l'app è aperta davanti a te e la stai usando (tocchi, scrivi, scorri): se la lasci aperta e vai via, dopo 2 minuti smette di contare.</p>`, {k: 'stats'});
+  B.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { ls.set('goalH', Math.max(1, Math.min(40, goal + +b.dataset.g))); statsOpen(); });
+}
+
+// ======================= 5. MOTIVI DEGLI ERRORI E PUNTI DEBOLI =======================
+const WHY = [['calc', 'Errore di calcolo'], ['rule', 'Regola non ricordata'], ['nocap', 'Non capito'], ['dist', 'Distrazione']];
+function askWhy(id) {
+  const old = $('#whyBar'); if (old) old.remove();
+  const bar = document.createElement('div'); bar.id = 'whyBar';
+  bar.innerHTML = '<span>Perché?</span>' + WHY.map(([k, l]) => `<button data-w="${k}" aria-pressed="${(prog.why || {})[id] === k}">${l}</button>`).join('');
+  $('#stmt').appendChild(bar);
+  bar.onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; prog.why = prog.why || {}; prog.why[id] = b.dataset.w; saveProg(); bar.remove(); toast('Segnato: ' + b.textContent.toLowerCase()); };
+  setTimeout(() => { if (bar.isConnected && cur !== id) bar.remove(); }, 60000);
+}
+function weakOpen() {
+  const caps = INDEX.caps.filter(c => c.ex.length), why = prog.why || {};
+  const rows = caps.map(c => { const ids = c.ex.map(e => e[0]); const ok = ids.filter(i => prog.s[i] === 'ok').length, rev = ids.filter(i => prog.s[i] === 'rev'); return {c, ok, rev, n: ids.length, tried: ok + rev.length}; });
+  const allRev = FLAT.filter(i => prog.s[i] === 'rev');
+  const wc = {}; for (const i of allRev) { const k = why[i] || 'none'; wc[k] = (wc[k] || 0) + 1; }
+  const top = rows.filter(r => r.rev.length).sort((a, b) => b.rev.length / Math.max(1, b.tried) - a.rev.length / Math.max(1, a.tried) || b.rev.length - a.rev.length);
+  const maxW = Math.max(1, ...Object.values(wc));
+  const B = xOpen('Punti deboli · ' + MATNAME, `
+    ${allRev.length ? `<button class="xbig pri" data-pr="all">Ripassa tutti gli errori (${Math.min(allRev.length, 15)}${allRev.length > 15 ? ' di ' + allRev.length : ''})</button>` : '<p class="note">Non hai ancora esercizi segnati «da rivedere». Quando ne segni uno, l\'app ti chiede il motivo: qui vedrai dove sbagli di più.</p>'}
+    ${allRev.length ? `<h3>Perché sbagli</h3><div class="xbars">${[...WHY, ['none', 'Motivo non indicato']].filter(([k]) => wc[k]).map(([k, l]) => `<div><span>${l}</span><i><i style="width:${wc[k] / maxW * 100}%"></i></i><b>${wc[k]}</b></div>`).join('')}</div>` : ''}
+    ${top.length ? '<h3>Capitoli più deboli</h3>' + top.map(r => `<div class="xweak"><div><b>${esc(r.c.id)} · ${esc(r.c.title)}</b><span>${r.rev.length} da rivedere · ${r.ok} giusti · ${r.n - r.tried} mai fatti</span>
+        <i class="hbar"><i style="width:${r.ok / r.n * 100}%;background:var(--green)"></i><i style="width:${r.rev.length / r.n * 100}%;background:var(--amber)"></i></i></div><button data-pr="${esc(r.c.id)}">Allenati</button></div>`).join('') : ''}
+    <p class="note">«Allenati» ti fa rifare gli esercizi sbagliati del capitolo insieme ad alcuni simili che non hai ancora fatto (stesso capitolo e stesso livello).</p>`, {k: 'weak'});
+  B.onclick = e => { const b = e.target.closest('[data-pr]'); if (!b) return; xClose();
+    if (b.dataset.pr === 'all') qStart('practice', shuffle(allRev.slice()).slice(0, 15), 'Ripasso errori');
+    else qStart('practice', practiceIds(b.dataset.pr), 'Allenamento ' + b.dataset.pr); };
+}
+function practiceIds(capId) {
+  const c = INDEX.caps.find(x => x.id === capId); if (!c) return [];
+  const rev = c.ex.filter(e => prog.s[e[0]] === 'rev'), lv = new Set(rev.map(e => e[1]));
+  const fresh = c.ex.filter(e => !prog.s[e[0]] && (!lv.size || lv.has(e[1]))), others = c.ex.filter(e => !prog.s[e[0]] && !fresh.includes(e));
+  return [...rev, ...shuffle(fresh).slice(0, 6), ...(fresh.length < 3 ? shuffle(others).slice(0, 3) : [])].map(e => e[0]).slice(0, 14);
+}
+
+// ======================= CODA DI ESERCIZI (allenamento e simulazione) =======================
+let Q = ls.get('queue', null);
+if (Q && !Q.ids) Q = null;
+const qSave = () => ls.set('queue', Q);
+function qStart(kind, ids, title, extra = {}) {
+  ids = ids.filter(i => FLAT.includes(i)); if (!ids.length) { toast('Nessun esercizio da proporre'); return; }
+  Q = {kind, ids, i: 0, title, mat: MAT, ans: {}, tm: {}, at: Date.now(), ...extra}; qSave(); qUI();
+  goEx(ids[0]);
+}
+function qActive() { return Q && Q.mat === MAT; }
+function qGo(i) {
+  if (!qActive()) return; i = Math.max(0, Math.min(Q.ids.length - 1, i));
+  qTime(); Q.i = i; qSave(); openEx(Q.ids[i]); qUI();
+}
+function qTime() { if (!qActive() || Q.done) return; const id = Q.ids[Q.i]; if (cur === id) Q.tm[id] = (Q.tm[id] || 0) + (Date.now() - (Q.at || Date.now())); Q.at = Date.now(); }
+function qUI() {
+  const on = qActive(), sim = on && Q.kind === 'sim' && !Q.done;
+  document.body.classList.toggle('qmode', !!on); document.body.classList.toggle('sim', !!sim);
+  if (!on) return;
+  if (cur !== Q.ids[Q.i] && Q.ids.includes(cur)) { Q.i = Q.ids.indexOf(cur); qSave(); }
+  const left = sim ? Math.max(0, Q.end - Date.now()) : 0, s = Math.ceil(left / 1000);
+  $('#qInfo').innerHTML = `<b>${esc(Q.title)}</b><span>${Q.i + 1}/${Q.ids.length}${sim ? ' · ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : ''}${Q.done ? ' · consegnata' : ''}</span>`;
+  $('#qEnd').textContent = sim ? 'Consegna' : Q.done ? 'Risultati' : 'Fine';
+  $('#qDots').innerHTML = Q.ids.map((id, k) => `<button data-qi="${k}" class="${k === Q.i ? 'cur' : ''} ${sim ? (Q.ans[id] ? 'ans' : '') : prog.s[id] || ''}" aria-label="Domanda ${k + 1}"></button>`).join('');
+}
+function qTick() { if (!qActive() || Q.kind !== 'sim' || Q.done) return; qUI(); if (Date.now() >= Q.end) { toast('Tempo scaduto: consegno'); qSubmit(); } }
+$('#qPrev').onclick = () => qGo(Q.i - 1); $('#qNext').onclick = () => qGo(Q.i + 1);
+$('#qDots').onclick = e => { const b = e.target.closest('[data-qi]'); if (b) qGo(+b.dataset.qi); };
+$('#qEnd').onclick = () => {
+  if (!qActive()) return;
+  if (Q.kind === 'sim' && !Q.done) { const nAns = Q.ids.filter(i => Q.ans[i] || !Q.mcs.includes(i)).length; const m = xModal(`<h3>Consegnare?</h3><p class="note">${Q.mcs.filter(i => !Q.ans[i]).length ? 'Ci sono domande chiuse senza risposta. ' : ''}Dopo la consegna vedi le soluzioni e il punteggio.</p><div class="xmb"><button class="pri" data-c="y">Consegna</button><button data-xclose>Continua</button></div>`); m.onclick = e => { if (e.target.closest('[data-c]')) { xModalClose(); qSubmit(); } }; return; }
+  if (Q.kind === 'sim' && Q.done) { simResults(); return; }
+  const ids = Q.ids, ok = ids.filter(i => prog.s[i] === 'ok').length, rev = ids.filter(i => prog.s[i] === 'rev').length;
+  const m = xModal(`<h3>${esc(Q.title)}</h3><p class="note">${ok} giusti · ${rev} da rivedere · ${ids.length - ok - rev} non segnati su ${ids.length}.</p><div class="xmb"><button class="pri" data-c="end">Chiudi l'allenamento</button><button data-xclose>Continua</button></div>`);
+  m.onclick = e => { if (e.target.closest('[data-c]')) { xModalClose(); Q = null; qSave(); qUI(); toast('Allenamento chiuso'); } };
+};
+// scelta multipla durante la simulazione: segno la risposta senza svelare se è giusta
+function simMC(id, mc, btns) {
+  if (!qActive() || Q.kind !== 'sim' || Q.done || !Q.ids.includes(id)) return false;
+  const multi = mc.k === 'mc' && mc.ans.length > 1, sel = new Set(Q.ans[id] || []);
+  const paint = () => btns.forEach(b => b.setAttribute('aria-pressed', sel.has(b.dataset.l)));
+  btns.forEach(b => b.onclick = () => { const l = b.dataset.l; if (multi) sel.has(l) ? sel.delete(l) : sel.add(l); else { sel.clear(); sel.add(l); } Q.ans[id] = [...sel]; qSave(); paint(); qUI(); });
+  paint(); return true;
+}
+// ======================= 4. SIMULAZIONE D'ESAME =======================
+const isDocx = () => (MATS.find(m => m.id === MAT) || {}).tipo === 'docx';
+function simSetup() {
+  const caps = INDEX.caps.filter(c => c.ex.length), docx = isDocx();
+  const defSel = docx ? caps.map(c => c.id) : caps.filter(c => /^B/.test(c.id)).map(c => c.id);
+  const sel = new Set(ls.get('simCaps:' + MAT, defSel));
+  const n0 = ls.get('simN:' + MAT, docx ? 20 : 5), t0 = ls.get('simT:' + MAT, docx ? 40 : 90);
+  const B = xOpen('Simulazione d\'esame · ' + MATNAME, `
+    <p class="note">Esercizi misti presi a caso dai capitoli che scegli, con il cronometro. Teoria, soluzioni e Claude restano chiusi fino alla consegna; ${docx ? 'le domande chiuse si correggono da sole, ' : ''}per gli esercizi aperti confronti il tuo foglio con la soluzione e ti dai il voto.</p>
+    <div class="xform"><label>Domande <b id="smN">${n0}</b><input type="range" id="smNr" min="3" max="${docx ? 40 : 12}" value="${n0}"></label>
+      <label>Tempo <b id="smT">${t0} min</b><input type="range" id="smTr" min="10" max="180" step="5" value="${t0}"></label></div>
+    <h3>Capitoli <button class="xlink" id="smAll">tutti / nessuno</button></h3>
+    <div class="xchips" id="smCaps">${caps.map(c => `<button data-c="${c.id}" aria-pressed="${sel.has(c.id)}">${esc(c.id)} · ${esc(c.title)}</button>`).join('')}</div>
+    <button class="xbig pri" id="smGo">Inizia la simulazione</button>`, {k: 'sim'});
+  B.querySelector('#smNr').oninput = e => $('#smN').textContent = e.target.value;
+  B.querySelector('#smTr').oninput = e => $('#smT').textContent = e.target.value + ' min';
+  B.querySelector('#smCaps').onclick = e => { const b = e.target.closest('[data-c]'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); };
+  B.querySelector('#smAll').onclick = () => { const bs = [...B.querySelectorAll('#smCaps button')], on = !bs.every(b => b.getAttribute('aria-pressed') === 'true'); bs.forEach(b => b.setAttribute('aria-pressed', on)); };
+  B.querySelector('#smGo').onclick = async () => {
+    const cs = [...B.querySelectorAll('#smCaps [aria-pressed=true]')].map(b => b.dataset.c); if (!cs.length) { toast('Scegli almeno un capitolo'); return; }
+    const n = +$('#smNr').value, t = +$('#smTr').value; ls.set('simCaps:' + MAT, cs); ls.set('simN:' + MAT, n); ls.set('simT:' + MAT, t);
+    $('#smGo').textContent = 'Preparo…'; $('#smGo').disabled = true;
+    let mcs = [], open = [];
+    for (const c of cs) {
+      const ids = INDEX.caps.find(x => x.id === c).ex.map(e => e[0]);
+      if (docx) { try { const d = await loadCap(c); for (const i of ids) (d.ex[i] && d.ex[i].mc ? mcs : open).push(i); } catch (e) { open.push(...ids); } }
+      else open.push(...ids);
+    }
+    const nOpen = docx ? Math.min(open.length, Math.max(1, Math.round(n * 0.2))) : n;
+    const pick = (arr, k) => { const by = {}; for (const i of shuffle(arr.slice())) (by[capOf(i)] = by[capOf(i)] || []).push(i); const out = [], keys = shuffle(Object.keys(by)); while (out.length < k && keys.some(x => by[x].length)) for (const x of keys) if (by[x].length && out.length < k) out.push(by[x].shift()); return out; };
+    const chosenOpen = pick(open, nOpen), chosenMc = pick(mcs, n - chosenOpen.length);
+    const ids = [...chosenMc, ...chosenOpen];
+    xClose(); qStart('sim', ids, 'Simulazione', {end: Date.now() + t * 60000, min: t, mcs: chosenMc, self: {}});
+    toast('Simulazione iniziata: ' + ids.length + ' domande, ' + t + ' minuti');
+  };
+}
+async function qSubmit() { if (!qActive()) return; qTime(); Q.done = true; Q.endAt = Date.now(); qSave(); qUI(); await simResults(); }
+async function simResults() {
+  const B = xOpen('Risultati della simulazione', '<p class="note">Correggo…</p>', {k: 'simres'});
+  const items = [];
+  for (const id of Q.ids) { let e = null; try { e = (await loadCap(capOf(id))).ex[id]; } catch (x) {} items.push({id, e}); }
+  await loadKatex();
+  const render = () => {
+    let pts = 0, tot = Q.ids.length; const byCap = {};
+    const rows = items.map(({id, e}, k) => {
+      let sc = null, h = '';
+      if (e && e.mc) {
+        const corr = e.mc.k === 'mc' ? e.mc.ans : [e.mc.ans], a = Q.ans[id] || [];
+        sc = a.length === corr.length && a.every(x => corr.includes(x)) ? 1 : 0;
+        h = `<span class="${sc ? 'okc' : 'koc'}">${sc ? '✓ giusta' : '✗ sbagliata'}</span><small>tua: ${a.length ? esc(a.join(', ')) : '—'} · giusta: ${esc(corr.join(', '))}</small>`;
+      } else {
+        sc = Q.self[id] != null ? Q.self[id] : null;
+        h = `<div class="xself">${[[1, 'Giusto'], [0.5, 'Parziale'], [0, 'Sbagliato']].map(([v, l]) => `<button data-sf="${id}" data-v="${v}" aria-pressed="${sc === v}">${l}</button>`).join('')}</div>`;
+      }
+      if (sc != null) pts += sc;
+      const c = capOf(id); if (sc != null) { byCap[c] = byCap[c] || [0, 0]; byCap[c][1]++; byCap[c][0] += sc; }
+      const tm = Math.round((Q.tm[id] || 0) / 60000);
+      return `<details class="xres"><summary><b>${k + 1}. ${esc(id)}</b>${h}<em>${tm ? tm + ' min' : '<1 min'}</em></summary>
+        <div class="cnt">${e ? e.t : ''}<div class="xsol"><b>Soluzione</b>${e ? e.s : ''}</div><button class="xlink" data-open="${id}">Apri l'esercizio con il tuo foglio</button></div></details>`;
+    });
+    const waiting = items.filter(({id, e}) => !(e && e.mc) && Q.self[id] == null).length;
+    const score = Math.round(pts / tot * 100), min = Math.round(((Q.endAt || Date.now()) - (Q.end - Q.min * 60000)) / 60000);
+    const weak = Object.entries(byCap).filter(([, v]) => v[0] / v[1] < 0.6).map(([c]) => c);
+    B.innerHTML = `<div class="xcards"><div class="xcard"><b class="big">${score}%</b><span>${waiting ? 'provvisorio: ' + waiting + ' esercizi aperti da valutare' : (Math.round(pts * 10) / 10) + ' su ' + tot + ' punti'}</span></div>
+      <div class="xcard"><b class="big">${fmtMin(min)}</b><span>su ${Q.min} min disponibili</span></div>
+      <div class="xcard"><b class="big">${weak.length}</b><span>${weak.length ? 'da ripassare: ' + weak.map(esc).join(', ') : 'capitoli sotto il 60%'}</span></div></div>
+      ${waiting ? '<p class="note">Per gli esercizi aperti apri la soluzione, confrontala con il tuo foglio e scegli Giusto, Parziale o Sbagliato.</p>' : ''}
+      ${rows.join('')}
+      <div class="xmb"><button class="pri" id="srSave">${Q.saved ? 'Salvato ✓ · chiudi la simulazione' : 'Salva il risultato e chiudi'}</button>${weak.length ? '<button id="srWeak">Allenati sui capitoli deboli</button>' : ''}</div>
+      <p class="note">Salvando, le domande giuste diventano «giusto» e le altre «da rivedere» nell'indice, e il risultato va nelle statistiche.</p>`;
+    B.querySelectorAll('[data-sf]').forEach(b => b.onclick = e => { e.preventDefault(); Q.self[b.dataset.sf] = +b.dataset.v; qSave(); const open = [...B.querySelectorAll('details[open]')].map(d => d.querySelector('[data-open]').dataset.open); render(); open.forEach(i => { const d = B.querySelector(`[data-open="${i}"]`); if (d) d.closest('details').open = true; }); });
+    B.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { xClose(); openEx(b.dataset.open); });
+    $('#srSave').onclick = () => {
+      if (!Q.saved) {
+        for (const {id, e} of items) { const v = e && e.mc ? ((Q.ans[id] || []).length && (e.mc.k === 'mc' ? e.mc.ans : [e.mc.ans]).every(x => (Q.ans[id] || []).includes(x)) && (Q.ans[id] || []).length === (e.mc.k === 'mc' ? e.mc.ans.length : 1) ? 1 : 0) : Q.self[id]; if (v == null) continue; prog.s[id] = v === 1 ? 'ok' : 'rev'; logAdd(v === 1 ? 'ok' : 'rev'); }
+        saveProg(); renderIndex();
+        const H = ls.get('sims:' + MAT, []); H.push({date: dayKey(), score, n: tot, min}); ls.set('sims:' + MAT, H.slice(-30)); logAdd('sim');
+      }
+      Q = null; qSave(); qUI(); xClose(); toast('Simulazione salvata: ' + score + '%');
+    };
+    const w = $('#srWeak'); if (w) w.onclick = () => { const ids = weak.flatMap(c => practiceIds(c)).slice(0, 15); Q = null; qSave(); xClose(); qStart('practice', ids, 'Capitoli deboli'); };
+  };
+  render();
+}
+
+// ======================= 3. PIANO VERSO L'ESAME =======================
+const readSet = () => new Set(ls.get('read:' + MAT, []));
+function markRead(c, on = true) { const s = readSet(); on ? s.add(c) : s.delete(c); ls.set('read:' + MAT, [...s]); }
+const exMin = lv => isDocx() ? 3 : [6, 9, 13][Math.max(0, Math.min(2, (lv || 1) - 1))];
+function planTasks() {   // tutto il lavoro che resta, in ordine di studio
+  const rs = readSet(), reads = stCaps().filter(c => c.id !== 'INTRO' && !rs.has(c.id)).map(c => ({k: 'read', cap: c.id, t: c.title.replace(/^Lezione · /, ''), min: 35}));
+  const exCaps = INDEX.caps.filter(c => c.ex.length).map(c => ({cap: c.id, t: c.title, rest: c.ex.filter(e => prog.s[e[0]] !== 'ok')}));
+  const chunk = c => { const out = []; let cur = [], m = 0; for (const e of c.rest) { const x = exMin(e[1]); if (m + x > 50 && cur.length) { out.push({k: 'ex', cap: c.cap, t: c.t, ids: cur, min: m}); cur = []; m = 0; } cur.push(e[0]); m += x; } if (cur.length) out.push({k: 'ex', cap: c.cap, t: c.t, ids: cur, min: m}); return out; };
+  const exT = exCaps.map(chunk);
+  const coupled = exCaps.some(c => stCaps().some(s => s.id === c.cap));
+  let out = [];
+  if (coupled) { const done = new Set(); for (const s of stCaps()) { const r = reads.find(x => x.cap === s.id); if (r) out.push(r); const i = exCaps.findIndex(c => c.cap === s.id); if (i >= 0) { out.push(...exT[i]); done.add(i); } } exT.forEach((t, i) => { if (!done.has(i)) out.push(...t); }); }
+  else { const X = exT.flat(), every = Math.max(1, Math.ceil(reads.length / Math.max(1, X.length))); let xi = 0; reads.forEach((r, i) => { out.push(r); if ((i + 1) % every === 0 && xi < X.length) out.push(X[xi++]); }); out.push(...X.slice(xi)); }
+  return out;
+}
+function planBuild() {
+  const P = ls.get('plan:' + MAT, null); if (!P || !P.exam) return null;
+  const today = dayKey(), days = [];
+  for (let k = today; k < P.exam && days.length < 400; k = addDays(k, 1)) if (P.days.includes(new Date(k + 'T12:00:00').getDay())) days.push(k);
+  if (!days.length) return {P, days: [], plan: {}, over: 0};
+  const cap = Math.max(20, P.min - 10), tasks = planTasks(), plan = {};
+  const lastN = days.length > 6 ? 2 : days.length > 2 ? 1 : 0, work = days.slice(0, days.length - lastN);
+  for (const d of days) plan[d] = [{k: 'cards', min: 10}];
+  let di = 0, used = 0;
+  for (const t of tasks) {
+    if (!work.length) break;
+    if (used + t.min > cap && used > 0 && di < work.length - 1) { di++; used = 0; }
+    plan[work[di]].push(t); used += t.min;
+  }
+  days.slice(days.length - lastN).forEach((d, i) => plan[d].push(i === lastN - 1 ? {k: 'sim', min: 60} : {k: 'weak', min: 45}));
+  const totalNeed = tasks.reduce((a, t) => a + t.min, 0), totalCap = work.length * cap;
+  return {P, days, plan, over: Math.max(0, totalNeed - totalCap), need: totalNeed};
+}
+function planToday() {   // i compiti di oggi restano fissi per tutta la giornata
+  const k = 'planDay:' + MAT, saved = ls.get(k, null), P = ls.get('plan:' + MAT, null); if (!P) return null;
+  if (saved && saved.d === dayKey() && saved.v === P.v) return saved.tasks;
+  const B = planBuild(); const tasks = B ? (B.plan[dayKey()] || []) : [];
+  ls.set(k, {d: dayKey(), v: P.v, tasks}); return tasks;
+}
+function taskInfo(t) {
+  const st = fcState();
+  if (t.k === 'cards') { const due = (ST.decks || []).flatMap(d => d.cards).filter(c => cardStat(st, c) === 'due').length; return {l: 'Ripasso delle schede', s: due ? due + ' da ripassare' : 'fatto', done: !due && ST.decks && ST.decks.length}; }
+  if (t.k === 'read') return {l: 'Studia la dispensa ' + t.cap, s: t.t, done: readSet().has(t.cap)};
+  if (t.k === 'ex') { const n = t.ids.filter(i => prog.s[i]).length; return {l: 'Esercizi ' + t.cap + ' (' + t.ids.length + ')', s: t.t + ' · ' + n + '/' + t.ids.length + ' fatti', done: n === t.ids.length}; }
+  if (t.k === 'sim') return {l: 'Simulazione d\'esame', s: 'prova generale a tempo', done: ls.get('sims:' + MAT, []).some(x => x.date === dayKey())};
+  if (t.k === 'weak') return {l: 'Ripasso dei punti deboli', s: 'errori e capitoli deboli', done: false};
+  return {l: t.k, s: '', done: false};
+}
+function taskGo(t) {
+  if (t.k === 'cards') { goStudy('fc'); stStart({mode: 'due'}); }
+  else if (t.k === 'read') goStudy('th', t.cap);
+  else if (t.k === 'ex') qStart('practice', t.ids.filter(i => prog.s[i] !== 'ok'), 'Piano · ' + t.cap);
+  else if (t.k === 'sim') simSetup();
+  else if (t.k === 'weak') weakOpen();
+}
+function planOpen() {
+  const P = ls.get('plan:' + MAT, {exam: addDays(dayKey(), 45), days: [1, 2, 3, 4, 5, 6, 0], min: 90});
+  const B0 = planBuild();
+  const days = B0 ? B0.days.slice(0, 60) : [];
+  const wd = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+  const B = xOpen('Piano verso l\'esame · ' + MATNAME, `
+    <div class="xform">
+      <label>Data dell'appello<input type="date" id="plExam" value="${esc(P.exam)}" min="${addDays(dayKey(), 1)}"></label>
+      <label>Minuti al giorno <b id="plMinV">${P.min}</b><input type="range" id="plMin" min="30" max="300" step="15" value="${P.min}"></label>
+      <div><span class="xl">Giorni in cui studi</span><div class="xchips" id="plDays">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button data-d="${d}" aria-pressed="${P.days.includes(d)}">${wd[d]}</button>`).join('')}</div></div>
+    </div>
+    <div class="xmb"><button class="pri" id="plSave">${ls.get('plan:' + MAT, null) ? 'Aggiorna il piano' : 'Crea il piano'}</button>${ls.get('plan:' + MAT, null) ? '<button id="plDel">Elimina il piano</button>' : ''}</div>
+    ${B0 ? `<p class="note">${B0.days.length} giorni di studio fino all'appello · lavoro rimasto circa ${fmtMin(B0.need)}. ${B0.over ? `<b style="color:var(--red)">Non ci sta tutto: mancano circa ${fmtMin(B0.over)}. Aumenta i minuti o i giorni, oppure concentrati sugli esercizi.</b>` : 'Ci sta tutto, con gli ultimi giorni per simulazione e ripasso.'} Se salti un giorno, dal giorno dopo il piano si ridistribuisce da solo.</p>
+      <h3>Calendario</h3>${days.map(d => { const ts = B0.plan[d] || []; const dd = new Date(d + 'T12:00:00'); return `<div class="xday${d === dayKey() ? ' today' : ''}"><b>${wd[dd.getDay()]} ${dd.getDate()}/${dd.getMonth() + 1}</b><div>${ts.filter(t => t.k !== 'cards').map(t => `<span>${esc(taskInfo(t).l)}</span>`).join('') || '<span class="m">solo schede</span>'}</div></div>`; }).join('')}
+      ${B0.days.length > 60 ? '<p class="note">…e altri giorni.</p>' : ''}` : '<p class="note">Indica la data dell\'appello, quanto tempo hai e in che giorni: divido dispense, esercizi non ancora giusti e ripassi nel tempo disponibile. Gli ultimi giorni sono per la simulazione d\'esame e i punti deboli. Ogni giorno nella pagina iniziale trovi i compiti di oggi.</p>'}`, {k: 'plan'});
+  B.querySelector('#plMin').oninput = e => $('#plMinV').textContent = e.target.value;
+  B.querySelector('#plDays').onclick = e => { const b = e.target.closest('[data-d]'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); };
+  B.querySelector('#plSave').onclick = () => {
+    const ex = $('#plExam').value, ds = [...B.querySelectorAll('#plDays [aria-pressed=true]')].map(b => +b.dataset.d);
+    if (!ex || ex <= dayKey()) { toast('Scegli una data futura'); return; } if (!ds.length) { toast('Scegli almeno un giorno'); return; }
+    ls.set('plan:' + MAT, {exam: ex, days: ds, min: +$('#plMin').value, v: Date.now()}); ls.set('planDay:' + MAT, null); planOpen(); toast('Piano pronto');
+  };
+  const del = B.querySelector('#plDel'); if (del) del.onclick = () => { ls.set('plan:' + MAT, null); ls.set('planDay:' + MAT, null); planOpen(); };
+}
+
+// ======================= RITAGLIO (dal foglio o dal PDF) =======================
+function grabRect(x, y, w, h) {   // x,y,w,h in pixel CSS del foglio → immagine JPEG
+  const cvs = $('#cv'), k = cvs.width / sheet.clientWidth;
+  x = Math.max(0, x); y = Math.max(0, y); w = Math.min(sheet.clientWidth - x, w); h = Math.min(sheet.clientHeight - y, h);
+  if (w < 8 || h < 8) return null;
+  const out = document.createElement('canvas'), s = Math.min(1, 1100 / (w * k));
+  out.width = Math.round(w * k * s); out.height = Math.round(h * k * s);
+  const g = out.getContext('2d'); g.fillStyle = TH.bg || '#fff'; g.fillRect(0, 0, out.width, out.height);
+  g.drawImage(cvs, x * k, y * k, w * k, h * k, 0, 0, out.width, out.height);
+  return out.toDataURL('image/jpeg', 0.86);
+}
+function grabSel() {
+  if (!sel) return null; const [a, b, c, d] = sel.box, p = 10;
+  return grabRect((a - scrollX) * scale - p, (b - scrollY) * scale - p, (c - a) * scale + 2 * p, (d - b) * scale + 2 * p);
+}
+function cropMode() {
+  const C = $('#crop'), R0 = sheet.getBoundingClientRect(); C.style.cssText = `left:${R0.left}px;top:${R0.top}px;width:${R0.width}px;height:${R0.height}px`; C.hidden = false; const box = C.querySelector('i'); box.style.cssText = 'display:none';
+  toast('Trascina per scegliere la parte da ritagliare', () => { C.hidden = true; }, 'Annulla', 6000);
+  C.onkeydown = null;
+  let s = null;
+  C.onpointerdown = e => { const r = sheet.getBoundingClientRect(); s = [e.clientX - r.left, e.clientY - r.top]; C.setPointerCapture(e.pointerId); };
+  C.onpointermove = e => { if (!s) return; const r = sheet.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; box.style.cssText = `display:block;left:${Math.min(x, s[0])}px;top:${Math.min(y, s[1])}px;width:${Math.abs(x - s[0])}px;height:${Math.abs(y - s[1])}px`; };
+  C.onpointerup = e => { if (!s) return; const r = sheet.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; const img = grabRect(Math.min(x, s[0]), Math.min(y, s[1]), Math.abs(x - s[0]), Math.abs(y - s[1])); s = null; C.hidden = true; if (img) grabMenu(img); };
+}
+function grabMenu(img) {
+  const where = pdfSheet ? pdfSheet.name + ' · p. ' + (pdfSheet.cur || 1) : cur ? 'Esercizio ' + cur : '';
+  const m = xModal(`<h3>Cosa ne faccio?</h3><img class="xprev" src="${img}" alt="Ritaglio"><div class="xmb"><button class="pri" data-g="card">Crea una scheda</button><button data-g="form">Aggiungi al formulario</button><button data-xclose>Annulla</button></div>`);
+  m.onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; xModalClose(); if (b.dataset.g === 'card') cardEdit({fimg: img, src: where}); else formEdit({img, src: where}); };
+}
+
+// ======================= 6. SCHEDE CREATE DA TE =======================
+async function myCards() { return (await idb.get('mycards:' + MAT)) || []; }
+async function myCardsSet(a) { await idb.set('mycards:' + MAT, a); ST.deckMat = null; }
+function cardFace(c, k) { const img = c[k === 'd' ? 'fimg' : 'bimg']; return (img ? `<img class="cimg" src="${img}" alt="">` : '') + (c[k] ? fmtCard(c[k]) : ''); }
+function cardEdit(c0 = {}) {
+  const c = {d: '', r: '', ...c0};
+  const B = xOpen('Nuova scheda', `
+    <div class="xcol"><span class="xl">Fronte (domanda)</span>${c.fimg ? `<img class="xprev" src="${c.fimg}" alt="">` : ''}<textarea id="ceD" rows="2" placeholder="${c.fimg ? 'Testo facoltativo, es. «Che cos\'è?»' : 'Scrivi la domanda (puoi usare $formule$)'}">${esc(c.d)}</textarea></div>
+    <div class="xcol"><span class="xl">Retro (risposta)</span>
+      <div class="xseg" id="ceMode"><button data-m="t" aria-pressed="true">Scrivi</button><button data-m="h" aria-pressed="false">A mano</button><button data-m="c" aria-pressed="false">Con Claude</button></div>
+      <div id="ceT"><textarea id="ceR" rows="5" placeholder="La risposta. **grassetto**, $formule$, a capo con Invio">${esc(c.r)}</textarea></div>
+      <div id="ceH" hidden><canvas id="cePad" width="900" height="380"></canvas><div class="xmb"><button id="cePadClr">Pulisci</button></div></div>
+      <div id="ceC" hidden><p class="note">${sample ? 'Claude guarda il fronte e scrive una risposta breve nel campo «Scrivi»: poi la controlli e la correggi.' : 'Si apre il menu Condividi: scegli Claude. Il fronte e la richiesta vanno a Claude; poi copia la risposta e incollala in «Scrivi».'}</p><button class="xbig" id="ceAsk">Chiedi a Claude la risposta</button></div>
+    </div>
+    <div class="xmb"><button class="pri" id="ceSave">Salva la scheda</button><button id="ceCancel">Annulla</button></div>
+    <p class="note">Le tue schede vanno nel mazzo «Le mie schede» e seguono il ripasso a intervalli come le altre.</p>`, {k: 'card'});
+  // tavoletta per scrivere il retro a mano
+  const pad = B.querySelector('#cePad'), g = pad.getContext('2d'); let drawn = false, last = null;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, pad.width, pad.height); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#1a1a1a';
+  if (c.bimg) { const im = new Image(); im.onload = () => { g.drawImage(im, 0, 0, pad.width, pad.height); drawn = true; }; im.src = c.bimg; }
+  const pt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height, e.pressure || 0.5]; };
+  pad.onpointerdown = e => { if (e.pointerType === 'touch' && pad.dataset.pen) return; if (e.pointerType === 'pen') pad.dataset.pen = 1; pad.setPointerCapture(e.pointerId); last = pt(e); drawn = true; };
+  pad.onpointermove = e => { if (!last) return; const p = pt(e); g.lineWidth = 2 + 3.5 * p[2]; g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p; };
+  pad.onpointerup = pad.onpointercancel = () => { last = null; };
+  B.querySelector('#cePadClr').onclick = () => { g.fillStyle = '#fff'; g.fillRect(0, 0, pad.width, pad.height); drawn = false; };
+  B.querySelector('#ceMode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; B.querySelectorAll('#ceMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ceT').hidden = b.dataset.m !== 't'; $('#ceH').hidden = b.dataset.m !== 'h'; $('#ceC').hidden = b.dataset.m !== 'c'; };
+  B.querySelector('#ceAsk').onclick = async () => {
+    const q = $('#ceD').value.trim(), prompt = `Sto facendo una flashcard per ${MATNAME} (Ingegneria Meccatronica). ${c.fimg ? 'Il fronte è l\'immagine allegata' : 'Il fronte è: ' + q}${c.fimg && q ? ' con la domanda: ' + q : ''}. Scrivi il retro: una risposta corretta e breve (massimo 4 righe), in italiano, con le formule tra $...$. Solo la risposta, niente premesse.`;
+    if (sample) {
+      $('#ceAsk').disabled = true; $('#ceAsk').textContent = 'Claude sta scrivendo…';
+      try { const blob = c.fimg ? await (await fetch(c.fimg)).blob() : null; const r = await sample(prompt, {images: blob && imgOk ? [blob] : undefined, modelTier: 'default', cache: false}); $('#ceR').value = (r.text || '').trim(); B.querySelector('#ceMode [data-m="t"]').click(); }
+      catch (e) { toast('Claude non ha risposto: riprova'); }
+      $('#ceAsk').disabled = false; $('#ceAsk').textContent = 'Chiedi a Claude la risposta';
+    } else {
+      try { await navigator.clipboard.writeText(prompt); } catch (e) {}
+      const files = c.fimg ? [new File([await (await fetch(c.fimg)).blob()], 'scheda.jpg', {type: 'image/jpeg'})] : null;
+      try { const data = files ? {files, text: prompt} : {text: prompt}; if (navigator.canShare && navigator.canShare(data)) await navigator.share(data); } catch (e) {}
+      B.querySelector('#ceMode [data-m="t"]').click(); toast('Incolla qui la risposta di Claude');
+    }
+  };
+  B.querySelector('#ceCancel').onclick = xClose;
+  B.querySelector('#ceSave').onclick = async () => {
+    const d = $('#ceD').value.trim(), r = $('#ceR').value.trim(), bimg = drawn ? pad.toDataURL('image/jpeg', 0.85) : null;
+    if (!d && !c.fimg) { toast('Scrivi la domanda'); return; } if (!r && !bimg) { toast('Scrivi la risposta (a parole o a mano)'); return; }
+    const all = await myCards(), id = c.id || 'MIE:' + Date.now().toString(36);
+    const card = {id, d, r, fimg: c.fimg || null, bimg, src: c.src || '', t: Date.now()};
+    const i = all.findIndex(x => x.id === id); if (i >= 0) all[i] = card; else all.push(card);
+    await myCardsSet(all); xClose(); toast('Scheda salvata in «Le mie schede»');
+  };
+}
+async function myCardsOpen() {
+  const all = await myCards(); await loadKatex();
+  const B = xOpen('Le mie schede · ' + MATNAME, `<div class="xmb"><button class="pri" id="mcNew">Nuova scheda</button></div>
+    ${all.length ? all.map(c => `<div class="xmine"><div class="q">${cardFace(c, 'd')}</div><div class="a">${cardFace(c, 'r')}</div><small>${esc(c.src || '')}</small><div class="xmb"><button data-ed="${c.id}">Modifica</button><button data-del="${c.id}">Elimina</button></div></div>`).join('') : '<p class="note">Non hai ancora schede tue. Le crei con il lazo (seleziona, poi «Scheda») o ritagliando un pezzo di PDF (pulsante forbici in alto).</p>'}`, {k: 'mine'});
+  B.querySelector('#mcNew').onclick = () => cardEdit({});
+  B.onclick = async e => { const ed = e.target.closest('[data-ed]'), del = e.target.closest('[data-del]');
+    if (ed) cardEdit(all.find(c => c.id === ed.dataset.ed));
+    if (del && confirm('Eliminare questa scheda?')) { await myCardsSet(all.filter(c => c.id !== del.dataset.del)); myCardsOpen(); } };
+}
+
+// ======================= 7. INTERROGAMI CON CLAUDE =======================
+async function interrogate(c) {
+  let d; try { d = await loadCap(c); } catch (e) { toast('Capitolo non disponibile offline'); return; }
+  const cap = stCaps().find(x => x.id === c) || INDEX.caps.find(x => x.id === c) || {title: c};
+  const tmp = document.createElement('div'); tmp.innerHTML = d.th || ''; tmp.querySelectorAll('.katex-mathml').forEach(x => x.remove());
+  const text = tmp.textContent.replace(/\s+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 9000);
+  await stDecksLoad(); const deck = (ST.decks || []).find(k => k.id === c);
+  const cards = deck ? deck.cards.slice(0, 30).map(x => '- D: ' + x.d.replace(/\n/g, ' ') + ' — R: ' + x.r.replace(/\n/g, ' ')).join('\n') : '';
+  const prompt = `Fammi un'interrogazione orale di ${MATNAME} sul capitolo «${cap.title}», come farebbe il professore all'esame. Sono Leonardo, studente lavoratore di Ingegneria Meccatronica.
+
+Regole:
+- Una domanda alla volta, poi aspetta la mia risposta (posso rispondere a voce).
+- Dopo ogni risposta: dimmi se è giusta, cosa manca o cosa è sbagliato, in 2-3 frasi, poi la domanda successiva.
+- Alterna definizioni, "perché", collegamenti tra concetti e ${isDocx() ? 'lettura di diagrammi descritti a parole' : 'piccoli esercizi o enunciati di teoremi'}.
+- Dopo 8 domande dammi un voto in trentesimi e i 3 punti da ripassare.
+- Italiano, frasi brevi, formule tra $...$.
+
+Materiale del capitolo (dispensa semplificata):
+${text}
+${cards ? '\nDomande tipiche (schede):\n' + cards : ''}
+
+Inizia con la prima domanda.`;
+  if (sample) { chatPage('Interrogazione · ' + c, prompt); return; }
+  try { await navigator.clipboard.writeText(prompt); } catch (e) {}
+  let shared = false; try { if (navigator.canShare && navigator.canShare({text: prompt})) { await navigator.share({text: prompt}); shared = true; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  xModal(`<h3>Interrogazione pronta</h3><p class="note">${shared ? 'Hai mandato la richiesta a Claude.' : 'Ho copiato la richiesta: apri Claude e incollala in una nuova chat.'} Nell'app Claude tocca il microfono o la modalità vocale per rispondere a voce, come all'orale.</p><div class="xmb"><button class="pri" data-xclose>Ok</button></div>`);
+}
+function chatPage(title, first) {   // chat con Claude dentro l'app (solo quando è aperta da claude.ai)
+  const msgs = [];
+  const B = xOpen(title, `<div id="chLog" class="chlog"></div><form class="ask" id="chForm"><input id="chIn" placeholder="Rispondi (puoi dettare con il microfono della tastiera)" autocomplete="off"><button class="bigbtn" style="width:auto;margin:0;padding:0 16px">Invia</button></form>`, {k: 'chat'});
+  const log = B.querySelector('#chLog');
+  const send = async user => {
+    if (user) { msgs.push({role: 'user', content: user}); log.appendChild(msgEl({role: 'user', show: user})); }
+    const am = {role: 'assistant', text: ''}; const el = msgEl(am); log.appendChild(el);
+    const input = msgs.length ? [{role: 'user', content: first}, ...msgs] : first;
+    try { const r = await sample(input, {modelTier: 'default', cache: false, onText: ({text}) => { am.text = text; const n = msgEl(am); log.replaceChild(n, log.lastChild); B.scrollTop = 1e9; }});
+      am.text = r.text || am.text; msgs.push({role: 'assistant', content: am.text}); log.replaceChild(msgEl(am), log.lastChild); }
+    catch (e) { am.text = 'Claude non risponde ora. Riprova tra poco.'; log.replaceChild(msgEl(am), log.lastChild); }
+    B.scrollTop = 1e9;
+  };
+  B.querySelector('#chForm').onsubmit = e => { e.preventDefault(); const v = $('#chIn').value.trim(); if (v) { $('#chIn').value = ''; send(v); } };
+  send(null);
+}
+
+// ======================= 8. FORMULARIO =======================
+async function formAll() { return (await idb.get('form:' + MAT)) || []; }
+async function formSet(a) { await idb.set('form:' + MAT, a); }
+async function formAdd(it) { const a = await formAll(); a.unshift({id: Date.now().toString(36), t: Date.now(), ...it}); await formSet(a); toast('Aggiunto al formulario'); if (panel === 'form') renderPanel(); }
+function formItemHtml(it, compact) {
+  return `<div class="fitem" data-id="${it.id}"><div class="fh"><b>${esc(it.title || 'Senza titolo')}</b>${it.src ? `<small>${esc(it.src)}</small>` : ''}</div>
+    ${it.img ? `<img class="cimg" src="${it.img}" alt="">` : ''}${it.html ? `<div class="cnt">${it.html}</div>` : ''}${it.md ? `<div class="cnt">${mdHtml(it.md)}</div>` : ''}
+    ${compact ? '' : `<div class="xmb"><button data-fe="${it.id}">Modifica</button><button data-fd="${it.id}">Elimina</button></div>`}</div>`;
+}
+async function formOpen(q = '') {
+  await loadKatex(); await loadMarked(); const all = await formAll();
+  const nq = norm(q), list = all.filter(it => !nq || norm((it.title || '') + ' ' + (it.md || '') + ' ' + (it.src || '') + ' ' + (it.html || '').replace(/<[^>]+>/g, ' ')).includes(nq));
+  const B = xOpen('Formulario · ' + MATNAME, `<div class="xmb"><button class="pri" id="foNew">Nuova formula</button></div>
+    <input type="search" id="foQ" class="xsearch" placeholder="Cerca nel formulario" value="${esc(q)}">
+    ${list.length ? list.map(it => formItemHtml(it)).join('') : all.length ? '<p class="note">Nessun risultato.</p>' : '<p class="note">Il formulario è vuoto. Aggiungi formule e regole: dal pulsante «+ Formulario» sui riquadri delle dispense, dal lazo (seleziona, poi «Formulario») o ritagliando un pezzo di PDF. Negli esercizi lo apri dal pannello laterale.</p>'}`, {k: 'form'});
+  B.querySelector('#foNew').onclick = () => formEdit({});
+  B.querySelector('#foQ').oninput = e => { clearTimeout(formOpen.t); formOpen.t = setTimeout(() => formOpen(e.target.value).then(() => { const i = $('#foQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }), 250); };
+  B.onclick = async e => { const ed = e.target.closest('[data-fe]'), del = e.target.closest('[data-fd]');
+    if (ed) formEdit(all.find(x => x.id === ed.dataset.fe));
+    if (del && confirm('Eliminare dal formulario?')) { await formSet(all.filter(x => x.id !== del.dataset.fd)); formOpen(q); } };
+}
+async function formEdit(it0) {
+  await loadMarked(); await loadKatex();
+  const it = {title: '', md: '', ...it0};
+  const B = xOpen(it.id ? 'Modifica formula' : 'Nuova formula', `
+    <label class="xlab">Titolo<input id="feT" value="${esc(it.title)}" placeholder="es. Limite notevole del seno"></label>
+    ${it.img ? `<img class="xprev" src="${it.img}" alt="">` : ''}${it.html ? `<div class="cnt fitem">${it.html}</div>` : ''}
+    <label class="xlab">${it.img || it.html ? 'Nota (facoltativa)' : 'Formula o regola'}<textarea id="feM" rows="5" placeholder="Usa $...$ per le formule, es. $\\lim_{x\\to0} \\frac{\\sin x}{x} = 1$">${esc(it.md || '')}</textarea></label>
+    <div class="cnt fitem" id="fePv"></div>
+    <div class="xmb"><button class="pri" id="feSave">Salva</button><button id="feCancel">Annulla</button></div>`, {k: 'formed'});
+  const pv = () => { $('#fePv').innerHTML = $('#feM').value.trim() ? mdHtml($('#feM').value) : ''; };
+  B.querySelector('#feM').oninput = pv; pv();
+  B.querySelector('#feCancel').onclick = () => formOpen();
+  B.querySelector('#feSave').onclick = async () => {
+    const title = $('#feT').value.trim(), md = $('#feM').value.trim();
+    if (!title && !md && !it.img && !it.html) { toast('Scrivi qualcosa'); return; }
+    const a = await formAll(); const obj = {...it, title, md};
+    if (it.id) { const i = a.findIndex(x => x.id === it.id); if (i >= 0) a[i] = obj; await formSet(a); } else { obj.id = Date.now().toString(36); obj.t = Date.now(); a.unshift(obj); await formSet(a); }
+    toast('Salvato nel formulario'); formOpen();
+  };
+}
+async function formPanel() {
+  await loadKatex(); await loadMarked(); const all = await formAll(); if (panel !== 'form') return;
+  pbody.innerHTML = `<div class="xmb" style="margin-top:0"><button class="bigbtn sec" id="fpOpen" style="margin:0">Apri il formulario completo</button></div><input type="search" id="fpQ" class="xsearch" placeholder="Cerca una formula">
+    <div id="fpL">${all.length ? all.map(it => formItemHtml(it, true)).join('') : '<p class="note">Il formulario è vuoto: aggiungi formule dalle dispense (+ Formulario), dal lazo o dal PDF.</p>'}</div>`;
+  $('#fpOpen').onclick = () => formOpen();
+  $('#fpQ').oninput = e => { const q = norm(e.target.value); pbody.querySelectorAll('#fpL .fitem').forEach(el => el.hidden = !!q && !norm(el.textContent).includes(q)); };
+}
+
+// ======================= 9. MODALITÀ 10 MINUTI =======================
+async function tenOpen(o = {}) {
+  const N = o.cards || 8, timer = o.timer !== false, title = o.title || '10 minuti';
+  await stDecksLoad(); await loadKatex();
+  const st = fcState(), all = (ST.decks || []).flatMap(d => d.cards);
+  const due = shuffle(all.filter(c => cardStat(st, c) === 'due')), ok = shuffle(all.filter(c => cardStat(st, c) === 'ok')), nw = all.filter(c => cardStat(st, c) === 'new').slice(0, Math.max(4, N - due.length - ok.length));
+  const q = [...due, ...nw, ...ok].slice(0, N);
+  const T = {q, i: 0, flip: false, n: [0, 0, 0], end: timer ? Date.now() + 600000 : 0, phase: 'cards', quiz: null};
+  if (timer) T.quiz = await tenQuiz();
+  const B = xOpen(title, '<div id="tenTop"></div><div id="tenBody"></div>', {k: 'ten', onclose: () => clearInterval(T.iv)});
+  const top = () => { if (!T.end) { $('#tenTop').innerHTML = ''; return; } const s = Math.max(0, Math.ceil((T.end - Date.now()) / 1000)); $('#tenTop').innerHTML = `<div class="tentimer"><b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b><i><i style="width:${(1 - s / 600) * 100}%"></i></i></div>`; if (!s && T.phase !== 'end') { T.phase = 'end'; render(); } };
+  T.iv = setInterval(() => { if (!$('#tenTop')) { clearInterval(T.iv); return; } top(); }, 1000);
+  const render = () => {
+    const el = $('#tenBody'); if (!el) return;
+    if (T.phase === 'cards' && T.i >= T.q.length) T.phase = T.quiz ? 'quiz' : 'mn';
+    if (T.phase === 'cards') {
+      const c = T.q[T.i], dk = ST.decks.find(k => k.id === c.id.split(':')[0]);
+      el.innerHTML = `<div class="fc"><div class="fctop"><span>Scheda ${T.i + 1}/${T.q.length}</span></div><div class="card" id="tenCard"><div class="lab">${esc(dk ? dk.id + ' · ' + dk.title : '')}</div><div class="q">${cardFace(c, 'd')}</div>
+        ${T.flip ? `<div class="a">${cardFace(c, 'r')}</div>` : '<div class="tap">Pensa alla risposta, poi tocca la scheda</div>'}</div>
+        ${T.flip ? '<div class="grade"><button class="g0" data-g="0">Non la sapevo</button><button class="g1" data-g="1">Quasi</button><button class="g2" data-g="2">La sapevo</button></div>' : '<button class="fcbtn" data-t="flip">Mostra la risposta</button>'}</div>`;
+    } else if (T.phase === 'quiz') {
+      const Z = T.quiz;
+      el.innerHTML = `<div class="fc"><div class="fctop"><span>Domanda lampo · ${esc(Z.id)}</span></div><div class="card" style="cursor:default"><div class="cnt">${Z.e.t}</div></div>
+        <div class="tenopts">${Z.opts.map(l => `<button data-q="${esc(l)}" class="${Z.got ? (Z.corr.includes(l) ? 'good' : Z.got.includes(l) ? 'bad' : '') : ''}" ${Z.got ? 'disabled' : ''}>${esc(l)}</button>`).join('')}</div>
+        ${Z.got ? `<div class="card" style="cursor:default"><div class="lab">${Z.ok ? 'Giusto!' : 'Sbagliato'}</div><div class="cnt">${Z.e.s}</div></div><button class="fcbtn" data-t="next">Avanti</button>` : ''}</div>`;
+    } else if (T.phase === 'mn') {
+      const ms = (ST.decks || []).flatMap(d => d.cards.filter(c => c.m)); const m = ms.length ? ms[Math.floor(Math.random() * ms.length)] : null;
+      if (!m) { T.phase = 'end'; render(); return; }
+      el.innerHTML = `<div class="fc"><div class="fctop"><span>Un richiamo da tenere a mente</span></div><div class="card" style="cursor:default"><div class="q">${fmtCard(m.d)}</div><div class="mn"><b class="t">Richiamo</b>${fmtCard(m.m)}</div></div><button class="fcbtn" data-t="end">Fine</button></div>`;
+    } else {
+      clearInterval(T.iv);
+      el.innerHTML = `<div class="fc"><div class="card" style="cursor:default;text-align:center"><div class="lab">Fatto</div><p class="q">${T.i} schede ripassate</p><p>Sapevi <b style="color:var(--green)">${T.n[2]}</b> · quasi <b style="color:var(--amber)">${T.n[1]}</b> · da rivedere <b style="color:var(--red)">${T.n[0]}</b>${T.quiz && T.quiz.got ? ` · domanda lampo ${T.quiz.ok ? 'giusta' : 'sbagliata'}` : ''}</p><p class="note">Giorni di fila con almeno 10 minuti: <b>${streak()}</b></p></div>
+        <button class="fcbtn" data-t="again">Altri 10 minuti</button><button class="fcbtn sec" data-t="close">Chiudi</button></div>`;
+    }
+  };
+  B.onclick = e => {
+    const g = e.target.closest('[data-g]'), t = e.target.closest('[data-t]'), qz = e.target.closest('[data-q]');
+    if (g && T.flip) {   // stesso ripasso a intervalli delle schede
+      const c = T.q[T.i], s0 = fcState(), s = s0[c.id] || {b: 0}, v = +g.dataset.g;
+      if (v === 0) { s.b = 1; s.due = today(); } else if (v === 1) { s.b = Math.max(1, s.b); s.due = today() + 1; } else { s.b = Math.min(6, s.b + 1); s.due = today() + BOX_DAYS[s.b]; }
+      s0[c.id] = s; fcSave(s0); logAdd('cards'); T.n[v]++; T.i++; T.flip = false; render(); return;
+    }
+    if (qz && T.quiz && !T.quiz.got) { const Z = T.quiz, l = qz.dataset.q; Z.got = [l]; Z.ok = Z.corr.length === 1 && Z.corr[0] === l || (Z.corr.includes(l) && Z.corr.length === 1); logAdd(Z.ok ? 'ok' : 'rev'); render(); return; }
+    if (t) { const k = t.dataset.t;
+      if (k === 'flip') { T.flip = true; render(); } else if (k === 'next') { T.phase = 'mn'; render(); } else if (k === 'end') { T.phase = 'end'; render(); }
+      else if (k === 'again') tenOpen(o); else if (k === 'close') xClose(); return; }
+    if (e.target.closest('#tenCard') && T.phase === 'cards' && !T.flip) { T.flip = true; render(); }
+  };
+  top(); render();
+}
+async function tenQuiz() {   // una domanda chiusa a caso (solo materie con scelta multipla / vero-falso)
+  if (!isDocx()) return null;
+  const caps = shuffle(INDEX.caps.filter(c => c.ex.length).slice());
+  for (const c of caps.slice(0, 3)) {
+    try {
+      const d = await loadCap(c.id), ids = shuffle(c.ex.map(e => e[0]).filter(i => d.ex[i] && d.ex[i].mc));
+      if (!ids.length) continue;
+      const id = ids[0], e = d.ex[id], corr = e.mc.k === 'mc' ? e.mc.ans : [e.mc.ans];
+      if (e.mc.k === 'mc' && corr.length > 1) continue;
+      const opts = e.mc.k === 'mc' ? [...new Set((e.raw.match(/(^|\n)\s*([a-h])\)/g) || []).map(s => s.trim().slice(0, 1)))] : ['Vero', 'Falso'];
+      if (opts.length < 2) continue;
+      return {id, e, corr, opts, got: null, ok: false};
+    } catch (x) {}
+  }
+  return null;
+}
+
+// ======================= 10. SEGNALIBRI E NOTE SUL PDF =======================
+const bmAll = () => ls.get('bm:' + MAT, []);
+const bmSet = a => ls.set('bm:' + MAT, a);
+function bmGuessCap(page) {   // capitolo degli esercizi che parla di quella pagina (se il PDF è del corso e ha i collegamenti)
+  const L = pdfSheet && pdfSheet.links && pdfSheet.links.decks; if (!L) return '';
+  let best = '', bp = 0; for (const [d, p] of Object.entries(L)) if (p <= page && p >= bp && INDEX.caps.some(c => c.id === d && c.ex.length)) { best = d; bp = p; }
+  return best;
+}
+function bmEdit() {
+  const P = pdfSheet; if (!P) return; const page = P.cur || 1, all = bmAll(), ex = all.find(b => b.pdf === P.id && b.page === page);
+  const lastEx = ls.get(CK(), null), guess = ex ? ex.cap : bmGuessCap(page);
+  const caps = INDEX.caps.filter(c => c.ex.length);
+  const m = xModal(`<h3>Segnalibro · pagina ${page}</h3><label class="xlab">Nota<textarea id="bmN" rows="3" placeholder="es. diagramma Fe-C, rivedere le fasi">${esc(ex ? ex.note : '')}</textarea></label>
+    <label class="xlab">Collega agli esercizi<select id="bmC"><option value="">— nessun collegamento —</option>${lastEx ? `<option value="ex:${lastEx}" ${ex && ex.ex === lastEx ? 'selected' : ''}>Esercizio ${esc(lastEx)} (l'ultimo che hai aperto)</option>` : ''}${caps.map(c => `<option value="${c.id}" ${guess === c.id && !(ex && ex.ex) ? 'selected' : ''}>Capitolo ${esc(c.id)} · ${esc(c.title)}</option>`).join('')}</select></label>
+    <p class="note">Quando apri un esercizio collegato, sotto il testo compare il segnalibro: lo tocchi e torni a questa pagina.</p>
+    <div class="xmb"><button class="pri" id="bmSave">Salva</button>${ex ? '<button id="bmDel">Togli il segnalibro</button>' : ''}<button data-xclose>Annulla</button></div>`);
+  m.querySelector('#bmSave').onclick = () => {
+    const v = $('#bmC').value, rec = {id: ex ? ex.id : Date.now().toString(36), pdf: P.id, pdfName: P.name, page, note: $('#bmN').value.trim(), cap: v.startsWith('ex:') ? capOf(v.slice(3)) : v, ex: v.startsWith('ex:') ? v.slice(3) : '', t: Date.now()};
+    bmSet([...all.filter(b => b.id !== rec.id), rec].sort((a, b) => a.pdf === b.pdf ? a.page - b.page : a.t - b.t)); xModalClose(); bmUI(); render(); toast('Segnalibro salvato');
+  };
+  const d = m.querySelector('#bmDel'); if (d) d.onclick = () => { bmSet(all.filter(b => b.id !== ex.id)); xModalClose(); bmUI(); render(); };
+}
+function bmUI() { const P = pdfSheet, b = $('#bPdfMark'); if (!b || !P) return; const on = bmAll().some(x => x.pdf === P.id && x.page === (P.cur || 1)); b.setAttribute('aria-pressed', on); }
+function bmListHtml(list, withPdf) {
+  return list.length ? list.map(b => `<button class="bmi" data-bmpdf="${b.pdf}" data-bmpg="${b.page}"><span class="bmr"></span><span class="htx"><b>${withPdf ? esc(b.pdfName) + ' · ' : ''}pagina ${b.page}</b><span>${esc(b.note || 'senza nota')}${b.ex ? ' · esercizio ' + esc(b.ex) : b.cap ? ' · capitolo ' + esc(b.cap) : ''}</span></span></button>`).join('')
+    : '<p class="note">Nessun segnalibro. Nel PDF tocca il nastrino in alto per segnare la pagina che stai guardando, con una nota.</p>';
+}
+function bmOpen() { const B = xOpen('Segnalibri · ' + MATNAME, bmListHtml(bmAll(), true), {k: 'bm'}); B.onclick = e => { const b = e.target.closest('[data-bmpdf]'); if (b) { xClose(); goPdf(b.dataset.bmpdf, +b.dataset.bmpg); } }; }
+function bmForEx(id) { return bmAll().filter(b => b.ex === id || (!b.ex && b.cap && b.cap === capOf(id))); }
+function bmChips(id) {
+  const box = $('#bmChips'); if (!box) return; const L = bmForEx(id);
+  box.innerHTML = L.slice(0, 3).map(b => `<button class="pill bmp" data-bmpdf="${b.pdf}" data-bmpg="${b.page}" title="${esc(b.note)}"><span class="bmr"></span>p. ${b.page}${b.note ? ' · ' + esc(b.note.slice(0, 28)) : ''}</button>`).join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('#bmChips [data-bmpdf], #pbody [data-bmpdf]'); if (b) { e.preventDefault(); goPdf(b.dataset.bmpdf, +b.dataset.bmpg); } });
+
+// ======================= DISPENSE: studiato, interrogami, + formulario =======================
+function xReadHook(c) {
+  const act = stView.querySelector('.rdact'); if (!act) return;
+  const done = readSet().has(c);
+  act.insertAdjacentHTML('beforeend', `<button data-xr="read" class="${done ? 'done' : ''}">${done ? '✓ Studiato' : 'Segna come studiato'}</button><button data-xr="ask">Interrogami con Claude</button>`);
+  const boxes = stView.querySelectorAll('.cnt .box');
+  boxes.forEach(bx => { const bt = bx.querySelector('.bt'); if (bt && !bt.querySelector('.fadd')) bt.insertAdjacentHTML('beforeend', '<button class="fadd" data-xr="form" aria-label="Aggiungi al formulario">+ Formulario</button>'); });
+  if (!boxes.length) stView.querySelectorAll('.cnt h2').forEach(h => { if (!h.querySelector('.fadd')) h.insertAdjacentHTML('beforeend', '<button class="fadd sec" data-xr="formsec" aria-label="Aggiungi la sezione al formulario">+ Formulario</button>'); });
+}
+stView.addEventListener('click', e => {
+  const b = e.target.closest('[data-xr]'); if (!b || ST.tab !== 'th') return; e.stopPropagation();
+  if (b.dataset.xr === 'read') { const on = !readSet().has(ST.cap); markRead(ST.cap, on); b.classList.toggle('done', on); b.textContent = on ? '✓ Studiato' : 'Segna come studiato'; if (on) toast('Capitolo segnato come studiato'); }
+  if (b.dataset.xr === 'ask') interrogate(ST.cap);
+  if (b.dataset.xr === 'form') { const bx = b.closest('.box'), cl = bx.cloneNode(true); cl.querySelectorAll('.fadd').forEach(x => x.remove()); const t = cl.querySelector('.bt'); const title = t ? t.textContent.trim() : ''; if (t) t.remove();
+    formAdd({title, html: cl.innerHTML, src: 'Dispensa ' + ST.cap}); }
+  if (b.dataset.xr === 'formsec') { const h = b.closest('h2'), box = document.createElement('div'); let n = h.nextElementSibling;
+    while (n && !/^H[12]$/.test(n.tagName)) { if (!n.classList.contains('cplink')) box.appendChild(n.cloneNode(true)); n = n.nextElementSibling; }
+    box.querySelectorAll('.fadd,.cplink').forEach(x => x.remove()); const t = h.cloneNode(true); t.querySelectorAll('button').forEach(x => x.remove());
+    formAdd({title: t.textContent.trim(), html: box.innerHTML, src: 'Dispensa ' + ST.cap}); }
+}, true);
+
+// ======================= HOME: oggi e strumenti =======================
+function homeExtra(part) {
+  const tasks = planToday(), P = ls.get('plan:' + MAT, null);
+  let h = '';
+  if (part === 'plan') {
+  if (qActive()) { const left = Q.kind === 'sim' && !Q.done ? Math.max(0, Math.round((Q.end - Date.now()) / 60000)) : null;
+    h += `<button class="hres hq" data-hx="queue"><span class="hic">${navSvg(Q.kind === 'sim' ? 'clock' : 'target')}</span><span class="htx"><small>${Q.kind === 'sim' ? (Q.done ? 'Simulazione consegnata' : 'Simulazione in corso · ' + left + ' min rimasti') : 'Allenamento in corso'}</small><b>${esc(Q.title)} · ${Q.i + 1}/${Q.ids.length}</b></span><span class="hgo">${Q.done ? 'Risultati ›' : 'Riprendi ›'}</span></button>`; }
+  if (P && tasks) {
+    const daysLeft = Math.round((new Date(P.exam + 'T12:00:00') - new Date(dayKey() + 'T12:00:00')) / 864e5);
+    h += `<div class="hplan"><div class="hph"><b>Oggi</b><span>${daysLeft > 0 ? 'mancano ' + daysLeft + ' giorni all\'appello' : 'appello oggi'}</span><button class="xlink" data-hx="plan">Piano</button></div>
+      ${tasks.length ? tasks.map((t, i) => { const I = taskInfo(t); return `<button class="htask${I.done ? ' done' : ''}" data-ht="${i}"><i>${I.done ? '✓' : ''}</i><span class="htx"><b>${esc(I.l)}</b><span>${esc(I.s)}</span></span><em>${t.min ? '~' + fmtMin(t.min) : ''}</em></button>`; }).join('') : '<p class="note">Oggi non è un giorno di studio del piano: se vuoi, ripassa le schede.</p>'}</div>`;
+  } else h += `<button class="hplan hcta" data-hx="plan"><b>Prepara il piano verso l'esame</b><span>Data dell'appello e tempo disponibile: ogni giorno trovi qui cosa fare</span></button>`;
+  return h; }
+  h += `<h3>Strumenti di studio</h3><div class="htools">
+    <button data-hx="pomo">${navSvg('timer')}<b>${POMO.st ? 'Sessione in corso' : 'Sessione · pomodoro'}</b></button>
+    <button data-hx="ten">${navSvg('bolt')}<b>10 minuti</b></button>
+    <button data-hx="sim">${navSvg('clock')}<b>Simulazione d'esame</b></button>
+    <button data-hx="stats">${navSvg('chart')}<b>Statistiche</b></button>
+    <button data-hx="weak">${navSvg('target')}<b>Punti deboli</b></button>
+    <button data-hx="form">${navSvg('sigma')}<b>Formulario</b></button>
+    <button data-hx="bm">${navSvg('bookmark')}<b>Segnalibri</b></button>
+    <button data-hx="mine">${navSvg('cards')}<b>Le mie schede</b></button></div>`;
+  return h;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#home [data-hx], #home [data-ht]'); if (!b) return; e.stopPropagation();
+  if (b.dataset.ht != null) { const t = (planToday() || [])[+b.dataset.ht]; if (t) taskGo(t); return; }
+  const k = b.dataset.hx;
+  ({queue: () => { if (Q.done) simResults(); else goEx(Q.ids[Q.i]); }, plan: planOpen, pomo: () => POMO.st ? ($('#pomoMenu').hidden = false) : pomoSetup(), ten: () => tenOpen(), sim: simSetup, stats: statsOpen, weak: weakOpen, form: () => formOpen(), bm: bmOpen, mine: myCardsOpen})[k]();
+}, true);
+function todayFocusLabel() { const t = (planToday() || []).find(x => !taskInfo(x).done && x.k !== 'cards'); return t ? taskInfo(t).l : ''; }
+
 
 // ---------- avvio ----------
 function parseHash() {
@@ -3699,6 +4588,7 @@ $('#dMat').onclick = () => { pickMat = !pickMat; renderIndex(); };
     else if (L.p === 'study') goStudy(L.tab, L.cap);
     else if (L.p === 'pdf') { if (L.pdf) goPdf(L.pdf); else goPdfList(); }
     else setPlace('ex'); }
+  qUI(); pomoUI();
   window.addEventListener('hashchange', () => { const q = parseHash(); if (!q) return; if (q.mat !== MAT) openSubject(q.mat, q.id); else if (q.id !== cur) openEx(q.id); });
   // capacità di claude.ai (assenti fuori da claude.ai)
   if (window.claude && window.claude.use) {
