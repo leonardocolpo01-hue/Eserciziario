@@ -1808,12 +1808,10 @@ function lineSvg(k, c, rot = -40) {
     return p[0] === 'r' ? `<rect x="${p[1]}" y="${p[2]}" width="${p[3]}" height="${p[4]}" rx="1.3" ${A}/>` : p[0] === 'c' ? `<circle cx="${p[1]}" cy="${p[2]}" r="${p[3]}" ${A}/>` : `<path d="${p[1]}" ${A}/>`;
   }).join('') + '</g>';
 }
-function eraserSvg(mode, hl) {   // tratto intero (il segno sotto sparisce tutto) o precisa (buco solo dove passa); giallo = solo evidenziatore
-  const ln = hl ? 'stroke="#f2c200" stroke-width="3.4" stroke-opacity=".85"' : 'stroke="#141a24" stroke-width="1.6"';
-  const line = mode === 'part'
-    ? `<path d="M2.5 20.5c1.6-2.4 3.2-.6 4.6-1.4" fill="none" stroke-linecap="round" ${ln}/><path d="M14.4 19.6c1.4-1 2.6 1 4.2-.4s1.6-1 2.8-.6" fill="none" stroke-linecap="round" ${ln}/><circle cx="10.8" cy="19.3" r="2.5" fill="none" stroke="#7a8394" stroke-width="1" stroke-dasharray="1.2 1.2"/>`
-    : `<path d="M2.5 20.5c1.6-2.4 3.2-.6 4.6-1.4s3.2-1.6 4.4-.6 2.6 1 4.2-.4 2.6-1 4.6-.4" fill="none" stroke-linecap="round" stroke-dasharray="1.3 2.1" opacity=".45" ${ln}/>`;
-  return line + `<g transform="translate(1 -4) scale(.85) translate(2 2)">${lineSvg('er', 'none', -38)}</g>`;
+function eraserSvg(mode, hl) {   // la forma dice la modalità: gommino intero = tratto intero, gomma a penna con punta tonda = precisa; parte gialla = solo evidenziatore
+  const K = '#141a24', A = `stroke="${K}" stroke-width="1.15" stroke-linejoin="round"`, tipC = hl ? '#ffe14d' : '#f5a3b3';
+  if (mode === 'part') return `<g transform="rotate(-40 12 12)"><rect x="9" y="10" width="12.5" height="4" rx="1.2" fill="#8fb3e8" ${A}/><rect x="7" y="10.3" width="2.4" height="3.4" fill="#bcc4d0" ${A}/><path d="M7 10.6H5.2a1.4 1.4 0 000 2.8H7z" fill="${tipC}" ${A}/></g>`;
+  return `<g transform="rotate(-35 12 12)"><rect x="4" y="7.5" width="16" height="9" rx="2" fill="#8fb3e8" ${A}/><path d="M6 7.5h4.5v9H6a2 2 0 01-2-2v-5a2 2 0 012-2z" fill="${tipC}" ${A}/></g>`;
 }
 function brushSvg(b, c) { return TOOL_SHAPES[b] ? lineSvg(b, c) : ''; }
 function toolUI() {
@@ -1974,6 +1972,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
+const APP_BUILD = '20/12 15:49';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -2024,7 +2023,7 @@ function settingsUI() {
       <div class="row" style="display:block"><div class="tx"><b>Stabilizzazione del tratto</b><p class="hint">Più è alta, più il tratto viene morbido. Sotto la punta il tratto resta quello vero, quindi non c'è ritardo: la levigatura si applica alla parte appena scritta.</p></div>
         <div class="seg4">${['Nessuna', 'Bassa', 'Media', 'Alta'].map((l, i) => `<button data-k="stab" data-v="${i}" aria-pressed="${stab === i}">${l}</button>`).join('')}</div></div>
       <h4>App</h4>
-      <div class="row"><div class="tx"><b>Aggiorna l'app</b><p class="hint">Scarica subito l'ultima versione dal sito. I tuoi fogli restano salvati.</p></div><button class="mcbtn" id="forceUpd" style="flex:none">Aggiorna</button></div>
+      <div class="row"><div class="tx"><b>Aggiorna l'app</b><p class="hint">Scarica subito l'ultima versione dal sito. I tuoi fogli restano salvati. Versione installata: <b>${APP_BUILD}</b></p></div><button class="mcbtn" id="forceUpd" style="flex:none">Aggiorna</button></div>
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Diagnostica del pennino (per Claude)</summary>
         <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
         <button class="mcbtn" id="diagCopy">Copia il testo</button></details>

@@ -1,6 +1,6 @@
 // Quaderno — funziona offline dopo la prima apertura.
 // L'app è in cache con una versione; i dati delle materie si aggiornano in sottofondo.
-const VERSION = '1797777954';
+const VERSION = '1797778149';
 const CORE = 'quaderno-core-' + VERSION;
 const DATA = 'quaderno-data';
 const FILES = ['./', 'index.html', 'katex.css', 'katex.min.js', 'freehand.js', 'marked.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'materie/index.json'];
@@ -26,6 +26,18 @@ self.addEventListener('fetch', e => {
   }
   if (u.pathname.endsWith('.enc') || u.pathname.includes('/pdf/')) return;   // PDF del corso: sempre dal sito, mai copie vecchie   // PDF cifrati: si scaricano una volta e l'app li tiene già, inutile duplicarli in cache
   const isData = u.pathname.includes('/materie/');
+  const isPage = req.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html');
+  if (isPage) {   // la pagina dell'app: prima la versione nuova dal sito (se c'è rete entro 4 s), la copia salvata solo offline
+    e.respondWith((async () => {
+      const c = await caches.open(CORE);
+      try {
+        const n = await Promise.race([fetch(req, {cache: 'no-store'}), new Promise((_, rej) => setTimeout(() => rej(new Error('lento')), 4000))]);
+        if (n && n.ok) { c.put('index.html', n.clone()); return n; }
+      } catch (err) {}
+      return (await c.match('index.html')) || (await caches.match(req, {ignoreSearch: true})) || fetch(req);
+    })());
+    return;
+  }
   if (!isData) {   // app: prima la cache della versione
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req)).catch(() => caches.match('index.html')));
     return;
