@@ -2307,7 +2307,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '22/12 15:46';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '22/12 15:50';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -3627,7 +3627,7 @@ function pdfPaint(g, top, bot) {
       g.fillStyle = '#fff'; g.fillRect(0, pg.y, 1000, pg.h);
       const c = P.cache.get(i); if (c) g.drawImage(c.cv, 0, pg.y, 1000, pg.h);
       if (P.bmp && P.bmp.has(i + 1)) { g.fillStyle = '#e0453a'; g.beginPath(); g.moveTo(930, pg.y); g.lineTo(970, pg.y); g.lineTo(970, pg.y + 64); g.lineTo(950, pg.y + 50); g.lineTo(930, pg.y + 64); g.closePath(); g.fill(); }
-      else { g.fillStyle = '#b8c0cc'; g.font = '600 40px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(String(i + 1), 500, pg.y + Math.min(pg.h / 2, view / 2)); g.textAlign = 'start'; }
+      else if (!c) { g.fillStyle = '#b8c0cc'; g.font = '600 40px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(String(i + 1), 500, pg.y + Math.min(pg.h / 2, view / 2)); g.textAlign = 'start'; }   // numero solo finché la pagina non è pronta
     }
     const c = P.cache.get(i);
     if ((!c || c.w < want * 0.75) && !P.queue.includes(i)) P.queue.push(i);
