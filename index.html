@@ -398,7 +398,7 @@ body.idx #drawer{transform:none}body.idx #scrim{display:block}
 #dlist{overflow:auto;padding:4px 0 30px;-webkit-overflow-scrolling:touch}
 .ch{border-bottom:1px solid var(--line)}
 .chh{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;text-align:left}
-.chh .cid{font-weight:800;color:var(--blue2);width:34px;flex:none}
+.chh .cid{font-weight:800;color:var(--blue2);min-width:34px;flex:none;margin-right:4px}
 .chh .ctt{flex:1;font-weight:600;font-size:15px}
 .chh .cpr{font-size:13px;color:var(--mute);white-space:nowrap}
 .meter{height:4px;border-radius:2px;background:var(--line);margin:0 14px 0 58px;overflow:hidden}
@@ -2307,7 +2307,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '22/12 15:25';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '22/12 15:31';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
