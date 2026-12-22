@@ -1,0 +1,2732 @@
+{
+ "v": 2,
+ "iter": 200000,
+ "salt": "PO32NQihomWnXQpTYNgRtw==",
+ "check": {
+  "iv": "rOz9bAhuVlItZUTg",
+  "ct": "/8cYcAQg2fBg2gzb0eCptVUarJ2bN0hQoKlF"
+ },
+ "chunk": 1048576,
+ "files": [
+  {
+   "f": "lezioni-informatica.pdf.enc",
+   "name": "Slide delle lezioni (Pretto) · tutte le 28 lezioni",
+   "size": 29183845,
+   "esize": 29184306,
+   "toc": [
+    {
+     "t": "00 · Presentazione del corso",
+     "p": 1,
+     "c": [
+      {
+       "t": "Benvenuti!",
+       "p": 2
+      },
+      {
+       "t": "Docenti",
+       "p": 3
+      },
+      {
+       "t": "Modalità d’erogazione",
+       "p": 4
+      },
+      {
+       "t": "Pagina Moodle del corso",
+       "p": 5
+      },
+      {
+       "t": "Regola numero zero",
+       "p": 7
+      },
+      {
+       "t": "Regola numero uno",
+       "p": 8
+      },
+      {
+       "t": "Orario lezioni",
+       "p": 9
+      },
+      {
+       "t": "Calendario delle lezioni",
+       "p": 10
+      },
+      {
+       "t": "Ricevimento e contatti",
+       "p": 11
+      },
+      {
+       "t": "Domande inerenti argomenti del corso",
+       "p": 12
+      },
+      {
+       "t": "Richiesta di colloquio",
+       "p": 13
+      },
+      {
+       "t": "Laboratorio",
+       "p": 14
+      },
+      {
+       "t": "Tutor in laboratorio",
+       "p": 16
+      },
+      {
+       "t": "Virtual Machine",
+       "p": 17
+      },
+      {
+       "t": "Prove di accertamento - esami",
+       "p": 18
+      },
+      {
+       "t": "Studio \"di gruppo\"",
+       "p": 19
+      },
+      {
+       "t": "Libri di testo",
+       "p": 20
+      },
+      {
+       "t": "Competenze attese",
+       "p": 21
+      },
+      {
+       "t": "Argomenti",
+       "p": 22
+      },
+      {
+       "t": "Domande a cui sapremo rispondere al termine del corso",
+       "p": 25
+      },
+      {
+       "t": "Qui si progetta!",
+       "p": 27
+      },
+      {
+       "t": "Quanto bisogna studiare?",
+       "p": 28
+      },
+      {
+       "t": "Frequenza alle lezioni",
+       "p": 29
+      },
+      {
+       "t": "Un consiglio",
+       "p": 30
+      },
+      {
+       "t": "Qualche altro consiglio…",
+       "p": 31
+      },
+      {
+       "t": "Credits",
+       "p": 34
+      }
+     ]
+    },
+    {
+     "t": "01 · Concetti base",
+     "p": 35,
+     "c": [
+      {
+       "t": "Che cos’è l’informatica",
+       "p": 36
+      },
+      {
+       "t": "Definizioni alternative",
+       "p": 37
+      },
+      {
+       "t": "Informatica come scienza",
+       "p": 38
+      },
+      {
+       "t": "Elaboratore",
+       "p": 39
+      },
+      {
+       "t": "Informatica: discipline",
+       "p": 40
+      },
+      {
+       "t": "Informatica VS Computer Science",
+       "p": 41
+      },
+      {
+       "t": "Concetti base",
+       "p": 42
+      },
+      {
+       "t": "L’architettura di Von Neumann",
+       "p": 43
+      }
+     ]
+    },
+    {
+     "t": "02 · Cenni storici",
+     "p": 44,
+     "c": [
+      {
+       "t": "Storia del calcolo automatico",
+       "p": 45
+      },
+      {
+       "t": "Generazione -1: preistoria (…-1642)",
+       "p": 46
+      },
+      {
+       "t": "Storia degli algoritmi",
+       "p": 53
+      },
+      {
+       "t": "Un esempio: massimo comun divisore",
+       "p": 54
+      },
+      {
+       "t": "Algoritmo di Euclide",
+       "p": 55
+      },
+      {
+       "t": "Generazione -1: preistoria (…-1642)",
+       "p": 56
+      },
+      {
+       "t": "Generazione 0: Meccanica (1642-1935)",
+       "p": 57
+      },
+      {
+       "t": "Algebra Booleana",
+       "p": 58
+      },
+      {
+       "t": "Generazione 0: Meccanica (1642-1935)",
+       "p": 59
+      },
+      {
+       "t": "Generazione 1: Elettromeccanica (1935-1945)",
+       "p": 68
+      },
+      {
+       "t": "Dall’algebra boleana ai circuiti a switch",
+       "p": 69
+      },
+      {
+       "t": "Generazione 1: Elettromeccanica (1935-1945)",
+       "p": 70
+      },
+      {
+       "t": "Teoria della computabilità",
+       "p": 72
+      },
+      {
+       "t": "Macchina di Turing",
+       "p": 73
+      },
+      {
+       "t": "Esempio di Indecidibilità: Halting problem",
+       "p": 74
+      },
+      {
+       "t": "Generazione 1: Elettromeccanica (1935-1945)",
+       "p": 75
+      },
+      {
+       "t": "Generazione 2: Valvole (1945-1954)",
+       "p": 77
+      },
+      {
+       "t": "Architettura di von Neumann",
+       "p": 82
+      },
+      {
+       "t": "Generazione 2: Valvole (1945-1954)",
+       "p": 83
+      },
+      {
+       "t": "Generazione 3: Transistor (1954-1965)",
+       "p": 90
+      },
+      {
+       "t": "Generazione 4: Circuiti Integrati (1965-1971)",
+       "p": 99
+      },
+      {
+       "t": "Allunaggio: Apollo 11 Guidance Computer (Agc)",
+       "p": 102
+      },
+      {
+       "t": "Generazione 5: Microprocessore (1971-oggi)",
+       "p": 103
+      },
+      {
+       "t": "Dove sono usati ora i processori",
+       "p": 109
+      },
+      {
+       "t": "Sviluppi recenti: capacità di un chip DRAM",
+       "p": 111
+      },
+      {
+       "t": "Sviluppi recenti: processori multi-core",
+       "p": 112
+      },
+      {
+       "t": "Crescita delle prestazioni dei processori",
+       "p": 113
+      },
+      {
+       "t": "Sviluppi recenti: tecnologia 14 nm",
+       "p": 114
+      },
+      {
+       "t": "Supercomputer",
+       "p": 116
+      },
+      {
+       "t": "Supercomputer Leonardo",
+       "p": 117
+      },
+      {
+       "t": "Top500 supercomputers – Nov. 2022 (1/2)",
+       "p": 118
+      },
+      {
+       "t": "Direzioni di sviluppo",
+       "p": 120
+      },
+      {
+       "t": "Generazione 6 (?): Quantum computing?",
+       "p": 121
+      },
+      {
+       "t": "Generazione 6 (?): AI Processor?",
+       "p": 122
+      }
+     ]
+    },
+    {
+     "t": "03 · Algoritmi",
+     "p": 123,
+     "c": [
+      {
+       "t": "Analisi e Programmazione",
+       "p": 124
+      },
+      {
+       "t": "Definizione di Algoritmo",
+       "p": 126
+      },
+      {
+       "t": "Esempio: Il gioco dell’undici",
+       "p": 129
+      },
+      {
+       "t": "Esempio: Ordinamento di un mazzo di carte",
+       "p": 131
+      },
+      {
+       "t": "Esempio: Radici delle equazioni di 2° grado",
+       "p": 132
+      },
+      {
+       "t": "Esempio: Calcolo del M.C.D.",
+       "p": 133
+      },
+      {
+       "t": "Calcolo del M.C.D.: Algoritmo",
+       "p": 134
+      },
+      {
+       "t": "Calcolo del M.C.D.: dimostrazione",
+       "p": 135
+      },
+      {
+       "t": "Esempio: prodotto fra numeri interi",
+       "p": 136
+      },
+      {
+       "t": "Prodotto fra numeri interi: Algoritmo",
+       "p": 137
+      },
+      {
+       "t": "Proprietà degli algoritmi",
+       "p": 140
+      },
+      {
+       "t": "Algoritmi",
+       "p": 141
+      },
+      {
+       "t": "Algoritmi e linguaggi",
+       "p": 143
+      },
+      {
+       "t": "Costanti e variabili",
+       "p": 144
+      },
+      {
+       "t": "Assegnazione",
+       "p": 147
+      },
+      {
+       "t": "Le istruzioni",
+       "p": 151
+      },
+      {
+       "t": "Vettori e matrici",
+       "p": 154
+      },
+      {
+       "t": "Proposizioni e predicati",
+       "p": 157
+      },
+      {
+       "t": "Operatori logici",
+       "p": 159
+      },
+      {
+       "t": "Tabelle di verità",
+       "p": 160
+      },
+      {
+       "t": "Proposizioni e predicati: esempi",
+       "p": 161
+      },
+      {
+       "t": "I diagrammi a blocchi",
+       "p": 162
+      },
+      {
+       "t": "Diagrammi a blocchi: i blocchi elementari",
+       "p": 163
+      },
+      {
+       "t": "Diagrammi a blocchi",
+       "p": 164
+      },
+      {
+       "t": "Analisi strutturata",
+       "p": 166
+      },
+      {
+       "t": "Teorema di Böhm-Jacopini",
+       "p": 171
+      },
+      {
+       "t": "Analisi strutturata",
+       "p": 172
+      },
+      {
+       "t": "Esempio",
+       "p": 173
+      },
+      {
+       "t": "La pseudocodifica",
+       "p": 175
+      },
+      {
+       "t": "Esempio di pseudocodifica: tipo delle variabili",
+       "p": 176
+      },
+      {
+       "t": "Schemi di flusso in pseudocodifica",
+       "p": 180
+      },
+      {
+       "t": "La pseudocodifica: esempi",
+       "p": 181
+      }
+     ]
+    },
+    {
+     "t": "04 · Introduzione a Linux",
+     "p": 183,
+     "c": [
+      {
+       "t": "Introduzione (1/2)",
+       "p": 184
+      },
+      {
+       "t": "La shell (1/2)",
+       "p": 186
+      },
+      {
+       "t": "Accedere al filesystem (1/4)",
+       "p": 188
+      },
+      {
+       "t": "Documentazione dei comandi",
+       "p": 190
+      },
+      {
+       "t": "Accedere al filesystem (3/4)",
+       "p": 191
+      },
+      {
+       "t": "Directory fondamentali (1/2)",
+       "p": 193
+      },
+      {
+       "t": "Manipolazione dei file (1/2)",
+       "p": 195
+      },
+      {
+       "t": "I processi (1/2)",
+       "p": 197
+      },
+      {
+       "t": "Provate anche htop",
+       "p": 199
+      },
+      {
+       "t": "Redirezione dell'output",
+       "p": 200
+      },
+      {
+       "t": "Networking - basi (1/2)",
+       "p": 201
+      },
+      {
+       "t": "Bash tricks",
+       "p": 203
+      }
+     ]
+    },
+    {
+     "t": "05 · Introduzione al C",
+     "p": 204,
+     "c": [
+      {
+       "t": "Introduzione (1/2)",
+       "p": 205
+      },
+      {
+       "t": "Livello dei linguaggi di programmazione",
+       "p": 207
+      },
+      {
+       "t": "Pregi e difetti del linguaggio C",
+       "p": 208
+      },
+      {
+       "t": "C: un linguaggio strutturato (1/3)",
+       "p": 209
+      },
+      {
+       "t": "Il compilatore",
+       "p": 212
+      },
+      {
+       "t": "Interprete e compilatore",
+       "p": 213
+      },
+      {
+       "t": "Il linker",
+       "p": 214
+      },
+      {
+       "t": "Processo di linking: intuizione",
+       "p": 215
+      },
+      {
+       "t": "Il preprocessore",
+       "p": 216
+      },
+      {
+       "t": "Processo di “compilazione” completo",
+       "p": 217
+      },
+      {
+       "t": "In Linux/Unix",
+       "p": 218
+      },
+      {
+       "t": "Creazione di un programma",
+       "p": 220
+      },
+      {
+       "t": "Un semplice programma (1/6)",
+       "p": 221
+      },
+      {
+       "t": "Commenti",
+       "p": 227
+      },
+      {
+       "t": "Funzioni (1/2)",
+       "p": 228
+      },
+      {
+       "t": "Variabili",
+       "p": 230
+      },
+      {
+       "t": "Assegnamenti",
+       "p": 231
+      },
+      {
+       "t": "Visualizzare in output valori numerici",
+       "p": 232
+      },
+      {
+       "t": "Leggere input da tastiera (1/2)",
+       "p": 233
+      },
+      {
+       "t": "Esempio",
+       "p": 235
+      },
+      {
+       "t": "Keywords",
+       "p": 236
+      },
+      {
+       "t": "Esercizio (1/2)",
+       "p": 237
+      }
+     ]
+    },
+    {
+     "t": "06 · C: selezione, operatori ed espressioni",
+     "p": 239,
+     "c": [
+      {
+       "t": "Istruzioni ed espressioni",
+       "p": 240
+      },
+      {
+       "t": "Istruzione di selezione if",
+       "p": 241
+      },
+      {
+       "t": "Blocco di istruzioni",
+       "p": 242
+      },
+      {
+       "t": "Istruzione if ed espressioni",
+       "p": 243
+      },
+      {
+       "t": "if-else",
+       "p": 244
+      },
+      {
+       "t": "else-if",
+       "p": 245
+      },
+      {
+       "t": "Operatore condizionale ? :",
+       "p": 247
+      },
+      {
+       "t": "Istruzione switch (1/2)",
+       "p": 248
+      },
+      {
+       "t": "Istruzione switch: esempio",
+       "p": 250
+      },
+      {
+       "t": "Operatori aritmetici",
+       "p": 252
+      },
+      {
+       "t": "Modulo",
+       "p": 253
+      },
+      {
+       "t": "Operatori di assegnamento",
+       "p": 254
+      },
+      {
+       "t": "L-value e R-value",
+       "p": 256
+      },
+      {
+       "t": "Operatori di in/decremento",
+       "p": 259
+      },
+      {
+       "t": "Operatori relazionali e logici",
+       "p": 261
+      },
+      {
+       "t": "Valutazione di una condizione composta (1/4)",
+       "p": 262
+      },
+      {
+       "t": "Istruzione if: errore comune",
+       "p": 266
+      }
+     ]
+    },
+    {
+     "t": "07 · C: strutture iterative",
+     "p": 267,
+     "c": [
+      {
+       "t": "Ciclo while",
+       "p": 268
+      },
+      {
+       "t": "Ciclo do-while",
+       "p": 269
+      },
+      {
+       "t": "Ciclo for",
+       "p": 270
+      },
+      {
+       "t": "Equivalenza ciclo for e ciclo while",
+       "p": 272
+      },
+      {
+       "t": "Cicli infiniti",
+       "p": 273
+      },
+      {
+       "t": "Esempio 1",
+       "p": 274
+      },
+      {
+       "t": "Esempio 2",
+       "p": 275
+      },
+      {
+       "t": "Esempio 3",
+       "p": 276
+      },
+      {
+       "t": "Esempio 4",
+       "p": 278
+      },
+      {
+       "t": "Esempio 5",
+       "p": 280
+      }
+     ]
+    },
+    {
+     "t": "08 · Rappresentazione delle informazioni numeriche",
+     "p": 281,
+     "c": [
+      {
+       "t": "Informazioni in memoria",
+       "p": 282
+      },
+      {
+       "t": "Il sistema posizionale",
+       "p": 283
+      },
+      {
+       "t": "Il sistema binario (1/2)",
+       "p": 284
+      },
+      {
+       "t": "Sistema ottale ed esadecimale",
+       "p": 286
+      },
+      {
+       "t": "Conversioni di base (1/5)",
+       "p": 287
+      },
+      {
+       "t": "Rappresentazione finita",
+       "p": 292
+      },
+      {
+       "t": "Numeri naturali",
+       "p": 293
+      },
+      {
+       "t": "Numeri interi: ampiezza e segno",
+       "p": 294
+      },
+      {
+       "t": "Numeri interi: eccesso P",
+       "p": 295
+      },
+      {
+       "t": "Numeri interi: complemento a 1",
+       "p": 297
+      },
+      {
+       "t": "Complemento a 2: proprietà",
+       "p": 300
+      },
+      {
+       "t": "Complemento a 2: overflow",
+       "p": 301
+      },
+      {
+       "t": "Complemento a 2: esempi",
+       "p": 302
+      },
+      {
+       "t": "Cambio di precisione",
+       "p": 304
+      },
+      {
+       "t": "Shift logico",
+       "p": 305
+      },
+      {
+       "t": "Shift aritmetico",
+       "p": 306
+      },
+      {
+       "t": "Numeri non interi: fixed point",
+       "p": 307
+      },
+      {
+       "t": "Numeri non interi: floating point (1/2)",
+       "p": 308
+      },
+      {
+       "t": "Floating point: esempi",
+       "p": 310
+      },
+      {
+       "t": "Flloating point: valori riservati",
+       "p": 312
+      },
+      {
+       "t": "F.P.: Numeri rappresentabili",
+       "p": 313
+      },
+      {
+       "t": "F.P.: errore di discretizzazione (1/4)",
+       "p": 314
+      },
+      {
+       "t": "F.P. in precisione doppia",
+       "p": 318
+      },
+      {
+       "t": "Esercizi",
+       "p": 320
+      },
+      {
+       "t": "Soluzioni (1 e 2)",
+       "p": 321
+      },
+      {
+       "t": "Soluzioni (3, 4 e 5)",
+       "p": 322
+      },
+      {
+       "t": "Soluzioni (6 e 7)",
+       "p": 323
+      },
+      {
+       "t": "Soluzioni (8, 9 e 10)",
+       "p": 324
+      },
+      {
+       "t": "Soluzioni (11)",
+       "p": 325
+      }
+     ]
+    },
+    {
+     "t": "09 · Rappresentazione delle informazioni non numeriche",
+     "p": 326,
+     "c": [
+      {
+       "t": "Testi: lo standard ASCII",
+       "p": 327
+      },
+      {
+       "t": "Tabella dei caratteri ASCII",
+       "p": 328
+      },
+      {
+       "t": "Oltre lo standard ASCII",
+       "p": 330
+      },
+      {
+       "t": "Codifica ASCII estesa (PC IBM)",
+       "p": 331
+      },
+      {
+       "t": "Codifica ASCII estesa ISO",
+       "p": 332
+      },
+      {
+       "t": "Standard UNICODE",
+       "p": 333
+      },
+      {
+       "t": "Rappresentazione in memoria",
+       "p": 334
+      },
+      {
+       "t": "Immagini: rappresentazione raster",
+       "p": 335
+      },
+      {
+       "t": "Esempio di formato PGM",
+       "p": 336
+      },
+      {
+       "t": "Rappresentazione raster: dimensioni",
+       "p": 337
+      },
+      {
+       "t": "Compressione: Lossless VS Lossy",
+       "p": 338
+      },
+      {
+       "t": "JPEG: I principali passi della pipeline",
+       "p": 339
+      },
+      {
+       "t": "Compressione Lossy: un esempio",
+       "p": 340
+      },
+      {
+       "t": "JPEG: problema degli artefatti",
+       "p": 342
+      },
+      {
+       "t": "Immagini: rappresentazione vettoriale",
+       "p": 343
+      },
+      {
+       "t": "Suoni: Rappresentazione (1/2)",
+       "p": 344
+      },
+      {
+       "t": "Esempio: il Compact Disc (1982)",
+       "p": 346
+      },
+      {
+       "t": "Video",
+       "p": 347
+      },
+      {
+       "t": "Video: compressione",
+       "p": 348
+      }
+     ]
+    },
+    {
+     "t": "10 · Tipi base e array",
+     "p": 349,
+     "c": [
+      {
+       "t": "Tipi di base (1/4)",
+       "p": 350
+      },
+      {
+       "t": "Operatore sizeof",
+       "p": 354
+      },
+      {
+       "t": "Sinonimi di tipo con typedef",
+       "p": 355
+      },
+      {
+       "t": "Floating point: errore di discretizzazione",
+       "p": 356
+      },
+      {
+       "t": "Valori letterali (aka \"costanti\") (1/3)",
+       "p": 357
+      },
+      {
+       "t": "Magic numbers",
+       "p": 360
+      },
+      {
+       "t": "Costanti",
+       "p": 361
+      },
+      {
+       "t": "Esempi di costanti importanti",
+       "p": 362
+      },
+      {
+       "t": "Enumerazioni",
+       "p": 363
+      },
+      {
+       "t": "Tipi in C",
+       "p": 364
+      },
+      {
+       "t": "Array",
+       "p": 365
+      },
+      {
+       "t": "Dimensione di un array",
+       "p": 369
+      },
+      {
+       "t": "Accesso agli elementi",
+       "p": 370
+      },
+      {
+       "t": "Accesso agli elementi: esempio",
+       "p": 371
+      },
+      {
+       "t": "Accesso agli elementi",
+       "p": 373
+      },
+      {
+       "t": "Inizializzazione degli array",
+       "p": 374
+      },
+      {
+       "t": "Operatore sizeof e array",
+       "p": 378
+      },
+      {
+       "t": "Operatore sizeof e array: esempio",
+       "p": 379
+      },
+      {
+       "t": "Array: altri esempi",
+       "p": 380
+      },
+      {
+       "t": "Esempio",
+       "p": 381
+      }
+     ]
+    },
+    {
+     "t": "11 · Scope, casting, precedenza e funzioni",
+     "p": 382,
+     "c": [
+      {
+       "t": "Variabili: recap",
+       "p": 383
+      },
+      {
+       "t": "Variabili locali (1/3)",
+       "p": 384
+      },
+      {
+       "t": "Scope di una variabile (1/3)",
+       "p": 387
+      },
+      {
+       "t": "Variabili globali (1/3)",
+       "p": 390
+      },
+      {
+       "t": "Visibilità delle variabili (recap)",
+       "p": 393
+      },
+      {
+       "t": "Operatori aritmetici e tipi",
+       "p": 395
+      },
+      {
+       "t": "Promozione nelle espressioni",
+       "p": 396
+      },
+      {
+       "t": "Operatore di conversione (1/2)",
+       "p": 397
+      },
+      {
+       "t": "Espressioni complesse: regole di valutazione",
+       "p": 399
+      },
+      {
+       "t": "Precedenza ed associatività",
+       "p": 400
+      },
+      {
+       "t": "Espressioni complesse: esempio",
+       "p": 401
+      },
+      {
+       "t": "Valutazione a corto circuito",
+       "p": 402
+      },
+      {
+       "t": "Cast e precedenza",
+       "p": 403
+      },
+      {
+       "t": "Funzioni: recap",
+       "p": 404
+      },
+      {
+       "t": "Definizione di funzioni",
+       "p": 405
+      },
+      {
+       "t": "Parametri di una funzione",
+       "p": 406
+      },
+      {
+       "t": "Funzioni: tipo di ritorno",
+       "p": 407
+      },
+      {
+       "t": "Istruzione return",
+       "p": 408
+      },
+      {
+       "t": "Chiamata di funzione",
+       "p": 410
+      },
+      {
+       "t": "Chiamata di funzione: esempi",
+       "p": 412
+      },
+      {
+       "t": "Dichiarazione di funzione",
+       "p": 413
+      },
+      {
+       "t": "Funzioni e array",
+       "p": 416
+      },
+      {
+       "t": "Funzioni e array: esempio",
+       "p": 418
+      }
+     ]
+    },
+    {
+     "t": "12 · Strutture e operatori bitwise",
+     "p": 419,
+     "c": [
+      {
+       "t": "Strutture",
+       "p": 420
+      },
+      {
+       "t": "Strutture: esempio di definizione",
+       "p": 422
+      },
+      {
+       "t": "Strutture: dichiarazione di variabili",
+       "p": 423
+      },
+      {
+       "t": "Strutture: inizializzazione",
+       "p": 424
+      },
+      {
+       "t": "Strutture: operatore \"punto\"",
+       "p": 425
+      },
+      {
+       "t": "Struct tag e typedef",
+       "p": 426
+      },
+      {
+       "t": "Strutture e funzioni",
+       "p": 428
+      },
+      {
+       "t": "Strutture e funzioni: esempio",
+       "p": 429
+      },
+      {
+       "t": "Operatori bitwise",
+       "p": 430
+      },
+      {
+       "t": "Shift",
+       "p": 433
+      },
+      {
+       "t": "Operatori bitwise: esempio",
+       "p": 434
+      },
+      {
+       "t": "Esempio 1",
+       "p": 435
+      },
+      {
+       "t": "Esempio 2",
+       "p": 436
+      },
+      {
+       "t": "Esempio 3",
+       "p": 437
+      },
+      {
+       "t": "Esempio 4",
+       "p": 438
+      }
+     ]
+    },
+    {
+     "t": "13 · Introduzione ai puntatori",
+     "p": 439,
+     "c": [
+      {
+       "t": "I puntatori: introduzione",
+       "p": 440
+      },
+      {
+       "t": "A cosa servono i puntatori?",
+       "p": 441
+      },
+      {
+       "t": "Variabili",
+       "p": 444
+      },
+      {
+       "t": "Memoria: modello semplificato",
+       "p": 445
+      },
+      {
+       "t": "Variabili e memoria",
+       "p": 446
+      },
+      {
+       "t": "Operatore unario &",
+       "p": 447
+      },
+      {
+       "t": "Operatore unario *",
+       "p": 448
+      },
+      {
+       "t": "Operatore unario * : puntatori",
+       "p": 449
+      },
+      {
+       "t": "Puntatori: dichiarazione",
+       "p": 451
+      },
+      {
+       "t": "Operatore indirizzo di",
+       "p": 453
+      },
+      {
+       "t": "Puntatori: dichiarazione e inizializzazione",
+       "p": 454
+      },
+      {
+       "t": "Quando è valido un puntatore?",
+       "p": 455
+      },
+      {
+       "t": "Operazione di dereferenziamento",
+       "p": 456
+      },
+      {
+       "t": "Puntatori e memoria",
+       "p": 458
+      },
+      {
+       "t": "Puntatori: esempio",
+       "p": 463
+      },
+      {
+       "t": "Assegnamento tra puntatori",
+       "p": 464
+      },
+      {
+       "t": "Puntatori e array",
+       "p": 465
+      },
+      {
+       "t": "Puntatori e operatori di incremento/decremento",
+       "p": 476
+      },
+      {
+       "t": "Richiamo a precedenza ed associatività",
+       "p": 477
+      },
+      {
+       "t": "Aritmetica dei puntatori",
+       "p": 478
+      },
+      {
+       "t": "Stringhe e puntatori",
+       "p": 481
+      }
+     ]
+    },
+    {
+     "t": "14 · Reti logiche, struttura dell'elaboratore, bus e CPU",
+     "p": 484,
+     "c": [
+      {
+       "t": "Bit e Operazioni Booleane",
+       "p": 485
+      },
+      {
+       "t": "Valori Logici in Hardware",
+       "p": 486
+      },
+      {
+       "t": "Porte Logiche e Reti Logiche",
+       "p": 487
+      },
+      {
+       "t": "Porte Logiche: Rappresentazione",
+       "p": 488
+      },
+      {
+       "t": "Precedenza nelle Espressioni Booleane",
+       "p": 490
+      },
+      {
+       "t": "Porte logiche AND, OR, NOT",
+       "p": 491
+      },
+      {
+       "t": "Porte Logiche NAND e NOR",
+       "p": 492
+      },
+      {
+       "t": "Equivalenza tra Porte Logiche (1/3)",
+       "p": 493
+      },
+      {
+       "t": "Porta Logica in Hardware",
+       "p": 494
+      },
+      {
+       "t": "Equivalenza tra Porte Logiche (2/3)",
+       "p": 495
+      },
+      {
+       "t": "OR Esclusivo come Rete Logica",
+       "p": 497
+      },
+      {
+       "t": "Sintesi di Funzioni Booleane",
+       "p": 498
+      },
+      {
+       "t": "Forma Canonica: Esempio",
+       "p": 499
+      },
+      {
+       "t": "Collegamenti tra Porte Logiche",
+       "p": 500
+      },
+      {
+       "t": "Buffer Tri-State",
+       "p": 501
+      },
+      {
+       "t": "Multiplexer",
+       "p": 502
+      },
+      {
+       "t": "Multiplexer 2/1",
+       "p": 503
+      },
+      {
+       "t": "Multiplexer 2/1 con Buffer Tri-State",
+       "p": 504
+      },
+      {
+       "t": "Decodificatore",
+       "p": 505
+      },
+      {
+       "t": "Sintesi di un Decodificatore",
+       "p": 506
+      },
+      {
+       "t": "Sintesi di un Multiplexer Generico",
+       "p": 507
+      },
+      {
+       "t": "Sintesi di un Demultiplexer Generico",
+       "p": 508
+      },
+      {
+       "t": "Elementi di memoria: I registri",
+       "p": 509
+      },
+      {
+       "t": "Flip-Flop",
+       "p": 510
+      },
+      {
+       "t": "Flip-Flop SR",
+       "p": 511
+      },
+      {
+       "t": "Flip-Flop SR: Sequenza di Set",
+       "p": 512
+      },
+      {
+       "t": "Flip-Flop SR Alternativo",
+       "p": 513
+      },
+      {
+       "t": "Flip-Flop SR: Temporizzazione",
+       "p": 514
+      },
+      {
+       "t": "Sincronizzazione dei Circuiti",
+       "p": 515
+      },
+      {
+       "t": "Flip-Flop D (Delay)",
+       "p": 516
+      },
+      {
+       "t": "Shift Register",
+       "p": 517
+      },
+      {
+       "t": "Circuito addizionatore a 1 bit (cenni)",
+       "p": 518
+      },
+      {
+       "t": "Classificazione delle Reti Logiche",
+       "p": 520
+      },
+      {
+       "t": "Famiglie Logiche (1/2)",
+       "p": 521
+      },
+      {
+       "t": "Esercizio Guidato",
+       "p": 523
+      },
+      {
+       "t": "Esercizio 1",
+       "p": 525
+      },
+      {
+       "t": "Esercizio 2",
+       "p": 526
+      },
+      {
+       "t": "Livelli di Astrazione di un Calcolatore",
+       "p": 527
+      },
+      {
+       "t": "Struttura di un Elaboratore (1/3)",
+       "p": 528
+      },
+      {
+       "t": "Macchina di Von Neumann (1/2)",
+       "p": 531
+      },
+      {
+       "t": "Il Bus",
+       "p": 533
+      },
+      {
+       "t": "Organizzazione dei Bus (1/2)",
+       "p": 534
+      },
+      {
+       "t": "Un'Architettura Reale",
+       "p": 536
+      },
+      {
+       "t": "Trasferimento di un Bit tra Registri",
+       "p": 537
+      },
+      {
+       "t": "Trasferimento Parallelo di più Bit su Bus",
+       "p": 538
+      },
+      {
+       "t": "Memoria Centrale (1/2)",
+       "p": 539
+      },
+      {
+       "t": "Ordinamento dei Byte in Memoria (1/2)",
+       "p": 541
+      },
+      {
+       "t": "La CPU (1/2)",
+       "p": 543
+      },
+      {
+       "t": "ALU: Arithmetic Logic Unit",
+       "p": 545
+      },
+      {
+       "t": "Componenti Base di un’ALU",
+       "p": 546
+      },
+      {
+       "t": "Registro di Stato di un’ALU",
+       "p": 547
+      },
+      {
+       "t": "Esempio di ALU",
+       "p": 548
+      },
+      {
+       "t": "Modulo di controllo (1/4)",
+       "p": 549
+      },
+      {
+       "t": "Una semplice CPU (1/2)",
+       "p": 553
+      }
+     ]
+    },
+    {
+     "t": "15 · Memorie e I/O",
+     "p": 555,
+     "c": [
+      {
+       "t": "Memorie",
+       "p": 556
+      },
+      {
+       "t": "Parametri di una Memoria",
+       "p": 557
+      },
+      {
+       "t": "Gerarchie delle Memorie",
+       "p": 558
+      },
+      {
+       "t": "Classificazione delle Memorie a Stato Solido",
+       "p": 559
+      },
+      {
+       "t": "Memoria Centrale",
+       "p": 560
+      },
+      {
+       "t": "Le caratteristiche fondamentali della memoria centrale (RAM) sono:",
+       "p": 561
+      },
+      {
+       "t": "Memoria dinamica",
+       "p": 562
+      },
+      {
+       "t": "Elemento di memoria dinamica: write",
+       "p": 563
+      },
+      {
+       "t": "Accesso alla memoria",
+       "p": 566
+      },
+      {
+       "t": "Accesso alla memoria: lettura",
+       "p": 568
+      },
+      {
+       "t": "Accesso alla memoria: scrittura",
+       "p": 569
+      },
+      {
+       "t": "Tempo di accesso",
+       "p": 570
+      },
+      {
+       "t": "Tempi di accesso",
+       "p": 571
+      },
+      {
+       "t": "Processore e RAM",
+       "p": 572
+      },
+      {
+       "t": "Memoria Cache",
+       "p": 573
+      },
+      {
+       "t": "Memoria ROM",
+       "p": 574
+      },
+      {
+       "t": "Il Software della ROM: BIOS",
+       "p": 575
+      },
+      {
+       "t": "Il Software della ROM: UEFI",
+       "p": 576
+      },
+      {
+       "t": "La Memoria Secondaria",
+       "p": 577
+      },
+      {
+       "t": "I Dischi Magnetici (1/3)",
+       "p": 578
+      },
+      {
+       "t": "Dischi Ottici (1/2)",
+       "p": 581
+      },
+      {
+       "t": "Dischi a Stato Solido (1/2)",
+       "p": 583
+      },
+      {
+       "t": "Dispositivi di I/O (1/3)",
+       "p": 585
+      },
+      {
+       "t": "Overview sulle interruzioni (1/3)",
+       "p": 588
+      }
+     ]
+    },
+    {
+     "t": "16 · Linguaggio macchina e modello runtime",
+     "p": 591,
+     "c": [
+      {
+       "t": "Linguaggio macchina",
+       "p": 592
+      },
+      {
+       "t": "Linguaggio Assembly",
+       "p": 593
+      },
+      {
+       "t": "Operazioni di trasferimento",
+       "p": 594
+      },
+      {
+       "t": "Istruzioni aritmetiche e logiche",
+       "p": 595
+      },
+      {
+       "t": "Esecuzione delle istruzioni",
+       "p": 596
+      },
+      {
+       "t": "Istruzioni di controllo",
+       "p": 598
+      },
+      {
+       "t": "Istruzioni di controllo: esempi",
+       "p": 599
+      },
+      {
+       "t": "Anatomia di una Funzione (1/4)",
+       "p": 600
+      },
+      {
+       "t": "Chiamate Annidate",
+       "p": 604
+      },
+      {
+       "t": "Memoria, Variabili e Funzioni",
+       "p": 605
+      },
+      {
+       "t": "Lo Stack (1/3)",
+       "p": 606
+      },
+      {
+       "t": "Evoluzione dello Stack",
+       "p": 609
+      }
+     ]
+    },
+    {
+     "t": "17 · Uso avanzato dei puntatori e memoria dinamica",
+     "p": 621,
+     "c": [
+      {
+       "t": "Puntatore generico void *",
+       "p": 622
+      },
+      {
+       "t": "Strutture e puntatori",
+       "p": 624
+      },
+      {
+       "t": "Puntatori a puntatori",
+       "p": 626
+      },
+      {
+       "t": "Vettori di puntatori",
+       "p": 629
+      },
+      {
+       "t": "Argomenti su riga di comando",
+       "p": 630
+      },
+      {
+       "t": "Puntatori a funzione",
+       "p": 633
+      },
+      {
+       "t": "Puntatori a funzione: sintassi",
+       "p": 635
+      },
+      {
+       "t": "Puntatori a funzione: esempio",
+       "p": 636
+      },
+      {
+       "t": "Caso di studio: qsort()",
+       "p": 640
+      },
+      {
+       "t": "Allocazione dinamica della memoria",
+       "p": 644
+      },
+      {
+       "t": "Allocazione dinamica: un esempio",
+       "p": 648
+      },
+      {
+       "t": "Rilascio della memoria dinamica",
+       "p": 649
+      },
+      {
+       "t": "Allocazione dinamica: funzioni di libreria",
+       "p": 650
+      },
+      {
+       "t": "Riallocazione di memoria dinamica",
+       "p": 651
+      },
+      {
+       "t": "Copia di aree di memoria",
+       "p": 652
+      },
+      {
+       "t": "Memoria dinamica: regola generale",
+       "p": 653
+      },
+      {
+       "t": "Memoria dinamica: un errore comune",
+       "p": 654
+      }
+     ]
+    },
+    {
+     "t": "18 · Ricorsione e ordinamento",
+     "p": 655,
+     "c": [
+      {
+       "t": "Funzioni Ricorsive",
+       "p": 656
+      },
+      {
+       "t": "Implementazione Tipo",
+       "p": 657
+      },
+      {
+       "t": "Ricorsione e induzione",
+       "p": 658
+      },
+      {
+       "t": "Dimostrazione per induzione",
+       "p": 659
+      },
+      {
+       "t": "Descrizione intuitiva della ricorsione",
+       "p": 660
+      },
+      {
+       "t": "Esempio: Fattoriale",
+       "p": 662
+      },
+      {
+       "t": "Ricorsione: Evoluzione dello Stack",
+       "p": 663
+      },
+      {
+       "t": "Ricorsione e Iterazione (1/2)",
+       "p": 674
+      },
+      {
+       "t": "Esempio: Occorrenze di un Carattere su Stringa",
+       "p": 676
+      },
+      {
+       "t": "Esempio: Massimo di un Array di Naturali",
+       "p": 678
+      },
+      {
+       "t": "Ricorsione Multipla (1/2)",
+       "p": 680
+      },
+      {
+       "t": "Uso della ricorsione",
+       "p": 682
+      },
+      {
+       "t": "Algoritmo di Ordinamento",
+       "p": 683
+      },
+      {
+       "t": "Selection Sort (1/2)",
+       "p": 684
+      },
+      {
+       "t": "Bubble Sort",
+       "p": 687
+      },
+      {
+       "t": "Bubble Sort – Versione 1",
+       "p": 688
+      },
+      {
+       "t": "Bubble Sort – Versione 2",
+       "p": 689
+      },
+      {
+       "t": "Bubble Sort – Versione 3",
+       "p": 690
+      },
+      {
+       "t": "Bubble Sort – Versione 3 bis",
+       "p": 691
+      },
+      {
+       "t": "Quicksort (1/3)",
+       "p": 692
+      },
+      {
+       "t": "Quicksort con Pivot Random",
+       "p": 695
+      },
+      {
+       "t": "Merge Sort (1/3)",
+       "p": 696
+      },
+      {
+       "t": "Procedura di Merge (1/2)",
+       "p": 699
+      },
+      {
+       "t": "Algoritmo M-S",
+       "p": 701
+      }
+     ]
+    },
+    {
+     "t": "19 · Algoritmi e complessità",
+     "p": 702,
+     "c": [
+      {
+       "t": "Complessità Computazionale (1/3)",
+       "p": 703
+      },
+      {
+       "t": "Complessità Temporale",
+       "p": 706
+      },
+      {
+       "t": "Complessità e Valori dei Dati",
+       "p": 707
+      },
+      {
+       "t": "Calcolo della Complessità Temporale (1/3)",
+       "p": 708
+      },
+      {
+       "t": "Funzioni Semplici e Complesse",
+       "p": 711
+      },
+      {
+       "t": "Calcolo della Complessità Temporale: Esempio",
+       "p": 712
+      },
+      {
+       "t": "Complessità Asintotica",
+       "p": 713
+      },
+      {
+       "t": "Notazione “O grande” (1/3)",
+       "p": 714
+      },
+      {
+       "t": "Complessità Asintotica: Osservazione",
+       "p": 717
+      },
+      {
+       "t": "Classi di Complessità",
+       "p": 718
+      },
+      {
+       "t": "Complessità Fattoriale",
+       "p": 719
+      },
+      {
+       "t": "Algoritmi di Ricerca",
+       "p": 720
+      },
+      {
+       "t": "Ricerca Sequenziale",
+       "p": 721
+      },
+      {
+       "t": "Contare le Occorrenze",
+       "p": 722
+      },
+      {
+       "t": "Binary Search (1/2)",
+       "p": 723
+      },
+      {
+       "t": "Binary Search con array",
+       "p": 725
+      },
+      {
+       "t": "Complessità del Binary Search (1/2)",
+       "p": 726
+      },
+      {
+       "t": "Complessità del Selection Sort (1/2)",
+       "p": 728
+      },
+      {
+       "t": "Complessità del Bubble Sort – Versione 2 (1/2)",
+       "p": 730
+      },
+      {
+       "t": "Complessità di Merge Sort (1/3)",
+       "p": 733
+      },
+      {
+       "t": "Complessità di Quicksort",
+       "p": 736
+      },
+      {
+       "t": "Complessità di Quicksort – Caso ottimo",
+       "p": 737
+      },
+      {
+       "t": "Quicksort con Pivot Random",
+       "p": 741
+      },
+      {
+       "t": "Merge sort VS Quicksort",
+       "p": 742
+      }
+     ]
+    },
+    {
+     "t": "20 · Stringhe (approfondimento)",
+     "p": 743,
+     "c": [
+      {
+       "t": "Stringhe",
+       "p": 744
+      },
+      {
+       "t": "Codici ASCII",
+       "p": 745
+      },
+      {
+       "t": "Stringhe",
+       "p": 746
+      },
+      {
+       "t": "Sequenze di escape comuni",
+       "p": 747
+      },
+      {
+       "t": "Dichiarazione di una stringa",
+       "p": 748
+      },
+      {
+       "t": "Stringhe letterali",
+       "p": 749
+      },
+      {
+       "t": "Stringhe letterali come inizializzatori",
+       "p": 750
+      },
+      {
+       "t": "Utilizzo delle stringhe",
+       "p": 754
+      },
+      {
+       "t": "Stampare e leggere stringhe",
+       "p": 756
+      },
+      {
+       "t": "Stringhe: funzioni di libreria",
+       "p": 757
+      },
+      {
+       "t": "strncpy(): esempio",
+       "p": 760
+      },
+      {
+       "t": "Stringhe: funzioni di libreria",
+       "p": 761
+      },
+      {
+       "t": "Array di stringhe",
+       "p": 762
+      }
+     ]
+    },
+    {
+     "t": "21 · Tipi di dato astratti (liste, pile, code…)",
+     "p": 763,
+     "c": [
+      {
+       "t": "Astrazione sui dati",
+       "p": 764
+      },
+      {
+       "t": "Un esempio di astrazione: un cronometro",
+       "p": 765
+      },
+      {
+       "t": "Dato astratto",
+       "p": 766
+      },
+      {
+       "t": "Esempio: il tipo astratto booleano",
+       "p": 767
+      },
+      {
+       "t": "Operazioni su strutture di dati astratte: esempi",
+       "p": 770
+      },
+      {
+       "t": "Osservazioni",
+       "p": 771
+      },
+      {
+       "t": "Struttura astratta di dati",
+       "p": 772
+      },
+      {
+       "t": "Strutture dati astratte elementari",
+       "p": 774
+      },
+      {
+       "t": "Liste concatenate",
+       "p": 775
+      },
+      {
+       "t": "Liste: un esempio",
+       "p": 780
+      },
+      {
+       "t": "Creazione di un nuovo nodo",
+       "p": 783
+      },
+      {
+       "t": "Deallocazione di un nodo",
+       "p": 786
+      },
+      {
+       "t": "Aggiungere un nodo in testa",
+       "p": 788
+      },
+      {
+       "t": "Cercare un componente",
+       "p": 790
+      },
+      {
+       "t": "Aggiungere un nodo in coda",
+       "p": 792
+      },
+      {
+       "t": "Aggiungere un nodo interno",
+       "p": 794
+      },
+      {
+       "t": "Eliminazione del primo elemento",
+       "p": 796
+      },
+      {
+       "t": "Eliminazione di un nodo",
+       "p": 798
+      },
+      {
+       "t": "Stampa della lista",
+       "p": 800
+      },
+      {
+       "t": "Utilizzo delle funzioni",
+       "p": 802
+      },
+      {
+       "t": "Implementazione alternativa di lista",
+       "p": 804
+      },
+      {
+       "t": "Lista concatenata a link doppio",
+       "p": 807
+      },
+      {
+       "t": "Il tipo di dato pila",
+       "p": 809
+      },
+      {
+       "t": "Implementazione di uno stack con array",
+       "p": 810
+      },
+      {
+       "t": "Stack con un array",
+       "p": 811
+      },
+      {
+       "t": "Esempio: stack con array e variabili globali",
+       "p": 812
+      },
+      {
+       "t": "Osservazioni",
+       "p": 814
+      },
+      {
+       "t": "Operazioni base sul tipo pila (parametrica)",
+       "p": 815
+      },
+      {
+       "t": "Implementazione 1 del tipo pila",
+       "p": 816
+      },
+      {
+       "t": "Esempio: stack con memoria dinamica",
+       "p": 817
+      },
+      {
+       "t": "Implementazione 2 del tipo pila",
+       "p": 820
+      },
+      {
+       "t": "Implementazione 3 del tipo pila",
+       "p": 822
+      },
+      {
+       "t": "Il tipo di dato coda",
+       "p": 823
+      },
+      {
+       "t": "Operazioni base sul tipo coda",
+       "p": 824
+      },
+      {
+       "t": "Implementazione 1 del tipo coda",
+       "p": 825
+      },
+      {
+       "t": "Implementazione 2 del tipo coda",
+       "p": 826
+      }
+     ]
+    },
+    {
+     "t": "22 · Organizzazione del programma",
+     "p": 833,
+     "c": [
+      {
+       "t": "Processo di compilazione: recap",
+       "p": 834
+      },
+      {
+       "t": "Preprocessore C: recap",
+       "p": 835
+      },
+      {
+       "t": "Funzionalità del preprocessore",
+       "p": 836
+      },
+      {
+       "t": "Le macro",
+       "p": 837
+      },
+      {
+       "t": "Le macro parametriche",
+       "p": 838
+      },
+      {
+       "t": "Le macro",
+       "p": 839
+      },
+      {
+       "t": "Macro: esempio",
+       "p": 840
+      },
+      {
+       "t": "Macro: avvertenze",
+       "p": 841
+      },
+      {
+       "t": "Macro: esempio",
+       "p": 842
+      },
+      {
+       "t": "Macro e funzioni",
+       "p": 844
+      },
+      {
+       "t": "Dichiarazioni di una funzione",
+       "p": 845
+      },
+      {
+       "t": "Inclusione",
+       "p": 846
+      },
+      {
+       "t": "Organizzazione del programma",
+       "p": 849
+      },
+      {
+       "t": "Librerie",
+       "p": 850
+      },
+      {
+       "t": "Libreria standard",
+       "p": 854
+      },
+      {
+       "t": "Tipi interi: header stdint",
+       "p": 857
+      }
+     ]
+    },
+    {
+     "t": "23 · Programmazione a oggetti e introduzione al C++",
+     "p": 858,
+     "c": [
+      {
+       "t": "Dai dati astratti agli oggetti",
+       "p": 859
+      },
+      {
+       "t": "Programmazione orientata agli oggetti – OOP",
+       "p": 861
+      },
+      {
+       "t": "Vantaggi della programmazione a oggetti",
+       "p": 863
+      },
+      {
+       "t": "Oggetti e classi di oggetti",
+       "p": 864
+      },
+      {
+       "t": "Programmazione ad oggetti - Un esempio",
+       "p": 867
+      },
+      {
+       "t": "OOP: Caratteristiche base",
+       "p": 869
+      },
+      {
+       "t": "Dal C al C++",
+       "p": 870
+      },
+      {
+       "t": "Classi in C++",
+       "p": 873
+      },
+      {
+       "t": "Dai dati astratti in C alle classi in C++: esempio",
+       "p": 874
+      },
+      {
+       "t": "Classi in C++",
+       "p": 876
+      },
+      {
+       "t": "Classi e strutture",
+       "p": 877
+      },
+      {
+       "t": "Classi: dichiarazione e implementazione",
+       "p": 878
+      },
+      {
+       "t": "Parametri di default",
+       "p": 880
+      },
+      {
+       "t": "Overloading delle funzioni",
+       "p": 881
+      },
+      {
+       "t": "Costruttore e distruttore",
+       "p": 883
+      },
+      {
+       "t": "Costruttori e distruttori di default",
+       "p": 885
+      },
+      {
+       "t": "Allocazione dinamica in C++",
+       "p": 887
+      },
+      {
+       "t": "Puntatore ad una classe: this",
+       "p": 889
+      },
+      {
+       "t": "Riferimenti",
+       "p": 891
+      },
+      {
+       "t": "Riferimenti VS puntatori",
+       "p": 895
+      },
+      {
+       "t": "Compilare un sorgente C++",
+       "p": 897
+      },
+      {
+       "t": "Per approfondire",
+       "p": 898
+      }
+     ]
+    },
+    {
+     "t": "24 · Introduzione al C++ (parte 2)",
+     "p": 899,
+     "c": [
+      {
+       "t": "Costruttore di copia",
+       "p": 900
+      },
+      {
+       "t": "Costruttore di copia: un esempio",
+       "p": 901
+      },
+      {
+       "t": "Overloading degli operatori",
+       "p": 903
+      },
+      {
+       "t": "Operatori unari: un esempio",
+       "p": 904
+      },
+      {
+       "t": "Operatori binari: esempi",
+       "p": 907
+      },
+      {
+       "t": "Dato di ritorno degli operatori",
+       "p": 911
+      },
+      {
+       "t": "Operatore di assegnamento",
+       "p": 912
+      },
+      {
+       "t": "Assegnamento e costruttore di copia",
+       "p": 914
+      },
+      {
+       "t": "Namespace",
+       "p": 915
+      },
+      {
+       "t": "Accedere ad un namespace",
+       "p": 918
+      },
+      {
+       "t": "Libreria standard del C++",
+       "p": 919
+      },
+      {
+       "t": "Template: cenni",
+       "p": 920
+      },
+      {
+       "t": "Libreria standard del C++",
+       "p": 921
+      },
+      {
+       "t": "Esempio: Input/output di base",
+       "p": 922
+      },
+      {
+       "t": "Esempio: string",
+       "p": 923
+      },
+      {
+       "t": "Esempio: vector",
+       "p": 926
+      },
+      {
+       "t": "Deduzione del tipo: auto",
+       "p": 928
+      },
+      {
+       "t": "Smart pointer: l'oggetto shared_ptr",
+       "p": 929
+      },
+      {
+       "t": "Cosa non abbiamo visto",
+       "p": 931
+      }
+     ]
+    },
+    {
+     "t": "25 · Introduzione a Python",
+     "p": 932,
+     "c": [
+      {
+       "t": "Python: panoramica",
+       "p": 933
+      },
+      {
+       "t": "Python è facile e flessibile ma...",
+       "p": 935
+      },
+      {
+       "t": "I programmi traduttori",
+       "p": 936
+      },
+      {
+       "t": "Compilatore e Interprete",
+       "p": 937
+      },
+      {
+       "t": "Pseudocompilazione",
+       "p": 938
+      },
+      {
+       "t": "Hello, world: stampare a schermo",
+       "p": 939
+      },
+      {
+       "t": "Utilizzo interattivo",
+       "p": 940
+      },
+      {
+       "t": "Leggere input da tastiera",
+       "p": 941
+      },
+      {
+       "t": "F-strings (formatted string literals)",
+       "p": 942
+      },
+      {
+       "t": "Tipi di base (scalari)",
+       "p": 943
+      },
+      {
+       "t": "Tipizzazione dinamica",
+       "p": 945
+      },
+      {
+       "t": "Conversione esplicita (casting)",
+       "p": 946
+      },
+      {
+       "t": "Selezione",
+       "p": 948
+      },
+      {
+       "t": "Operatori in Python",
+       "p": 949
+      },
+      {
+       "t": "Cicli",
+       "p": 951
+      },
+      {
+       "t": "Errore di discretizzazione e overflow",
+       "p": 953
+      },
+      {
+       "t": "Sintassi: recap",
+       "p": 954
+      },
+      {
+       "t": "Funzioni",
+       "p": 955
+      },
+      {
+       "t": "Funzione main()",
+       "p": 956
+      },
+      {
+       "t": "Stringhe",
+       "p": 957
+      },
+      {
+       "t": "Liste",
+       "p": 960
+      },
+      {
+       "t": "Liste: alcune operazioni utili",
+       "p": 961
+      },
+      {
+       "t": "Dizionari",
+       "p": 962
+      },
+      {
+       "t": "Insiemi",
+       "p": 965
+      },
+      {
+       "t": "Moduli e librerie",
+       "p": 966
+      },
+      {
+       "t": "Top 20 Python Libraries List",
+       "p": 968
+      },
+      {
+       "t": "Lettura e scrittura di file di testo",
+       "p": 969
+      },
+      {
+       "t": "Argomenti da riga di comando",
+       "p": 970
+      },
+      {
+       "t": "Classi",
+       "p": 971
+      },
+      {
+       "t": "Classi: un semplice esempio",
+       "p": 972
+      },
+      {
+       "t": "Riferimenti",
+       "p": 973
+      }
+     ]
+    },
+    {
+     "t": "26 · Introduzione ai sistemi operativi",
+     "p": 975,
+     "c": [
+      {
+       "t": "Le quattro componenti di un sistema di elaborazione",
+       "p": 976
+      },
+      {
+       "t": "Sistemi Operativi",
+       "p": 977
+      },
+      {
+       "t": "Obiettivi di un sistema operativo",
+       "p": 978
+      },
+      {
+       "t": "Gestire le risorse del sistema",
+       "p": 979
+      },
+      {
+       "t": "Facilitare l’uso del computer",
+       "p": 981
+      },
+      {
+       "t": "Architettura di un sistema operativo",
+       "p": 983
+      },
+      {
+       "t": "Componenti di un SO",
+       "p": 984
+      },
+      {
+       "t": "Servizi forniti da un sistema operativo",
+       "p": 985
+      },
+      {
+       "t": "Processi",
+       "p": 986
+      },
+      {
+       "t": "Gestione dei processi",
+       "p": 987
+      },
+      {
+       "t": "Scheduler",
+       "p": 990
+      },
+      {
+       "t": "Time-sharing tra due processi",
+       "p": 991
+      },
+      {
+       "t": "Ciclo di vita dei processi",
+       "p": 992
+      },
+      {
+       "t": "Politiche di scheduling",
+       "p": 993
+      },
+      {
+       "t": "Sistemi mono-tasking",
+       "p": 994
+      },
+      {
+       "t": "Sistemi multitasking",
+       "p": 995
+      },
+      {
+       "t": "Sistemi time-sharing",
+       "p": 996
+      },
+      {
+       "t": "Timer",
+       "p": 997
+      },
+      {
+       "t": "Deadlock",
+       "p": 998
+      },
+      {
+       "t": "Gestione della memoria principale",
+       "p": 999
+      },
+      {
+       "t": "Paginazione",
+       "p": 1000
+      },
+      {
+       "t": "Memoria virtuale",
+       "p": 1001
+      },
+      {
+       "t": "Memoria secondaria e file system",
+       "p": 1002
+      },
+      {
+       "t": "Gestione delle memoria secondaria",
+       "p": 1003
+      },
+      {
+       "t": "Gestione del file system",
+       "p": 1004
+      },
+      {
+       "t": "Differenze chiave",
+       "p": 1006
+      },
+      {
+       "t": "Gestione dei dispositivi di I/O",
+       "p": 1007
+      },
+      {
+       "t": "Device driver",
+       "p": 1009
+      },
+      {
+       "t": "Interfaccia utente",
+       "p": 1010
+      }
+     ]
+    },
+    {
+     "t": "27 · Programmazione assistita dall'IA",
+     "p": 1012,
+     "c": [
+      {
+       "t": "Che cos’è un LLM?",
+       "p": 1013
+      },
+      {
+       "t": "Evoluzione del numero di parametri",
+       "p": 1014
+      },
+      {
+       "t": "LLM: alla base degli AI Assistant più avanzati",
+       "p": 1015
+      },
+      {
+       "t": "Large Language Model: addestramento",
+       "p": 1016
+      },
+      {
+       "t": "GPT: Generative pre-trained transformer",
+       "p": 1017
+      },
+      {
+       "t": "GPT: addestramento",
+       "p": 1018
+      },
+      {
+       "t": "Dove vengono usati",
+       "p": 1019
+      },
+      {
+       "t": "Principali AI Assistant generici",
+       "p": 1020
+      },
+      {
+       "t": "Generazione di codice con ChatGPT",
+       "p": 1021
+      },
+      {
+       "t": "AI Assistant nella programmazione",
+       "p": 1022
+      },
+      {
+       "t": "ChatGPT vs GitHub Copilot",
+       "p": 1023
+      },
+      {
+       "t": "AI assistant nei corsi universitari",
+       "p": 1024
+      },
+      {
+       "t": "Possibile flusso di lavoro con AI Assistant (AIA)",
+       "p": 1025
+      },
+      {
+       "t": "Decomposizione del problema: esempio",
+       "p": 1026
+      },
+      {
+       "t": "Descrizione del problema: esempio",
+       "p": 1027
+      },
+      {
+       "t": "Prompting su AIA: esempio su ChatGPT",
+       "p": 1028
+      },
+      {
+       "t": "Limiti dei LLM: Allucinazioni",
+       "p": 1030
+      },
+      {
+       "t": "Limiti dei LLM: Model collapse",
+       "p": 1031
+      },
+      {
+       "t": "Vantaggi della programmazione assistita da AIA",
+       "p": 1032
+      },
+      {
+       "t": "Criticità",
+       "p": 1033
+      }
+     ]
+    }
+   ],
+   "pages": 1034
+  },
+  {
+   "f": "crefcard.pdf.enc",
+   "name": "Reference card del linguaggio C (consentita all'esame)",
+   "size": 105745,
+   "esize": 105774,
+   "toc": [],
+   "pages": 2
+  },
+  {
+   "f": "raccolte-esercizi.pdf.enc",
+   "name": "Raccolta esercizi 1 e 2 con soluzioni (verde = giusta)",
+   "size": 544120,
+   "esize": 544149,
+   "toc": [
+    {
+     "t": "Raccolta esercizi 1",
+     "p": 1,
+     "c": []
+    },
+    {
+     "t": "Raccolta esercizi 2",
+     "p": 21,
+     "c": []
+    }
+   ],
+   "pages": 47
+  }
+ ]
+}

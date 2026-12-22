@@ -619,6 +619,14 @@ def main():
         try: cfg = json.load(open(cfgf, encoding='utf-8'))
         except Exception as e: print(f'! {mid}/materia.json non valido: {e}'); continue
         tipo = cfg.get('tipo') or ('pdf' if glob.glob(os.path.join(mdir, '*.pdf')) else 'docx' if glob.glob(os.path.join(mdir, '*', '*.docx')) else 'latex')
+        if tipo == 'pronta':   # dati già pronti (preparati a parte, anche cifrati): si contano soltanto
+            idxf = os.path.join(mdir, 'data', 'index.json')
+            if os.path.isfile(idxf):
+                idx = json.load(open(idxf, encoding='utf-8')); n = sum(len(c['ex']) for c in idx.get('caps', []))
+                if os.path.abspath(OUT) != ROOT: shutil.copytree(os.path.join(mdir, 'data'), os.path.join(OUT, 'materie', mid, 'data'), dirs_exist_ok=True)
+                subjects.append({'id': mid, 'nome': cfg.get('nome', mid), 'breve': cfg.get('breve', ''), 'tipo': tipo, 'n': n, 'colore': cfg.get('colore', '')})
+                print(f'• {mid} (pronta): {n} esercizi')
+            continue
         out = os.path.join(OUT, 'materie', mid, 'data')
         # impronta dei sorgenti: se non sono cambiati (e nemmeno gli strumenti) la materia non si ricostruisce
         hh = hashlib.md5()

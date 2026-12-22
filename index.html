@@ -45,6 +45,72 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .grow{flex:1}
 #sync{font-size:12px;opacity:.8;padding:0 6px;white-space:nowrap}
 /* area principale */
+/* ---- programmazione ---- */
+#code,#cBack{display:none}
+body.codemode #code{display:grid;grid-template-rows:auto minmax(80px,1fr) minmax(110px,var(--conh,42%));min-height:0;background:var(--card);border-left:1px solid var(--line)}
+body.codemode #sheet{display:none}
+body.codemode.codesheet #sheet{display:block}body.codemode.codesheet #code{display:none}
+body.codemode.codesheet #cBack{display:inline-flex;position:absolute;right:14px;top:14px;z-index:20}
+body.codemode #work{grid-template-rows:auto minmax(0,1fr)}
+@media (min-width:980px){
+  body.codemode #work{grid-template-columns:minmax(320px,36%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  body.codemode #stmt{border-bottom:0;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  body.codemode #stmtBody{max-height:none;flex:1;min-height:0}
+  body.codemode #stmt.closed #stmtBody{max-height:none;-webkit-mask:none}
+  body.codemode #stmtTog{display:none}
+  body.codemode.focus #work{grid-template-columns:minmax(0,1fr)}
+}
+body.codemode #stmtBody pre{background:var(--soft);border-radius:8px;padding:8px 10px;overflow:auto;font-size:14px}
+body.codemode #stmtBody code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em}
+.cbar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#cFiles{display:flex;gap:4px;flex-wrap:wrap}
+.cft{height:34px;padding:0 12px;border-radius:9px;font:600 14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.cft svg{width:13px;height:13px}.cft[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.cbtn{height:36px;padding:0 12px;border-radius:10px;font-weight:700;font-size:14px;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cbtn svg{width:17px;height:17px}.cbtn[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.cbtn.pri{background:var(--blue);color:#fff}.cbtn:disabled{opacity:.55}
+.ced{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:0;font:var(--codefs,15px)/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;tab-size:2}
+.edg{overflow:hidden;padding:10px 8px 40px 10px;text-align:right;color:var(--mute);opacity:.7;user-select:none;-webkit-user-select:none;background:var(--soft);min-width:2.6em}
+.edg div{padding-right:2px}.edg .em-e{color:#fff;background:#d93a32;border-radius:4px;opacity:1}.edg .em-w{color:#fff;background:#c98a00;border-radius:4px}
+.eds{position:relative;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.edh,.edt{margin:0;padding:10px 14px 40px;font:inherit;white-space:pre;letter-spacing:0;tab-size:2;border:0;box-sizing:border-box}
+.edh{position:absolute;inset:0 auto auto 0;pointer-events:none;color:var(--ink);min-width:100%}
+.edt{position:relative;display:block;background:transparent;color:transparent;caret-color:var(--ink);resize:none;outline:none;overflow:hidden;-webkit-text-fill-color:transparent}
+.edt::selection{background:color-mix(in srgb,var(--blue) 30%,transparent);-webkit-text-fill-color:transparent}
+.ced.ro .edh{opacity:.85}.ced.ro .edt{cursor:default}
+.edh i{font-style:normal}.k-k{color:#4f6df5;font-weight:600}.k-t{color:#17958c;font-weight:600}.k-s{color:#3c9a46}.k-c{color:var(--mute);font-style:italic!important}.k-n{color:#d17a1f}.k-p{color:#a85ad0}.k-f{color:#c0457f}
+.ccon{border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative}
+.ccon::before{content:'';position:absolute;left:50%;top:3px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+.chead{cursor:ns-resize;touch-action:none}
+.chead{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#cState{font-weight:700;font-size:14px;color:var(--mute)}#cState.ok{color:#178a46}#cState.bad{color:#d0332b}#cState.run{color:var(--blue2)}
+#cOutTabs{display:flex;gap:2px;background:var(--soft);border-radius:9px;padding:2px}
+#cOutTabs button{height:30px;padding:0 10px;border-radius:7px;font-size:13px;font-weight:700;color:var(--mute)}#cOutTabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+#cOut{overflow:auto;padding:8px 10px 14px;font-size:14px;min-height:0}
+.cterm{margin:4px 0;font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:8px 10px}
+.cterm .bad,.bad{color:#d0332b}
+.ccase{border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:0 10px}
+.ccase summary{cursor:pointer;padding:8px 0;font-weight:600;display:flex;gap:8px;align-items:center;list-style:none}
+.ccase summary::-webkit-details-marker{display:none}
+.cmk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;flex:none}
+.ccase.ok .cmk{background:#1f9a54}.ccase.ko .cmk{background:#d93a32}.ccase.ko{border-color:color-mix(in srgb,#d93a32 45%,var(--line))}
+.cdiff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.cdiff b{font-size:12.5px;color:var(--mute)}
+.cdiff pre{margin:3px 0 0;font:13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--soft);border-radius:8px;padding:6px 8px;overflow:auto}
+.cdiff pre div{white-space:pre}.cdiff .dx{background:color-mix(in srgb,#d93a32 18%,transparent);border-radius:3px}.cdiff .nl{color:var(--mute)}
+.cerrs{display:grid;gap:5px;margin:4px 0 8px}
+.cerr{display:grid;grid-template-columns:auto 1fr;gap:10px;text-align:left;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,#d93a32 10%,transparent);color:var(--ink);font-size:13.5px}
+.cerr.w{background:color-mix(in srgb,#c98a00 12%,transparent)}
+.cerr .cloc{font:700 13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#d0332b}.cerr.w .cloc{color:#b07800}
+.cerr em{display:block;font-style:normal;color:var(--mute);margin-top:2px}
+.cwarn{background:color-mix(in srgb,#c98a00 14%,transparent);border-radius:9px;padding:8px 10px;margin:4px 0 8px;font-size:14px}
+.cio{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cio textarea{width:100%;box-sizing:border-box;min-height:90px;font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:4px}
+@media (max-width:700px){.cio,.cdiff{grid-template-columns:1fr}.cbtn span{display:none}}
+.exlist{display:grid;gap:4px;padding:2px 0 8px}
+.exrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:10px;font-size:14.5px;color:var(--ink)}
+.exrow:hover{background:var(--soft)}.exrow[aria-current=true]{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.exrow .exn{font:700 13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute);min-width:2.2em}
+.exrow .exs{width:10px;height:10px;border-radius:50%;background:var(--line)}.exrow .exs.ok{background:#1f9a54}.exrow .exs.rev{background:#e0a100}.exrow .exs.k{background:var(--blue)}
+
 #main{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
 #main.split{grid-template-columns:minmax(0,1fr) min(46vw,600px)}
 @media (orientation:portrait),(max-width:760px){#main.split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 48%}}
@@ -185,6 +251,8 @@ body.barline #bar{border-bottom:1px solid #e5e7eb}
 #settings .stabs button{flex:1;height:36px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--mute);padding:0 4px;white-space:nowrap}
 #settings .stabs button[aria-selected=true]{background:var(--card);color:var(--blue2);box-shadow:0 1px 4px #0002}
 #settings .row.col{display:block}#settings .row.col .seg4{margin-top:10px}
+#settings .systeps{margin:6px 0 10px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--ink)}#settings .systeps li{margin:4px 0}#settings .systeps a{color:var(--blue2);font-weight:700}
+#settings .ask{display:flex;gap:8px;margin:6px 0}#settings .ask input{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 10px;font-size:15px}
 #settings .sbtn{flex:none;height:38px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}#settings .sbtn.pri{background:var(--blue);color:#fff}#settings .sbtn.danger{color:#c8322b;background:color-mix(in srgb,#c8322b 12%,transparent)}
 #settings h4:first-child{margin-top:10px}
 #settings{position:fixed;right:12px;top:calc(max(6px,env(safe-area-inset-top)) + 62px);display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0b1e4033;z-index:75;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;font-size:15px}
@@ -661,6 +729,16 @@ body.sim #bar .navseg,body.sim #bIdx,body.sim #bTh,body.sim #bSol,body.sim #bAi,
           <button class="tb" hidden id="tClr" aria-label="Cancella tutto il foglio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
         </div>
       </div>
+    <div id="code">
+        <div class="cbar"><div id="cFiles" role="tablist"></div><span class="grow"></span>
+          <button class="cbtn" id="cSheetBtn" aria-pressed="false" title="Appunti a penna sul foglio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span>Foglio</span></button>
+          <button class="cbtn" id="cFont" title="Grandezza del testo">Aa</button>
+          <button class="cbtn" id="cReset" title="Torna al modello iniziale">Ripristina</button>
+          <button class="cbtn pri" id="cRun">▶ Esegui i test</button></div>
+        <div id="cEd" class="ced"></div>
+        <div class="ccon"><div class="chead"><span id="cState"></span><span class="grow"></span><div id="cOutTabs"><button data-t="res">Test</button><button data-t="io">Input e output</button><button data-t="out">Output</button></div></div><div id="cOut"></div></div>
+      </div>
+      <button id="cBack" class="cbtn pri">&lt;/&gt; Torna al codice</button>
     </section>
     <aside id="panel">
       <div id="ptabs" role="tablist">
@@ -761,10 +839,33 @@ const PK = () => LEG() ? 'prog' : 'prog:' + MAT;
 const RPK = () => LEG() ? 'progress' : 'progress~' + MAT;
 const CK = () => LEG() ? 'cur' : 'cur:' + MAT;
 const capOf = id => id.split('.')[0];
+const DKEY = {};   // materie con i testi cifrati: chiave dalla password del corso
+async function dataKey(mat, enc, pw) {
+  if (!pw && DKEY[mat]) return DKEY[mat];
+  pw = pw || ls.get('pdfPw', ''); if (!pw) throw new Error('pw');
+  const u8 = b64 => Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: u8(enc.salt), iterations: enc.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  try { await crypto.subtle.decrypt({name: 'AES-GCM', iv: u8(enc.check.iv)}, key, u8(enc.check.ct)); } catch (e) { throw new Error('pw'); }
+  ls.set('pdfPw', pw); return DKEY[mat] = key;
+}
 async function loadCap(c) {
   if (CAPS[c]) return CAPS[c];
+  if (INDEX && INDEX.enc) {
+    const mat = MAT, key = await dataKey(mat, INDEX.enc);
+    const r = await fetch('materie/' + mat + '/data/' + c + '.bin?v=' + (INDEX.v || '')); if (!r.ok) throw new Error('capitolo ' + c);
+    const buf = new Uint8Array(await r.arrayBuffer());
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: buf.slice(0, 12)}, key, buf.slice(12));
+    const d = JSON.parse(new TextDecoder().decode(plain)); if (mat === MAT) CAPS[c] = d; return d;
+  }
   const r = await fetch('materie/' + MAT + '/data/' + c + '.json'); if (!r.ok) throw new Error('capitolo ' + c);
   return CAPS[c] = await r.json();
+}
+function pwForm(box, again) {
+  box.innerHTML = `<div class="pwbox"><p><b>I testi di questa materia sono protetti</b> con la password del corso (la stessa dei PDF).</p>
+    <form class="ask" id="dataPwF"><input id="dataPw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password del corso"><button class="bigbtn" style="width:auto;margin:0;padding:0 16px">Sblocca</button></form><p class="note" id="dataPwN"></p></div>`;
+  $('#dataPwF').onsubmit = async ev => { ev.preventDefault(); const pw = normPw($('#dataPw').value); if (!pw) return; $('#dataPwN').textContent = 'Controllo…';
+    try { await dataKey(MAT, INDEX.enc, pw); $('#dataPwN').textContent = ''; again(); } catch (e) { $('#dataPwN').textContent = 'Password sbagliata.'; } };
 }
 
 // ---------- stato ----------
@@ -2206,7 +2307,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '21/12 00:17';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '22/12 15:25';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -2244,7 +2345,7 @@ function settingsUI() {
   const papers = [['grid', 'Quadretti'], ['lines', 'Righe'], ['blank', 'Vuoto']].map(([v, l]) => `<button class="tile" data-k="paper" data-v="${v}" aria-pressed="${paper === v}"><span class="pv" style="${pat[v]}"></span>${l}</button>`).join('');
   const corners = ['tl', 'tr', 'bl', 'br'].map(v => `<button data-k="zoomPos" data-v="${v}" aria-pressed="${zoomPos === v}" aria-label="Angolo ${{tl: 'in alto a sinistra', tr: 'in alto a destra', bl: 'in basso a sinistra', br: 'in basso a destra'}[v]}"><i></i></button>`).join('');
   const appMode = setMode === 'app';
-  const TABS = appMode ? [['look', 'Aspetto'], ['app', 'Assistenza']] : [['sheet', 'Foglio'], ['write', 'Scrittura'], ['touch', 'Dita e zoom']];
+  const TABS = appMode ? [['look', 'Aspetto'], ['sync', 'Sincronizzazione'], ['app', 'Assistenza']] : [['sheet', 'Foglio'], ['write', 'Scrittura'], ['touch', 'Dita e zoom']];
   const tk = appMode ? 'setTabApp' : 'setTab';
   let tab = ls.get(tk, TABS[0][0]); if (!TABS.some(t => t[0] === tab)) tab = TABS[0][0];
   const row = (title, hint, ctl) => `<div class="row"><div class="tx"><b>${title}</b>${hint ? `<p class="hint">${hint}</p>` : ''}</div>${ctl}</div>`;
@@ -2272,6 +2373,7 @@ function settingsUI() {
     look: `<h4>Tema dell'app</h4><div class="tiles">${Object.entries(UI_THEMES).map(([k, T]) => `<button class="tile" data-k="uiTheme" data-v="${k}" aria-pressed="${uiTheme === k}"><span class="pv" style="background:${(THEMES[T.sheet] || THEMES.white).bg}"><b style="position:absolute;left:0;right:0;top:0;height:13px;background:${T.bar};${T.barLine ? 'border-bottom:1px solid #e5e7eb' : ''}"></b><b style="position:absolute;left:18%;right:18%;bottom:5px;height:11px;border-radius:5px;background:${T.tb || '#fff'};border:1px solid ${T.tbd || '#d9dfe9'}"></b></span>${T.n}</button>`).join('')}</div>
       <p class="hint">Classico segue la modalità chiara o scura dell'iPad.</p>
       <h4>Stile delle icone</h4><div class="tiles">${Object.entries(ICON_STYLES).map(([k, S]) => `<button class="tile ics" data-k="iconStyle" data-v="${k}" aria-pressed="${iconStyle === k}"><span class="pv" style="background:${tbBg()}"><svg viewBox="0 0 24 24">${lineSvg(brush, color, -40, k)}</svg><svg viewBox="0 0 24 24">${lineSvg('hl', hlColor, -40, k)}</svg><svg viewBox="0 0 24 24">${eraserSvg(erMode, erHl, k)}</svg></span>${S.n}</button>`).join('')}</div>`,
+    sync: `<h4>PC e iPad insieme</h4><div id="syncBox">${syPanelHtml()}</div>`,
     app: `
       <h4>Assistenza</h4><details><summary class="hint" style="cursor:pointer">Diagnostica del pennino (da mandare a Claude se qualcosa non va)</summary>
         <pre id="diagTxt" style="font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0;user-select:text;-webkit-user-select:text">${esc(diagText())}</pre>
@@ -2363,12 +2465,12 @@ async function loadProg() {
   const l = (await idb.get(PK())) || ls.get(PK(), null);
   if (l && l.s) prog = l;
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); if (CODE.id) codeSave(); } });
 
 // ---------- navigazione esercizi ----------
 async function openEx(id, opts = {}) {
   if (!FLAT.includes(id)) return;
-  if (cur && cur !== id) await save();
+  if (cur && cur !== id) { await save(); if (CODE.id) await codeSave(); }
   if (pdfSheet) pdfTeardown();
   cur = id; ls.set(CK(), id);
   try { history.replaceState(null, '', '#m-' + MAT + '--' + id.replace('.', '-')); } catch (e) {}
@@ -2384,11 +2486,12 @@ async function openEx(id, opts = {}) {
   try {
     const d = await loadCap(c); if (cur !== id) return;
     $('#stmtBody').innerHTML = d.ex[id].t; $('#stmtBody').scrollTop = 0;
+    if (d.ex[id].code) codeOpen(id, d.ex[id]); else codeClose();
     const nImg = $('#stmtBody').querySelectorAll('img').length; $('#ptFig').hidden = !nImg; figIdx = 0;
     if (nImg) { const h = document.createElement('p'); h.className = 'fighint'; h.textContent = 'Tocca il grafico per vederlo grande a fianco del foglio'; $('#stmtBody').querySelector('img').after(h); }
     setupMC(id, d.ex[id]);
     if (panel === 'fig') { if (nImg) renderPanel(); else openPanel(null); }
-  } catch (e) { $('#stmtBody').innerHTML = '<p class="note">Non riesco a caricare il testo. Controlla la connessione e riapri l\'esercizio.</p>'; }
+  } catch (e) { if (e.message === 'pw') { codeClose(); pwForm($('#stmtBody'), () => openEx(id)); } else $('#stmtBody').innerHTML = '<p class="note">Non riesco a caricare il testo. Controlla la connessione e riapri l\'esercizio.</p>'; }
   if (panel === 'th' && thCap !== c) { thCap = c; thAnc = null; }
   if (panel) renderPanel();
   renderIndex();
@@ -2569,6 +2672,8 @@ function richText(el, text) {
   // testo di Claude: mai markup; formule $..$ / $$..$$ con KaTeX, **grassetto**, righe
   el.textContent = '';
   const K = window.katex;
+  const segs = String(text).split(/```[a-zA-Z+]*\n?([\s\S]*?)(?:```|$)/);
+  if (segs.length > 1) { segs.forEach((sg, k) => { if (k % 2) { const pre = document.createElement('pre'); pre.className = 'cterm'; pre.innerHTML = ccHl(sg.replace(/\n$/, '')); el.appendChild(pre); } else if (sg.trim()) { const d = document.createElement('div'); richText(d, sg); while (d.firstChild) el.appendChild(d.firstChild); } }); return; }
   for (const para of String(text).split(/\n{2,}/)) {
     const p = document.createElement('p');
     const parts = para.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g);
@@ -2581,9 +2686,10 @@ function richText(el, text) {
         try { K.render((m || mi)[1], sp, {displayMode: !!m, throwOnError: false, macros: {'\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}', '\\eps': '\\varepsilon', '\\ds': '\\displaystyle'}}); } catch (e) { sp.textContent = part; }
         p.appendChild(sp); continue;
       }
-      const bits = part.split(/(\*\*[^*]+\*\*)/g);
+      const bits = part.split(/(\*\*[^*]+\*\*|`[^`\n]+`)/g);
       for (const b of bits) {
         if (!b) continue;
+        if (/^`[^`]+`$/.test(b)) { const c = document.createElement('code'); c.textContent = b.slice(1, -1); p.appendChild(c); continue; }
         const lines = (b.startsWith('**') && b.endsWith('**') ? b.slice(2, -2) : b).split('\n');
         lines.forEach((ln, i) => {
           if (i) p.appendChild(document.createElement('br'));
@@ -2621,14 +2727,16 @@ function renderAi() {
   }
   const msgs = aiChat();
   pbody.innerHTML = `<h2 style="margin:0 0 4px;font-size:20px">Claude · esercizio ${esc(id)}</h2>
-    <p class="note">Mando a Claude una foto del tuo foglio, il testo e la soluzione ufficiale. Ti dice dove hai sbagliato senza svelarti tutto.</p>
+    <p class="note">${CODE.id === id && document.body.classList.contains('codemode') ? 'Mando a Claude il testo, il tuo codice, l\'esito dei test e la soluzione ufficiale. Ti dà indizi e frammenti di sintassi, non la soluzione.' : 'Mando a Claude una foto del tuo foglio, il testo e la soluzione ufficiale. Ti dice dove hai sbagliato senza svelarti tutto.'}</p>
     <div class="row2"><button class="bigbtn" id="aiCheck">Controlla i passaggi</button><button class="bigbtn sec" id="aiHint">Dammi un indizio</button></div>
     <div id="aiLog"></div>
     <form class="ask" id="aiForm"><input id="aiIn" placeholder="Fai una domanda su questo esercizio" autocomplete="off"><button class="bigbtn" style="width:auto;margin:0;padding:0 16px">Invia</button></form>`;
   const log = $('#aiLog');
   for (const m of msgs) log.appendChild(msgEl(m));
-  $('#aiCheck').disabled = !strokes.length;
-  if (!strokes.length) $('#aiCheck').title = 'Scrivi prima qualcosa sul foglio';
+  const codeEx = CODE.id === id && document.body.classList.contains('codemode');
+  if (codeEx) $('#aiCheck').textContent = 'Controlla il codice';
+  $('#aiCheck').disabled = !strokes.length && !codeEx;
+  if (!strokes.length && !codeEx) $('#aiCheck').title = 'Scrivi prima qualcosa sul foglio';
   $('#aiCheck').onclick = () => askAi('check');
   $('#aiHint').onclick = () => askAi('hint');
   $('#aiForm').onsubmit = e => { e.preventDefault(); const v = $('#aiIn').value.trim(); if (v) { $('#aiIn').value = ''; askAi('q', v); } };
@@ -2645,7 +2753,8 @@ async function askAi(kind, q) {
   await save();
   const id = cur, d = await loadCap(capOf(id)), e = d.ex[id];
   await loadKatex();
-  const blob = (kind !== 'hint' || strokes.length) && imgOk ? await sheetImage() : null;
+  const isCode = !!(e.code && CODE.id === id), onSheet = !isCode || document.body.classList.contains('codesheet');
+  const blob = onSheet && (kind !== 'hint' || strokes.length) && imgOk ? await sheetImage() : null;
   const msgs = aiChat();
   const show = kind === 'check' ? 'Controlla i miei passaggi.' : kind === 'hint' ? 'Dammi un indizio.' : q;
   const um = {role: 'user', show, img: blob ? URL.createObjectURL(blob) : null};
@@ -2659,10 +2768,14 @@ ${e.raw}
 SOLUZIONE UFFICIALE (LaTeX, solo per te: non copiarla, non svelarla tutta):
 ${e.solraw || '(non disponibile)'}
 
-${blob ? 'In allegato c\'è la foto del foglio su cui Leonardo ha scritto a mano con il pennino.' : 'Leonardo non ha allegato il foglio.'}
+${isCode ? codeCtx() + '\n\nMetodo di tutoraggio che Leonardo ha scelto per la programmazione in C: spiega il ragionamento e dai al massimo frammenti di sintassi (poche righe), MAI la funzione completa o la soluzione intera, anche se la chiede, salvo che scriva esplicitamente «dammi la soluzione completa». Per il codice usa blocchi ```c ... ```.' : blob ? 'In allegato c\'è la foto del foglio su cui Leonardo ha scritto a mano con il pennino.' : 'Leonardo non ha allegato il foglio.'}
 
 Regole: rispondi in italiano, breve e concreto. Scrivi le formule tra $...$ (in linea) o $$...$$ (a parte). Niente titoli markdown; usa **grassetto** solo per i punti chiave.`;
-  const task = kind === 'check'
+  const task = isCode && kind === 'check'
+    ? 'Controlla il codice di Leonardo rispetto al testo e all\'esito dei test. 1) In una riga di\' cosa fa ora il codice. 2) Indica il PRIMO errore (o il primo caso che sbaglia) e spiega perche\', citando la riga. 3) Suggerisci come correggerlo con al massimo un frammento di poche righe, senza riscrivere la funzione. Chiudi con una riga «Esito: giusto», «Esito: quasi» oppure «Esito: da rivedere».'
+    : isCode && kind === 'hint'
+    ? 'Dai a Leonardo UN indizio per andare avanti con il codice (il prossimo passo, il caso limite da gestire o il costrutto da usare), senza scrivere la soluzione. Guarda il suo codice per capire dove si e\' fermato.'
+    : kind === 'check'
     ? `Controlla il lavoro sul foglio. 1) In una riga riassumi cosa ha fatto (se una parte è illeggibile, dillo). 2) Controlla i passaggi in ordine: indica il PRIMO errore, la regola violata e perché è sbagliato. 3) Se è tutto giusto, confermalo e segnala le giustificazioni che all'esame mancherebbero. 4) Se ha sbagliato, NON dare lo svolgimento corretto completo: dai un suggerimento per correggersi da solo. Chiudi con una riga "Esito: giusto", "Esito: quasi (piccolo errore)" o "Esito: da rivedere".`
     : kind === 'hint'
     ? `Dai a Leonardo UN indizio per andare avanti (il prossimo passo o la regola da usare), senza risolvere l'esercizio. ${blob ? 'Guarda il foglio per capire dove si è fermato.' : ''}`
@@ -2692,6 +2805,7 @@ Regole: rispondi in italiano, breve e concreto. Scrivi le formule tra $...$ (in 
 const STANDALONE = !(window.claude && window.claude.use);
 async function promptFor(kind) {
   const id = cur, d = await loadCap(capOf(id)), e = d.ex[id];
+  if (e.code && CODE.id === id) return `Sono Leonardo, studio ${MATNAME} (Ingegneria Meccatronica, UniPD Vicenza). Sto facendo l'esercizio di programmazione C ${id}.\n\nTesto:\n${e.raw}${codeCtx()}\n\nSoluzione ufficiale (solo per te, non mostrarmela):\n${e.solraw || '(non disponibile)'}\n\n` + (kind === 'check' ? 'Controlla il mio codice: dimmi il PRIMO errore o il primo caso sbagliato e perché, con al massimo un frammento di poche righe. Non scrivermi la funzione completa.' : 'Dammi UN indizio per andare avanti, senza scrivere la soluzione.');
   return `Sono Leonardo, studio ${MATNAME} (Ingegneria Meccatronica, UniPD Vicenza). Nella foto c'è il mio foglio scritto a mano per l'esercizio ${id}.\n\nTesto (LaTeX):\n${e.raw}\n\nSoluzione ufficiale (LaTeX, solo per te: non svelarla tutta):\n${e.solraw || '(non disponibile)'}\n\n` +
     (kind === 'check' ? 'Controlla i miei passaggi: dimmi qual è il PRIMO errore e quale regola ho violato. Se è tutto giusto, dimmi quali giustificazioni mancherebbero all\'esame. Se ho sbagliato non darmi la soluzione completa, solo un suggerimento.'
                       : 'Dammi UN indizio per andare avanti, senza risolvere l\'esercizio.');
@@ -2763,6 +2877,10 @@ function renderIndex() {
     const vis = c.ex.filter(show); if (!vis.length && filt !== 'all') continue;
     const open = openCaps.has(c.id) || filt !== 'all';
     let body = thOnly.length ? `<button class="thlink" data-th="${c.id}">Indice delle dispense</button>` : `<button class="thlink" data-th="${c.id}">Teoria del capitolo ${c.id}</button>`;
+    if (INDEX.tt && vis.some(e => INDEX.tt[e[0]])) {   // esercizi con un titolo (programmazione): elenco
+      if (!c.th) body = '';
+      body += '<div class="exlist">' + vis.map(e => { const st = prog.s[e[0]] || (prog.k[e[0]] ? 'k' : ''); return `<button class="exrow" data-ex="${e[0]}" aria-current="${e[0] === cur}"><span class="exn">${e[0].split('.')[1]}</span><span>${esc(INDEX.tt[e[0]] || '')}</span><i class="exs ${st}"></i></button>`; }).join('') + '</div>';
+    } else
     for (const lv of [0, 1, 2, 3, 4]) {
       const row = vis.filter(e => e[1] === lv); if (!row.length) continue;
       body += `<div class="lvrow">${lvHtml(lv)}${row.map(e => `<button class="${chipCls(e[0])}" data-ex="${e[0]}" aria-label="Esercizio ${e[0]}">${e[0].split('.')[1]}</button>`).join('')}</div>`;
@@ -3445,6 +3563,7 @@ async function openPdfSheet(id, page, opt = {}) {
   if (cur) await save();
   if (!pdfSheet) pdfPrevCur = cur;
   else pdfFree();
+  codeClose();
   pdfSheet = {id, name: rec.name, doc, pages, total: y, cache: new Map(), queue: [], busy: false, toc: null, links: null, tab: 'toc', mat: rec.mat};
   pdfFromStudy = !!opt.fromStudy;
   document.body.classList.toggle('pdffromstudy', pdfFromStudy);
@@ -3798,6 +3917,7 @@ function hMenuOpen() {
     <button data-h="mn" role="menuitem">${ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>')}Richiami di teoria</button>
     <button data-h="intro" role="menuitem">${ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>')}Come usare il corso</button>
     <hr>
+    <button data-h="sync" role="menuitem">${ic('<path d="M4 12a8 8 0 0 1 14-5.3L20 8"/><path d="M20 3v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 16"/><path d="M4 21v-5h5"/>')}Sincronizzazione PC e iPad<small>${SYNC.tok ? (SYNC.err ? '!' : 'attiva') : 'spenta'}</small></button>
     <button data-h="upd" role="menuitem">${ic('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>')}Aggiorna l'app<small>${APP_BUILD}</small></button>
     <button data-h="bkS" role="menuitem">${ic('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>')}Salva una copia dei dati</button>
     <button data-h="bkL" role="menuitem">${ic('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 21h14"/>')}Ripristina da una copia</button>`;
@@ -3805,7 +3925,7 @@ function hMenuOpen() {
 }
 $('#hMenuBtn').addEventListener('click', e => { e.stopPropagation(); $('#hMenu').hidden ? hMenuOpen() : hMenuClose(); });
 $('#hMenu').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const k = b.dataset.h; hMenuClose();
-  if (k === 'upd') forceUpdate(); else if (k === 'bkS') exportBackup(); else if (k === 'bkL') $('#impFile').click();
+  if (k === 'upd') forceUpdate(); else if (k === 'sync') openSettings('sync', 'app'); else if (k === 'bkS') exportBackup(); else if (k === 'bkL') $('#impFile').click();
   else if (k === 'mn') goStudy('mn'); else if (k === 'intro') goEx().then(() => $('#dIntro').click()); });
 document.addEventListener('pointerdown', e => { if (!$('#hMenu').hidden && !e.target.closest('#hMenu,#hMenuBtn')) hMenuClose(); }, true);
 $('#home').addEventListener('click', async e => {
@@ -4575,6 +4695,471 @@ document.addEventListener('click', e => {
 }, true);
 function todayFocusLabel() { const t = (planToday() || []).find(x => !taskInfo(x).done && x.k !== 'cards'); return t ? taskInfo(t).l : ''; }
 
+
+// ---------- Programmazione in C: editor, compilazione (Compiler Explorer, gcc 13) e test ----------
+const CC_API = 'https://godbolt.org/api/compiler/cg132/compile';
+const CC_PRELUDE = '#include <unistd.h>\n#include <stdio.h>\n__attribute__((constructor)) static void q__init(void) { setvbuf(stdout, NULL, _IONBF, 0); alarm(4); }\n';
+const CC_INC = /^[ \t]*#[ \t]*(include[ \t]*"[^"]*"|pragma[ \t]+once)[^\n]*$/gm;
+function ccCompose(files) {   // stesso sorgente unico usato per calcolare i risultati attesi
+  let out = CC_PRELUDE;
+  for (const [name, text] of files) { out += `#line 1 "${name}"\n` + String(text).replace(/\r\n/g, '\n').replace(CC_INC, ''); if (!out.endsWith('\n')) out += '\n'; }
+  return out;
+}
+async function ccRun(src, stdin) {
+  if (!navigator.onLine) throw new Error('offline');
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const r = await fetch(CC_API, {method: 'POST', signal: ctl.signal, headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({source: src, lang: 'c', allowStoreCodeDebug: false, options: {userArguments: '-std=gnu99 -Wall -lm',
+        executeParameters: {args: [], stdin: stdin || ''}, compilerOptions: {executorRequest: true}, filters: {execute: true}, tools: [], libraries: []}})});
+    if (!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const ANSI = /\x1b\[[0-9;]*[mK]/g;
+const CC_HINTS = [
+  [/undeclared/, 'Variabile o funzione mai dichiarata: controlla il nome (maiuscole comprese) o dichiarala prima di usarla.'],
+  [/expected ';'/, 'Manca un punto e virgola, di solito alla fine della riga indicata o di quella prima.'],
+  [/expected '\)'|expected '\('/, 'Parentesi tonde non bilanciate.'],
+  [/expected '}'|expected declaration or statement at end of input/, 'Manca una graffa di chiusura }.'],
+  [/implicit declaration of function/, 'Funzione usata senza dichiararla: manca un #include (es. <string.h>, <ctype.h>, <stdlib.h>) o il prototipo.'],
+  [/incompatible pointer|makes pointer from integer|makes integer from pointer/, 'Tipi non compatibili tra puntatore e valore: forse manca * o & oppure c\'è di troppo.'],
+  [/control reaches end of non-void function/, 'La funzione può finire senza return: aggiungi il return anche per i casi rimasti.'],
+  [/unused variable/, 'Variabile dichiarata ma mai usata (non è un errore).'],
+  [/may be used uninitialized|is used uninitialized/, 'Variabile usata prima di averle dato un valore.'],
+  [/redefinition of|conflicting types/, 'Stesso nome definito due volte o con tipi diversi dal prototipo dell\'header.'],
+  [/too few arguments|too many arguments/, 'Numero di argomenti diverso da quello del prototipo.'],
+  [/has no member named/, 'Il campo non esiste nella struct: controlla i nomi nell\'header.'],
+  [/format '%[a-z]*' expects/, 'Il segnaposto di printf/scanf non corrisponde al tipo della variabile.'],
+  [/suggest parentheses around assignment/, 'Hai scritto = dentro una condizione: per confrontare serve ==.'],
+];
+const CC_KW = new Set('auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while NULL true false'.split(' '));
+const CC_TY = new Set('void char short int long float double signed unsigned bool size_t FILE _Bool'.split(' '));
+function ccHl(src) {   // evidenziazione leggera del C
+  let h = '', i = 0; const n = src.length;
+  const span = (c, t) => `<i class="k-${c}">${esc(t)}</i>`;
+  while (i < n) {
+    const c = src[i], rest = src.slice(i);
+    let m;
+    if (c === '/' && src[i + 1] === '/') { const e = src.indexOf('\n', i); const j = e < 0 ? n : e; h += span('c', src.slice(i, j)); i = j; continue; }
+    if (c === '/' && src[i + 1] === '*') { const e = src.indexOf('*/', i + 2); const j = e < 0 ? n : e + 2; h += span('c', src.slice(i, j)); i = j; continue; }
+    if (c === '"' || c === "'") { let j = i + 1; while (j < n && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1; j = Math.min(n, j + 1); h += span('s', src.slice(i, j)); i = j; continue; }
+    if (c === '#' && /^[ \t]*$/.test(src.slice(src.lastIndexOf('\n', i - 1) + 1, i))) { const e = src.indexOf('\n', i); const j = e < 0 ? n : e; h += span('p', src.slice(i, j)); i = j; continue; }
+    if ((m = /^(0x[0-9a-fA-F]+|\d+\.?\d*([eE][-+]?\d+)?[fFuUlL]*)/.exec(rest)) && !/[A-Za-z_0-9]/.test(src[i - 1] || '')) { h += span('n', m[0]); i += m[0].length; continue; }
+    if ((m = /^[A-Za-z_]\w*/.exec(rest))) {
+      const w = m[0]; i += w.length;
+      if (CC_KW.has(w)) h += span('k', w); else if (CC_TY.has(w)) h += span('t', w); else if (/^\s*\(/.test(src.slice(i))) h += span('f', w); else h += esc(w);
+      continue;
+    }
+    h += esc(c); i++;
+  }
+  return h + '\n';
+}
+function ccEditor(box, onChange) {   // textarea con evidenziazione e numeri di riga
+  box.innerHTML = `<div class="edg"></div><div class="eds"><pre class="edh" aria-hidden="true"></pre><textarea class="edt" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>`;
+  const ta = box.querySelector('.edt'), pre = box.querySelector('.edh'), gut = box.querySelector('.edg'), sc = box.querySelector('.eds');
+  let marks = {}, ro = false;
+  const paint = () => {
+    pre.innerHTML = ccHl(ta.value);
+    const lines = ta.value.split('\n').length;
+    let g = ''; for (let k = 1; k <= lines; k++) g += `<div class="${marks[k] ? 'em-' + marks[k] : ''}">${k}</div>`;
+    gut.innerHTML = g;
+    ta.style.height = '0px'; ta.style.width = '0px';
+    ta.style.height = Math.max(sc.clientHeight, ta.scrollHeight) + 'px'; ta.style.width = Math.max(sc.clientWidth, ta.scrollWidth) + 'px';
+  };
+  sc.addEventListener('scroll', () => { gut.scrollTop = sc.scrollTop; });
+  new ResizeObserver(() => paint()).observe(sc);
+  const edit = (s, e, text, selS, selE) => {   // modifica annullabile
+    ta.setSelectionRange(s, e);
+    if (!document.execCommand('insertText', false, text)) ta.setRangeText(text, s, e, 'end');
+    if (selS != null) ta.setSelectionRange(selS, selE == null ? selS : selE);
+  };
+  const lineStart = p => ta.value.lastIndexOf('\n', p - 1) + 1;
+  ta.addEventListener('input', () => { paint(); onChange && onChange(ta.value); });
+  ta.addEventListener('keydown', e => {
+    if (ro) return;
+    const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      if (s === en && !e.shiftKey) { edit(s, en, '  '); return; }
+      const a = lineStart(s), b = en; const blk = v.slice(a, b);
+      const out = e.shiftKey ? blk.replace(/^ {1,2}/gm, '') : blk.replace(/^/gm, '  ');
+      edit(a, b, out, a, a + out.length); return;
+    }
+    if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      const a = lineStart(s), ind = /^[ \t]*/.exec(v.slice(a, s))[0];
+      const before = v.slice(a, s).trimEnd(), after = v[en] || '';
+      if (/[{(\[]$/.test(before) && '})]'.includes(after) && after) edit(s, en, '\n' + ind + '  \n' + ind, s + ind.length + 3);
+      else edit(s, en, '\n' + ind + (/[{]$/.test(before) ? '  ' : ''));
+      return;
+    }
+    if (e.key === '}' && s === en) { const a = lineStart(s); if (/^[ \t]+$/.test(v.slice(a, s))) { e.preventDefault(); const ind = v.slice(a, s).replace(/ {1,2}$/, ''); edit(a, s, ind + '}'); return; } }
+    const pairs = {'(': ')', '[': ']', '{': '}', '"': '"', "'": "'"};
+    if (pairs[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const nx = v[en] || '';
+      if ((e.key === '"' || e.key === "'") && nx === e.key && s === en) { e.preventDefault(); ta.setSelectionRange(s + 1, s + 1); return; }
+      if (s !== en) { e.preventDefault(); edit(s, en, e.key + v.slice(s, en) + pairs[e.key], s + 1, en + 1); return; }
+      if (!nx || /[\s)\]};,]/.test(nx)) { if ((e.key === '"' || e.key === "'") && /\w/.test(v[s - 1] || '')) return; e.preventDefault(); edit(s, en, e.key + pairs[e.key], s + 1); return; }
+    }
+    if (')]}'.includes(e.key) && s === en && v[s] === e.key) { e.preventDefault(); ta.setSelectionRange(s + 1, s + 1); return; }
+    if (e.key === 'Backspace' && s === en && s > 0) { const p = v[s - 1], q = v[s]; if (pairs[p] && pairs[p] === q) { e.preventDefault(); edit(s - 1, s + 1, ''); return; } }
+    if (e.key === '/' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault(); const a = lineStart(s); let b = v.indexOf('\n', en); if (b < 0) b = v.length;
+      const blk = v.slice(a, b), all = blk.split('\n').every(l => /^\s*\/\//.test(l) || !l.trim());
+      const out = all ? blk.replace(/^(\s*)\/\/ ?/gm, '$1') : blk.replace(/^(\s*)(?=\S)/gm, '$1// ');
+      edit(a, b, out, a, a + out.length);
+    }
+  });
+  return {
+    set(text, readOnly) { ro = !!readOnly; ta.readOnly = ro; box.classList.toggle('ro', ro); ta.value = text; marks = {}; paint(); sc.scrollTop = 0; sc.scrollLeft = 0; },
+    get: () => ta.value,
+    mark(m) { marks = m || {}; paint(); },
+    go(line, col) { const ls = ta.value.split('\n'); let p = 0; for (let k = 0; k < Math.min(line - 1, ls.length); k++) p += ls[k].length + 1; p += Math.max(0, (col || 1) - 1);
+      ta.focus(); ta.setSelectionRange(p, p); const lh = parseFloat(getComputedStyle(ta).lineHeight) || 20; sc.scrollTop = Math.max(0, (line - 4) * lh); },
+    focus: () => ta.focus(), ta,
+  };
+}
+
+const CODE = {id: null, e: null, files: {}, act: null, res: null, busy: false, ed: null, saveT: 0, out: '', tab: 'res'};
+const codeKey = id => 'code:' + MAT + '/' + id;
+function codeFilesOf(e) { return e.code.files.map(f => f[0]); }
+async function codeOpen(id, e) {
+  CODE.id = id; CODE.e = e; CODE.res = null; CODE.out = ''; CODE.tab = e.code.mode === 'main' ? 'io' : 'res';
+  const saved = await idb.get(codeKey(id)); if (CODE.id !== id) return;
+  CODE.files = {}; for (const [n, t] of e.code.files) CODE.files[n] = t;
+  if (e.code.seed && !saved) CODE.files[e.code.edit] = e.code.seed;
+  if (saved && saved.f) for (const n in saved.f) if (n in CODE.files) CODE.files[n] = saved.f[n];
+  CODE.stdin = saved && saved.in != null ? saved.in : (e.code.stdin || '');
+  CODE.act = e.code.edit;
+  document.body.classList.add('codemode'); document.body.classList.toggle('codesheet', !!ls.get('codeSheet:' + id, false));
+  if (!CODE.ed) CODE.ed = ccEditor($('#cEd'), v => { CODE.files[CODE.act] = v; codeDirty(); });
+  codeTabs(); codeShow(); codeOut();
+  requestAnimationFrame(resize);
+}
+function codeClose() { if (!document.body.classList.contains('codemode')) return; codeSave(); document.body.classList.remove('codemode', 'codesheet'); CODE.id = null; requestAnimationFrame(resize); }
+function codeDirty() { clearTimeout(CODE.saveT); setSync('Salvataggio…'); CODE.saveT = setTimeout(codeSave, 700); }
+async function codeSave() {
+  clearTimeout(CODE.saveT); CODE.saveT = 0; const id = CODE.id; if (!id || !CODE.e) return;
+  const f = {}; for (const [n, t, ro] of CODE.e.code.files) if (!ro) f[n] = CODE.files[n];
+  const changed = Object.keys(f).some(n => f[n] !== (CODE.e.code.files.find(x => x[0] === n) || [])[1]);
+  await idb.set(codeKey(id), {f, in: CODE.stdin, u: Date.now()});
+  if (changed && !prog.k[id]) { prog.k[id] = 1; saveProg(); renderIndex(); }
+  syncLabel();
+}
+function codeTabs() {
+  const e = CODE.e; if (!e) return;
+  $('#cFiles').innerHTML = e.code.files.map(([n, , ro]) => `<button class="cft" data-f="${esc(n)}" aria-pressed="${n === CODE.act}">${ro ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' : ''}${esc(n)}</button>`).join('');
+  const isMain = e.code.mode === 'main';
+  $('#cRun').innerHTML = isMain ? '▶ Esegui' : '▶ Esegui i test';
+  $('#cRun').title = (isMain ? 'Compila ed esegui' : 'Compila ed esegui i test') + ' (Ctrl+Invio)';
+  document.querySelectorAll('#cOutTabs [data-t]').forEach(b => { b.hidden = isMain ? b.dataset.t !== 'io' : b.dataset.t === 'io'; b.setAttribute('aria-pressed', b.dataset.t === CODE.tab); });
+  $('#cOutTabs').hidden = isMain;
+  $('#cSheetBtn').setAttribute('aria-pressed', document.body.classList.contains('codesheet'));
+}
+function codeShow() {
+  const e = CODE.e; const f = e.code.files.find(x => x[0] === CODE.act); const ro = !!(f && f[2]);
+  CODE.ed.set(CODE.files[CODE.act] || '', ro);
+  codeMarks();
+}
+function codeMarks() {
+  const m = {}; if (CODE.res && CODE.res.errs) for (const x of CODE.res.errs) if (x.file === CODE.act && x.line) m[x.line] = m[x.line] === 'e' ? 'e' : (x.sev === 'e' ? 'e' : 'w');
+  CODE.ed.mark(m);
+}
+function ccBlocks(txt) {   // casi di test separati da righe "@@ "
+  const out = []; let curB = null;
+  for (const l of String(txt).replace(/\r/g, '').split('\n')) { if (l.startsWith('@@ ')) { curB = {t: l.slice(3), lines: []}; out.push(curB); } else if (curB) curB.lines.push(l.replace(/\s+$/, '')); }
+  for (const b of out) { while (b.lines.length && !b.lines[b.lines.length - 1]) b.lines.pop(); }
+  return out;
+}
+function ccStatic(e, code) {   // controlli che il correttore automatico non vede
+  const w = [];
+  if (e.code.rec || e.code.recFn) {
+    const src = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    let body = src;
+    if (e.code.recFn) { const i = src.search(new RegExp('\\b' + e.code.recFn + '\\s*\\([^;{]*\\)\\s*\\{')); if (i >= 0) { let d = 0, j = src.indexOf('{', i); const s0 = j; for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}' && !--d) break; } body = src.slice(s0, j + 1); } }
+    if (/\b(for|while|do)\b/.test(body)) w.push(`Il testo chiede una soluzione <b>ricorsiva</b>${e.code.recFn ? ' per <code>' + esc(e.code.recFn) + '</code>' : ''}: nel tuo codice c'è un ciclo (<code>for</code>/<code>while</code>), all'esame non verrebbe valutata.`);
+  }
+  if (e.code.noQsort && /\bqsort\s*\(/.test(code)) w.push('Il testo vieta <code>qsort()</code>.');
+  return w;
+}
+async function codeRun() {
+  if (CODE.busy || !CODE.e) return;
+  const e = CODE.e, id = CODE.id, isMain = e.code.mode === 'main';
+  await codeSave();
+  CODE.busy = true; $('#cRun').disabled = true; $('#cState').textContent = 'Compilo ed eseguo…'; $('#cState').className = 'run';
+  const files = e.code.files.filter(f => !/\.h$/.test(f[0]) || true).map(f => [f[0], CODE.files[f[0]]]);
+  const order = [...files.filter(f => /\.h$/.test(f[0])), ...files.filter(f => !/\.h$/.test(f[0]))];
+  if (!isMain) order.push(['test.c', e.code.test]);
+  let j;
+  try { j = await ccRun(ccCompose(order), isMain ? CODE.stdin : ''); }
+  catch (err) {
+    CODE.busy = false; $('#cRun').disabled = false;
+    $('#cState').className = 'bad'; $('#cState').textContent = err.message === 'offline' ? 'Sei offline: per compilare serve la connessione' : 'Il compilatore online non risponde: riprova tra poco';
+    return;
+  }
+  if (CODE.id !== id) { CODE.busy = false; $('#cRun').disabled = false; return; }
+  const b = j.buildResult || j, errs = [];
+  for (const x of (b.stderr || [])) if (x.tag) errs.push({file: x.tag.file === 'example.c' || x.tag.file === '<source>' ? '' : x.tag.file, line: x.tag.line, col: x.tag.column, text: x.tag.text.replace(ANSI, ''), sev: x.tag.severity >= 3 || /error/.test(x.tag.text) ? 'e' : 'w'});
+  const built = (b.code === 0) && j.didExecute !== false;
+  const stdout = (j.stdout || []).map(x => x.text.replace(ANSI, '')).join('\n');
+  const stderr = (j.stderr || []).map(x => x.text.replace(ANSI, '')).join('\n').trim();
+  const R = {errs, built, stdout, stderr, code: j.code, timedOut: !!j.timedOut || /SIGALRM|timed out/i.test(stderr), crash: /SIGSEGV|Segmentation/i.test(stderr) ? 'seg' : /SIGABRT|double free|free\(\)/i.test(stderr) ? 'abort' : /SIGFPE|Floating point/i.test(stderr) ? 'fpe' : ''};
+  if (built && !isMain) {
+    const exp = ccBlocks(e.code.exp), got = ccBlocks(stdout);
+    R.cases = exp.map((x, i) => { const g = got[i]; const ok = !!g && g.lines.join('\n') === x.lines.join('\n'); return {t: x.t, ok, exp: x.lines, got: g ? g.lines : null}; });
+    R.pass = R.cases.filter(c => c.ok).length;
+    R.warn = ccStatic(e, CODE.files[e.code.edit] || '');
+    const all = R.pass === R.cases.length && !R.warn.length;
+    logAdd('code');
+    if (all && prog.s[id] !== 'ok') { prog.s[id] = 'ok'; logAdd('ok'); saveProg(); statusUI(); renderIndex(); toast('Tutti i test superati: segnato come giusto'); }
+  }
+  CODE.res = R; CODE.out = stdout;
+  if (!built) CODE.tab = 'res'; else if (isMain) CODE.tab = 'io';
+  CODE.busy = false; $('#cRun').disabled = false;
+  codeTabs(); codeMarks(); codeOut();
+}
+function ccDiff(exp, got) {
+  const n = Math.max(exp.length, got.length); let a = '', b = '';
+  for (let i = 0; i < n; i++) { const x = exp[i], y = got[i]; const d = x !== y;
+    a += `<div class="${d ? 'dx' : ''}">${x == null ? '<i class="nl">(niente)</i>' : esc(x) || ' '}</div>`; b += `<div class="${d ? 'dx' : ''}">${y == null ? '<i class="nl">(niente)</i>' : esc(y) || ' '}</div>`; }
+  return `<div class="cdiff"><div><b>Atteso</b><pre>${a}</pre></div><div><b>Ottenuto</b><pre>${b}</pre></div></div>`;
+}
+function codeOut() {
+  const box = $('#cOut'), R = CODE.res, e = CODE.e; if (!e) return;
+  const isMain = e.code.mode === 'main';
+  const st = $('#cState');
+  if (!R) { st.className = ''; st.textContent = isMain ? 'Scrivi il programma, l\'input qui sotto e premi Esegui' : 'Scrivi il codice in ' + e.code.edit + ' e premi «Esegui i test»'; }
+  else if (!R.built) { const ne = R.errs.filter(x => x.sev === 'e').length; st.className = 'bad'; st.textContent = ne ? `Non compila: ${ne} ${ne === 1 ? 'errore' : 'errori'}` : 'Non compila'; }
+  else if (isMain) { st.className = R.timedOut || R.crash ? 'bad' : 'ok'; st.textContent = R.timedOut ? 'Interrotto dopo 4 secondi: ciclo infinito o attesa di input mancante?' : R.crash ? 'Il programma si è interrotto con un errore' : 'Eseguito'; }
+  else { const all = R.pass === R.cases.length; st.className = all && !R.warn.length ? 'ok' : 'bad'; st.textContent = `${R.pass}/${R.cases.length} test superati` + (R.warn.length ? ' · attenzione' : ''); }
+  let h = '';
+  if (CODE.tab === 'io' && isMain) {
+    h += `<div class="cio"><label><b>Input</b> <span class="note">quello che il programma legge con scanf, scritto prima di eseguire</span><textarea id="cIn" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="es. 3 4 5">${esc(CODE.stdin || '')}</textarea></label>
+      <div><b>Output</b><pre class="cterm">${R && R.built ? esc(CODE.out) + (R.crash || R.timedOut ? '\n' + `<i class="bad">${esc(ccCrashMsg(R))}</i>` : '') : '<i class="note">Qui compare quello che stampa il programma.</i>'}</pre></div></div>`;
+    if (R && R.errs.length) h += ccErrHtml(R);
+  } else if (CODE.tab === 'res') {
+    if (!R) h += `<p class="note">I test chiamano le tue funzioni con molti casi (anche quelli limite: lista vuota, un solo elemento…) e confrontano il risultato con quello della soluzione. Le stesse prove che fa il correttore all'esame.</p>`;
+    else {
+      if (R.errs.length) h += ccErrHtml(R);
+      if (R.built && R.cases) {
+        for (const w of R.warn) h += `<div class="cwarn">${w}</div>`;
+        if ((R.crash || R.timedOut) && R.cases.some(c => !c.got)) h += `<div class="cwarn">${esc(ccCrashMsg(R))}${(() => { const k = R.cases.findIndex(c => !c.got || !c.ok); return k >= 0 ? ` Succede nel caso «${esc(R.cases[k].t)}».` : ''; })()}</div>`;
+        h += R.cases.map((c, i) => `<details class="ccase ${c.ok ? 'ok' : 'ko'}"${!c.ok && R.cases.findIndex(x => !x.ok) === i ? ' open' : ''}><summary><span class="cmk">${c.ok ? '✓' : '✗'}</span>${esc(c.t)}</summary>${c.ok ? `<pre class="cterm">${esc(c.exp.join('\n'))}</pre>` : ccDiff(c.exp, c.got || [])}</details>`).join('');
+      }
+    }
+  } else if (CODE.tab === 'out') {
+    h += R ? `<pre class="cterm">${esc(R.stdout || '')}${R.stderr ? '\n<i class="bad">' + esc(R.stderr) + '</i>' : ''}</pre>` : '<p class="note">Qui compare tutto quello che il programma ha stampato.</p>';
+  }
+  box.innerHTML = h;
+  const ci = $('#cIn'); if (ci) ci.oninput = () => { CODE.stdin = ci.value; codeDirty(); };
+}
+function ccCrashMsg(R) {
+  return R.timedOut ? 'Il programma non è terminato entro 4 secondi: probabile ciclo infinito (es. una lista scorsa senza avanzare il puntatore).'
+    : R.crash === 'seg' ? 'Segmentation fault: accesso a memoria non valida, per esempio un puntatore NULL dereferenziato o un indice fuori dall\'array.'
+    : R.crash === 'abort' ? 'Il programma è stato interrotto: errore nella memoria dinamica (free doppio o su un puntatore non allocato).'
+    : R.crash === 'fpe' ? 'Divisione per zero.' : 'Il programma si è interrotto.';
+}
+function ccErrHtml(R) {
+  const own = R.errs.filter(x => x.file);
+  return `<div class="cerrs">${own.map(x => { const hint = (CC_HINTS.find(([re]) => re.test(x.text)) || [])[1];
+    return `<button class="cerr ${x.sev}" data-file="${esc(x.file)}" data-line="${x.line}" data-col="${x.col || 1}"><span class="cloc">${esc(x.file)}:${x.line}</span><span>${esc(x.text)}${hint ? `<em>${esc(hint)}</em>` : ''}</span></button>`; }).join('') || '<p class="note">Errore di compilazione.</p>'}</div>`;
+}
+document.addEventListener('keydown', e => {
+  if (!document.body.classList.contains('codemode') || document.body.classList.contains('codesheet')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); codeRun(); }
+  else if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); codeSave(); toast('Salvato'); }
+});
+$('#code').addEventListener('pointerdown', e => {   // trascina la barra del risultato per ridimensionare
+  const h = e.target.closest('.chead'); if (!h || e.target.closest('button')) return;
+  const code = $('#code'), r = code.getBoundingClientRect(); e.preventDefault();
+  const mv = ev => { const pct = Math.min(80, Math.max(15, (r.bottom - ev.clientY) / r.height * 100)); code.style.setProperty('--conh', pct + '%'); };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); ls.set('conh', code.style.getPropertyValue('--conh')); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+});
+if (ls.get('conh', '')) $('#code').style.setProperty('--conh', ls.get('conh', ''));
+$('#code').addEventListener('click', e => {
+  const f = e.target.closest('.cft'); if (f) { CODE.act = f.dataset.f; codeTabs(); codeShow(); return; }
+  const t = e.target.closest('#cOutTabs [data-t]'); if (t) { CODE.tab = t.dataset.t; codeTabs(); codeOut(); return; }
+  const er = e.target.closest('.cerr'); if (er && er.dataset.file) { if (er.dataset.file in CODE.files) { CODE.act = er.dataset.file; codeTabs(); codeShow(); CODE.ed.go(+er.dataset.line, +er.dataset.col); } return; }
+  if (e.target.closest('#cRun')) codeRun();
+  else if (e.target.closest('#cReset')) {
+    const e0 = CODE.e; if (!e0) return; const n = e0.code.edit;
+    const prev = CODE.files[n]; CODE.files[n] = (e0.code.files.find(x => x[0] === n) || [])[1] || ''; codeShow(); codeSave();
+    toast('Codice riportato al modello iniziale', () => { CODE.files[n] = prev; codeShow(); codeSave(); });
+  } else if (e.target.closest('#cSheetBtn')) {
+    const on = !document.body.classList.contains('codesheet'); document.body.classList.toggle('codesheet', on); ls.set('codeSheet:' + CODE.id, on); codeTabs(); requestAnimationFrame(resize);
+  } else if (e.target.closest('#cFont')) {
+    const s = [13, 15, 17][(([13, 15, 17].indexOf(ls.get('codeFs', 15)) + 1) % 3)]; ls.set('codeFs', s); document.documentElement.style.setProperty('--codefs', s + 'px'); CODE.ed && CODE.ed.set(CODE.ed.get(), CODE.ed.ta.readOnly);
+  }
+});
+document.documentElement.style.setProperty('--codefs', ls.get('codeFs', 15) + 'px');
+$('#cBack').onclick = () => { document.body.classList.remove('codesheet'); if (CODE.id) ls.set('codeSheet:' + CODE.id, false); codeTabs(); requestAnimationFrame(() => { resize(); CODE.ed && CODE.ed.set(CODE.ed.get(), CODE.ed.ta.readOnly); }); };
+function codeCtx() {   // per Claude: codice attuale e ultimo esito
+  if (!CODE.id || !CODE.e || CODE.id !== cur) return '';
+  const e = CODE.e, R = CODE.res;
+  let s = `\n\nCODICE ATTUALE DI LEONARDO (${e.code.edit}):\n\`\`\`c\n${CODE.files[e.code.edit] || ''}\n\`\`\`\n`;
+  if (e.code.mode !== 'main') s += `\nHeader fornito:\n\`\`\`c\n${e.code.files.filter(f => /\.h$/.test(f[0])).map(f => f[1]).join('\n')}\n\`\`\`\n`;
+  if (R) {
+    if (!R.built) s += '\nULTIMA COMPILAZIONE: non compila.\n' + R.errs.map(x => `${x.file}:${x.line}: ${x.text}`).join('\n');
+    else if (R.cases) s += `\nULTIMI TEST: ${R.pass}/${R.cases.length} superati.\n` + R.cases.filter(c => !c.ok).slice(0, 3).map(c => `Caso «${c.t}»\natteso:\n${c.exp.join('\n')}\nottenuto:\n${(c.got || ['(nessun output: il programma si è fermato)']).join('\n')}`).join('\n\n') + (R.crash || R.timedOut ? '\n' + ccCrashMsg(R) : '');
+    else s += `\nULTIMA ESECUZIONE con input:\n${CODE.stdin || '(vuoto)'}\noutput:\n${R.stdout}\n${R.crash || R.timedOut ? ccCrashMsg(R) : ''}`;
+  } else s += '\n(Non ha ancora eseguito i test.)';
+  return s;
+}
+
+// ---------- Sincronizzazione tra dispositivi (PC ↔ iPad) con un gist segreto di GitHub ----------
+// Ogni dato (foglio, codice, progressi, schede, formulario, piano…) è una voce {t: quando è cambiato, v: valore}.
+// Le voci sono divise in 64 file del gist; si scaricano tutte, si tiene la più recente, si caricano solo i file cambiati.
+const SYNC = {tok: ls.get('syncTok', ''), gist: ls.get('syncGist', ''), meta: ls.get('syncMeta', {}), dirty: new Set(ls.get('syncDirty', [])),
+  busy: false, applying: false, last: ls.get('syncLast', 0), err: '', pushT: 0, metaT: 0};
+const SY_LS = /^(plan:.*|planDay:.*|read:.*|sims:.*|simT:.*|simN:.*|simCaps:.*|bm:.*|log|seen|goalH|pals)$/;
+const SY_IDB = /^(prog(:.*)?|ink:.*|mycards:.*|form:.*|code:.*)$/;
+const SY_DESC = 'Quaderno · sincronizzazione (non modificare)';
+const syShard = k => { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) >>> 0; return 'q-' + (h % 64).toString(16).padStart(2, '0') + '.json'; };
+function sySaveMeta() { clearTimeout(SYNC.metaT); SYNC.metaT = setTimeout(() => { localStorage.setItem('aq:syncMeta', JSON.stringify(SYNC.meta)); localStorage.setItem('aq:syncDirty', JSON.stringify([...SYNC.dirty])); }, 300); }
+function syMark(key) {
+  SYNC.meta[key] = Date.now(); SYNC.dirty.add(key); sySaveMeta();
+  if (SYNC.tok) { clearTimeout(SYNC.pushT); SYNC.pushT = setTimeout(() => syncNow('push'), 8000); }
+}
+{ const lsSet = ls.set.bind(ls); ls.set = (k, v) => { lsSet(k, v); if (!SYNC.applying && SY_LS.test(k)) syMark('l:' + k); }; }
+{ const idbSet = idb.set; idb.set = (k, v) => { const p = idbSet(k, v); if (!SYNC.applying && SY_IDB.test(k)) syMark('i:' + k); return p; }; }
+async function syLocal(key) { return key[0] === 'l' ? ls.get(key.slice(2), null) : await idb.get(key.slice(2)); }
+async function syApply(key, v) {
+  SYNC.applying = true;
+  try { if (key[0] === 'l') ls.set(key.slice(2), v); else await idb.set(key.slice(2), v); }
+  finally { SYNC.applying = false; }
+}
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com' + path, Object.assign({cache: 'no-store'}, opt, {headers: Object.assign({'Authorization': 'Bearer ' + SYNC.tok, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}, opt.headers || {})}));
+  if (r.status === 401) throw new Error('token');
+  if (r.status === 404) throw new Error('404');
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.status === 204 ? null : r.json();
+}
+async function syFindGist() {
+  for (let page = 1; page <= 5; page++) {
+    const l = await gh('/gists?per_page=100&page=' + page);
+    const g = l.find(x => x.description === SY_DESC); if (g) return g.id;
+    if (l.length < 100) break;
+  }
+  return '';
+}
+function syMergeProg(a, b) {   // progressi: unisce esiti e fogli dei due dispositivi
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return b || a;
+  const [o, n] = (a.u || 0) > (b.u || 0) ? [b, a] : [a, b];
+  return Object.assign({}, o, n, {s: Object.assign({}, o.s || {}, n.s || {}), k: Object.assign({}, o.k || {}, n.k || {})});
+}
+async function syncNow(why) {
+  if (!SYNC.tok) return;
+  if (SYNC.busy) { SYNC.again = true; return; }
+  clearTimeout(SYNC.pushT); SYNC.pushT = 0;
+  if (!navigator.onLine) { SYNC.err = 'offline'; syUI(); return; }
+  SYNC.busy = true; syUI();
+  try {
+    if (!SYNC.gist) { SYNC.gist = await syFindGist(); ls.set('syncGist', SYNC.gist); }
+    // 1) scarica tutto
+    const remote = {}, shards = {};
+    if (SYNC.gist) {
+      let g;
+      try { g = await gh('/gists/' + SYNC.gist); } catch (e) { if (e.message === '404') { SYNC.gist = ''; ls.set('syncGist', ''); } throw e; }
+      for (const [name, f] of Object.entries(g.files || {})) {
+        if (!/^q-[0-9a-f]{2}\.json$/.test(name)) continue;
+        let txt = f.content; if (f.truncated || txt == null) txt = await (await fetch(f.raw_url, {cache: 'no-store'})).text();
+        let obj = {}; try { obj = JSON.parse(txt || '{}'); } catch (e) {}
+        shards[name] = obj; Object.assign(remote, obj);
+      }
+    }
+    // 2) prendi le voci più recenti degli altri dispositivi
+    const applied = [];
+    for (const [key, rec] of Object.entries(remote)) {
+      const lt = SYNC.meta[key] || 0;
+      if (rec.t > lt) {
+        if (/^i:prog/.test(key) && SYNC.dirty.has(key)) {   // progressi cambiati su entrambi: unisci
+          const merged = syMergeProg(await syLocal(key), rec.v); await syApply(key, merged); SYNC.meta[key] = Date.now(); applied.push(key); continue;
+        }
+        await syApply(key, rec.v); SYNC.meta[key] = rec.t; SYNC.dirty.delete(key); applied.push(key);
+      } else if (rec.t === lt) SYNC.dirty.delete(key);
+    }
+    // 3) carica le voci cambiate qui
+    const touched = {}, sent = [];
+    for (const key of [...SYNC.dirty]) {
+      const v = await syLocal(key); const sh = syShard(key); sent.push([key, SYNC.meta[key] || 0]);
+      const base = touched[sh] || (touched[sh] = Object.assign({}, shards[sh] || {}));
+      if (v == null) delete base[key]; else base[key] = {t: SYNC.meta[key] || Date.now(), v};
+    }
+    const names = Object.keys(touched);
+    if (names.length) {
+      const files = {}; for (const n of names) files[n] = {content: JSON.stringify(touched[n])};
+      if (!SYNC.gist) { const g = await gh('/gists', {method: 'POST', body: JSON.stringify({description: SY_DESC, public: false, files})}); SYNC.gist = g.id; ls.set('syncGist', g.id); }
+      else await gh('/gists/' + SYNC.gist, {method: 'PATCH', body: JSON.stringify({files})});
+      for (const [key, t] of sent) if ((SYNC.meta[key] || 0) <= t) SYNC.dirty.delete(key);
+    }
+    SYNC.last = Date.now(); ls.set('syncLast', SYNC.last); SYNC.err = '';
+    sySaveMeta();
+    if (applied.length) syRefresh(applied);
+  } catch (e) {
+    SYNC.err = e.message === 'token' ? 'token' : e.message === 'offline' ? 'offline' : 'rete';
+  }
+  SYNC.busy = false; syUI();
+  if (SYNC.again) { SYNC.again = false; setTimeout(() => syncNow('again'), 500); }
+}
+async function syRefresh(keys) {   // aggiorna quello che è aperto sullo schermo
+  const has = re => keys.some(k => re.test(k));
+  if (has(new RegExp('^i:' + PK().replace(/[:]/g, '\\:') + '$'))) { await loadProg(); statusUI(); renderIndex(); }
+  if (cur && has(new RegExp('^i:ink:' + (KP() + cur).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '$')) && !dirty) loadInk(cur);
+  if (CODE.id && has(new RegExp('^i:' + codeKey(CODE.id).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '$')) && !CODE.saveT) {
+    const d = await loadCap(capOf(CODE.id)).catch(() => null); if (d && d.ex[CODE.id]) codeOpen(CODE.id, d.ex[CODE.id]);
+  }
+  toast(keys.length === 1 ? 'Arrivata una modifica dall\'altro dispositivo' : `Arrivate ${keys.length} modifiche dall'altro dispositivo`);
+}
+async function syMarkAll() {   // al primo collegamento: tutto quello che c'è già su questo dispositivo va caricato
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('aq:') && SY_LS.test(k.slice(3)) && !SYNC.meta['l:' + k.slice(3)]) { SYNC.meta['l:' + k.slice(3)] = 1; SYNC.dirty.add('l:' + k.slice(3)); } }
+  const all = await idb.all();
+  for (const [k, v] of Object.entries(all)) if (SY_IDB.test(k) && !SYNC.meta['i:' + k]) { SYNC.meta['i:' + k] = (v && v.u) || 1; SYNC.dirty.add('i:' + k); }
+  sySaveMeta();
+}
+function syAgo(t) { if (!t) return 'mai'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'adesso' : m < 60 ? m + ' min fa' : new Date(t).toLocaleString('it-IT', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); }
+function syUI() {
+  const b = $('#syncBox'); if (b) b.innerHTML = syPanelHtml();
+  const s = $('#sync'); if (s && SYNC.tok && !SYNC.busy) s.title = 'Sincronizzato ' + syAgo(SYNC.last);
+  const hb = $('#hSync'); if (hb) { hb.dataset.st = !SYNC.tok ? 'off' : SYNC.busy ? 'run' : SYNC.err ? 'err' : 'ok'; hb.title = !SYNC.tok ? 'Sincronizzazione non attiva' : SYNC.err ? 'Sincronizzazione: problema' : 'Sincronizzato ' + syAgo(SYNC.last); }
+}
+function syPanelHtml() {
+  if (!SYNC.tok) return `<p class="hint">Con la sincronizzazione ritrovi sull'iPad quello che fai sul PC (codice, fogli, progressi, schede, formulario, piano) e viceversa. I dati passano da un <b>gist segreto</b> sul tuo account GitHub.</p>
+    <ol class="systeps"><li>Apri <a href="https://github.com/settings/tokens/new?scopes=gist&description=Quaderno" target="_blank" rel="noopener">github.com → nuovo token</a> (accedi con il tuo account).</li>
+    <li>Lascia spuntato <b>solo «gist»</b>, scegli una scadenza lunga (o «No expiration») e premi <b>Generate token</b>.</li>
+    <li>Copia il token (inizia con <code>ghp_</code>) e incollalo qui sotto. Fai lo stesso sull'altro dispositivo, con lo stesso token.</li></ol>
+    <form id="syForm" class="ask"><input id="syTok" type="password" placeholder="Incolla qui il token" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="sbtn pri">Collega</button></form>
+    <p class="hint" id="syMsg">Il token resta solo su questo dispositivo e può leggere e scrivere solo i gist.</p>`;
+  const st = SYNC.busy ? 'Sincronizzo…' : SYNC.err === 'token' ? 'Il token non è più valido: scollega e incollane uno nuovo.' : SYNC.err === 'offline' ? 'Sei offline: sincronizzo appena torna la connessione.' : SYNC.err ? 'GitHub non risponde: riprovo tra poco.' : 'Sincronizzato ' + syAgo(SYNC.last);
+  return `<div class="row"><div class="tx"><b>Sincronizzazione attiva</b><p class="hint">${esc(st)}${SYNC.dirty.size && !SYNC.busy ? ` · ${SYNC.dirty.size} modifiche da inviare` : ''}</p></div><button class="sbtn pri" id="syNow"${SYNC.busy ? ' disabled' : ''}>Sincronizza ora</button></div>
+    <p class="hint">Si sincronizza da sola: all'apertura, ogni minuto e quando chiudi l'app. Su entrambi i dispositivi usa lo stesso token.</p>
+    <div class="row"><div class="tx"><b>Scollega questo dispositivo</b><p class="hint">I dati restano qui e sul gist.</p></div><button class="sbtn danger" id="syOff">Scollega</button></div>`;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'syForm') return; e.preventDefault();
+  const t = $('#syTok').value.trim(); if (!t) return;
+  $('#syMsg').textContent = 'Controllo il token…';
+  SYNC.tok = t;
+  try { const u = await gh('/user'); ls.set('syncTok', t); $('#syMsg').textContent = 'Collegato come ' + u.login + '. Preparo i dati…';
+    await syMarkAll(); syStart(); await syncNow('link'); }
+  catch (err) { SYNC.tok = ''; $('#syMsg').textContent = err.message === 'token' ? 'Token non valido: ricontrolla di averlo copiato tutto.' : 'Non riesco a raggiungere GitHub: riprova.'; return; }
+  syUI();
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('#syNow')) syncNow('manual');
+  else if (e.target.closest('#syOff')) { SYNC.tok = ''; ls.set('syncTok', ''); syUI(); toast('Sincronizzazione scollegata su questo dispositivo'); }
+});
+let syStarted = false;
+function syStart() {
+  if (syStarted) return; syStarted = true;
+  setInterval(() => { if (!document.hidden) syncNow('tick'); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (SYNC.dirty.size || SYNC.pushT) setTimeout(() => syncNow('hide'), 900); } else syncNow('show'); });
+  window.addEventListener('online', () => syncNow('online'));
+}
+if (SYNC.tok) { syStart(); setTimeout(() => syncNow('start'), 1500); }
+window.__qsync = syncNow;
 
 // ---------- avvio ----------
 function parseHash() {
