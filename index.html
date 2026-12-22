@@ -2307,7 +2307,7 @@ function applyTheme() {
   sheet.style.background = TH.bg; $('#empty').style.color = TH.hint;
   render();
 }
-const APP_BUILD = '22/12 15:31';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
+const APP_BUILD = '22/12 15:46';   // aggiornato a ogni pubblicazione: lo vedi nelle impostazioni
 async function forceUpdate() {
   try { await save(); } catch (e) {}
   toast('Aggiorno l\'app…');
@@ -3002,7 +3002,7 @@ stView.addEventListener('scroll', () => {
   clearTimeout(stScrollT); stScrollT = setTimeout(() => ls.set(stKey('stPos'), {c: ST.cap, y: stView.scrollTop}), 250);
 }, {passive: true});
 async function stRead(c, anc) {
-  const caps = stCaps(); if (!c) { stView.innerHTML = '<p class="note" style="padding:20px">Questa materia non ha dispense da leggere.</p>'; return; }
+  const caps = stCaps(); if (!c) { stView.innerHTML = '<p class="note" style="padding:20px">Questa materia non ha dispense scritte: si studia sulle slide nella sezione PDF e con le schede.</p>'; return; }
   stView.innerHTML = '<p class="note" style="padding:20px">Carico…</p>';
   let d; try { d = await loadCap(c); } catch (e) { stView.innerHTML = '<p class="note" style="padding:20px">Non riesco a caricare questo capitolo. Se sei offline, aprilo una volta con la connessione.</p>'; return; }
   if (ST.tab !== 'th' || ST.cap !== c) return;
@@ -3543,7 +3543,7 @@ async function courseMeta(mat = MAT) {
 async function coursePdf(mat = MAT) {
   const [all, meta] = await Promise.all([pdfStore.list(), courseMeta(mat)]);
   if (!meta) return null;
-  for (const f of meta.files) { const rec = all.find(r => r.mat === mat && r.src === f.f); return {rec, file: f, label: mat === 'leghe-metalliche' ? 'Slide' : 'Dispensa'}; }
+  for (const f of meta.files) { const rec = all.find(r => r.mat === mat && r.src === f.f); return {rec, file: f, label: mat === 'analisi-1' ? 'Dispensa' : 'Slide'}; }
   return null;
 }
 async function openPdfSheet(id, page, opt = {}) {
@@ -3842,6 +3842,7 @@ async function goEx(id) {
 function goStudy(tab, cap) {
   hideHome(); document.body.classList.remove('pdflist');
   if (tab === 'pdf' || (!tab && ST.tab === 'pdf')) tab = stCaps().length ? 'th' : 'fc';
+  if ((tab || ST.tab) === 'th' && !stCaps().length) tab = 'fc';   // niente dispense (es. Informatica): si parte dalle schede
   if (tab && tab !== ST.tab) ST.sess = tab === 'fc' ? ST.sess : null;
   openStudy(tab || ST.tab, cap, !tab || tab === 'fc');
   setPlace('study');
@@ -5013,7 +5014,7 @@ function codeCtx() {   // per Claude: codice attuale e ultimo esito
 // Le voci sono divise in 64 file del gist; si scaricano tutte, si tiene la più recente, si caricano solo i file cambiati.
 const SYNC = {tok: ls.get('syncTok', ''), gist: ls.get('syncGist', ''), meta: ls.get('syncMeta', {}), dirty: new Set(ls.get('syncDirty', [])),
   busy: false, applying: false, last: ls.get('syncLast', 0), err: '', pushT: 0, metaT: 0};
-const SY_LS = /^(plan:.*|planDay:.*|read:.*|sims:.*|simT:.*|simN:.*|simCaps:.*|bm:.*|log|seen|goalH|pals)$/;
+const SY_LS = /^(fc:.*|plan:.*|planDay:.*|read:.*|sims:.*|simT:.*|simN:.*|simCaps:.*|bm:.*|log|seen|goalH|pals)$/;
 const SY_IDB = /^(prog(:.*)?|ink:.*|mycards:.*|form:.*|code:.*)$/;
 const SY_DESC = 'Quaderno · sincronizzazione (non modificare)';
 const syShard = k => { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) >>> 0; return 'q-' + (h % 64).toString(16).padStart(2, '0') + '.json'; };
@@ -5075,8 +5076,9 @@ async function syncNow(why) {
     for (const [key, rec] of Object.entries(remote)) {
       const lt = SYNC.meta[key] || 0;
       if (rec.t > lt) {
-        if (/^i:prog/.test(key) && SYNC.dirty.has(key)) {   // progressi cambiati su entrambi: unisci
-          const merged = syMergeProg(await syLocal(key), rec.v); await syApply(key, merged); SYNC.meta[key] = Date.now(); applied.push(key); continue;
+        if (/^(i:prog|l:fc:)/.test(key) && SYNC.dirty.has(key)) {   // progressi o schede cambiati su entrambi: unisci
+          const loc = await syLocal(key);
+          const merged = key.startsWith('l:fc:') ? Object.assign({}, (loc && (loc._u || 0) > (rec.v._u || 0)) ? rec.v : loc, (loc && (loc._u || 0) > (rec.v._u || 0)) ? loc : rec.v) : syMergeProg(loc, rec.v); await syApply(key, merged); SYNC.meta[key] = Date.now(); applied.push(key); continue;
         }
         await syApply(key, rec.v); SYNC.meta[key] = rec.t; SYNC.dirty.delete(key); applied.push(key);
       } else if (rec.t === lt) SYNC.dirty.delete(key);

@@ -1,0 +1,510 @@
+# Schede di studio · Fondamenti di Informatica (Prof. Pretto)
+# Formato: "## ID Titolo" apre un mazzo (ID = numero della lezione nelle slide).
+# Ogni scheda: D: domanda · R: risposta · M: richiamo mnemonico (facoltativo). Riga vuota tra le schede.
+# Nelle risposte: **grassetto**, a capo con riga nuova.
+
+## L01 Concetti base e algoritmi
+
+D: Che cos'è l'informatica?
+R: La scienza della **rappresentazione** e dell'**elaborazione** dell'informazione (non solo "programmare i computer").
+
+D: Che cos'è un algoritmo?
+R: Una **sequenza finita** di istruzioni non ambigue che risolve una **classe** di problemi (non un singolo caso), terminando in un tempo finito.
+M: Finito, non ambiguo, generale.
+
+D: Quali proprietà deve avere un algoritmo?
+R: **Finitezza** (termina), **non ambiguità** (ogni passo è preciso), **eseguibilità** (ogni passo si può fare), **generalità** (vale per tutti i dati di una classe).
+
+D: Cosa dice il teorema di Böhm-Jacopini?
+R: Ogni algoritmo si può scrivere usando solo tre strutture di controllo: **sequenza**, **selezione** (if) e **iterazione** (ciclo). La ricorsione e il goto non sono necessari.
+M: Sequenza – selezione – iterazione: S·S·I.
+
+D: Differenza tra linguaggio naturale e linguaggio di programmazione?
+R: Il linguaggio naturale è **espressivo** e **ridondante** ma **ambiguo**; un linguaggio di programmazione è formale e **non ambiguo**, con sintassi e semantica precise.
+
+D: Che cos'è un diagramma di flusso?
+R: Una rappresentazione grafica di un algoritmo: ovali per inizio/fine, rettangoli per le istruzioni, rombi per le decisioni, parallelogrammi per input/output, frecce per il flusso.
+
+D: Che cos'è lo pseudocodice?
+R: Una descrizione dell'algoritmo a metà tra linguaggio naturale e codice: strutturata (se/altrimenti, finché…) ma senza i dettagli di sintassi di un linguaggio vero.
+
+## L04 Linux e strumenti
+
+D: Cosa fanno i comandi `ls`, `cd`, `pwd`, `mkdir`?
+R: `ls` elenca i file della cartella, `cd` cambia cartella, `pwd` stampa la cartella corrente, `mkdir` crea una cartella.
+
+D: Cosa fanno `cp`, `mv`, `rm`?
+R: `cp` copia, `mv` sposta o rinomina, `rm` cancella (definitivamente, senza cestino; `rm -r` per le cartelle).
+
+D: Come si compila ed esegue un programma C da terminale?
+R: `gcc -o prog prog.c` crea l'eseguibile `prog`; si lancia con `./prog`. All'esame si usa `make`, che legge il **Makefile** e compila tutto.
+
+D: A cosa serve `make`?
+R: Automatizza la compilazione leggendo le regole del **Makefile**: ricompila solo i file cambiati e collega gli oggetti (.o) nell'eseguibile.
+
+D: Cosa indicano `.` e `..` nei percorsi?
+R: `.` è la cartella corrente, `..` quella superiore (padre). `./prog` = "il file prog qui".
+
+## L05 Introduzione al C e compilazione
+
+D: Quali sono le fasi per passare da un sorgente C a un eseguibile?
+R: **Preprocessore** (#include, #define) → **compilatore** (C → codice oggetto .o) → **linker** (unisce gli .o e le librerie nell'eseguibile).
+M: P-C-L: prima si "prepara", poi si "traduce", poi si "collega".
+
+D: Che cosa fa il preprocessore?
+R: Elabora le direttive che iniziano con `#`: copia i file di `#include`, sostituisce le macro di `#define`, gestisce `#if`/`#ifdef`. Non controlla la sintassi C.
+
+D: Differenza tra compilatore e interprete?
+R: Il **compilatore** traduce tutto il programma prima di eseguirlo (eseguibile veloce, es. C); l'**interprete** legge ed esegue istruzione per istruzione (es. Python).
+
+D: A cosa serve il linker?
+R: Unisce i file oggetto e le librerie risolvendo i riferimenti tra loro (es. la chiamata a `printf` collegata alla libreria standard). Errori tipici: "undefined reference".
+
+D: Perché il C è detto linguaggio "di medio livello"?
+R: Ha costrutti ad alto livello (funzioni, strutture di controllo) ma permette di lavorare vicino alla macchina (puntatori, indirizzi, operatori sui bit).
+
+D: Cosa restituisce `main` e perché?
+R: Un `int`: il codice di uscita del programma al sistema operativo. `return 0;` significa "terminato senza errori".
+
+D: Differenza tra `printf("%d", x)` e `scanf("%d", &x)`?
+R: `printf` stampa il **valore** di x; `scanf` legge un valore e lo scrive **all'indirizzo** di x, per questo serve `&`.
+
+## L06 Selezione, operatori ed espressioni
+
+D: Differenza tra `=` e `==`?
+R: `=` è l'**assegnamento**, `==` il **confronto**. `if (x = 5)` assegna 5 e risulta sempre vero: è un errore classico.
+
+D: Cosa calcola l'operatore `%`?
+R: Il **resto** della divisione intera: `7 % 3 = 1`. Si usa per pari/dispari (`n % 2 == 0`) e per estrarre cifre (`n % 10`).
+
+D: Quanto vale `7 / 2` in C? E `7.0 / 2`?
+R: `7 / 2 = 3` (divisione **intera**, tronca). `7.0 / 2 = 3.5` perché basta un operando reale. Per la media: `(double) somma / n`.
+
+D: Cosa vuol dire "valutazione a corto circuito" di `&&` e `||`?
+R: Il secondo operando si valuta solo se serve: in `a && b`, se a è falso b non si valuta; in `a || b`, se a è vero b non si valuta. Utile in `p != NULL && p->val > 0`.
+
+D: In C cosa è "vero" e cosa è "falso"?
+R: **0 è falso**, qualunque altro valore è vero. Gli operatori di confronto restituiscono 1 (vero) o 0 (falso).
+
+D: Come funziona l'operatore condizionale `? :`?
+R: `cond ? a : b` vale `a` se la condizione è vera, altrimenti `b`. Es.: `max = x > y ? x : y;`
+
+D: A cosa serve `break` in uno `switch`?
+R: Fa uscire dallo switch. Senza break l'esecuzione "cade" nei case successivi (fall-through).
+
+D: Differenza tra `i++` e `++i`?
+R: Entrambi incrementano i. Dentro un'espressione `i++` vale il valore **prima** dell'incremento, `++i` quello **dopo**.
+
+## L07 Strutture iterative
+
+D: Differenza tra `while` e `do … while`?
+R: `while` controlla la condizione **prima** (può eseguire 0 volte); `do…while` la controlla **dopo** (esegue almeno 1 volta).
+
+D: Come si legge una sequenza terminata da 0 (sentinella)?
+R: Leggi **prima** del ciclo, poi `while (n != 0) { …usa n…; scanf("%d", &n); }`: la nuova lettura va alla **fine** del corpo, così lo 0 non viene contato.
+M: Leggi prima, controlla, usa, rileggi.
+
+D: Quali sono le tre parti di un `for`?
+R: `for (inizializzazione; condizione; aggiornamento)`. Es. `for (int i = 0; i < n; i++)` esegue n giri con i da 0 a n-1.
+
+D: Cosa fanno `break` e `continue` in un ciclo?
+R: `break` esce subito dal ciclo; `continue` salta al giro successivo (nel for esegue l'aggiornamento).
+
+D: Come si disegna con due cicli annidati un triangolo di asterischi alto n?
+R: Il ciclo esterno sceglie la riga `i` (1..n), quello interno stampa `i` asterischi: `for (j = 0; j < i; j++) printf("*");` poi `printf("\n");`
+
+## L08 Rappresentazione dei numeri
+
+D: Come si converte un numero decimale in binario?
+R: Divisioni successive per 2: i **resti** letti **dal basso verso l'alto** sono le cifre (l'ultimo resto è il bit più significativo).
+Es. 13 → 1101.
+
+D: Qual è l'intervallo di un intero a n bit senza segno? E in complemento a 2?
+R: Senza segno: da **0** a **2ⁿ − 1**. Complemento a 2: da **−2ⁿ⁻¹** a **2ⁿ⁻¹ − 1** (es. 8 bit: −128…127).
+
+D: Come si scrive un numero negativo in complemento a 2?
+R: Scrivi il valore assoluto in binario con n bit, **inverti** tutti i bit e **somma 1**. Es. −17 su 6 bit: 010001 → 101110 → **101111**.
+M: Inverti e aggiungi uno.
+
+D: Come si riconosce l'overflow nella somma in complemento a 2?
+R: Si sommano due numeri con lo **stesso segno** e il risultato ha **segno opposto**. Il riporto oltre l'ultimo bit invece si ignora.
+
+D: Come si passa da binario a esadecimale?
+R: Si raggruppano i bit **a gruppi di 4** partendo da destra: ogni gruppo è una cifra hex (0-9, A-F). Es. 1111 0100 → F4.
+
+D: Come è fatto un numero in virgola mobile IEEE 754 a 32 bit?
+R: **1 bit di segno**, **8 bit di esponente** (con polarizzazione **127**), **23 bit di mantissa** (la parte dopo l'1 implicito: 1,xxxx).
+Valore = (−1)^s · 1,mantissa · 2^(esponente − 127).
+M: 1 + 8 + 23 = 32, bias 127.
+
+D: Come si codifica 5,75 in IEEE 754 a 32 bit (procedimento)?
+R: 5,75 = 101,11₂ = 1,0111 × 2². Segno 0, esponente 2 + 127 = 129 = 10000001, mantissa 0111 seguita da zeri → 0 10000001 01110000000000000000000 = **0x40B80000**.
+
+D: Come si converte una parte frazionaria decimale in binario?
+R: Moltiplicazioni successive per 2: a ogni passo la **parte intera** (0 o 1) è la cifra successiva, si continua con la parte frazionaria. Es. 0,75 → 1,5 → 1 · 0,5 → 1,0 → 1 → 0,11₂.
+
+D: Perché 0,1 non si può rappresentare esattamente in binario?
+R: Perché in base 2 ha una rappresentazione **periodica** infinita: con i bit disponibili si salva solo un'approssimazione (errore di arrotondamento).
+
+## L09 Informazioni non numeriche
+
+D: Che cos'è la codifica ASCII?
+R: Una codifica a **7 bit** (128 simboli) che associa un numero a lettere, cifre, punteggiatura e caratteri di controllo. Es. 'A' = 65, 'a' = 97, '0' = 48.
+
+D: Come si passa da minuscola a maiuscola usando ASCII?
+R: Le minuscole stanno 32 posizioni dopo le maiuscole: `c - 'a' + 'A'` (oppure `toupper(c)`). Per una cifra: `c - '0'` dà il valore numerico.
+
+D: Quanti simboli si possono codificare con n bit?
+R: **2ⁿ**. Al contrario, per codificare N simboli servono almeno ⌈log₂ N⌉ bit.
+
+D: Che cos'è Unicode / UTF-8?
+R: Unicode assegna un codice a tutti i caratteri del mondo; UTF-8 lo memorizza con lunghezza variabile (1-4 byte), compatibile con ASCII per i primi 128.
+
+D: Come si rappresenta un'immagine digitale?
+R: Come matrice di **pixel**; ogni pixel ha valori di colore (es. RGB, 8 bit per canale = 24 bit). Dimensione ≈ larghezza × altezza × bit per pixel.
+
+## L10 Tipi base e array
+
+D: Quanti byte occupano di solito char, int, float, double?
+R: `char` 1, `int` 4, `float` 4, `double` 8 (si verifica con `sizeof`).
+
+D: Come si dichiara e inizializza un array in C?
+R: `int v[5] = {1, 2, 3, 4, 5};` Gli indici vanno da **0 a 4**. La dimensione deve essere nota; `v[5]` è **fuori dall'array**.
+
+D: Cosa succede se si accede a un indice fuori dall'array?
+R: Il C **non controlla**: si legge o scrive memoria di altre variabili (comportamento indefinito), a volte il programma va in **segmentation fault**.
+
+D: Come si passa un array a una funzione?
+R: Si passa il **puntatore al primo elemento** (non una copia) e di solito anche la dimensione: `void f(int v[], int dim)`. Le modifiche dentro la funzione cambiano l'array originale.
+
+D: Come si memorizza una matrice in ordine row-major?
+R: Le righe una dopo l'altra in un array: l'elemento (r, c) di una matrice con C colonne sta all'indice **r · C + c**.
+M: Riga per numero di colonne, più colonna.
+
+D: Che cos'è una stringa in C?
+R: Un array di `char` terminato dal carattere nullo **'\0'**. "ciao" occupa 5 char. `strlen` conta i caratteri senza il '\0'.
+
+## L11 Scope, casting e funzioni
+
+D: Differenza tra variabile locale e globale?
+R: La **locale** esiste solo nel blocco/funzione dove è dichiarata (sullo stack); la **globale** è dichiarata fuori dalle funzioni ed è visibile ovunque per tutta l'esecuzione.
+
+D: Cosa fa una variabile locale `static`?
+R: Mantiene il suo valore **tra una chiamata e l'altra** della funzione (vive per tutto il programma) ma resta visibile solo lì.
+
+D: Cosa vuol dire che in C i parametri si passano "per valore"?
+R: La funzione riceve una **copia** del valore: modificarla non cambia la variabile del chiamante. Per modificarla si passa il suo **indirizzo** (puntatore).
+
+D: Che cos'è un cast? Esempio utile.
+R: Una conversione esplicita di tipo: `(double) somma / n` per fare la divisione reale invece di quella intera.
+
+D: Che cos'è il prototipo di una funzione e a cosa serve?
+R: La dichiarazione `tipo nome(parametri);` senza corpo: dice al compilatore come chiamarla prima di averla definita (di solito sta nel file .h).
+
+D: Quale operatore ha precedenza più alta tra `*` e `+`? E tra `&&` e `||`?
+R: `*` prima di `+`; `&&` prima di `||`. In dubbio si usano le parentesi.
+
+## L12 Strutture e operatori bitwise
+
+D: Come si definisce e si usa una struct?
+R: `typedef struct { int x; int y; } Punto;` poi `Punto p; p.x = 3;`. Con un puntatore si usa la freccia: `Punto *q = &p; q->x = 3;`
+
+D: Differenza tra `.` e `->`?
+R: `.` accede al campo di una **struttura**; `->` accede al campo tramite un **puntatore** alla struttura: `q->x` equivale a `(*q).x`.
+
+D: Cosa fanno gli operatori `&`, `|`, `^`, `~` sui bit?
+R: `&` AND bit a bit, `|` OR, `^` XOR (1 se diversi), `~` NOT (inverte tutti i bit).
+
+D: Cosa fanno `<<` e `>>`?
+R: Spostano i bit a sinistra o a destra. `x << 1` moltiplica per 2, `x >> 1` divide per 2 (per gli unsigned).
+
+D: Come si controlla se il bit k di x vale 1?
+R: `if (x & (1u << k))` — si usa una **maschera** con un solo bit a 1 in posizione k.
+
+D: Come si accende, spegne e inverte il bit k?
+R: Accende: `x |= (1u << k)`; spegne: `x &= ~(1u << k)`; inverte: `x ^= (1u << k)`.
+M: OR accende, AND con NOT spegne, XOR inverte.
+
+## L13 Puntatori
+
+D: Che cos'è un puntatore?
+R: Una variabile che contiene un **indirizzo di memoria**. `int *p = &x;` → p punta a x; `*p` è il valore di x.
+
+D: Cosa fanno `&` e `*` con i puntatori?
+R: `&x` dà l'**indirizzo** di x; `*p` (dereferenziazione) dà la **variabile puntata** da p.
+M: & = "indirizzo di", * = "contenuto di".
+
+D: Come si scrive una funzione che scambia due interi?
+R: Si passano gli indirizzi: `void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }` e si chiama `swap(&x, &y);`
+
+D: Che cos'è l'aritmetica dei puntatori?
+R: `p + 1` punta all'elemento **successivo** (avanza di sizeof del tipo, non di 1 byte). Per un array: `v[i]` è lo stesso di `*(v + i)`.
+
+D: Che cos'è il puntatore NULL e perché controllarlo?
+R: Un puntatore che non punta a nulla (indirizzo 0). Dereferenziarlo provoca un **segmentation fault**: prima di `p->campo` si controlla `p != NULL`.
+
+D: Perché `scanf` vuole `&x` ma non `&s` per una stringa `char s[20]`?
+R: Il nome di un array è già l'indirizzo del primo elemento: `s` vale `&s[0]`.
+
+D: Cosa vuol dire `const` in `const int *p`?
+R: Non si può modificare il **valore puntato** tramite p (`*p = 3` è un errore); p invece può puntare altrove.
+
+## L14 Reti logiche e architettura
+
+D: Quali sono le porte logiche fondamentali?
+R: **AND** (1 se entrambi 1), **OR** (1 se almeno uno è 1), **NOT** (inverte). Da queste si ottengono NAND, NOR, XOR.
+
+D: Che cos'è una tabella di verità?
+R: Una tabella che elenca l'uscita di una funzione booleana per **tutte le combinazioni** degli ingressi (2ⁿ righe per n ingressi).
+
+D: Si possono collegare insieme le uscite di due porte logiche?
+R: **No**: se una uscita vale 0 e l'altra 1 si crea un cortocircuito. Le uscite si combinano solo attraverso altre porte.
+
+D: Quali sono i componenti dell'architettura di Von Neumann?
+R: **CPU** (unità di controllo + ALU + registri), **memoria centrale** (dati e programmi insieme), **dispositivi di I/O**, collegati da un **bus**.
+
+D: Quali sono i tre bus di sistema?
+R: **Bus dati** (trasporta i dati), **bus indirizzi** (dice quale cella di memoria), **bus di controllo** (lettura/scrittura, segnali di sincronizzazione).
+
+D: Quali sono le fasi del ciclo della CPU?
+R: **Fetch** (preleva l'istruzione puntata dal Program Counter), **decode** (la decodifica), **execute** (la esegue); poi il PC passa all'istruzione successiva.
+
+D: A cosa servono i registri PC e IR?
+R: Il **Program Counter** contiene l'indirizzo della prossima istruzione; l'**Instruction Register** contiene l'istruzione in esecuzione.
+
+D: Che cosa fa l'ALU?
+R: L'Arithmetic Logic Unit esegue le operazioni **aritmetiche** (somma, sottrazione…) e **logiche** (AND, OR, confronti).
+
+## L15 Memorie e I/O
+
+D: Differenza tra RAM e ROM?
+R: La **RAM** è leggibile e scrivibile ma **volatile** (si cancella senza corrente); la **ROM** è di sola lettura e non volatile (contiene ad esempio il firmware).
+
+D: Che cos'è la gerarchia di memoria?
+R: Dalla più veloce, piccola e costosa alla più lenta e capiente: **registri → cache → RAM → memoria secondaria** (SSD/disco).
+
+D: A cosa serve la memoria cache e perché funziona?
+R: È una memoria piccola e veloce che tiene copie dei dati usati più spesso. Funziona per la **località**: temporale (un dato usato sarà riusato presto) e spaziale (si useranno i dati vicini).
+
+D: Com'è la memoria secondaria?
+R: **Non volatile** e ad **alta capacità**, più lenta della RAM; i programmi vengono caricati in RAM per essere eseguiti. Nei dischi meccanici il tempo di accesso dipende dalla posizione del dato.
+
+D: Che cos'è il BIOS/firmware di avvio?
+R: Un programma in memoria **non volatile** (ROM/flash) sulla scheda madre, eseguito all'accensione: controlla l'hardware e avvia il caricamento del sistema operativo. Non sta sul disco.
+
+D: Differenza tra I/O a controllo di programma (polling), a interrupt e DMA?
+R: **Polling**: la CPU controlla di continuo il dispositivo. **Interrupt**: è il dispositivo ad avvisare la CPU. **DMA**: il trasferimento dati avviene direttamente tra dispositivo e memoria senza la CPU.
+
+## L16 Linguaggio macchina e modello runtime
+
+D: Che cos'è il linguaggio macchina?
+R: Le istruzioni binarie che la CPU esegue direttamente; l'**assembly** è la sua versione leggibile (mnemonici come MOV, ADD, JMP).
+
+D: Quali sono le aree di memoria di un programma in esecuzione?
+R: **Codice** (testo del programma), **dati statici/globali**, **heap** (memoria dinamica, malloc) e **stack** (variabili locali e chiamate di funzione).
+
+D: Che cosa c'è nel record di attivazione di una funzione?
+R: Parametri, variabili locali, indirizzo di ritorno: viene messo sullo **stack** a ogni chiamata e tolto quando la funzione finisce.
+
+D: Perché non si deve restituire l'indirizzo di una variabile locale?
+R: Perché la variabile sta nel record di attivazione sullo stack, che **sparisce** al ritorno dalla funzione: il puntatore resta "appeso" a memoria non più valida.
+
+## L17 Memoria dinamica
+
+D: Cosa fa `malloc` e cosa restituisce?
+R: Riserva un blocco di byte nello **heap** e ne restituisce l'indirizzo (`void *`), oppure **NULL** se non c'è memoria. Es. `int *v = malloc(n * sizeof(int));`
+
+D: Differenza tra `malloc` e `calloc`?
+R: `calloc(n, size)` alloca n elementi e li **azzera**; `malloc` lascia valori casuali.
+
+D: A cosa serve `free` e quali errori evitare?
+R: Restituisce la memoria allocata. Errori: dimenticarla (**memory leak**), farla **due volte** sullo stesso puntatore, usare il puntatore **dopo** la free.
+
+D: Cosa fa `realloc`?
+R: Cambia la dimensione di un blocco allocato, mantenendo i dati; può spostarlo, quindi si usa il puntatore restituito.
+
+D: Come si alloca una copia di una stringa?
+R: `char *c = malloc(strlen(s) + 1); strcpy(c, s);` — il **+1** serve per il '\0'.
+M: Sempre +1 per il terminatore.
+
+D: Come si alloca una matrice dinamica r × c come array di righe?
+R: `int **m = malloc(r * sizeof(int *));` poi per ogni riga `m[i] = malloc(c * sizeof(int));` e si accede con `m[i][j]`.
+
+## L18 Ricorsione e ordinamento
+
+D: Quali sono le due parti di una funzione ricorsiva?
+R: Il **caso base** (si risolve direttamente, ferma la ricorsione) e il **passo ricorsivo** (chiama sé stessa su un problema più piccolo).
+
+D: Cosa succede se manca il caso base?
+R: La funzione si chiama all'infinito finché lo **stack** si esaurisce (stack overflow → crash).
+
+D: Come si scrive ricorsivamente il fattoriale?
+R: `int fatt(int n) { if (n <= 1) return 1; return n * fatt(n - 1); }`
+
+D: Come si percorre ricorsivamente una lista?
+R: Caso base: `if (l == NULL) return …;` poi si lavora sul nodo corrente e si chiama la funzione su `l->next`.
+
+D: Come funziona il selection sort e quanto costa?
+R: A ogni passo cerca il **minimo** tra gli elementi rimasti e lo scambia nella posizione corrente. Costo **O(n²)** sempre.
+
+D: Come funziona il bubble sort?
+R: Confronta coppie di elementi **adiacenti** e li scambia se sono in ordine sbagliato; ogni passata porta il più grande in fondo. O(n²); si può fermare se in una passata non ci sono scambi.
+
+D: Come funziona il merge sort e quanto costa?
+R: Divide l'array a metà, ordina **ricorsivamente** le due metà e le **fonde** (merge). Costo **O(n log n)**, serve memoria aggiuntiva.
+
+D: Come funziona il quicksort?
+R: Sceglie un **pivot**, mette a sinistra i minori e a destra i maggiori (partizione), poi ordina ricorsivamente le due parti. Medio O(n log n), peggiore O(n²).
+
+## L19 Algoritmi e complessità
+
+D: Che cosa misura la notazione O grande?
+R: Come cresce il **tempo** (o la memoria) di un algoritmo al crescere della dimensione n dell'input, nel caso peggiore, trascurando costanti e termini minori.
+
+D: Metti in ordine di crescita: O(n), O(1), O(n²), O(log n), O(n log n).
+R: **O(1) < O(log n) < O(n) < O(n log n) < O(n²)**.
+
+D: Quanto costa cercare un elemento in un array non ordinato? E in uno ordinato?
+R: Non ordinato: ricerca lineare **O(n)**. Ordinato: ricerca **binaria** O(log n).
+
+D: Come funziona la ricerca binaria?
+R: Su un array **ordinato**: guarda l'elemento centrale; se è quello cercato hai finito, altrimenti continui solo nella metà dove può stare. Ogni passo dimezza → O(log n).
+
+D: Quanto costa accedere all'elemento i di un array e di una lista concatenata?
+R: Array: **O(1)** (accesso diretto con l'indice). Lista: **O(n)** (bisogna scorrere i nodi dalla testa).
+
+D: Quanto costano due cicli annidati da 0 a n?
+R: **O(n²)**: il corpo interno viene eseguito n · n volte.
+
+## L20 Stringhe
+
+D: Cosa fanno `strlen`, `strcpy`, `strcat`, `strcmp`?
+R: `strlen` lunghezza (senza '\0'), `strcpy(d, s)` copia s in d, `strcat(d, s)` accoda s a d, `strcmp(a, b)` confronta (0 se uguali, <0 o >0 in ordine alfabetico).
+
+D: Perché non si confrontano due stringhe con `==`?
+R: `==` confronta gli **indirizzi**, non il contenuto. Per il contenuto si usa `strcmp(a, b) == 0`.
+
+D: Quali funzioni di `ctype.h` servono più spesso?
+R: `isalpha`, `isdigit`, `isspace`, `islower`, `isupper` (controlli) e `tolower`, `toupper` (conversioni).
+
+D: Come si scorre una stringa carattere per carattere?
+R: `for (int i = 0; s[i] != '\0'; i++)` — ci si ferma al terminatore, senza bisogno di conoscere la lunghezza.
+
+D: Cosa succede se si dimentica il '\0' alla fine di una stringa costruita a mano?
+R: Le funzioni come `printf("%s")` o `strlen` continuano a leggere oltre, in memoria che non è della stringa: output sporco o crash.
+
+## L21 Tipi astratti: liste, pile, code
+
+D: Com'è fatto un nodo di una lista concatenata?
+R: Una struct con il **dato** e un **puntatore al nodo successivo**: `struct Node { int val; struct Node *next; };` L'ultimo nodo ha `next = NULL`.
+
+D: Come si inserisce un nodo in testa a una lista?
+R: `n = malloc(sizeof *n); n->val = x; n->next = head; head = n;` — costo O(1).
+
+D: Come si inserisce in coda in modo efficiente?
+R: Tenendo un puntatore **all'ultimo nodo** (`last`): `last->next = n; last = n;` Il primo inserimento va gestito a parte (imposta la testa).
+
+D: Come si elimina un nodo da una lista singola?
+R: Serve il nodo **precedente**: `prev->next = n->next; free(n);` Se è la testa: `head = head->next`.
+
+D: Vantaggi e svantaggi della lista rispetto all'array?
+R: Lista: inserimenti/eliminazioni in **O(1)** se hai il punto giusto, dimensione variabile. Array: accesso diretto **O(1)** all'elemento i, che nella lista costa O(n).
+
+D: Che cos'è una lista doppiamente collegata?
+R: Ogni nodo ha `next` e `prev`; spesso si tengono `head` e `tail`. Permette di scorrere nei due versi ed eliminare un nodo senza cercare il precedente.
+
+D: Che cos'è una pila (stack)? Operazioni?
+R: Struttura **LIFO** (l'ultimo inserito è il primo estratto): **push** (inserisce in cima), **pop** (toglie dalla cima), top/peek.
+M: Pila di piatti.
+
+D: Che cos'è una coda (queue)? Operazioni?
+R: Struttura **FIFO** (il primo inserito è il primo estratto): **enqueue** in fondo, **dequeue** dalla testa.
+M: La fila alla cassa.
+
+D: Che cos'è un tipo di dato astratto (ADT)?
+R: Un tipo definito dalle **operazioni** che offre (es. push/pop per la pila), nascondendo come è implementato (array o lista).
+
+## L22 Organizzazione del programma
+
+D: Cosa va nei file .h e cosa nei .c?
+R: Nel **.h** le dichiarazioni: prototipi, struct, typedef, #define. Nel **.c** le definizioni: il codice delle funzioni.
+
+D: A cosa serve `#pragma once` (o le include guard con #ifndef)?
+R: A evitare che lo stesso header venga incluso **due volte** nello stesso file, causando definizioni doppie.
+
+D: Differenza tra `#include <stdio.h>` e `#include "es1.h"`?
+R: Con `< >` il file si cerca nelle cartelle di sistema (librerie standard); con `" "` prima nella cartella del progetto.
+
+D: Cosa fa la parola chiave `extern`?
+R: Dichiara una variabile globale **definita in un altro file**, senza allocarla di nuovo.
+
+D: Perché dividere un programma in più file?
+R: Per organizzare il codice in moduli, riusarlo, ricompilare solo ciò che cambia (con make) e lavorare in più persone.
+
+## L23 Oggetti e C++
+
+D: Quali sono i principi della programmazione a oggetti?
+R: **Incapsulamento** (dati + metodi in una classe, con accesso controllato), **ereditarietà** (una classe deriva da un'altra), **polimorfismo** (stesso metodo, comportamento diverso).
+
+D: Differenza tra classe e oggetto?
+R: La **classe** è il modello (tipo); l'**oggetto** è una sua istanza concreta in memoria.
+
+D: Cosa sono costruttore e distruttore in C++?
+R: Il **costruttore** inizializza l'oggetto quando viene creato; il **distruttore** (`~Nome`) libera le risorse quando l'oggetto viene distrutto.
+
+D: Cosa indicano `public` e `private` in una classe C++?
+R: I membri `private` sono accessibili solo dentro la classe; quelli `public` anche da fuori. Serve all'incapsulamento.
+
+D: Con cosa si sostituiscono `malloc`/`free` e `printf` in C++?
+R: `new`/`delete` per la memoria dinamica; `std::cout << …` e `std::cin >> …` per l'I/O.
+
+## L25 Python
+
+D: Differenze principali tra Python e C?
+R: Python è **interpretato**, con **tipizzazione dinamica** (le variabili non dichiarano il tipo), gestione automatica della memoria, blocchi definiti dall'**indentazione** invece che dalle graffe.
+
+D: Come si scrive un ciclo da 0 a n-1 in Python?
+R: `for i in range(n):` seguito dal corpo indentato.
+
+D: Che cos'è una lista in Python?
+R: Una sequenza dinamica di elementi anche di tipo diverso: `v = [1, 2, 3]`, `v.append(4)`, `len(v)`, accesso con `v[i]`.
+
+## L26 Sistemi operativi
+
+D: Quali sono i compiti di un sistema operativo?
+R: Gestire **processi** (CPU), **memoria**, **file system** e **dispositivi** di I/O, e offrire un'interfaccia tra utente/programmi e hardware.
+
+D: Differenza tra programma e processo?
+R: Il **programma** è il codice su disco (passivo); il **processo** è un programma **in esecuzione**, con la sua memoria e il suo stato.
+
+D: Quali sono gli stati di un processo?
+R: **Pronto** (aspetta la CPU), **in esecuzione**, **in attesa/bloccato** (aspetta un evento, es. I/O); più nuovo e terminato.
+
+D: Che cos'è lo scheduling?
+R: La scelta di quale processo pronto usa la CPU e per quanto. Es. **round robin**: ogni processo ha un quanto di tempo a turno.
+
+D: Che cos'è la memoria virtuale?
+R: Ogni processo vede uno spazio di indirizzi proprio; il SO lo mappa sulla RAM a **pagine**, tenendo su disco quelle non usate.
+
+D: Differenza tra modalità utente e modalità kernel?
+R: In **kernel** il codice del SO può fare tutto sull'hardware; in **utente** i programmi chiedono le operazioni privilegiate al SO tramite **chiamate di sistema**.
+
+## FILE File in C (argomento dei quiz d'esame)
+
+D: Come si apre un file in C e come si controlla?
+R: `FILE *f = fopen("dati.txt", "r");` poi `if (f == NULL)` → errore (file inesistente o senza permessi). Alla fine `fclose(f);`
+
+D: Cosa indicano le modalità "r", "w", "a" di fopen?
+R: **"r"** lettura (il file deve esistere), **"w"** scrittura (crea o **svuota** il file), **"a"** aggiunta in fondo. Con "b" si lavora in binario.
+
+D: Con un file aperto con "w" si può leggere con fscanf?
+R: **No**: "w" apre in sola scrittura (e svuota il file). Per leggere serve "r" (o "r+").
+
+D: Quali funzioni si usano per leggere e scrivere file di testo?
+R: `fscanf`/`fprintf` (come scanf/printf), `fgets`/`fputs` per righe, `fgetc`/`fputc` per caratteri. `fgets` legge una riga e si ferma a `\n`.
+
+D: Cosa fanno fread e fwrite?
+R: Leggono/scrivono blocchi di byte in un file **binario**: `fwrite(v, sizeof(int), n, f);` salva n interi così come sono in memoria.
+
+D: Come si capisce di essere arrivati alla fine di un file?
+R: Le funzioni di lettura lo segnalano: `fscanf` restituisce **EOF**, `fgets` restituisce **NULL**. Si legge in un ciclo `while (fscanf(f, "%d", &x) == 1)`.
